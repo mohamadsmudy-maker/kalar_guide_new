@@ -65,7 +65,9 @@ class EventReminderService {
             color: Color(0xFF4F5BD5),
           ),
         ),
-        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+        // نزیکەی کاتەکە بەسە؛ «exact» بێ مۆڵەتی SCHEDULE_EXACT_ALARM هەڵە دەدات و
+        // یادخستنەوەکە بە بێدەنگی دانەدەنرا (ئەندرۆید ١٤+)
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
         uiLocalNotificationDateInterpretation:
         UILocalNotificationDateInterpretation.absoluteTime, // ✅ زیادکرا
       );

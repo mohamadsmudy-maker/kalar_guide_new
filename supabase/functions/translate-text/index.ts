@@ -14,6 +14,7 @@
 // Request:  { "names": ["Kalar Hospital", ...], "mode": "to_kurdish" }
 // Response: { "kurdish": ["نەخۆشخانەی کەلار", ...] }   (کاش ناکرێت)
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
+import { isAdmin } from '../_shared/auth.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -201,6 +202,8 @@ serve(async (req) => {
 
     // ── ناوی شوێن ← کوردی ──
     if (body.mode === 'to_kurdish') {
+      // 🔒 تەنها ئەدمین (ئامرازی «ناوە لاتینییەکان»)
+      if (!(await isAdmin(req))) return json({ error: 'forbidden' }, 403);
       const names = Array.isArray(body.names)
         ? (body.names as unknown[]).filter((n): n is string => typeof n === 'string' && !!n.trim())
         : [];

@@ -36,6 +36,7 @@
 | 28 | `20261204_sponsored_slides.sql` | سلایدی ڕیکلام لە پەیجی سەرەکی (sponsored_slides + app_sponsored_event) | ✅ |
 | 29 | `20261205_sponsored_news_action.sql` | ڕیکلام دەتوانێت هەواڵێک بکاتەوە (action_type = news) | ✅ |
 | 30 | `20261206_place_claims.sql` | «ئەم شوێنە هی منە»: داوای خاوەنداریەتی شوێن (place_claims + app_claim_place + app_review_claim) | ✅ |
+| 31 | `20261207_legacy_tables_lockdown.sql` | 🔒 RLS بۆ ١١ خشتەی کۆنی بەکارنەهاتوو (Security Advisor: ERROR) + ڤیوەکان security_invoker | ✅ |
 
 > ئەگەر نازانیت کامیان پێشتر جێبەجێ کراوە، ئەم پشکنینە لە SQL Editor بکە. `true` واتە کراوە:
 
