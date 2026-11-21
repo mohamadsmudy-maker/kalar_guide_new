@@ -1,5 +1,6 @@
 // supabase/functions/gemini-proxy/index.ts
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
+import { isAdmin } from '../_shared/auth.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -10,6 +11,15 @@ const corsHeaders = {
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders });
+  }
+
+  // 🔒 تەنها ئەدمین (ڕاپۆرتی PDF ـی سکاڵاکان). بێ ئەمە هەر کەسێک کلیلی anon ـی
+  // ئەپەکەی هەبێت دەیتوانی بە کلیلی Gemini ـی ئێمە هەر شتێک بپرسێت.
+  if (!(await isAdmin(req))) {
+    return new Response(
+      JSON.stringify({ error: 'forbidden' }),
+      { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
+    );
   }
 
   try {
