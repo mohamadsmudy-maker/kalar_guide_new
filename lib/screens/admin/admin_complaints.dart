@@ -477,7 +477,7 @@ class _AdminComplaintsProScreenState extends State<AdminComplaintsProScreen>
               decoration: InputDecoration(
                 hintText: tr('گەڕان بەدوای ناونیشان، گەڕەک، لایەن...'),
                 hintStyle: TextStyle(
-                    fontSize: 12, color: isDark ? Colors.white54 : Colors.grey),
+                    fontSize: 12, color: isDark ? Colors.white54 : Colors.grey.shade600),
                 prefixIcon: const Icon(Icons.search_rounded,
                     color: AppColors.primary, size: 22),
                 suffixIcon: _searchCtrl.text.isNotEmpty

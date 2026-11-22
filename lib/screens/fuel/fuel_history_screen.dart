@@ -1,3 +1,4 @@
+import '../../config/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../services/fuel_service.dart';
 import '../../services/fuel_pdf_service.dart';
@@ -144,7 +145,7 @@ class _FuelHistoryScreenState extends State<FuelHistoryScreen> {
               ),
             ],
           ),
-          backgroundColor: const Color(0xFF1A1B2E),
+          backgroundColor: AppColors.heroDark,
           foregroundColor: Colors.white,
           elevation: 0,
           centerTitle: false,
@@ -238,7 +239,7 @@ class _FuelHistoryScreenState extends State<FuelHistoryScreen> {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           gradient: const LinearGradient(
-            colors: [Color(0xFFD9822B), Color(0xFFD9822B)],
+            colors: [Color(0xFF0D47A1), Color(0xFF1E88E5)],
           ),
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
@@ -313,7 +314,7 @@ class _FuelHistoryScreenState extends State<FuelHistoryScreen> {
         child: Center(
           child: Text(
             tr('هیچ داتایەک نییە'),
-            style: const TextStyle(color: Colors.grey),
+            style: const TextStyle(color: Color(0xFF757575)),
           ),
         ),
       );
@@ -386,7 +387,7 @@ class _FuelHistoryScreenState extends State<FuelHistoryScreen> {
             tr(label),
             style: TextStyle(
               fontSize: 10,
-              color: isDark ? Colors.white54 : Colors.grey,
+              color: isDark ? Colors.white54 : Colors.grey.shade600,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -538,7 +539,7 @@ class _FuelHistoryScreenState extends State<FuelHistoryScreen> {
                           tr(_formatFullDate(createdAt)),
                           style: TextStyle(
                             fontSize: 10,
-                            color: isDark ? Colors.white54 : Colors.grey,
+                            color: isDark ? Colors.white54 : Colors.grey.shade600,
                           ),
                         ),
                       ],
@@ -574,7 +575,7 @@ class _FuelHistoryScreenState extends State<FuelHistoryScreen> {
                       style: const TextStyle(
                         fontSize: 9,
                         fontWeight: FontWeight.bold,
-                        color: Colors.grey,
+                        color: Color(0xFF757575),
                       ),
                     ),
                   ],
@@ -667,7 +668,7 @@ class _FuelHistoryScreenState extends State<FuelHistoryScreen> {
                   tr(updatedBy),
                   style: TextStyle(
                     fontSize: 11,
-                    color: isDark ? Colors.white54 : Colors.grey,
+                    color: isDark ? Colors.white54 : Colors.grey.shade600,
                   ),
                 ),
                 if (notes.isNotEmpty) ...[
@@ -704,7 +705,7 @@ class _FuelHistoryScreenState extends State<FuelHistoryScreen> {
           height: 20,
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-              colors: [Color(0xFFD9822B), Color(0xFFD9822B)],
+              colors: [Color(0xFF0D47A1), Color(0xFF1E88E5)],
             ),
             borderRadius: BorderRadius.circular(4),
           ),
@@ -741,7 +742,7 @@ class _FuelHistoryScreenState extends State<FuelHistoryScreen> {
             tr('هیچ گۆڕانکارییەک نییە لەم ماوەیەدا'),
             style: TextStyle(
               fontSize: 12,
-              color: isDark ? Colors.white54 : Colors.grey,
+              color: isDark ? Colors.white54 : Colors.grey.shade600,
               fontWeight: FontWeight.bold,
             ),
             textAlign: TextAlign.center,
@@ -765,7 +766,7 @@ class _FuelHistoryScreenState extends State<FuelHistoryScreen> {
           Text(
             tr('هیچ مێژوویەک نییە'),
             style: TextStyle(
-              color: isDark ? Colors.white54 : Colors.grey,
+              color: isDark ? Colors.white54 : Colors.grey.shade600,
               fontSize: 15,
               fontWeight: FontWeight.bold,
             ),

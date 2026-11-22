@@ -321,7 +321,7 @@ class _AdminLiveUsersScreenState extends State<AdminLiveUsersScreen> {
                   child: Center(
                     child: Text(
                       tr('هیچ بەکارهێنەرێکی چالاک نییە'),
-                      style: const TextStyle(color: Colors.grey, fontSize: 13),
+                      style: const TextStyle(color: Color(0xFF757575), fontSize: 13),
                     ),
                   ),
                 )

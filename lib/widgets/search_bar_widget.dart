@@ -190,7 +190,7 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
               decoration: InputDecoration(
                 hintText: t('hint'),
                 hintStyle: TextStyle(
-                  color: isDark ? Colors.white38 : Colors.grey,
+                  color: isDark ? Colors.white60 : Colors.grey.shade600,
                   fontWeight: FontWeight.w500,
                 ),
                 prefixIcon: const Icon(

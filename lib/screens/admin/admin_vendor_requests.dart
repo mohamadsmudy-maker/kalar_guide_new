@@ -225,7 +225,7 @@ class _AdminVendorRequestsScreenState extends State<AdminVendorRequestsScreen>
             const SizedBox(height: 8),
             Text(
               tr(isPending ? 'هەموو داواکارییەکان پشکنین کراون' : 'لەم لیستەدا هیچ ئەدمینێک نییە'),
-              style: TextStyle(fontSize: 13, color: isDark ? Colors.white54 : Colors.grey),
+              style: TextStyle(fontSize: 13, color: isDark ? Colors.white54 : Colors.grey.shade600),
             ),
           ],
         ),

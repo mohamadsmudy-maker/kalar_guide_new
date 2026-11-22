@@ -176,7 +176,7 @@ class _AdminNewsScreenState extends State<AdminNewsScreen> {
                   style: TextStyle(color: isDark ? Colors.white : Colors.black87),
                   decoration: InputDecoration(
                     hintText: tr("گەڕان..."),
-                    hintStyle: TextStyle(fontSize: 12, color: isDark ? Colors.white54 : Colors.grey),
+                    hintStyle: TextStyle(fontSize: 12, color: isDark ? Colors.white54 : Colors.grey.shade600),
                     prefixIcon: const Icon(Icons.search_rounded, color: AppColors.primary, size: 20),
                     border: InputBorder.none,
                     contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
@@ -245,7 +245,7 @@ class _AdminNewsScreenState extends State<AdminNewsScreen> {
         ),
         subtitle: Text(
           tr(news['description'] ?? ''),
-          style: TextStyle(fontSize: 11, color: isDark ? Colors.white54 : Colors.grey),
+          style: TextStyle(fontSize: 11, color: isDark ? Colors.white54 : Colors.grey.shade600),
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
         ),
@@ -279,7 +279,7 @@ class _AdminNewsScreenState extends State<AdminNewsScreen> {
           const SizedBox(height: 16),
           Text(
             tr(isVendor ? "هیچ هەواڵێکت نییە 📭" : "هیچ هەواڵێک نەدۆزرایەوە 📭"),
-            style: TextStyle(color: isDark ? Colors.white54 : Colors.grey, fontWeight: FontWeight.bold, fontSize: 14),
+            style: TextStyle(color: isDark ? Colors.white54 : Colors.grey.shade600, fontWeight: FontWeight.bold, fontSize: 14),
           ),
         ],
       ),

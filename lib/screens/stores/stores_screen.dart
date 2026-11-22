@@ -573,7 +573,7 @@ class _StoresScreenState extends State<StoresScreen>
                         hintText: tr('گەڕان بەدوای شوێنەکان...'),
                         hintStyle: TextStyle(
                           fontSize: 12,
-                          color: isDark ? Colors.white38 : Colors.grey,
+                          color: isDark ? Colors.white60 : Colors.grey.shade600,
                         ),
                         border: InputBorder.none,
                         enabledBorder: InputBorder.none,

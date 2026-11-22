@@ -891,7 +891,7 @@ extension _WeatherWidgetStateUi on _WeatherWidgetState {
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
-                      color: isDark ? Colors.white54 : Colors.grey,
+                      color: isDark ? Colors.white54 : Colors.grey.shade600,
                     ),
                   ),
                 ),

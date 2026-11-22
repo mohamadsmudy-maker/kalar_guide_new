@@ -78,7 +78,7 @@ extension _FullMapScreenStateUi on _FullMapScreenState {
                 style: const TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.w900,
-                    color: Colors.grey)),
+                    color: Color(0xFF757575))),
             const SizedBox(height: 8),
             item(const Color(0xFF0F9D7A), 'حکومی'),
             item(const Color(0xFF1E88E5), 'ناحکومی'),
@@ -163,7 +163,7 @@ extension _FullMapScreenStateUi on _FullMapScreenState {
                       style: TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.w700,
-                        color: isDark ? Colors.white54 : Colors.grey,
+                        color: isDark ? Colors.white54 : Colors.grey.shade600,
                       ),
                     ),
                     const SizedBox(height: 2),

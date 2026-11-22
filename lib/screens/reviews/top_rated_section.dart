@@ -246,7 +246,7 @@ class _TopRatedSectionState extends State<TopRatedSection> {
                           '($totalReviews)',
                           style: TextStyle(
                             fontSize: 10,
-                            color: isDark ? Colors.white54 : Colors.grey,
+                            color: isDark ? Colors.white54 : Colors.grey.shade600,
                           ),
                         ),
                       ],

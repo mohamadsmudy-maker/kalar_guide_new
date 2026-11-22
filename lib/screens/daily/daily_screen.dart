@@ -704,7 +704,7 @@ class _DailyScreenState extends State<DailyScreen>
             style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w600,
-              color: isDark ? Colors.white38 : Colors.grey.shade500,
+              color: isDark ? Colors.white60 : Colors.grey.shade600,
             ),
           ),
         ],

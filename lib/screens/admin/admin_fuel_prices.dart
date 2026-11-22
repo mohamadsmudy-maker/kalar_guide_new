@@ -101,7 +101,7 @@ class _AdminFuelPricesScreenState extends State<AdminFuelPricesScreen> {
                       tr(FuelService.getNameKu(fuelType)),
                       style: const TextStyle(
                         fontSize: 12,
-                        color: Colors.grey,
+                        color: Color(0xFF757575),
                       ),
                     ),
                   ],
@@ -545,7 +545,7 @@ class _AdminFuelPricesScreenState extends State<AdminFuelPricesScreen> {
                             tr('کلیک بکە بۆ دەستکاری'),
                             style: const TextStyle(
                               fontSize: 10,
-                              color: Colors.grey,
+                              color: Color(0xFF757575),
                             ),
                           ),
                         ],

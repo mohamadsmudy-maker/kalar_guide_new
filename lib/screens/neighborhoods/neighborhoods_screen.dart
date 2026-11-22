@@ -390,7 +390,7 @@ class _NeighborhoodsScreenState extends State<NeighborhoodsScreen> {
             decoration: InputDecoration(
               hintText: tr('گەڕان بۆ گەڕەک...'),
               hintStyle: TextStyle(
-                color: isDark ? Colors.white54 : Colors.grey,
+                color: isDark ? Colors.white54 : Colors.grey.shade600,
               ),
               prefixIcon: const Icon(
                 Icons.search_rounded,

@@ -126,7 +126,7 @@ class _AdminPrayerTimesScreenState extends State<AdminPrayerTimesScreen> {
                   const SizedBox(height: 4),
                   Text(
                     tr('دەتوانیت وەک ئامۆژگاری بنووسیت، بۆ نموونە عەسر 02:42. ئەپەکە خۆی دەیکات بە 14:42.'),
-                    style: const TextStyle(color: Colors.white38, fontSize: 11),
+                    style: const TextStyle(color: Colors.white60, fontSize: 11),
                   ),
                 ],
               ),
@@ -355,7 +355,7 @@ class _AdminPrayerTimesScreenState extends State<AdminPrayerTimesScreen> {
         ),
         subtitle: day.source == PrayerSource.admin
             ? Text(tr('بۆ گەڕانەوە بۆ کاتی ئەپ، پەنجە ڕابگرە'),
-                style: const TextStyle(color: Colors.white38, fontSize: 10))
+                style: const TextStyle(color: Colors.white60, fontSize: 10))
             : null,
         trailing: const Icon(Icons.edit_rounded, color: Colors.white38, size: 18),
       ),

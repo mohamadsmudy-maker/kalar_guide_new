@@ -394,7 +394,7 @@ class _AdminDepartmentServicesScreenState extends State<AdminDepartmentServicesS
           Text(
             tr('هیچ مامەڵەیەک نییە'),
             style: TextStyle(
-              color: isDark ? Colors.white54 : Colors.grey,
+              color: isDark ? Colors.white54 : Colors.grey.shade600,
               fontSize: 15,
               fontWeight: FontWeight.bold,
             ),
@@ -403,7 +403,7 @@ class _AdminDepartmentServicesScreenState extends State<AdminDepartmentServicesS
           Text(
             tr('کرتە لە دوگمەی خوارەوە بکە بۆ زیادکردن'),
             style: TextStyle(
-              color: isDark ? Colors.white38 : Colors.grey.shade500,
+              color: isDark ? Colors.white60 : Colors.grey.shade600,
               fontSize: 12,
             ),
           ),

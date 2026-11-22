@@ -56,7 +56,7 @@ class RatingStars extends StatelessWidget {
             style: TextStyle(
               fontSize: size * 0.75,
               fontWeight: FontWeight.w600,
-              color: Colors.grey,
+              color: Colors.grey.shade600,
             ),
           ),
         ],

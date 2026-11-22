@@ -242,7 +242,7 @@ class FuelChartWidget extends StatelessWidget {
                   trf('دوایین نوێکردنەوە: {0}', [updated]),
                   style: TextStyle(
                     fontSize: 10,
-                    color: isDark ? Colors.white54 : Colors.grey,
+                    color: isDark ? Colors.white54 : Colors.grey.shade600,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -427,7 +427,7 @@ class FuelChartWidget extends StatelessWidget {
           tr(label),
           style: TextStyle(
             fontSize: 8,
-            color: isDark ? Colors.white54 : Colors.grey,
+            color: isDark ? Colors.white54 : Colors.grey.shade600,
             fontWeight: FontWeight.bold,
           ),
           maxLines: 1,
@@ -473,7 +473,7 @@ class FuelChartWidget extends StatelessWidget {
             tr('پێویست بە لانیکەم ٢ گۆڕانکاری هەیە'),
             style: TextStyle(
               fontSize: 12,
-              color: isDark ? Colors.white54 : Colors.grey,
+              color: isDark ? Colors.white54 : Colors.grey.shade600,
               fontWeight: FontWeight.bold,
             ),
             textAlign: TextAlign.center,

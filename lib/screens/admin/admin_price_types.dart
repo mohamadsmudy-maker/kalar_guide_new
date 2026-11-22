@@ -641,7 +641,7 @@ class _PriceTypeEditorState extends State<_PriceTypeEditor> {
                             style: TextStyle(
                                 fontSize: 11,
                                 color: isDark
-                                    ? Colors.white38
+                                    ? Colors.white60
                                     : const Color(0xFF8A90A0)),
                           ),
                         ],

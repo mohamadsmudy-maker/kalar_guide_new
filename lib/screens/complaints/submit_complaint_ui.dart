@@ -137,7 +137,7 @@ extension _SubmitComplaintScreenStateUi on _SubmitComplaintScreenState {
                             fontWeight: FontWeight.bold,
                             color: done[i]
                                 ? Colors.green.shade700
-                                : Colors.grey.shade500,
+                                : Colors.grey.shade600,
                           )),
                     ],
                   ),
@@ -251,7 +251,7 @@ extension _SubmitComplaintScreenStateUi on _SubmitComplaintScreenState {
           const SizedBox(height: 12),
           Text(tr('تکایە سەرەتا جۆری کێشە هەڵبژێرە'),
               style: const TextStyle(
-                  color: Colors.grey,
+                  color: Color(0xFF757575),
                   fontWeight: FontWeight.bold,
                   fontSize: 13),
               textAlign: TextAlign.center),
@@ -562,7 +562,7 @@ extension _SubmitComplaintScreenStateUi on _SubmitComplaintScreenState {
       style: const TextStyle(fontSize: 14),
       decoration: InputDecoration(
         hintText: tr('ڕووداوەکە لێرە زیاتر باس بکەرەوە...'),
-        hintStyle: const TextStyle(fontSize: 13, color: Colors.grey),
+        hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF757575)),
         filled: true,
         fillColor: Colors.white,
         counterStyle: TextStyle(fontSize: 11, color: Colors.grey.shade600),

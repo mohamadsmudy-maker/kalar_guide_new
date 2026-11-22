@@ -268,7 +268,7 @@ class _VoiceRecorderWidgetState extends State<VoiceRecorderWidget> {
               style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: Colors.grey,
+                color: Color(0xFF757575),
               ),
             ),
           ),

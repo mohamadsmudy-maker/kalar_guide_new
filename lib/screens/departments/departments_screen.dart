@@ -313,7 +313,7 @@ class _DepartmentsScreenState extends State<DepartmentsScreen>
                 hintText: tr('گەڕان بەدوای فەرمانگەکان...'),
                 hintStyle: TextStyle(
                   fontSize: 13,
-                  color: isDark ? Colors.white38 : Colors.grey,
+                  color: isDark ? Colors.white60 : Colors.grey.shade600,
                 ),
                 border: InputBorder.none,
               ),

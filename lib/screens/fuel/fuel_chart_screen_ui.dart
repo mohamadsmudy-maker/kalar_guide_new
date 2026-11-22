@@ -466,7 +466,7 @@ extension _FuelChartScreenStateUi on _FuelChartScreenState {
                             ? const Color(0xFFEF4444)
                             : isDown
                             ? const Color(0xFF10B981)
-                            : Colors.grey,
+                            : Colors.grey.shade600,
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -474,7 +474,7 @@ extension _FuelChartScreenStateUi on _FuelChartScreenState {
                       '${percentChange.toStringAsFixed(1)}%',
                       style: TextStyle(
                         fontSize: 11,
-                        color: isDark ? Colors.white54 : Colors.grey,
+                        color: isDark ? Colors.white54 : Colors.grey.shade600,
                       ),
                     ),
                   ],
@@ -492,14 +492,14 @@ extension _FuelChartScreenStateUi on _FuelChartScreenState {
                           ? const Color(0xFFEF4444)
                           : isDown
                           ? const Color(0xFF10B981)
-                          : Colors.grey,
+                          : Colors.grey.shade600,
                     ),
                   ),
                   Text(
                     tr('د.ع'),
                     style: TextStyle(
                       fontSize: 11,
-                      color: isDark ? Colors.white54 : Colors.grey,
+                      color: isDark ? Colors.white54 : Colors.grey.shade600,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -656,7 +656,7 @@ extension _FuelChartScreenStateUi on _FuelChartScreenState {
                   tr(title),
                   style: TextStyle(
                     fontSize: 12,
-                    color: isDark ? Colors.white54 : Colors.grey,
+                    color: isDark ? Colors.white54 : Colors.grey.shade600,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -711,7 +711,7 @@ extension _FuelChartScreenStateUi on _FuelChartScreenState {
             style: TextStyle(
               fontSize: 10,
               fontWeight: FontWeight.bold,
-              color: isDark ? Colors.white54 : Colors.grey,
+              color: isDark ? Colors.white54 : Colors.grey.shade600,
             ),
           ),
           const SizedBox(height: 4),
@@ -865,7 +865,7 @@ extension _FuelChartScreenStateUi on _FuelChartScreenState {
                           trf('لە {0} د.ع', [oldPrice.toStringAsFixed(0)]),
                           style: TextStyle(
                             fontSize: 11,
-                            color: isDark ? Colors.white54 : Colors.grey,
+                            color: isDark ? Colors.white54 : Colors.grey.shade600,
                           ),
                         ),
                       ],
@@ -916,7 +916,7 @@ extension _FuelChartScreenStateUi on _FuelChartScreenState {
                     tr(updatedBy),
                     style: TextStyle(
                       fontSize: 11,
-                      color: isDark ? Colors.white54 : Colors.grey,
+                      color: isDark ? Colors.white54 : Colors.grey.shade600,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -927,7 +927,7 @@ extension _FuelChartScreenStateUi on _FuelChartScreenState {
                         : '-'),
                     style: TextStyle(
                       fontSize: 10,
-                      color: isDark ? Colors.white54 : Colors.grey,
+                      color: isDark ? Colors.white54 : Colors.grey.shade600,
                     ),
                   ),
                 ],

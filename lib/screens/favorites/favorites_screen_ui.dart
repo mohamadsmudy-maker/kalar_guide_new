@@ -355,8 +355,8 @@ extension _FavoritesScreenStateUi on _FavoritesScreenState {
                                 style: TextStyle(
                                     fontSize: 10,
                                     color: isDark
-                                        ? Colors.white38
-                                        : Colors.grey.shade500),
+                                        ? Colors.white60
+                                        : Colors.grey.shade600),
                                 overflow: TextOverflow.ellipsis),
                           ),
                       ],
@@ -498,8 +498,8 @@ extension _FavoritesScreenStateUi on _FavoritesScreenState {
                                   style: TextStyle(
                                       fontSize: 10,
                                       color: isDark
-                                          ? Colors.white38
-                                          : Colors.grey.shade500)),
+                                          ? Colors.white60
+                                          : Colors.grey.shade600)),
                             ],
                           ),
                         ],

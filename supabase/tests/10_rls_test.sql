@@ -413,4 +413,14 @@ select t.as_user('00000000-0000-0000-0000-0000000000f3');
 select t.check((select count(*) from lost_items) = 1, 'citizens see only live items');
 select t.check(t.rows($$delete from lost_items$$) = 0, 'citizens cannot delete');
 
+-- ── API daily limits ─────────────────────────────────────────────
+select t.as_user('00000000-0000-0000-0000-0000000000aa');
+select t.check(app_rate_hit('places', 2, 100), 'first call allowed');
+select t.check(app_rate_hit('places', 2, 100), 'second call allowed');
+select t.check(not app_rate_hit('places', 2, 100), 'per-user limit reached');
+select t.as_user('00000000-0000-0000-0000-0000000000ab');
+select t.check(not app_rate_hit('places', 50, 3), 'global limit counts everyone');
+select t.check(app_rate_hit('translate', 5, 5), 'limits are per function');
+select t.check(not has_table_privilege('api_usage', 'select'), 'usage table is not readable by clients');
+
 \echo 'ALL RLS TESTS PASSED'

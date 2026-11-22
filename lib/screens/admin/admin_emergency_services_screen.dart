@@ -275,7 +275,7 @@ class _AdminEmergencyServicesScreenState
                     hintText: tr('گەڕان...'),
                     hintStyle: TextStyle(
                       fontSize: 13,
-                      color: isDark ? Colors.white38 : Colors.grey,
+                      color: isDark ? Colors.white60 : Colors.grey.shade600,
                     ),
                     prefixIcon: const Icon(
                       Icons.search_rounded,
@@ -468,7 +468,7 @@ class _AdminEmergencyServicesScreenState
             tr('دوگمەی خوارەوە بەکاربهێنە بۆ زیادکردن'),
             style: TextStyle(
               fontSize: 12,
-              color: isDark ? Colors.white54 : Colors.grey,
+              color: isDark ? Colors.white54 : Colors.grey.shade600,
             ),
           ),
         ],
@@ -1147,7 +1147,7 @@ class _EmergencyEditorSheetState extends State<_EmergencyEditorSheet> {
                     tr(subtitle),
                     style: TextStyle(
                       fontSize: 10,
-                      color: isDark ? Colors.white54 : Colors.grey,
+                      color: isDark ? Colors.white54 : Colors.grey.shade600,
                     ),
                   ),
                 ],

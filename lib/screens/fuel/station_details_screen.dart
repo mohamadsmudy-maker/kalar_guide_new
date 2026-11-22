@@ -128,7 +128,7 @@ class _StationDetailsScreenState extends State<StationDetailsScreen> {
         body: _loading
             ? const Center(child: CircularProgressIndicator(color: Color(0xFFD9822B)))
             : _station == null
-                ? Center(child: Text(t('not_found'), style: const TextStyle(color: Colors.grey)))
+                ? Center(child: Text(t('not_found'), style: const TextStyle(color: Color(0xFF757575))))
                 : RefreshIndicator(
                     onRefresh: _load,
                     child: ListView(
@@ -403,7 +403,7 @@ class _StationDetailsScreenState extends State<StationDetailsScreen> {
                       CurrencyService.localizeDigits('${at.year}/${two(at.month)}/${two(at.day)}  ${two(at.hour)}:${two(at.minute)}', lang),
                     if (by.isNotEmpty) by,
                   ].join(' • ')),
-                  style: TextStyle(fontSize: 10, color: Colors.grey.shade500),
+                  style: TextStyle(fontSize: 10, color: Colors.grey.shade600),
                 ),
               ],
             ),
@@ -431,7 +431,7 @@ class _StationDetailsScreenState extends State<StationDetailsScreen> {
         children: [
           Icon(icon, size: 44, color: Colors.grey.shade400),
           const SizedBox(height: 10),
-          Text(tr(text), style: const TextStyle(color: Colors.grey, fontWeight: FontWeight.bold)),
+          Text(tr(text), style: const TextStyle(color: Color(0xFF757575), fontWeight: FontWeight.bold)),
         ],
       ),
     );

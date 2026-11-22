@@ -51,7 +51,7 @@ extension _MapScreenStateUi on _MapScreenState {
               _t('کەمێک چاوەڕوان بە', 'Please wait a moment'),
               style: TextStyle(
                 fontSize: 11,
-                color: isDark ? Colors.white54 : Colors.grey,
+                color: isDark ? Colors.white54 : Colors.grey.shade600,
               ),
             ),
           ],
@@ -280,7 +280,7 @@ extension _MapScreenStateUi on _MapScreenState {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 12,
-                    color: isDark ? Colors.white54 : Colors.grey,
+                    color: isDark ? Colors.white54 : Colors.grey.shade600,
                   ),
                 ),
                 const SizedBox(height: 20),

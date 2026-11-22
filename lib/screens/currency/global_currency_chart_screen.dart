@@ -1,3 +1,4 @@
+import '../../config/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../services/currency_service.dart';
 import '../../services/currency_pdf_service.dart';
@@ -71,7 +72,7 @@ class _GlobalCurrencyChartScreenState
               color: Colors.white,
             ),
           ),
-          backgroundColor: const Color(0xFF1A1B2E),
+          backgroundColor: AppColors.heroDark,
           foregroundColor: Colors.white,
           elevation: 0,
           centerTitle: true,
@@ -135,7 +136,7 @@ class _GlobalCurrencyChartScreenState
           Text(
             tr('هیچ داتایەک نییە'),
             style: TextStyle(
-              color: isDark ? Colors.white54 : Colors.grey,
+              color: isDark ? Colors.white54 : Colors.grey.shade600,
               fontSize: 15,
               fontWeight: FontWeight.bold,
             ),

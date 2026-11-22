@@ -1,3 +1,4 @@
+import '../../config/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:intl/intl.dart';
@@ -159,7 +160,7 @@ class _FuelChartScreenState extends State<FuelChartScreen>
           SliverAppBar(
             expandedHeight: 180,
             pinned: true,
-            backgroundColor: const Color(0xFF1A1B2E),
+            backgroundColor: AppColors.heroDark,
             foregroundColor: Colors.white,
             elevation: 0,
             actions: [
@@ -319,7 +320,7 @@ class _FuelChartScreenState extends State<FuelChartScreen>
               child: Center(
                 child: Text(
                   tr('هیچ داتایەک نییە'),
-                  style: const TextStyle(color: Colors.grey, fontSize: 15),
+                  style: const TextStyle(color: Color(0xFF757575), fontSize: 15),
                 ),
               ),
             )

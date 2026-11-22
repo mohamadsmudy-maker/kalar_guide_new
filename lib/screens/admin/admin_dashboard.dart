@@ -889,7 +889,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen>
                 hintText: tr('گەڕان لە پانێڵ...'),
                 hintStyle: TextStyle(
                   fontSize: 12,
-                  color: p.isDark ? Colors.white38 : Colors.grey,
+                  color: p.isDark ? Colors.white60 : Colors.grey.shade600,
                 ),
                 border: InputBorder.none,
               ),

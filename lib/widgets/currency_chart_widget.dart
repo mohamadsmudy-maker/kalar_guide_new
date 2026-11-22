@@ -214,7 +214,7 @@ class _CurrencyChartWidgetState extends State<CurrencyChartWidget> {
                         tr(_fmt(value)),
                         style: TextStyle(
                           fontSize: 10,
-                          color: isDark ? Colors.white54 : Colors.grey,
+                          color: isDark ? Colors.white54 : Colors.grey.shade600,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -231,7 +231,7 @@ class _CurrencyChartWidgetState extends State<CurrencyChartWidget> {
                           tr(dateText(value)),
                           style: TextStyle(
                             fontSize: 9,
-                            color: isDark ? Colors.white54 : Colors.grey,
+                            color: isDark ? Colors.white54 : Colors.grey.shade600,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -452,7 +452,7 @@ class _CurrencyChartWidgetState extends State<CurrencyChartWidget> {
           tr(label),
           style: TextStyle(
             fontSize: 10,
-            color: isDark ? Colors.white54 : Colors.grey,
+            color: isDark ? Colors.white54 : Colors.grey.shade600,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -512,7 +512,7 @@ class _CurrencyChartWidgetState extends State<CurrencyChartWidget> {
           tr(label),
           style: TextStyle(
             fontSize: 10,
-            color: isDark ? Colors.white54 : Colors.grey,
+            color: isDark ? Colors.white54 : Colors.grey.shade600,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -556,7 +556,7 @@ class _CurrencyChartWidgetState extends State<CurrencyChartWidget> {
           tr(text),
           style: TextStyle(
             fontSize: 12,
-            color: isDark ? Colors.white54 : Colors.grey,
+            color: isDark ? Colors.white54 : Colors.grey.shade600,
             fontWeight: FontWeight.bold,
           ),
           textAlign: TextAlign.center,
@@ -591,7 +591,7 @@ class _CurrencyChartWidgetState extends State<CurrencyChartWidget> {
             tr(text),
             style: TextStyle(
               fontSize: 12,
-              color: isDark ? Colors.white54 : Colors.grey,
+              color: isDark ? Colors.white54 : Colors.grey.shade600,
               fontWeight: FontWeight.bold,
             ),
             textAlign: TextAlign.center,

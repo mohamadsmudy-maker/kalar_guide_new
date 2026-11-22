@@ -269,7 +269,7 @@ class _AdminNeighborhoodsScreenState extends State<AdminNeighborhoodsScreen> {
                       '${n.centerLongitude!.toStringAsFixed(4)}',
                   style: TextStyle(
                     fontSize: 10,
-                    color: isDark ? Colors.white38 : Colors.grey.shade500,
+                    color: isDark ? Colors.white60 : Colors.grey.shade600,
                   ),
                 ),
               ],

@@ -395,7 +395,7 @@ class _EmergencyScreenState extends ConsumerState<EmergencyScreen>
             hintText: tr('گەڕان بەدوای ژمارە...'),
             hintStyle: TextStyle(
               fontSize: 13,
-              color: isDark ? Colors.white38 : Colors.grey,
+              color: isDark ? Colors.white60 : Colors.grey.shade600,
             ),
             prefixIcon: const Icon(
               Icons.search_rounded,

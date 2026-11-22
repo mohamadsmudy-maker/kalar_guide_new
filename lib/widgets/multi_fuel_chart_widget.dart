@@ -376,7 +376,7 @@ class _MultiFuelChartWidgetState extends State<MultiFuelChartWidget> {
                   const SizedBox(width: 3),
                   Text(
                     tr('Zoom بە دوو پەنجە'),
-                    style: const TextStyle(fontSize: 9, color: Colors.grey),
+                    style: const TextStyle(fontSize: 9, color: Color(0xFF757575)),
                   ),
                 ],
               ),
@@ -555,7 +555,7 @@ class _MultiFuelChartWidgetState extends State<MultiFuelChartWidget> {
               fontWeight: FontWeight.bold,
               color: _isZoomed
                   ? const Color(0xFFFFD700)
-                  : (widget.isDark ? Colors.white54 : Colors.grey),
+                  : (widget.isDark ? Colors.white54 : Colors.grey.shade600),
             ),
           ),
           const Spacer(),
@@ -674,7 +674,7 @@ class _MultiFuelChartWidgetState extends State<MultiFuelChartWidget> {
                       style: TextStyle(
                         fontSize: 9,
                         color:
-                        widget.isDark ? Colors.white54 : Colors.grey,
+                        widget.isDark ? Colors.white54 : Colors.grey.shade600,
                         fontWeight: FontWeight.bold,
                       ),
                     );
@@ -701,7 +701,7 @@ class _MultiFuelChartWidgetState extends State<MultiFuelChartWidget> {
                           fontSize: 9,
                           color: widget.isDark
                               ? Colors.white54
-                              : Colors.grey,
+                              : Colors.grey.shade600,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -929,7 +929,7 @@ class _MultiFuelChartWidgetState extends State<MultiFuelChartWidget> {
                       style: TextStyle(
                         fontSize: 9,
                         color:
-                        widget.isDark ? Colors.white54 : Colors.grey,
+                        widget.isDark ? Colors.white54 : Colors.grey.shade600,
                       ),
                     ),
                 ],
@@ -968,7 +968,7 @@ class _MultiFuelChartWidgetState extends State<MultiFuelChartWidget> {
             tr('هیچ داتایەک نییە لەم ماوەیەدا'),
             style: TextStyle(
               fontSize: 13,
-              color: widget.isDark ? Colors.white54 : Colors.grey,
+              color: widget.isDark ? Colors.white54 : Colors.grey.shade600,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -977,7 +977,7 @@ class _MultiFuelChartWidgetState extends State<MultiFuelChartWidget> {
             tr('ماوەیەکی تر هەڵبژێرە'),
             style: TextStyle(
               fontSize: 11,
-              color: widget.isDark ? Colors.white38 : Colors.grey.shade500,
+              color: widget.isDark ? Colors.white60 : Colors.grey.shade600,
             ),
           ),
         ],

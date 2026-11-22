@@ -471,7 +471,7 @@ extension _StoresScreenStateWidgets on _StoresScreenState {
                   style: TextStyle(
                     fontSize: 10.5,
                     height: 1.4,
-                    color: isDark ? Colors.white38 : Colors.grey.shade500,
+                    color: isDark ? Colors.white60 : Colors.grey.shade600,
                   ),
                 ),
               ),

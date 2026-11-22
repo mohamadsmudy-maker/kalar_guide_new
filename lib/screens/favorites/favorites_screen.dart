@@ -911,7 +911,7 @@ class _FavoritesScreenState extends State<FavoritesScreen>
                       : tr('گەڕان بەدوای هەواڵەکان...'),
                   hintStyle: TextStyle(
                       fontSize: 12,
-                      color: isDark ? Colors.white38 : Colors.grey),
+                      color: isDark ? Colors.white60 : Colors.grey.shade600),
                   border: InputBorder.none,
                 ),
               ),
@@ -990,7 +990,7 @@ class _FavoritesScreenState extends State<FavoritesScreen>
                           fontWeight: FontWeight.w900,
                           color: current == opt.$1
                               ? color
-                              : (isDark ? Colors.white54 : Colors.grey),
+                              : (isDark ? Colors.white54 : Colors.grey.shade600),
                         ),
                       ),
                     ],
@@ -1001,7 +1001,7 @@ class _FavoritesScreenState extends State<FavoritesScreen>
           const Spacer(),
           Text(trf('{0} ئەنجام', [_ku(shown)]),
               style: TextStyle(
-                  fontSize: 10, color: isDark ? Colors.white38 : Colors.grey)),
+                  fontSize: 10, color: isDark ? Colors.white60 : Colors.grey.shade600)),
         ],
       ),
     );
