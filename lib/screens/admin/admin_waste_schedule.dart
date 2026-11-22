@@ -83,7 +83,7 @@ class _AdminWasteScheduleScreenState extends State<AdminWasteScheduleScreen> {
     return Directionality(
       textDirection: AppLang.direction,
       child: Scaffold(
-        backgroundColor: const Color(0xFFF4F6FA),
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
           backgroundColor: _green,
           foregroundColor: Colors.white,
@@ -116,7 +116,7 @@ class _AdminWasteScheduleScreenState extends State<AdminWasteScheduleScreen> {
                                 if (s.weekdays.contains(d)) tr(WasteSchedule.dayName(d)),
                             ].join('، ');
                       return Material(
-                        color: Colors.white,
+                        color: Theme.of(context).colorScheme.surface,
                         borderRadius: BorderRadius.circular(14),
                         child: ListTile(
                           key: ValueKey('nbh-${n.id}'),

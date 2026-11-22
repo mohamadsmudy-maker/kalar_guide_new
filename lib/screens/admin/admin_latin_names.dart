@@ -131,7 +131,7 @@ class _AdminLatinNamesScreenState extends State<AdminLatinNamesScreen> {
     return Directionality(
       textDirection: AppLang.direction,
       child: Scaffold(
-        backgroundColor: const Color(0xFFF4F6FA),
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
           backgroundColor: _purple,
           foregroundColor: Colors.white,
@@ -205,7 +205,7 @@ class _AdminLatinNamesScreenState extends State<AdminLatinNamesScreen> {
                             key: ValueKey('latin-${r.id}'),
                             padding: const EdgeInsets.fromLTRB(4, 8, 12, 10),
                             decoration: BoxDecoration(
-                              color: Colors.white,
+                              color: Theme.of(context).colorScheme.surface,
                               borderRadius: BorderRadius.circular(14),
                             ),
                             child: Row(children: [

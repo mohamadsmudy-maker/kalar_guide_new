@@ -86,7 +86,7 @@ class _AdminPlaceClaimsScreenState extends State<AdminPlaceClaimsScreen> {
     return Directionality(
       textDirection: AppLang.direction,
       child: Scaffold(
-        backgroundColor: const Color(0xFFF4F6FA),
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
           backgroundColor: _blue,
           foregroundColor: Colors.white,
@@ -120,7 +120,7 @@ class _AdminPlaceClaimsScreenState extends State<AdminPlaceClaimsScreen> {
                           return Container(
                             key: ValueKey('claim-${c.id}'),
                             padding: const EdgeInsets.all(14),
-                            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+                            decoration: BoxDecoration(color: Theme.of(context).colorScheme.surface, borderRadius: BorderRadius.circular(16)),
                             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                               Text(tr(c.storeName.isEmpty ? '—' : c.storeName),
                                   style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15)),

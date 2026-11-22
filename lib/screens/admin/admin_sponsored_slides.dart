@@ -102,7 +102,7 @@ class _AdminSponsoredSlidesScreenState extends State<AdminSponsoredSlidesScreen>
     return Directionality(
       textDirection: AppLang.direction,
       child: Scaffold(
-        backgroundColor: const Color(0xFFF4F6FA),
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
           backgroundColor: _orange,
           foregroundColor: Colors.white,
@@ -151,7 +151,7 @@ class _AdminSponsoredSlidesScreenState extends State<AdminSponsoredSlidesScreen>
                           String d(DateTime x) => AppLang.localDigits('${x.year}/${x.month}/${x.day}');
                           return Material(
                             key: ValueKey('slide-${s.id}'),
-                            color: Colors.white,
+                            color: Theme.of(context).colorScheme.surface,
                             borderRadius: BorderRadius.circular(16),
                             clipBehavior: Clip.antiAlias,
                             child: InkWell(
