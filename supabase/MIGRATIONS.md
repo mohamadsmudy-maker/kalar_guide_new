@@ -41,6 +41,7 @@
 | 33 | `20261209_api_rate_limits.sql` | 🚦 سنووری ڕۆژانە بۆ Google Places و Gemini (api_usage + app_rate_hit) | ✅ |
 | 34 | `20261210_drop_legacy_tables.sql` | 🧹 سڕینەوەی ٢١ خشتەی کۆنی بەکارنەهاتوو (لە production جێبەجێ کراوە) | ✅ |
 | 35 | `20261211_push_webhooks.sql` | 🔔 webhook ـی هەواڵی بەپەلە و ئاگاداریی گەڕەک بە pg_net (لە production جێبەجێ کراوە) | ✅ |
+| 36 | `20261212_attachment_cleanup.sql` | 🧹 کاتی سڕینەوەی هەواڵ/سکاڵا/...، وێنە و دەنگەکانیشی دەسڕێنەوە (delete-files)؛ سڕینەوەی فایل تەنها ئەدمین | ✅ |
 
 > ئەگەر نازانیت کامیان پێشتر جێبەجێ کراوە، ئەم پشکنینە لە SQL Editor بکە. `true` واتە کراوە:
 
