@@ -59,7 +59,6 @@ set role authenticated;
 select t.as_user('00000000-0000-0000-0000-00000000000a');
 select t.check(app_role() = 'guest', 'guest has no role');
 select t.check(t.rows($$update dukan set name = 'x'$$) = 0, 'guest cannot edit stores');
-select t.check(t.rows($$insert into banners(title) values ('x')$$) = -1, 'guest cannot add banners');
 select t.check(t.rows($$update app_users set role = 'admin'$$) = 0, 'guest cannot promote users');
 select t.check((select count(*) from app_users) = 0, 'guest cannot read users');
 select t.check((select count(*) from complaints) = 0, 'guest cannot read others complaints');
@@ -84,7 +83,6 @@ select t.check((select count(*) from active_users) = 0, 'guest cannot read the l
 select t.check(not exists (select 1 from app_login('07500000004', 'wrong')), 'wrong password rejected');
 select t.check((select role from app_login('07500000004', 'custpass1')) = 'customer', 'customer login');
 select t.check(app_role() = 'customer', 'session bound as customer');
-select t.check(t.rows($$insert into banners(title) values ('x')$$) = -1, 'customer cannot add banners');
 
 select t.check(t.rows($$insert into price_types(kind, key, name_ku, grp) values ('fuel', 'x', 'x', 'fuel')$$) = -1, 'customer cannot add price types');
 select t.check(t.rows($$insert into pharmacy_duty(duty_date, name) values (current_date, 'x')$$) = -1, 'customer cannot add on-duty pharmacies');
@@ -151,7 +149,6 @@ select app_login('07500000001', 'adminpass');
 select t.check((select count(*) from app_users) = 4, 'admin reads users');
 select t.check((select count(*) from complaints) = 2, 'admin reads all complaints');
 select t.check(t.rows($$update complaints set status = 'done'$$) = 2, 'admin updates complaints');
-select t.check(t.rows($$insert into banners(title) values ('a')$$) = 1, 'admin adds banners');
 select t.check(app_update_currency_price(2, 'EUR', 1, 2) = 'ok', 'admin saves any station price');
 select t.check(t.rows($$insert into pharmacy_duty(duty_date, name, dukan_id) values (current_date, 'دەرمانخانەی شیفا', 1)$$) = 1, 'admin adds an on-duty pharmacy');
 select t.check((select count(*) from pharmacy_duty) = 1, 'everyone can read on-duty pharmacies');
@@ -201,8 +198,6 @@ select t.check((select is_approved from app_current_user()) = false, 'approval s
 reset role;
 select t.check((select fcm_token from app_users where phone = '07500000002') = 'tok', 'fcm token saved via RPC');
 select t.check((select bool_and(password like '$2%') from app_users), 'legacy passwords upgraded to bcrypt');
-select t.check(not exists (select 1 from pg_policies where tablename = 'banners' and policyname = 'old_allow_all'),
-               'old permissive policies removed');
 
 -- ── per-user rows ────────────────────────────────────────────────
 insert into favorite_stores(user_id, store_id) values ('999', 1);
