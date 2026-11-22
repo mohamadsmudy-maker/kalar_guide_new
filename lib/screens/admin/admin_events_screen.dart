@@ -256,7 +256,7 @@ class _AdminEventsScreenState extends State<AdminEventsScreen>
               style: const TextStyle(
                 fontWeight: FontWeight.w900,
                 fontSize: 14,
-                color: Colors.grey,
+                color: Color(0xFF757575),
               ),
             ),
           ],
@@ -419,7 +419,7 @@ class _AdminEventsScreenState extends State<AdminEventsScreen>
                       tr(event.getFormattedDate()),
                       style: TextStyle(
                         fontSize: 11,
-                        color: isDark ? Colors.white54 : Colors.grey,
+                        color: isDark ? Colors.white54 : Colors.grey.shade600,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -441,7 +441,7 @@ class _AdminEventsScreenState extends State<AdminEventsScreen>
                           tr(event.locationName!),
                           style: TextStyle(
                             fontSize: 11,
-                            color: isDark ? Colors.white54 : Colors.grey,
+                            color: isDark ? Colors.white54 : Colors.grey.shade600,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -858,7 +858,7 @@ class _EventEditorDialogState extends State<_EventEditorDialog> {
                                 style: TextStyle(
                                   fontWeight: FontWeight.w900,
                                   color: _isAllDay
-                                      ? Colors.grey
+                                      ? Colors.grey.shade600
                                       : const Color(0xFF4F5BD5),
                                 ),
                               ),

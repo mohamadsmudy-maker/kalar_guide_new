@@ -985,7 +985,7 @@ class _AppDrawer extends StatelessWidget {
               onPressed: () => Navigator.pop(dCtx, false),
               child: Text(
                 _t('no', 'نەخێر'),
-                style: const TextStyle(color: Colors.grey),
+                style: const TextStyle(color: Color(0xFF757575)),
               ),
             ),
             ElevatedButton(

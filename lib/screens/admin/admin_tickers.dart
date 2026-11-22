@@ -146,7 +146,7 @@ class _AdminTickersScreenState extends State<AdminTickersScreen> {
             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.black54)),
         const SizedBox(height: 8),
         Text(tr('توڵی هەواڵ زیادبکە'),
-            style: TextStyle(fontSize: 13, color: Colors.grey.shade500)),
+            style: TextStyle(fontSize: 13, color: Colors.grey.shade600)),
         const SizedBox(height: 100),
       ],
     ),
@@ -202,7 +202,7 @@ class _AdminTickersScreenState extends State<AdminTickersScreen> {
                       fontWeight: FontWeight.bold,
                       fontSize: 14,
                       height: 1.5,
-                      color: t.isActive ? const Color(0xFFB71C1C) : Colors.grey,
+                      color: t.isActive ? const Color(0xFFB71C1C) : Colors.grey.shade600,
                     ),
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
@@ -272,7 +272,7 @@ class _AdminTickersScreenState extends State<AdminTickersScreen> {
         style: TextStyle(
           fontSize: 9,
           fontWeight: FontWeight.bold,
-          color: has ? AppColors.primary : Colors.grey.shade400,
+          color: has ? AppColors.primary : Colors.grey.shade600,
         ),
       ),
     );

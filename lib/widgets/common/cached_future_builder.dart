@@ -268,7 +268,7 @@ class CachedFutureBuilderState<T> extends State<CachedFutureBuilder<T>> {
               const SizedBox(height: 4),
               Text(
                 t('hint'),
-                style: const TextStyle(fontSize: 12, color: Colors.grey),
+                style: const TextStyle(fontSize: 12, color: Color(0xFF757575)),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 14),
@@ -284,7 +284,7 @@ class CachedFutureBuilderState<T> extends State<CachedFutureBuilder<T>> {
     }
 
     return Center(
-      child: Text(t('empty'), style: const TextStyle(color: Colors.grey)),
+      child: Text(t('empty'), style: const TextStyle(color: Color(0xFF757575))),
     );
   }
 }

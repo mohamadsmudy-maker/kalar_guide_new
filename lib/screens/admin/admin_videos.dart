@@ -575,7 +575,7 @@ class _VideoEditorSheetState extends State<_VideoEditorSheet> {
           color: isDark ? Colors.white54 : Colors.grey.shade700,
         ),
         hintStyle: TextStyle(
-            fontSize: 12, color: isDark ? Colors.white30 : Colors.grey),
+            fontSize: 12, color: isDark ? Colors.white30 : Colors.grey.shade600),
         filled: true,
         fillColor: isDark ? const Color(0xFF0F0F14) : Colors.grey.shade50,
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),

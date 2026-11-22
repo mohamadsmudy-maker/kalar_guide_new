@@ -456,7 +456,7 @@ class _CategoriesScreenState extends State<CategoriesScreen>
                 hintText: tr('گەڕان بەدوای بەشەکان...'),
                 hintStyle: TextStyle(
                   fontSize: 13,
-                  color: isDark ? Colors.white38 : Colors.grey,
+                  color: isDark ? Colors.white60 : Colors.grey.shade600,
                   fontWeight: FontWeight.w500,
                 ),
                 border: InputBorder.none,

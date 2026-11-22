@@ -798,7 +798,7 @@ class _FullMapScreenState extends State<FullMapScreen> {
                   hintText: tr('گەڕان بەدوای شوێنەکان...'),
                   hintStyle: TextStyle(
                     fontSize: 13,
-                    color: isDark ? Colors.white54 : Colors.grey,
+                    color: isDark ? Colors.white54 : Colors.grey.shade600,
                     fontWeight: FontWeight.w500,
                   ),
                   prefixIcon: const Padding(
@@ -1139,7 +1139,7 @@ class _StoreListSheetState extends State<_StoreListSheet> {
                         hintText: tr('گەڕان بەدوای شوێن...'),
                         hintStyle: TextStyle(
                           fontSize: 13,
-                          color: isDark ? Colors.white38 : Colors.grey,
+                          color: isDark ? Colors.white60 : Colors.grey.shade600,
                         ),
                         prefixIcon: const Icon(Icons.search_rounded,
                             color: AppColors.primary, size: 20),
@@ -1177,7 +1177,7 @@ class _StoreListSheetState extends State<_StoreListSheet> {
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
-                            color: isDark ? Colors.white54 : Colors.grey,
+                            color: isDark ? Colors.white54 : Colors.grey.shade600,
                           ),
                         ),
                       ],

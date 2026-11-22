@@ -360,7 +360,7 @@ class _AppDrawerState extends State<AppDrawer> with TickerProviderStateMixin {
                           tr(subtitle),
                           style: TextStyle(
                             fontSize: 11,
-                            color: isDark ? Colors.white54 : Colors.grey.shade500,
+                            color: isDark ? Colors.white54 : Colors.grey.shade600,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -444,7 +444,7 @@ class _AppDrawerState extends State<AppDrawer> with TickerProviderStateMixin {
                       tr(effectiveIsDark ? 'شێوازی تاریک' : 'شێوازی ڕووناک'),
                       style: TextStyle(
                         fontSize: 11,
-                        color: isDark ? Colors.white54 : Colors.grey.shade500,
+                        color: isDark ? Colors.white54 : Colors.grey.shade600,
                       ),
                     ),
                   ],
@@ -528,7 +528,7 @@ class _AppDrawerState extends State<AppDrawer> with TickerProviderStateMixin {
                       tr(languages.firstWhere((l) => l['id'] == settings.languageId, orElse: () => languages[0])['name']!),
                       style: TextStyle(
                         fontSize: 11,
-                        color: isDark ? Colors.white54 : Colors.grey.shade500,
+                        color: isDark ? Colors.white54 : Colors.grey.shade600,
                       ),
                     ),
                   ],
@@ -694,12 +694,12 @@ class _AppDrawerState extends State<AppDrawer> with TickerProviderStateMixin {
                 const SizedBox(width: 4),
                 Text(
                   tr('ڕێبەری کەلار'),
-                  style: TextStyle(fontSize: 10, color: isDark ? Colors.white38 : Colors.grey[500], fontWeight: FontWeight.w600),
+                  style: TextStyle(fontSize: 10, color: isDark ? Colors.white60 : Colors.grey.shade600, fontWeight: FontWeight.w600),
                 ),
               ],
             ),
             const SizedBox(height: 4),
-            Text(tr('وەشان ١.٠.٠'), style: TextStyle(fontSize: 9, color: isDark ? Colors.white24 : Colors.grey[400])),
+            Text(tr('وەشان ١.٠.٠'), style: TextStyle(fontSize: 9, color: isDark ? Colors.white24 : Colors.grey.shade600)),
           ],
         ),
       ),

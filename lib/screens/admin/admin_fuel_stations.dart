@@ -259,7 +259,7 @@ class _AdminFuelStationsScreenState extends State<AdminFuelStationsScreen> {
                           tr('هیچ بەنزینخانەیەک نەدۆزرایەوە'),
                           style: TextStyle(
                             color:
-                            isDark ? Colors.white54 : Colors.grey,
+                            isDark ? Colors.white54 : Colors.grey.shade600,
                             fontSize: 15,
                             fontWeight: FontWeight.bold,
                           ),
@@ -311,7 +311,7 @@ class _AdminFuelStationsScreenState extends State<AdminFuelStationsScreen> {
           hintText: tr('گەڕان بەدوای بەنزینخانەکان...'),
           hintStyle: TextStyle(
             fontSize: 13,
-            color: isDark ? Colors.white54 : Colors.grey,
+            color: isDark ? Colors.white54 : Colors.grey.shade600,
           ),
           prefixIcon: const Icon(
             Icons.search_rounded,

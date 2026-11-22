@@ -1,3 +1,4 @@
+import '../../config/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../services/currency_service.dart';
 import '../../services/currency_pdf_service.dart';
@@ -161,7 +162,7 @@ class _CurrencyHistoryScreenState extends State<CurrencyHistoryScreen> {
               ),
             ],
           ),
-          backgroundColor: const Color(0xFF1A1B2E),
+          backgroundColor: AppColors.heroDark,
           foregroundColor: Colors.white,
           elevation: 0,
           centerTitle: false,
@@ -241,7 +242,7 @@ class _CurrencyHistoryScreenState extends State<CurrencyHistoryScreen> {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           gradient: const LinearGradient(
-            colors: [Color(0xFF0F9D7A), Color(0xFF0F9D7A)],
+            colors: [Color(0xFF0D47A1), Color(0xFF1E88E5)],
           ),
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
@@ -402,7 +403,7 @@ class _CurrencyHistoryScreenState extends State<CurrencyHistoryScreen> {
                           tr(_formatFullDate(createdAt)),
                           style: TextStyle(
                             fontSize: 10,
-                            color: isDark ? Colors.white54 : Colors.grey,
+                            color: isDark ? Colors.white54 : Colors.grey.shade600,
                           ),
                         ),
                       ],
@@ -459,7 +460,7 @@ class _CurrencyHistoryScreenState extends State<CurrencyHistoryScreen> {
                     tr(updatedBy),
                     style: TextStyle(
                       fontSize: 11,
-                      color: isDark ? Colors.white54 : Colors.grey,
+                      color: isDark ? Colors.white54 : Colors.grey.shade600,
                     ),
                   ),
                   if (notes.isNotEmpty) ...[
@@ -507,7 +508,7 @@ class _CurrencyHistoryScreenState extends State<CurrencyHistoryScreen> {
           tr(label),
           style: TextStyle(
             fontSize: 10,
-            color: isDark ? Colors.white54 : Colors.grey,
+            color: isDark ? Colors.white54 : Colors.grey.shade600,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -555,7 +556,7 @@ class _CurrencyHistoryScreenState extends State<CurrencyHistoryScreen> {
           height: 20,
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-              colors: [Color(0xFF0F9D7A), Color(0xFF0F9D7A)],
+              colors: [Color(0xFF0D47A1), Color(0xFF1E88E5)],
             ),
             borderRadius: BorderRadius.circular(4),
           ),
@@ -592,7 +593,7 @@ class _CurrencyHistoryScreenState extends State<CurrencyHistoryScreen> {
             tr('هیچ گۆڕانکارییەک نییە لەم ماوەیەدا'),
             style: TextStyle(
               fontSize: 12,
-              color: isDark ? Colors.white54 : Colors.grey,
+              color: isDark ? Colors.white54 : Colors.grey.shade600,
               fontWeight: FontWeight.bold,
             ),
             textAlign: TextAlign.center,
@@ -616,7 +617,7 @@ class _CurrencyHistoryScreenState extends State<CurrencyHistoryScreen> {
           Text(
             tr('هیچ مێژوویەک نییە'),
             style: TextStyle(
-              color: isDark ? Colors.white54 : Colors.grey,
+              color: isDark ? Colors.white54 : Colors.grey.shade600,
               fontSize: 15,
               fontWeight: FontWeight.bold,
             ),

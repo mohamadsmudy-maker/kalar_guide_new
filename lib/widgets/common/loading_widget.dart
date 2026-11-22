@@ -51,7 +51,7 @@ class LoadingWidget extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 14,
-                  color: isDark ? Colors.white60 : Colors.grey,
+                  color: isDark ? Colors.white60 : Colors.grey.shade600,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -105,7 +105,7 @@ class AppErrorWidget extends StatelessWidget {
               tr(message),
               style: TextStyle(
                 fontSize: 14,
-                color: isDark ? Colors.white60 : Colors.grey,
+                color: isDark ? Colors.white60 : Colors.grey.shade600,
                 fontWeight: FontWeight.bold,
               ),
               textAlign: TextAlign.center,
@@ -165,7 +165,7 @@ class EmptyWidget extends StatelessWidget {
               tr(message),
               style: TextStyle(
                 fontSize: 14,
-                color: isDark ? Colors.white60 : Colors.grey,
+                color: isDark ? Colors.white60 : Colors.grey.shade600,
                 fontWeight: FontWeight.bold,
               ),
               textAlign: TextAlign.center,
@@ -176,7 +176,7 @@ class EmptyWidget extends StatelessWidget {
                 tr(subtitle!),
                 style: TextStyle(
                   fontSize: 12,
-                  color: isDark ? Colors.white38 : Colors.grey.shade500,
+                  color: isDark ? Colors.white60 : Colors.grey.shade600,
                 ),
                 textAlign: TextAlign.center,
               ),

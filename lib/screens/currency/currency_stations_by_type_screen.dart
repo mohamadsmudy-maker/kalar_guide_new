@@ -1,3 +1,4 @@
+import '../../config/app_colors.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -160,7 +161,7 @@ class _CurrencyStationsByTypeScreenState extends State<CurrencyStationsByTypeScr
         appBar: AppBar(
           title: Text('${CurrencyService.getFlag(widget.currencyType)} ${t('offices_of')} $typeName',
               style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16)),
-          backgroundColor: const Color(0xFF0F172A),
+          backgroundColor: AppColors.heroDark,
           foregroundColor: Colors.white,
           elevation: 0,
           centerTitle: true,
@@ -248,7 +249,7 @@ class _CurrencyStationsByTypeScreenState extends State<CurrencyStationsByTypeScr
             style: const TextStyle(color: Colors.white),
             decoration: InputDecoration(
               hintText: t('search'),
-              hintStyle: const TextStyle(color: Colors.white38, fontSize: 13),
+              hintStyle: const TextStyle(color: Colors.white60, fontSize: 13),
               prefixIcon: const Icon(Icons.search_rounded, color: Colors.white54),
               filled: true,
               fillColor: Colors.white.withValues(alpha: 0.08),
@@ -545,7 +546,7 @@ class _CurrencyStationsByTypeScreenState extends State<CurrencyStationsByTypeScr
           const SizedBox(height: 14),
           Text(tr(text),
               textAlign: TextAlign.center,
-              style: TextStyle(color: isDark ? Colors.white54 : Colors.grey, fontSize: 14, fontWeight: FontWeight.bold)),
+              style: TextStyle(color: isDark ? Colors.white54 : Colors.grey.shade600, fontSize: 14, fontWeight: FontWeight.bold)),
         ],
       ),
     );

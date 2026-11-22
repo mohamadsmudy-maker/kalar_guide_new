@@ -166,7 +166,7 @@ class _AdminCurrencyStationsScreenState
                       hintText: tr('گەڕان بەدوای نوسینگەکان...'),
                       hintStyle: TextStyle(
                         fontSize: 13,
-                        color: isDark ? Colors.white54 : Colors.grey,
+                        color: isDark ? Colors.white54 : Colors.grey.shade600,
                       ),
                       prefixIcon: const Icon(
                         Icons.search_rounded,
@@ -394,7 +394,7 @@ class _AdminCurrencyStationsScreenState
           Text(
             tr('هیچ نوسینگەیەک نەدۆزرایەوە'),
             style: TextStyle(
-              color: isDark ? Colors.white54 : Colors.grey,
+              color: isDark ? Colors.white54 : Colors.grey.shade600,
               fontSize: 15,
               fontWeight: FontWeight.bold,
             ),

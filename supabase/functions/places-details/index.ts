@@ -1,5 +1,6 @@
 // supabase/functions/places-details/index.ts
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
+import { allow, LIMITS } from '../_shared/rate.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -10,6 +11,14 @@ const corsHeaders = {
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders });
+  }
+
+  // 🚦 سنووری ڕۆژانە بۆ ئەوەی هەرگیز لە بڕی بێبەرامبەری Google تێنەپەڕێت
+  if (!(await allow(req, 'place_details', 15, 30))) {
+    return new Response(
+      JSON.stringify({ results: [], error: 'daily_limit' }),
+      { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
+    );
   }
 
   try {

@@ -118,7 +118,7 @@ class _AdminCategoriesManagementScreenState
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: Text(tr("نەخێر"), style: const TextStyle(color: Colors.grey, fontWeight: FontWeight.bold)),
+              child: Text(tr("نەخێر"), style: const TextStyle(color: Color(0xFF757575), fontWeight: FontWeight.bold)),
             ),
             ElevatedButton.icon(
               style: ElevatedButton.styleFrom(
@@ -238,7 +238,7 @@ class _AdminCategoriesManagementScreenState
                     style: TextStyle(color: isDark ? Colors.white : Colors.black87),
                     decoration: InputDecoration(
                       hintText: tr("گەڕان بەدوای بەشەکان..."),
-                      hintStyle: TextStyle(fontSize: 12, color: isDark ? Colors.white54 : Colors.grey),
+                      hintStyle: TextStyle(fontSize: 12, color: isDark ? Colors.white54 : Colors.grey.shade600),
                       prefixIcon: const Icon(Icons.search_rounded, color: AppColors.primary, size: 22),
                       suffixIcon: _searchQuery.isNotEmpty
                           ? IconButton(
@@ -657,12 +657,12 @@ class _AddOrEditMainCategoryDialogState extends State<AddOrEditMainCategoryDialo
                         const SizedBox(height: 8),
                         Text(
                           tr("کرتە بکە بۆ هەڵبژاردنی وێنە 📸"),
-                          style: TextStyle(fontSize: 12, color: isDark ? Colors.white54 : Colors.grey, fontWeight: FontWeight.bold),
+                          style: TextStyle(fontSize: 12, color: isDark ? Colors.white54 : Colors.grey.shade600, fontWeight: FontWeight.bold),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           tr("ئەگەر وێنەت هەڵنەبژارد، AI خۆی بۆی دادەنێت 🤖"),
-                          style: TextStyle(fontSize: 10, color: isDark ? Colors.white38 : Colors.blueGrey),
+                          style: TextStyle(fontSize: 10, color: isDark ? Colors.white60 : Colors.blueGrey),
                         ),
                       ],
                     ),
@@ -901,7 +901,7 @@ class _AdminSubCategoriesScreenState extends State<AdminSubCategoriesScreen> {
                       style: TextStyle(color: isDark ? Colors.white : Colors.black87),
                       decoration: InputDecoration(
                         hintText: tr("ناوی ژێربەشی نوێ..."),
-                        hintStyle: TextStyle(fontSize: 12, color: isDark ? Colors.white54 : Colors.grey),
+                        hintStyle: TextStyle(fontSize: 12, color: isDark ? Colors.white54 : Colors.grey.shade600),
                         prefixIcon: const Icon(Icons.subdirectory_arrow_right_rounded, color: AppColors.primary, size: 20),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(14),
@@ -953,7 +953,7 @@ class _AdminSubCategoriesScreenState extends State<AdminSubCategoriesScreen> {
                   ? Center(
                 child: Text(
                   tr("هیچ ژێربەشێک نییە 📭"),
-                  style: TextStyle(color: isDark ? Colors.white54 : Colors.grey, fontWeight: FontWeight.bold),
+                  style: TextStyle(color: isDark ? Colors.white54 : Colors.grey.shade600, fontWeight: FontWeight.bold),
                 ),
               )
                   : ListView.builder(

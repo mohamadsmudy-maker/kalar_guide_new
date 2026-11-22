@@ -309,7 +309,7 @@ extension _EmergencyScreenStateUi on _EmergencyScreenState {
                           fontWeight: FontWeight.w900,
                           color: selected
                               ? const Color(0xFF1E88E5)
-                              : (isDark ? Colors.white54 : Colors.grey),
+                              : (isDark ? Colors.white54 : Colors.grey.shade600),
                         ),
                       ),
                     ],

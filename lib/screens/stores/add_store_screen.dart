@@ -982,7 +982,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
                           tr('گەڕەک'),
                           style: TextStyle(
                             fontSize: 10,
-                            color: isDark ? Colors.grey.shade500 : Colors.grey.shade600,
+                            color: isDark ? Colors.grey.shade600 : Colors.grey.shade600,
                           ),
                         ),
                         const SizedBox(height: 2),
@@ -1127,7 +1127,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
         tr('هەڵبژێرە'),
         style: TextStyle(
           fontSize: 11,
-          color: isDark ? Colors.white54 : Colors.grey.shade500,
+          color: isDark ? Colors.white54 : Colors.grey.shade600,
         ),
       ),
       items: items.map((item) {

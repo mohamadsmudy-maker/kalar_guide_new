@@ -112,7 +112,7 @@ class _AdminCurrencyPricesScreenState
                       tr(CurrencyService.getNameKu(currencyType)),
                       style: const TextStyle(
                         fontSize: 12,
-                        color: Colors.grey,
+                        color: Color(0xFF757575),
                       ),
                     ),
                   ],
@@ -589,7 +589,7 @@ class _AdminCurrencyPricesScreenState
                             tr('کلیک بکە بۆ دەستکاری'),
                             style: const TextStyle(
                               fontSize: 10,
-                              color: Colors.grey,
+                              color: Color(0xFF757575),
                             ),
                           ),
                         ],
@@ -655,7 +655,7 @@ class _AdminCurrencyPricesScreenState
                         style: TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.w900,
-                          color: Colors.grey,
+                          color: Color(0xFF757575),
                         ),
                       ),
                   ],

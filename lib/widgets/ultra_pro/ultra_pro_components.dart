@@ -375,7 +375,7 @@ class _ProSearchBarState extends State<ProSearchBar> {
                   hintText: widget.hint,
                   hintStyle: TextStyle(
                     fontSize: 13,
-                    color: widget.isDark ? Colors.white38 : Colors.grey,
+                    color: widget.isDark ? Colors.white60 : Colors.grey.shade600,
                     fontWeight: FontWeight.w500,
                   ),
                   border: InputBorder.none,

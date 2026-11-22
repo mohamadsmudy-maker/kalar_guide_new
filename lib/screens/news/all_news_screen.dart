@@ -176,7 +176,7 @@ class _AllNewsScreenState extends ConsumerState<AllNewsScreen> {
           decoration: InputDecoration(
             hintText: tr('گەڕان بەدوای هەواڵەکان...'),
             hintStyle: TextStyle(
-              color: isDark ? Colors.white38 : AppColors.textTertiary,
+              color: isDark ? Colors.white60 : AppColors.textTertiary,
             ),
             prefixIcon: const Icon(
               Icons.search_rounded,

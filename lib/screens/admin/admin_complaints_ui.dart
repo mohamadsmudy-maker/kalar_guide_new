@@ -461,7 +461,7 @@ extension _AdminComplaintsProScreenStateUi on _AdminComplaintsProScreenState {
                     : 'هێشتا هیچ سکاڵایەک نەنێردراوە'),
                 style: TextStyle(
                     fontSize: 12,
-                    color: isDark ? Colors.white38 : Colors.grey.shade600)),
+                    color: isDark ? Colors.white60 : Colors.grey.shade600)),
             const SizedBox(height: 20),
             if (_hasActiveFilters)
               ElevatedButton.icon(

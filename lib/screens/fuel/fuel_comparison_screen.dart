@@ -1,3 +1,4 @@
+import '../../config/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fl_chart/fl_chart.dart';
@@ -146,13 +147,13 @@ class _FuelComparisonScreenState extends State<FuelComparisonScreen>
     return SliverAppBar(
       expandedHeight: 140,
       pinned: true,
-      backgroundColor: const Color(0xFF1A1B2E),
+      backgroundColor: AppColors.heroDark,
       foregroundColor: Colors.white,
       flexibleSpace: FlexibleSpaceBar(
         background: Container(
           decoration: const BoxDecoration(
             gradient: LinearGradient(
-              colors: [Color(0xFF1A1B2E), Color(0xFF2D1B4E)],
+              colors: [Color(0xFF0D47A1), Color(0xFF1E88E5)],
               begin: Alignment.topRight,
               end: Alignment.bottomLeft,
             ),
@@ -441,7 +442,7 @@ class _FuelComparisonScreenState extends State<FuelComparisonScreen>
                         ? const Color(0xFFDC3545)
                         : diff < 0
                         ? const Color(0xFF0F9D7A)
-                        : Colors.grey,
+                        : Colors.grey.shade600,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -589,7 +590,7 @@ class _FuelComparisonScreenState extends State<FuelComparisonScreen>
                 tr(address),
                 style: TextStyle(
                   fontSize: 9,
-                  color: isDark ? Colors.white38 : Colors.grey,
+                  color: isDark ? Colors.white60 : Colors.grey.shade600,
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,

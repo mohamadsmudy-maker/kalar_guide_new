@@ -425,7 +425,7 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
                       hintText: tr("گەڕان (بە ئینگلیزی: bakery، cafe)"),
                       hintStyle: const TextStyle(
                         fontSize: 12,
-                        color: Colors.grey,
+                        color: Color(0xFF757575),
                       ),
                       prefixIcon: const Icon(
                         Icons.search_rounded,
@@ -522,7 +522,7 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
             ),
             subtitle: Text(
               tr(result['address']?.toString() ?? ''),
-              style: const TextStyle(fontSize: 11, color: Colors.grey),
+              style: const TextStyle(fontSize: 11, color: Color(0xFF757575)),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
@@ -589,7 +589,7 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
             tr('هیچ شوێنێک نەدۆزرایەوە'),
             style: const TextStyle(
               fontSize: 12,
-              color: Colors.grey,
+              color: Color(0xFF757575),
               fontWeight: FontWeight.bold,
             ),
           ),

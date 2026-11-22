@@ -412,7 +412,7 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
               tr('(ئارەزوومەندانە)'),
               style: TextStyle(
                 fontSize: 10,
-                color: isDark ? Colors.white38 : Colors.grey,
+                color: isDark ? Colors.white60 : Colors.grey.shade600,
               ),
             ),
             const Spacer(),
@@ -423,7 +423,7 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
                 fontWeight: FontWeight.bold,
                 color: _charCount > 450
                     ? const Color(0xFFDC3545)
-                    : (isDark ? Colors.white38 : Colors.grey),
+                    : (isDark ? Colors.white60 : Colors.grey.shade600),
               ),
             ),
           ],
@@ -447,7 +447,7 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
             tr('ئەزموونی خۆت لەگەڵ ئەم شوێنە باس بکە...\nچی باش بوو؟ چی خراپ بوو؟'),
             hintStyle: TextStyle(
               fontSize: 12,
-              color: isDark ? Colors.white30 : Colors.grey.shade400,
+              color: isDark ? Colors.white30 : Colors.grey.shade600,
               height: 1.6,
             ),
             counterText: '',

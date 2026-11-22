@@ -334,7 +334,7 @@ class _AdminDepartmentsScreenState extends State<AdminDepartmentsScreen> {
                       hintText: tr('گەڕان بەدوای فەرمانگەکان...'),
                       hintStyle: TextStyle(
                         fontSize: 13,
-                        color: isDark ? Colors.white54 : Colors.grey,
+                        color: isDark ? Colors.white54 : Colors.grey.shade600,
                       ),
                       prefixIcon: const Icon(
                         Icons.search_rounded,
@@ -640,7 +640,7 @@ class _AdminDepartmentsScreenState extends State<AdminDepartmentsScreen> {
           Text(
             tr('هیچ فەرمانگەیەک نییە'),
             style: TextStyle(
-              color: isDark ? Colors.white54 : Colors.grey,
+              color: isDark ? Colors.white54 : Colors.grey.shade600,
               fontSize: 15,
               fontWeight: FontWeight.bold,
             ),

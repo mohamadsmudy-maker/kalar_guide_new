@@ -15,6 +15,7 @@
 // Response: { "kurdish": ["نەخۆشخانەی کەلار", ...] }   (کاش ناکرێت)
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { isAdmin } from '../_shared/auth.ts';
+import { allow, LIMITS } from '../_shared/rate.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -33,7 +34,11 @@ const json = (body: unknown, status = 200) =>
 const MODELS = [Deno.env.get('GEMINI_MODEL'), 'gemini-2.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-flash-latest']
   .filter((m): m is string => !!m && !m.startsWith('gemini-1.5'));
 
-async function callGemini(apiKey: string, apiVersion: string, prompt: string, jsonMode = false): Promise<Response> {
+async function callGemini(apiKey: string, apiVersion: string, prompt: string, jsonMode = false, req?: Request): Promise<Response> {
+  // 🚦 تەنها بانگکردنی Gemini دەژمێردرێت، نەک ئەوانەی لە کاش وەڵام دەدرێنەوە
+  if (req && !(await allow(req, 'translate', LIMITS.translate.perUser, LIMITS.translate.global))) {
+    return new Response(JSON.stringify({ error: { message: 'daily_limit' } }), { status: 429 });
+  }
   let last: Response | null = null;
   for (const model of MODELS) {
     const res = await fetch(
@@ -105,7 +110,7 @@ const MAX_BATCH = 50;
 const MAX_BATCH_ITEM = 600;
 
 /// چەند دەقێک بە یەک داواکاری (سنووری خولەکی Gemini ـی بەخۆڕایی)
-async function translateBatch(texts: string[], lang: string, target: string): Promise<Response> {
+async function translateBatch(texts: string[], lang: string, target: string, req?: Request): Promise<Response> {
   const sources = texts.map((t) => t.trim());
   const out: (string | null)[] = await Promise.all(
     sources.map(async (src) => {
@@ -127,7 +132,7 @@ async function translateBatch(texts: string[], lang: string, target: string): Pr
     `- Reply with ONLY a JSON array of strings: the same number of items (${items.length}), in the same order.\n\n` +
     JSON.stringify(items);
 
-  const res = await callGemini(apiKey, apiVersion, prompt, true);
+  const res = await callGemini(apiKey, apiVersion, prompt, true, req);
   if (!res.ok) {
     console.error('Gemini batch error:', res.status, await res.text());
     return json({ error: `Gemini error: ${res.status}`, translations: out }, res.status === 429 ? 429 : 502);
@@ -156,7 +161,7 @@ async function translateBatch(texts: string[], lang: string, target: string): Pr
 }
 
 /// ناوی شوێنەکان (ئینگلیزی/لاتینی/عەرەبی) ← کوردیی سۆرانی، وەک خەڵکی کەلار دەینووسن
-async function toKurdish(names: string[]): Promise<Response> {
+async function toKurdish(names: string[], req?: Request): Promise<Response> {
   const apiKey = Deno.env.get('GEMINI_API_KEY');
   if (!apiKey) return json({ error: 'GEMINI_API_KEY is not set' }, 500);
   const apiVersion = Deno.env.get('GEMINI_API_VERSION') ?? 'v1beta';
@@ -173,7 +178,7 @@ async function toKurdish(names: string[]): Promise<Response> {
     `- If a name is already in Kurdish, return it unchanged. Keep numbers.\n` +
     `- Reply with ONLY a JSON array of strings: the same number of items (${names.length}), in the same order.\n\n` +
     JSON.stringify(names);
-  const res = await callGemini(apiKey, apiVersion, prompt, true);
+  const res = await callGemini(apiKey, apiVersion, prompt, true, req);
   if (!res.ok) {
     console.error('Gemini to_kurdish error:', res.status, await res.text());
     return json({ error: `Gemini error: ${res.status}` }, res.status === 429 ? 429 : 502);
@@ -210,7 +215,7 @@ serve(async (req) => {
       if (names.length === 0 || names.length > MAX_BATCH || names.some((n) => n.length > 200)) {
         return json({ error: 'names: 1-50 non-empty strings' }, 400);
       }
-      return await toKurdish(names.map((n) => n.trim()));
+      return await toKurdish(names.map((n) => n.trim()), req);
     }
     const target = LANGS[targetLanguage];
 
@@ -224,7 +229,7 @@ serve(async (req) => {
       if (list.length > MAX_BATCH || list.some((t) => t.length > MAX_BATCH_ITEM)) {
         return json({ error: 'batch too large' }, 413);
       }
-      return await translateBatch(list, targetLanguage, target);
+      return await translateBatch(list, targetLanguage, target, req);
     }
 
     if (typeof text !== 'string' || !text.trim() || !target) {
@@ -248,7 +253,7 @@ serve(async (req) => {
       `- Reply with the translation only, no quotes and no explanation.\n\n` +
       `Text:\n${source}`;
 
-    const res = await callGemini(apiKey, apiVersion, prompt);
+    const res = await callGemini(apiKey, apiVersion, prompt, false, req);
 
     if (!res.ok) {
       console.error('Gemini error:', res.status, await res.text());

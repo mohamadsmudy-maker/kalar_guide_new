@@ -202,7 +202,7 @@ class _NeighborhoodsDrawerState extends State<NeighborhoodsDrawer> {
                       isDense: true,
                       hintText: t('search'),
                       hintStyle: TextStyle(
-                        color: isDark ? Colors.white38 : Colors.grey,
+                        color: isDark ? Colors.white60 : Colors.grey.shade600,
                         fontSize: 13,
                       ),
                       prefixIcon: const Icon(Icons.search_rounded, size: 20),
@@ -314,7 +314,7 @@ class _NeighborhoodsDrawerState extends State<NeighborhoodsDrawer> {
     child: Text(
       tr(text),
       style: TextStyle(
-        color: isDark ? Colors.white54 : Colors.grey,
+        color: isDark ? Colors.white54 : Colors.grey.shade600,
         fontWeight: FontWeight.w600,
       ),
     ),

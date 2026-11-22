@@ -281,7 +281,7 @@ class _AboutScreenState extends State<AboutScreen>
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 11.5,
-                      color: isDark ? Colors.white38 : const Color(0xFF94A3B8),
+                      color: isDark ? Colors.white60 : const Color(0xFF94A3B8),
                     ),
                   ),
                   const SizedBox(height: 40),

@@ -627,7 +627,7 @@ class _AdminDatabaseViewerScreenState
                       tr("گەڕان لەناو سەرجەم ستوونەکانی ئەم خشتەیە..."),
                       hintStyle: const TextStyle(
                         fontSize: 12,
-                        color: Colors.grey,
+                        color: Color(0xFF757575),
                       ),
                       prefixIcon: const Icon(
                         Icons.search_rounded,
@@ -918,7 +918,7 @@ class _AdminDatabaseViewerScreenState
           Text(
             tr("هیچ زانیارییەک نەدۆزرایەوە 📭"),
             style: const TextStyle(
-              color: Colors.grey,
+              color: Color(0xFF757575),
               fontWeight: FontWeight.bold,
               fontSize: 14,
             ),
@@ -928,7 +928,7 @@ class _AdminDatabaseViewerScreenState
             Text(
               tr("گەڕانەکەت هیچ ئەنجامێکی نەبوو"),
               style: TextStyle(
-                color: Colors.grey.shade500,
+                color: Colors.grey.shade600,
                 fontSize: 12,
               ),
             ),

@@ -416,7 +416,7 @@ class _CurrencyRatesScreenState extends State<CurrencyRatesScreen> {
         children: [
           Icon(icon, size: 48, color: Colors.grey.shade400),
           const SizedBox(height: 10),
-          Text(tr(text), style: TextStyle(color: isDark ? Colors.white60 : Colors.grey, fontWeight: FontWeight.bold)),
+          Text(tr(text), style: TextStyle(color: isDark ? Colors.white60 : Colors.grey.shade600, fontWeight: FontWeight.bold)),
         ],
       ),
     );

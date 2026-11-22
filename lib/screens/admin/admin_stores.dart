@@ -279,7 +279,7 @@ class _AdminStoresScreenState extends State<AdminStoresScreen> {
                     hintText: tr("گەڕان بەدوای شوێنەکان..."),
                     hintStyle: const TextStyle(
                       fontSize: 13,
-                      color: Colors.grey,
+                      color: Color(0xFF757575),
                     ),
                     prefixIcon: const Icon(
                       Icons.search_rounded,
@@ -391,7 +391,7 @@ class _AdminStoresScreenState extends State<AdminStoresScreen> {
                 child: Text(
                   tr("هیچ شوێنێک نەدۆزرایەوە 📍"),
                   style: const TextStyle(
-                    color: Colors.grey,
+                    color: Color(0xFF757575),
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -472,7 +472,7 @@ class _AdminStoresScreenState extends State<AdminStoresScreen> {
                         lang: lang,
                         style: const TextStyle(
                           fontSize: 11,
-                          color: Colors.grey,
+                          color: Color(0xFF757575),
                         ),
                         maxLines: 1,
                       ),
@@ -483,7 +483,7 @@ class _AdminStoresScreenState extends State<AdminStoresScreen> {
                             trf('📞 {0}', [tr(store['phone'] ?? 'نییە')]),
                             style: const TextStyle(
                               fontSize: 11,
-                              color: Colors.grey,
+                              color: Color(0xFF757575),
                             ),
                           ),
                           const SizedBox(width: 8),

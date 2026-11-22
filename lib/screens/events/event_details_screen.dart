@@ -471,7 +471,7 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                 tr(label),
                 style: TextStyle(
                   fontSize: 10,
-                  color: isDark ? Colors.white54 : Colors.grey,
+                  color: isDark ? Colors.white54 : Colors.grey.shade600,
                   fontWeight: FontWeight.bold,
                 ),
               ),

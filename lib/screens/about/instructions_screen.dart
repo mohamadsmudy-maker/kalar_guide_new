@@ -194,7 +194,7 @@ class _InstructionsScreenState extends State<InstructionsScreen> {
                     Icon(Icons.search_off_rounded, size: 56, color: isDark ? Colors.white24 : Colors.grey.shade300),
                     const SizedBox(height: 10),
                     Text(tr('هیچ ئەنجامێک نەدۆزرایەوە'),
-                        style: TextStyle(color: isDark ? Colors.white54 : Colors.grey, fontWeight: FontWeight.bold)),
+                        style: TextStyle(color: isDark ? Colors.white54 : Colors.grey.shade600, fontWeight: FontWeight.bold)),
                   ],
                 ),
               )

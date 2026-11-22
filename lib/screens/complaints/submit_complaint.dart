@@ -1059,7 +1059,7 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
                         ? trf('سکاڵاکەت نێردرا بۆ {0}\nگەڕەک: {1}', [_type?.authority, _neighborhoodName])
                         : trf('سکاڵاکەت نێردرا بۆ {0}', [_type?.authority])),
                     style: const TextStyle(
-                        fontSize: 13, color: Colors.grey, height: 1.6),
+                        fontSize: 13, color: Color(0xFF757575), height: 1.6),
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 24),
@@ -1310,7 +1310,7 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
               tr(garbage
                   ? 'مەرجە وێنەی ڕاستەوخۆ بێت'
                   : trf('تا {0} وێنە', [_ku(_maxImages)])),
-              style: const TextStyle(fontSize: 11, color: Colors.grey),
+              style: const TextStyle(fontSize: 11, color: Color(0xFF757575)),
             ),
           ],
         )

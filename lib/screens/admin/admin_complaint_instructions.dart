@@ -61,7 +61,7 @@ Future<bool> _confirmDialog(
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: Text(tr(cancelLabel), style: const TextStyle(color: Colors.grey)),
+            child: Text(tr(cancelLabel), style: const TextStyle(color: Color(0xFF757575))),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
@@ -416,7 +416,7 @@ class _AdminComplaintInstructionsListScreenState
             style: TextStyle(color: isDark ? Colors.white : Colors.black87, fontSize: 13),
             decoration: InputDecoration(
               hintText: tr("گەڕان بەپێی ناونیشان یان دەق..."),
-              hintStyle: TextStyle(color: isDark ? Colors.white54 : Colors.grey, fontSize: 12),
+              hintStyle: TextStyle(color: isDark ? Colors.white54 : Colors.grey.shade600, fontSize: 12),
               prefixIcon: const Icon(Icons.search_rounded, color: AppColors.primary),
               suffixIcon: _query.isEmpty
                   ? null
@@ -479,7 +479,7 @@ class _AdminComplaintInstructionsListScreenState
             ),
             Text(
               tr(label),
-              style: TextStyle(fontSize: 10, color: isDark ? Colors.white54 : Colors.grey),
+              style: TextStyle(fontSize: 10, color: isDark ? Colors.white54 : Colors.grey.shade600),
             ),
           ],
         ),
@@ -724,7 +724,7 @@ class _AdminComplaintInstructionsListScreenState
           const SizedBox(height: 10),
           Text(
             tr("هیچ ئەنجامێک نەدۆزرایەوە"),
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: isDark ? Colors.white54 : Colors.grey),
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: isDark ? Colors.white54 : Colors.grey.shade600),
           ),
           const SizedBox(height: 8),
           TextButton(
@@ -761,7 +761,7 @@ class _AdminComplaintInstructionsListScreenState
           ),
         ),
         const SizedBox(height: 6),
-        Text(tr("دەتوانیت ڕێنمایی نوێ زیاد بکەیت"), style: TextStyle(fontSize: 12, color: isDark ? Colors.white54 : Colors.grey)),
+        Text(tr("دەتوانیت ڕێنمایی نوێ زیاد بکەیت"), style: TextStyle(fontSize: 12, color: isDark ? Colors.white54 : Colors.grey.shade600)),
         const SizedBox(height: 20),
         ElevatedButton.icon(
           style: ElevatedButton.styleFrom(
@@ -800,7 +800,7 @@ class _AdminComplaintInstructionsListScreenState
             textAlign: TextAlign.center,
             maxLines: 3,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(fontSize: 11, color: isDark ? Colors.white54 : Colors.grey),
+            style: TextStyle(fontSize: 11, color: isDark ? Colors.white54 : Colors.grey.shade600),
           ),
           const SizedBox(height: 18),
           ElevatedButton.icon(
@@ -974,7 +974,7 @@ class _AdminEditComplaintInstructionScreenState extends State<AdminEditComplaint
     return InputDecoration(
       labelText: label,
       alignLabelWithHint: multiline,
-      labelStyle: TextStyle(fontSize: 13, color: isDark ? Colors.white54 : Colors.grey),
+      labelStyle: TextStyle(fontSize: 13, color: isDark ? Colors.white54 : Colors.grey.shade600),
       prefixIcon: multiline
           ? Padding(
         padding: const EdgeInsets.only(bottom: 80),
@@ -988,7 +988,7 @@ class _AdminEditComplaintInstructionScreenState extends State<AdminEditComplaint
       focusedErrorBorder: border(const Color(0xFFDC3545), 1.5),
       filled: true,
       fillColor: isDark ? AppColors.darkBackground : Colors.grey.shade50,
-      counterStyle: TextStyle(fontSize: 10, color: isDark ? Colors.white54 : Colors.grey),
+      counterStyle: TextStyle(fontSize: 10, color: isDark ? Colors.white54 : Colors.grey.shade600),
       contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: multiline ? 16 : 16),
     );
   }
@@ -1080,7 +1080,7 @@ class _AdminEditComplaintInstructionScreenState extends State<AdminEditComplaint
           const SizedBox(height: 8),
           Text(
             tr("کرتە بکە بۆ هەڵبژاردنی وێنە 📸"),
-            style: const TextStyle(fontSize: 13, color: Colors.grey, fontWeight: FontWeight.bold),
+            style: const TextStyle(fontSize: 13, color: Color(0xFF757575), fontWeight: FontWeight.bold),
           ),
         ],
       );

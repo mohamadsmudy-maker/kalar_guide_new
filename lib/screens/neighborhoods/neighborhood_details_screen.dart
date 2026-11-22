@@ -257,7 +257,7 @@ class _NeighborhoodDetailsScreenState extends State<NeighborhoodDetailsScreen> {
             color: Colors.white,
             fontSize: 18,
             fontWeight: FontWeight.w900,
-            shadows: [Shadow(offset: Offset(0, 1), blurRadius: 8, color: Colors.black38)],
+            shadows: [Shadow(offset: Offset(0, 1), blurRadius: 8, color: Colors.black54)],
           ),
         ),
         background: Stack(
@@ -724,7 +724,7 @@ class _NeighborhoodDetailsScreenState extends State<NeighborhoodDetailsScreen> {
               trf('گەڕەک: {0}', [name]),
               style: TextStyle(
                 fontSize: 11,
-                color: isDark ? Colors.white38 : AppColors.textTertiary,
+                color: isDark ? Colors.white60 : AppColors.textTertiary,
               ),
             ),
           ],
@@ -759,7 +759,7 @@ class _NeighborhoodDetailsScreenState extends State<NeighborhoodDetailsScreen> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 11,
-                color: isDark ? Colors.white38 : AppColors.textTertiary,
+                color: isDark ? Colors.white60 : AppColors.textTertiary,
               ),
             ),
             const SizedBox(height: 20),

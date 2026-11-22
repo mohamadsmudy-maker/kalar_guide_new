@@ -252,7 +252,7 @@ class _SettingsScreenState extends State<SettingsScreen>
             style: TextStyle(
               fontSize: 16 * size.scale,
               fontWeight: FontWeight.bold,
-              color: selected ? AppColors.primary : Colors.grey,
+              color: selected ? AppColors.primary : Colors.grey.shade600,
             ),
           ),
           onTap: () => _apply(() => settings.setFontSize(size.id)),
@@ -705,7 +705,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                 hintText: tr('گەڕان بەدوای ڕێکخستن...'),
                 hintStyle: TextStyle(
                   fontSize: 12,
-                  color: pal.isDark ? Colors.white38 : Colors.grey,
+                  color: pal.isDark ? Colors.white60 : Colors.grey.shade600,
                 ),
                 border: InputBorder.none,
               ),

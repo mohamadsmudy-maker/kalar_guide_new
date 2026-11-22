@@ -549,7 +549,7 @@ class _ServiceEditorSheetState extends State<ServiceEditorSheet> {
         labelText: label,
         hintText: hint,
         hintStyle: TextStyle(
-            fontSize: 12, color: isDark ? Colors.white30 : Colors.grey),
+            fontSize: 12, color: isDark ? Colors.white30 : Colors.grey.shade600),
         labelStyle: TextStyle(
           fontSize: 12,
           fontWeight: FontWeight.w700,

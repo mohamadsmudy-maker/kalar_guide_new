@@ -122,7 +122,7 @@ class _CurrencyStationDetailsScreenState extends State<CurrencyStationDetailsScr
         body: _loading
             ? const Center(child: CircularProgressIndicator(color: Color(0xFF0F9D7A)))
             : _station == null
-            ? Center(child: Text(t('not_found'), style: const TextStyle(color: Colors.grey)))
+            ? Center(child: Text(t('not_found'), style: const TextStyle(color: Color(0xFF757575))))
             : RefreshIndicator(
           onRefresh: _load,
           child: ListView(
@@ -435,7 +435,7 @@ class _CurrencyStationDetailsScreenState extends State<CurrencyStationDetailsScr
                     if (at != null) CurrencyService.localizeDigits(DateFormat('yyyy/MM/dd  HH:mm').format(at), lang),
                     if (by.isNotEmpty) by,
                   ].join(' • '),
-                  style: TextStyle(fontSize: 10, color: Colors.grey.shade500),
+                  style: TextStyle(fontSize: 10, color: Colors.grey.shade600),
                 ),
               ],
             ),
@@ -466,7 +466,7 @@ class _CurrencyStationDetailsScreenState extends State<CurrencyStationDetailsScr
         children: [
           Icon(icon, size: 44, color: Colors.grey.shade400),
           const SizedBox(height: 10),
-          Text(tr(text), style: const TextStyle(color: Colors.grey, fontWeight: FontWeight.bold)),
+          Text(tr(text), style: const TextStyle(color: Color(0xFF757575), fontWeight: FontWeight.bold)),
         ],
       ),
     );
@@ -544,7 +544,7 @@ class _CurrencyStationDetailsScreenState extends State<CurrencyStationDetailsScr
                   const SizedBox(height: 4),
                   Text(
                     '${t('per')} ${CurrencyService.localizeDigits('${CurrencyService.getQuoteUnit(type)}', lang)} ${CurrencyService.getUnitName(type, lang)} (${t('iqd')})',
-                    style: TextStyle(fontSize: 11, color: Colors.grey.shade500),
+                    style: TextStyle(fontSize: 11, color: Colors.grey.shade600),
                   ),
                   const SizedBox(height: 16),
                   TextField(
@@ -577,7 +577,7 @@ class _CurrencyStationDetailsScreenState extends State<CurrencyStationDetailsScr
                       Expanded(
                         child: TextButton(
                           onPressed: () => Navigator.pop(ctx, false),
-                          child: Text(t('cancel'), style: const TextStyle(color: Colors.grey)),
+                          child: Text(t('cancel'), style: const TextStyle(color: Color(0xFF757575))),
                         ),
                       ),
                       const SizedBox(width: 8),

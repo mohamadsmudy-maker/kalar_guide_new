@@ -1,3 +1,4 @@
+import '../../config/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -90,7 +91,7 @@ class _FuelCalculatorScreenState extends State<FuelCalculatorScreen> {
         backgroundColor:
         isDark ? const Color(0xFF0F1421) : const Color(0xFFF5F6FA),
         appBar: AppBar(
-          backgroundColor: const Color(0xFF1A1B2E),
+          backgroundColor: AppColors.heroDark,
           foregroundColor: Colors.white,
           title: Text(
             tr('🧮 حسابکەری نرخ'),
@@ -211,7 +212,7 @@ class _FuelCalculatorScreenState extends State<FuelCalculatorScreen> {
                 decoration: InputDecoration(
                   labelText: tr('چەند لیتر؟'),
                   labelStyle: TextStyle(
-                    color: isDark ? Colors.white54 : Colors.grey,
+                    color: isDark ? Colors.white54 : Colors.grey.shade600,
                   ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(14),
