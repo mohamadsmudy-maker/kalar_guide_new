@@ -39,6 +39,8 @@
 | 31 | `20261207_legacy_tables_lockdown.sql` | 🔒 RLS بۆ ١١ خشتەی کۆنی بەکارنەهاتوو (Security Advisor: ERROR) + ڤیوەکان security_invoker | ✅ |
 | 32 | `20261208_lost_found.sql` | ونبوو و دۆزراوە (lost_items) — تەنها ئەدمین و بەڕێوەبەری بەشەکە بڵاو دەکەنەوە | ✅ |
 | 33 | `20261209_api_rate_limits.sql` | 🚦 سنووری ڕۆژانە بۆ Google Places و Gemini (api_usage + app_rate_hit) | ✅ |
+| 34 | `20261210_drop_legacy_tables.sql` | 🧹 سڕینەوەی ٢١ خشتەی کۆنی بەکارنەهاتوو (لە production جێبەجێ کراوە) | ✅ |
+| 35 | `20261211_push_webhooks.sql` | 🔔 webhook ـی هەواڵی بەپەلە و ئاگاداریی گەڕەک بە pg_net (لە production جێبەجێ کراوە) | ✅ |
 
 > ئەگەر نازانیت کامیان پێشتر جێبەجێ کراوە، ئەم پشکنینە لە SQL Editor بکە. `true` واتە کراوە:
 
