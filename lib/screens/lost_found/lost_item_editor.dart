@@ -166,6 +166,9 @@ class _LostItemEditorState extends State<LostItemEditor> {
               TextFormField(
                 controller: _phone,
                 keyboardType: TextInputType.phone,
+                // ژمارەی تەلەفۆن هەمیشە چەپ بۆ ڕاست، تا «0770 123 4567» پێچەوانە نەبێتەوە
+                textDirection: TextDirection.ltr,
+                textAlign: TextAlign.end,
                 maxLength: 30,
                 decoration: deco('ژمارەی پەیوەندی'),
               ),
