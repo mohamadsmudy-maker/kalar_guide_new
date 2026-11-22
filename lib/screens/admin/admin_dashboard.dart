@@ -36,7 +36,6 @@ import 'admin_pharmacy_duty.dart';
 import 'admin_neighborhood_alerts.dart';
 import 'admin_review_reports.dart';
 import 'admin_waste_schedule.dart';
-import 'admin_attendance.dart';
 import 'admin_latin_names.dart';
 import 'admin_sponsored_slides.dart';
 import 'admin_database_viewer.dart';
@@ -650,15 +649,6 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen>
           title: tr('کاتی ئۆتۆمبێلی خۆڵ'),
           subtitle: tr('ڕۆژەکانی کۆکردنەوەی خۆڵ بۆ هەر گەڕەکێک'),
           screen: () => const AdminWasteScheduleScreen(),
-        ),
-        _DashItem(
-          id: 'worker_attendance',
-          icon: Icons.fact_check_rounded,
-          color: const Color(0xFF0F9D7A),
-          title: tr('غیاباتی کرێکاران'),
-          subtitle: tr('غیابات، مووچە، لێبڕین و داواکاری چاودێران'),
-          adminOnly: true,
-          screen: () => const AdminAttendanceScreen(),
         ),
         _DashItem(
           id: 'review_reports',

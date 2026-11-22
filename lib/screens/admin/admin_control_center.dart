@@ -1254,7 +1254,6 @@ class _SystemTabState extends State<_SystemTab> {
     'get_presence_stats': '20261120_presence_and_hours.sql',
     'place_claims': '20261206_place_claims.sql',
     'lost_items': '20261208_lost_found.sql',
-    'att_teams': '20261212_worker_attendance.sql',
   };
 
   @override
@@ -1287,7 +1286,6 @@ class _SystemTabState extends State<_SystemTab> {
       ok(() => db.rpc('get_presence_stats')),
       ok(() => db.from('place_claims').select('id').limit(1)),
       ok(() => db.from('lost_items').select('id').limit(1)),
-      ok(() => db.from('att_shifts').select('key').limit(1)),
     ]);
     return {for (var i = 0; i < files.length; i++) files.keys.elementAt(i): r[i]};
   }

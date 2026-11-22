@@ -2260,7 +2260,4 @@ const Map<String, String> stringsEn = {
   "تەنها تۆ و ئەو کەسەی ژمارەکەی لێرە دادەنێیت دەتوانن بابەت بڵاو بکەنەوە. ئەو کەسە دەبێت بە هەمان ژمارە لە ئەپەکە چووبێتە ژوورەوە. ژمارەی پەیوەندی بۆ هاوڵاتیان لە سەرەوەی بەشەکە دەردەکەوێت.": "Only you and the person whose number you enter here can post. That person must be logged in to the app with the same number. The contact number is shown to citizens at the top of the section.",
   "ژمارەی پەیوەندی بۆ هاوڵاتیان": "Contact number for citizens",
   "ژمارەی بەڕێوەبەری بەشەکە (ئەکاونتەکەی)": "Section manager number (their account)",
-  'غیاباتی کرێکاران': 'Worker attendance',
-  'غیابات، مووچە، لێبڕین و داواکاری چاودێران': 'Absences, salaries, deductions and supervisor requests',
-  'ناردنی غیاباتی ڕۆژانەی تیمەکەت': "Send your team's daily absences",
 };

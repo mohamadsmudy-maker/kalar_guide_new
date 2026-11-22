@@ -14,8 +14,6 @@ import '../favorites/favorites_screen.dart';
 import '../settings/settings_screen.dart';
 import '../about/about_screen.dart';
 import '../admin/admin_dashboard.dart';
-import '../attendance/attendance_screen.dart';
-import '../../services/attendance_service.dart';
 import '../vendor/vendor_panel_screen.dart';
 import '../admin/admin_gallery.dart';
 import '../../l10n/tr.dart';
@@ -68,9 +66,6 @@ class _ProfileScreenState extends State<ProfileScreen>
   int _favoritesCount = 0;
   int _complaintsCount = 0;
 
-  /// چاودێری تیمێکی کرێکارانی خۆڵ و خاشاکە (غیابات)
-  bool _attSupervisor = false;
-
   late final AnimationController _floatController;
   late final AnimationController _entryController;
   late final Animation<double> _floatAnimation;
@@ -116,19 +111,10 @@ class _ProfileScreenState extends State<ProfileScreen>
     if (_refreshing) return;
     _refreshing = true;
     try {
-      await Future.wait<void>([_fetchProfile(), _loadStats(), _loadAttendanceRole()]);
+      await Future.wait<void>([_fetchProfile(), _loadStats()]);
     } finally {
       _refreshing = false;
     }
-  }
-
-  Future<void> _loadAttendanceRole() async {
-    if (AuthSessionManager.currentUser == null || AuthSessionManager.isAdmin) {
-      if (_attSupervisor && mounted) setState(() => _attSupervisor = false);
-      return;
-    }
-    final teams = await AttendanceService.myTeams();
-    if (mounted) setState(() => _attSupervisor = teams.isNotEmpty);
   }
 
   Future<void> _fetchProfile() async {
@@ -331,21 +317,13 @@ class _ProfileScreenState extends State<ProfileScreen>
                           ],
                         ),
                       ),
-                      if (isLogged && (isAdmin || isVendor || _attSupervisor))
+                      if (isLogged && (isAdmin || isVendor))
                         _entryWrap(
                           itemIndex: 3,
                           child: _buildGroup(
                             title: tr('بەڕێوەبردن'),
                             isDark: isDark,
                             rows: [
-                              if (_attSupervisor)
-                                _GroupRow(
-                                  icon: Icons.fact_check_rounded,
-                                  title: tr('غیاباتی کرێکاران'),
-                                  subtitle: tr('ناردنی غیاباتی ڕۆژانەی تیمەکەت'),
-                                  onTap: () => _push(const AttendanceScreen()),
-                                ),
-                              if (isAdmin || isVendor)
                               _GroupRow(
                                 icon: Icons.admin_panel_settings_rounded,
                                 title: isAdmin
