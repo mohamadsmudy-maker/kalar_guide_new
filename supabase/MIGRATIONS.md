@@ -41,6 +41,7 @@
 | 33 | `20261209_api_rate_limits.sql` | 🚦 سنووری ڕۆژانە بۆ Google Places و Gemini (api_usage + app_rate_hit) | ✅ |
 | 34 | `20261210_drop_legacy_tables.sql` | 🧹 سڕینەوەی ٢١ خشتەی کۆنی بەکارنەهاتوو (لە production جێبەجێ کراوە) | ✅ |
 | 35 | `20261211_push_webhooks.sql` | 🔔 webhook ـی هەواڵی بەپەلە و ئاگاداریی گەڕەک بە pg_net (لە production جێبەجێ کراوە) | ✅ |
+| 36 | `20261212_worker_attendance.sql` | 🧹 غیاباتی کرێکارانی خۆڵ و خاشاک: تیم، شەفت (بەیانیان تا ٥:٣٠)، مووچەی هەر شەفتێک، لێبڕین/ئیزافی، داواکاری زیادکردن/لابردن، ڕاپۆرتی مانگانە | ✅ |
 
 > ئەگەر نازانیت کامیان پێشتر جێبەجێ کراوە، ئەم پشکنینە لە SQL Editor بکە. `true` واتە کراوە:
 
@@ -87,7 +88,8 @@ select
   to_regclass('public.waste_schedule')                                           is not null as m27_waste_schedule,
   to_regclass('public.sponsored_slides')                                         is not null as m28_sponsored_slides,
   exists (select 1 from pg_constraint where conname = 'sponsored_slides_action_type_check'
-          and pg_get_constraintdef(oid) like '%news%')                           as m29_sponsored_news_action;
+          and pg_get_constraintdef(oid) like '%news%')                           as m29_sponsored_news_action,
+  to_regclass('public.att_teams')                                                is not null as m36_worker_attendance;
 ```
 
 ## Edge Functions (جیا لە SQL)

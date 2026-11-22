@@ -418,4 +418,78 @@ select t.check(not app_rate_hit('places', 50, 3), 'global limit counts everyone'
 select t.check(app_rate_hit('translate', 5, 5), 'limits are per function');
 select t.check(not has_table_privilege('api_usage', 'select'), 'usage table is not readable by clients');
 
+-- ── worker attendance (غیاباتی کرێکاران) ─────────────────────────
+reset role;
+update att_teams set supervisor_phone = '0750 000 0003' where key = 'street';
+update att_teams set supervisor_phone = '07500000004'   where key = 'market';
+insert into att_workers(id, team, name) values (1, 'street', 'ئەحمەد'), (2, 'street', 'کەریم'), (3, 'market', 'سەلام');
+insert into att_worker_shifts(worker_id, shift, monthly_salary) values
+  (1, 'morning', 300000), (1, 'evening', 150000), (2, 'morning', 300000), (3, 'morning', 300000);
+select setval('att_workers_id_seq', 10);
+set role authenticated;
+
+select t.as_user('00000000-0000-0000-0000-000000000a71');
+select t.check((select count(*) from app_att_my_teams()) = 0, 'guests see no teams');
+select t.check((select count(*) from att_workers) = 0, 'guests see no workers');
+select t.check(app_att_submit('street', 'morning', '{}') = 'forbidden', 'guests cannot submit');
+
+select app_login('07500000003', 'deptpass1');                                       -- street supervisor
+select t.check((select array_agg(key) from app_att_my_teams()) = '{street}', 'supervisor sees only own team');
+select t.check((select count(*) from att_workers) = 2, 'supervisor sees own workers only');
+select t.check((select count(*) from att_worker_shifts) = 0, 'supervisor cannot read salaries');
+select t.check((select count(*) from app_att_roster('market', 'morning')) = 0, 'no roster of another team');
+select t.check(t.rows($$insert into att_workers(team, name) values ('street', 'نوێ')$$) = -1, 'supervisor cannot add workers directly');
+select t.check(app_att_submit('market', 'morning', '{}') = 'forbidden', 'cannot submit for another team');
+
+reset role; update att_shifts set deadline = '23:59:59' where key = 'morning'; set role authenticated;
+select t.check((app_att_status('street', 'morning')->>'open')::boolean, 'morning is open before the deadline');
+select t.check(app_att_submit('street', 'morning', '{2}') = 'ok', 'supervisor submits absentees');
+select t.check((select count(*) from att_records where work_date = app_att_now()::date) = 2, 'every worker gets a record');
+select t.check((select not present from att_records where worker_id = 2), 'marked worker is absent');
+select t.check((select present from att_records where worker_id = 1 and shift = 'morning'), 'others are present');
+select t.check((select present = false from app_att_roster('street', 'morning') where worker_id = 2), 'roster shows today''s marks');
+select t.check(app_att_submit('street', 'morning', '{}') = 'ok', 'can resend before the deadline');
+select t.check((select present from att_records where worker_id = 2), 'resend corrects the mark');
+select t.check(app_att_submit('street', 'evening', '{1}') = 'ok', 'second shift is separate');
+select t.check(app_att_submit('street', 'morning', '{}', app_att_now()::date - 1) = 'forbidden', 'supervisor cannot edit past days');
+select t.check(t.rows($$update att_records set present = false$$) = 0, 'records are not writable directly');
+
+reset role; update att_shifts set deadline = '00:00' where key = 'morning'; set role authenticated;
+select t.check(not (app_att_status('street', 'morning')->>'open')::boolean, 'morning closes after the deadline');
+select t.check(app_att_submit('street', 'morning', '{2}') = 'closed', 'late submission is refused');
+
+select t.check(app_att_request_add('street', 'هەژار', '0770', '[{"shift": "morning", "salary": 250000}]') = 'ok', 'supervisor requests a new worker');
+select t.check(app_att_request_add('street', 'x', null, '[]') = 'invalid', 'bad add request');
+select t.check(app_att_request_add('market', 'هەژار', null, '[{"shift": "morning"}]') = 'forbidden', 'cannot request for another team');
+select t.check(app_att_request_remove(2, 'وازی هێنا') = 'ok', 'supervisor requests removal');
+select t.check(app_att_request_remove(2) = 'duplicate', 'one pending removal per worker');
+select t.check(app_att_request_remove(3) = 'forbidden', 'cannot remove another team''s worker');
+select t.check(app_att_review((select min(id) from att_requests), true) = 'forbidden', 'supervisor cannot approve');
+select t.check(t.rows($$insert into att_adjustments(worker_id, kind, amount, created_by) values (1, 'overtime', 20000, '07500000003')$$) = 1,
+               'supervisor records overtime');
+select t.check(t.rows($$insert into att_adjustments(worker_id, kind, amount, created_by) values (3, 'deduction', 5000, '07500000003')$$) = -1,
+               'not for another team');
+select t.check((select count(*) from app_att_month_report(app_att_now()::date)) = 0, 'report is admin only');
+
+select t.as_user('00000000-0000-0000-0000-000000000a72');
+select app_login('07500000001', 'adminpass');                                       -- admin
+select t.check((select count(*) from app_att_my_teams()) = 3, 'admin sees every team');
+select t.check(app_att_submit('street', 'morning', '{1}') = 'ok', 'admin can submit after the deadline');
+select t.check(app_att_submit('market', 'morning', '{3}', app_att_now()::date - 1) = 'ok', 'admin can fill a past day');
+select t.check(app_att_review((select id from att_requests where kind = 'add'), true, null,
+                              '[{"shift": "morning", "salary": 280000}, {"shift": "evening", "salary": 120000}]') = 'ok',
+               'admin approves a new worker with edited salaries');
+select t.check((select count(*) from att_worker_shifts ws join att_workers w on w.id = ws.worker_id where w.name = 'هەژار') = 2,
+               'approved worker gets both shifts');
+select t.check(app_att_review((select id from att_requests where kind = 'add'), true) = 'already', 'cannot review twice');
+select t.check(app_att_review((select id from att_requests where kind = 'remove'), true) = 'ok', 'admin approves removal');
+select t.check((select not active from att_workers where id = 2), 'removed worker is inactive');
+select t.check((select present from att_records where worker_id = 2 and shift = 'morning'
+                and work_date = app_att_now()::date), 'removed worker keeps today''s record');
+select t.check((select days_absent = 1 and absence_deduction = 10000 and overtime = 20000 and net = 310000
+                  from app_att_month_report(app_att_now()::date) where worker_id = 1 and shift = 'morning'),
+               'monthly report: 300000 - 1 day (10000) + 20000 overtime');
+select t.check((select days_absent = 1 from app_att_month_report(app_att_now()::date) where worker_id = 1 and shift = 'evening'),
+               'second shift is reported separately');
+
 \echo 'ALL RLS TESTS PASSED'
