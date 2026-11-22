@@ -1,4 +1,5 @@
 // lib/screens/complaints/submit_complaint.dart
+import '../../widgets/common/light_only.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -1112,8 +1113,11 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
   // ═══════════════════════════════════════════════════════════
   // 🎨 Build
   // ═══════════════════════════════════════════════════════════
+  // ئەم شاشەیە بۆ دۆخی ڕووناک دیزاین کراوە (بڕوانە LightOnly)
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => LightOnly(child: Builder(builder: _buildLight));
+
+  Widget _buildLight(BuildContext context) {
     final garbage = _type?.cameraOnly ?? false;
 
     return PopScope(

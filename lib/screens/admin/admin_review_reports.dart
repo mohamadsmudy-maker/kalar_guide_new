@@ -95,7 +95,7 @@ class _AdminReviewReportsScreenState extends State<AdminReviewReportsScreen> {
     return Directionality(
       textDirection: AppLang.direction,
       child: Scaffold(
-        backgroundColor: const Color(0xFFF4F6FA),
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
           backgroundColor: _red,
           foregroundColor: Colors.white,
@@ -146,7 +146,7 @@ class _AdminReviewReportsScreenState extends State<AdminReviewReportsScreen> {
     return Container(
       key: ValueKey('reported-${r.reviewId}'),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+      decoration: BoxDecoration(color: Theme.of(context).colorScheme.surface, borderRadius: BorderRadius.circular(16)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

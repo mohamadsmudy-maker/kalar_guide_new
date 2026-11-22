@@ -1,4 +1,5 @@
 // lib/screens/stores/map_picker.dart
+import '../../widgets/common/light_only.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart' as gmaps;
 import '../../config/app_colors.dart';
@@ -285,8 +286,11 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
   // ═══════════════════════════════════════════════════════════
   // 🎨 Build
   // ═══════════════════════════════════════════════════════════
+  // ئەم شاشەیە بۆ دۆخی ڕووناک دیزاین کراوە (بڕوانە LightOnly)
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => LightOnly(child: Builder(builder: _buildLight));
+
+  Widget _buildLight(BuildContext context) {
     return Directionality(
       textDirection: AppLang.direction,
       child: Scaffold(

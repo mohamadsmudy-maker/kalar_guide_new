@@ -91,7 +91,7 @@ class _AdminNeighborhoodAlertsScreenState extends State<AdminNeighborhoodAlertsS
     return Directionality(
       textDirection: AppLang.direction,
       child: Scaffold(
-        backgroundColor: const Color(0xFFF4F6FA),
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
           backgroundColor: _blue,
           foregroundColor: Colors.white,
@@ -135,7 +135,7 @@ class _AdminNeighborhoodAlertsScreenState extends State<AdminNeighborhoodAlertsS
                           return Container(
                             padding: const EdgeInsets.fromLTRB(14, 12, 4, 12),
                             decoration: BoxDecoration(
-                              color: Colors.white,
+                              color: Theme.of(context).colorScheme.surface,
                               borderRadius: BorderRadius.circular(16),
                             ),
                             child: Row(
@@ -246,9 +246,9 @@ class _AddAlertSheetState extends State<_AddAlertSheet> {
       textDirection: AppLang.direction,
       child: Container(
         padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.surface,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
         ),
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),

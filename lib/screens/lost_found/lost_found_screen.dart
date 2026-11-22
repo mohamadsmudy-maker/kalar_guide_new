@@ -91,7 +91,7 @@ class _LostFoundScreenState extends State<LostFoundScreen> {
     return Directionality(
       textDirection: AppLang.direction,
       child: Scaffold(
-        backgroundColor: const Color(0xFFF4F6FA),
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
           backgroundColor: _blue,
           foregroundColor: Colors.white,
@@ -221,7 +221,7 @@ class _LostFoundScreenState extends State<LostFoundScreen> {
     final color = i.kind == 'lost' ? _orange : _green;
     final date = i.itemDate ?? i.createdAt;
     return Material(
-      color: Colors.white,
+      color: Theme.of(context).colorScheme.surface,
       borderRadius: BorderRadius.circular(16),
       child: InkWell(
         key: ValueKey('lost-${i.id}'),
