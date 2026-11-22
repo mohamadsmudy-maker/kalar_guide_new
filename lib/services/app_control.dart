@@ -41,6 +41,8 @@ class AppControlState {
     this.wasteAuthority = defaultWasteAuthority,
     this.storeUrl = '',
     this.shareBase = '',
+    this.lostFoundPhone = '',
+    this.lostFoundEditorPhone = '',
   });
 
   /// لینکی داگرتن (بەتاڵ = Play Store). بڕوانە AppLinks
@@ -48,6 +50,12 @@ class AppControlState {
 
   /// لاپەڕەی open.html بۆ کردنەوەی شێر لە ئەپ (بەتاڵ = نییە)
   final String shareBase;
+
+  /// ژمارەی پەیوەندیی بەشی ونبوو و دۆزراوە (بۆ هاوڵاتیان)
+  final String lostFoundPhone;
+
+  /// ژمارەی بەڕێوەبەری بەشی ونبوو (تەنها ئەو و ئەدمین بڵاو دەکەنەوە)
+  final String lostFoundEditorPhone;
 
   /// سکاڵا تەنها بۆ خۆڵ و خاشاک؟ بە بنەڕەت نا: هەموو کێشەکانی شار، و لایەنی
   /// پەیوەندیدار بە پێی جۆرەکە خۆکار هەڵدەبژێردرێت. ئەدمین دەتوانێت بیگۆڕێت.
@@ -95,6 +103,7 @@ class AppControlState {
     'weather',
     'waste_schedule',
     'sponsored_slides',
+    'lost_found',
   ];
 
   bool feature(String key) => features[key] ?? true;
@@ -147,6 +156,7 @@ class AppControlState {
     final o = obj('official_status');
     final c = obj('complaint_mode');
     final l = obj('app_links');
+    final lf = obj('lost_found');
     String url(dynamic v) {
       final s = str(v);
       return s.startsWith('https://') ? s : '';
@@ -183,6 +193,8 @@ class AppControlState {
       wasteAuthority: str(c['authority']).isEmpty ? defaultWasteAuthority : str(c['authority']),
       storeUrl: url(l['store_url']),
       shareBase: url(l['share_base']),
+      lostFoundPhone: str(lf['phone']),
+      lostFoundEditorPhone: str(lf['editor_phone']),
     );
   }
 }

@@ -391,4 +391,26 @@ select t.check((select role = 'vendor' and is_approved and store_id = '2' from a
                'approved claimant becomes the vendor of that place');
 set role authenticated;
 
+-- ── lost & found ─────────────────────────────────────────────────
+reset role;
+insert into app_settings(key, value) values ('lost_found', '{"phone": "0750 111 2222", "editor_phone": "0750 000 0003"}')
+  on conflict (key) do update set value = excluded.value;
+set role authenticated;
+select t.as_user('00000000-0000-0000-0000-0000000000f1');
+select t.check(not app_can_manage_lost_found(), 'guests cannot manage lost & found');
+select t.check(t.rows($$insert into lost_items(kind, title) values ('lost', 'جزدان')$$) = -1, 'guests cannot post');
+select app_login('07500000004', 'custpass1');                                       -- customer
+select t.check(t.rows($$insert into lost_items(kind, title) values ('lost', 'جزدان')$$) = -1, 'customers cannot post');
+select t.as_user('00000000-0000-0000-0000-0000000000f2');
+select app_login('07500000003', 'deptpass1');                                       -- the chosen editor (by phone)
+select t.check(app_can_manage_lost_found(), 'the chosen editor can manage');
+select t.check(t.rows($$insert into lost_items(kind, category, title, contact_phone) values ('found', 'documents', 'ناسنامە', '07501112222')$$) = 1,
+               'editor posts');
+select t.check(t.rows($$insert into lost_items(kind, title, expires_at) values ('lost', 'کۆن', now() - interval '1 day')$$) = 1,
+               'editor posts an expired item');
+select t.check(t.rows($$update lost_items set status = 'resolved' where title = 'ناسنامە'$$) = 1, 'editor marks found');
+select t.as_user('00000000-0000-0000-0000-0000000000f3');
+select t.check((select count(*) from lost_items) = 1, 'citizens see only live items');
+select t.check(t.rows($$delete from lost_items$$) = 0, 'citizens cannot delete');
+
 \echo 'ALL RLS TESTS PASSED'

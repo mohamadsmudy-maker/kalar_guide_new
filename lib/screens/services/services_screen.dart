@@ -1,3 +1,4 @@
+import '../lost_found/lost_found_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -114,6 +115,14 @@ class ServicesScreen extends StatelessWidget {
           icon: Icons.campaign_rounded,
           color: _kHelp,
           onTap: (c) => ComplaintInstructionDialog.show(c),
+        ),
+        _Service(
+          feature: 'lost_found',
+          title: tr('ونبوو و دۆزراوە'),
+          subtitle: tr('شتی ونبوو بدۆزەرەوە یان ڕایبگەیەنە'),
+          icon: Icons.manage_search_rounded,
+          color: _kHelp,
+          onTap: (c) => _open(c, const LostFoundScreen()),
         ),
         _Service(
           feature: 'suggest_place',

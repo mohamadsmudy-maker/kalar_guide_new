@@ -892,6 +892,8 @@ class _ControlsTabState extends State<_ControlsTab> {
 
   late final _storeUrl = TextEditingController(text: _initial.storeUrl);
   late final _shareBase = TextEditingController(text: _initial.shareBase);
+  late final _lfPhone = TextEditingController(text: _initial.lostFoundPhone);
+  late final _lfEditor = TextEditingController(text: _initial.lostFoundEditorPhone);
 
   late final Map<String, bool> _features = {
     for (final k in AppControlState.featureKeys) k: _initial.feature(k),
@@ -922,6 +924,8 @@ class _ControlsTabState extends State<_ControlsTab> {
         if (s.officialOrg.isNotEmpty) _officialOrg.text = s.officialOrg;
         _storeUrl.text = s.storeUrl;
         _shareBase.text = s.shareBase;
+        _lfPhone.text = s.lostFoundPhone;
+        _lfEditor.text = s.lostFoundEditorPhone;
         for (final k in AppControlState.featureKeys) {
           _features[k] = s.feature(k);
         }
@@ -931,7 +935,7 @@ class _ControlsTabState extends State<_ControlsTab> {
 
   @override
   void dispose() {
-    for (final c in [_maintMsg, _annText, _minVer, _updMsg, _updUrl, _officialOrg, _wasteAuthority, _storeUrl, _shareBase]) {
+    for (final c in [_maintMsg, _annText, _minVer, _updMsg, _updUrl, _officialOrg, _wasteAuthority, _storeUrl, _shareBase, _lfPhone, _lfEditor]) {
       c.dispose();
     }
     super.dispose();
@@ -1094,6 +1098,24 @@ class _ControlsTabState extends State<_ControlsTab> {
           ),
         ),
         _Card(
+          icon: Icons.manage_search_rounded,
+          color: AppColors.primary,
+          title: tr('ونبوو و دۆزراوە'),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                tr('تەنها تۆ و ئەو کەسەی ژمارەکەی لێرە دادەنێیت دەتوانن بابەت بڵاو بکەنەوە. ئەو کەسە دەبێت بە هەمان ژمارە لە ئەپەکە چووبێتە ژوورەوە. ژمارەی پەیوەندی بۆ هاوڵاتیان لە سەرەوەی بەشەکە دەردەکەوێت.'),
+                style: TextStyle(fontSize: 12, height: 1.5, color: _sub(d)),
+              ),
+              _field(tr('ژمارەی پەیوەندی بۆ هاوڵاتیان'), _lfPhone),
+              _field(tr('ژمارەی بەڕێوەبەری بەشەکە (ئەکاونتەکەی)'), _lfEditor),
+              _saveBtn('lostfound', tr('پاشەکەوتکردن'),
+                  () => _save('lostfound', 'lost_found', {'phone': _lfPhone.text.trim(), 'editor_phone': _lfEditor.text.trim()})),
+            ],
+          ),
+        ),
+        _Card(
           icon: Icons.link_rounded,
           color: AppColors.primary,
           title: tr('لینکەکانی ئەپ'),
@@ -1136,6 +1158,7 @@ class _ControlsTabState extends State<_ControlsTab> {
                 ('weather', 'کەشوهەوا', Icons.cloud_rounded),
                 ('waste_schedule', 'کاتی ئۆتۆمبێلی خۆڵ', Icons.local_shipping_rounded),
                 ('sponsored_slides', 'سلایدی ڕیکلام', Icons.campaign_rounded),
+                ('lost_found', 'ونبوو و دۆزراوە', Icons.manage_search_rounded),
               ])
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
@@ -1230,6 +1253,7 @@ class _SystemTabState extends State<_SystemTab> {
     'dukan.opening_hours': '20261120_presence_and_hours.sql',
     'get_presence_stats': '20261120_presence_and_hours.sql',
     'place_claims': '20261206_place_claims.sql',
+    'lost_items': '20261208_lost_found.sql',
   };
 
   @override
@@ -1261,6 +1285,7 @@ class _SystemTabState extends State<_SystemTab> {
       ok(() => db.from('dukan').select('opening_hours').limit(1)),
       ok(() => db.rpc('get_presence_stats')),
       ok(() => db.from('place_claims').select('id').limit(1)),
+      ok(() => db.from('lost_items').select('id').limit(1)),
     ]);
     return {for (var i = 0; i < files.length; i++) files.keys.elementAt(i): r[i]};
   }
