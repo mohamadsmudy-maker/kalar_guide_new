@@ -51,12 +51,14 @@ class _AdminVendorRequestsScreenState extends State<AdminVendorRequestsScreen>
           .order('created_at', ascending: false);
 
       // ٢. هێنانی ئەو ئەدمنانەی پەسەند کراون
-      final approvedRes = await Supabase.instance.client
-          .from('app_users')
-          .select('*')
-          .eq('is_approved', true)
-          .eq('role', 'vendor')
-          .order('created_at', ascending: false);
+      // پەسەندکراوەکان + ئەوانەی ڕاگیراون (role = vendor_suspended)
+      final approvedRes = (await Supabase.instance.client
+              .from('app_users')
+              .select('*')
+              .inFilter('role', ['vendor', vendorSuspended])
+              .order('created_at', ascending: false) as List)
+          .where((u) => u['is_approved'] == true || u['role'] == vendorSuspended)
+          .toList();
 
       if (mounted) {
         setState(() {
@@ -90,6 +92,55 @@ class _AdminVendorRequestsScreenState extends State<AdminVendorRequestsScreen>
       }
     } catch (e) {
       if (mounted) _showSnackBar(trf('هەڵە لە پەسەندکردن: {0}', [e]), const Color(0xFFDC3545));
+    }
+  }
+
+  // ═══════════════════════════════════════════════════════════
+  // ⏸️ ڕاگرتن / چالاککردنەوە
+  // ═══════════════════════════════════════════════════════════
+  /// ڕاگیراو: هیچ مافێکی ڤێندەری نییە (نە هەواڵ، نە نرخ). دانیشتنە کراوەکانی
+  /// خۆکار دادەبەزێنرێن (trigger ـی app_sessions_sync).
+  static const String vendorSuspended = 'vendor_suspended';
+
+  Future<void> _setActive(Map<String, dynamic> user, bool active) async {
+    final name = '${user['name'] ?? ''}';
+    if (!active) {
+      final ok = await _showConfirmDialog(
+        'ڕاگرتنی ئەکاونت',
+        trf('«{0}» ناتوانێت هیچ هەواڵ و زانیارییەک بڵاو بکاتەوە تا دووبارە چالاکی دەکەیتەوە. دڵنیایت؟', [name]),
+      );
+      if (!ok) return;
+    }
+    try {
+      await Supabase.instance.client.from('app_users').update({
+        'role': active ? 'vendor' : vendorSuspended,
+        'is_approved': active,
+      }).eq('id', user['id']);
+      if (!mounted) return;
+      _showSnackBar(
+        active ? trf('«{0}» چالاک کرایەوە ✅', [name]) : trf('«{0}» ڕاگیرا ⏸️', [name]),
+        active ? const Color(0xFF0F9D7A) : const Color(0xFFD9822B),
+      );
+      _fetchData();
+    } catch (e) {
+      if (mounted) _showSnackBar(trf('هەڵەیەک ڕوویدا: {0}', [e]), const Color(0xFFDC3545));
+    }
+  }
+
+  Future<void> _deleteUser(Map<String, dynamic> user) async {
+    final name = '${user['name'] ?? ''}';
+    final ok = await _showConfirmDialog(
+      'سڕینەوەی ئەکاونت',
+      trf('ئەکاونتی «{0}» بە تەواوی دەسڕێتەوە و دەبێت دووبارە تۆمار بکاتەوە. هەواڵە بڵاوکراوەکانی نەسڕێنەوە. دڵنیایت؟', [name]),
+    );
+    if (!ok) return;
+    try {
+      await Supabase.instance.client.from('app_users').delete().eq('id', user['id']);
+      if (!mounted) return;
+      _showSnackBar(trf('ئەکاونتی «{0}» سڕایەوە', [name]), const Color(0xFFDC3545));
+      _fetchData();
+    } catch (e) {
+      if (mounted) _showSnackBar(trf('هەڵەیەک ڕوویدا: {0}', [e]), const Color(0xFFDC3545));
     }
   }
 
@@ -300,7 +351,7 @@ class _AdminVendorRequestsScreenState extends State<AdminVendorRequestsScreen>
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
-                        tr(isPending ? 'چاوەڕوان' : 'پەسەندکراو'),
+                        tr(isPending ? 'چاوەڕوان' : req['role'] == vendorSuspended ? 'ڕاگیراو' : 'پەسەندکراو'),
                         style: TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.bold,
@@ -350,27 +401,64 @@ class _AdminVendorRequestsScreenState extends State<AdminVendorRequestsScreen>
                     ],
                   )
                 else
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: Colors.green.shade50,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const Icon(Icons.verified_user_rounded, color: Color(0xFF0F9D7A), size: 18),
-                        const SizedBox(width: 8),
-                        Text(tr('ئەم بەکارهێنەرە پەسەندکراوە ✅'), style: const TextStyle(color: Color(0xFF0F9D7A), fontWeight: FontWeight.bold, fontSize: 12)),
-                      ],
-                    ),
-                  ),
+                  _approvedActions(req, isDark),
               ],
             ),
           );
         },
       ),
+    );
+  }
+
+  /// چالاک/ڕاگیراو + سڕینەوە بۆ ئەدمینە پەسەندکراوەکان
+  Widget _approvedActions(Map<String, dynamic> req, bool isDark) {
+    final active = req['role'] != vendorSuspended;
+    return Row(
+      children: [
+        Expanded(
+          child: Container(
+            key: ValueKey('vendor-active-${req['id']}'),
+            padding: const EdgeInsetsDirectional.only(start: 12, end: 4),
+            decoration: BoxDecoration(
+              color: (active ? const Color(0xFF0F9D7A) : const Color(0xFFD9822B)).withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Row(
+              children: [
+                Icon(active ? Icons.verified_user_rounded : Icons.pause_circle_rounded,
+                    size: 18, color: active ? const Color(0xFF0F9D7A) : const Color(0xFFD9822B)),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    tr(active ? 'چالاکە' : 'ڕاگیراوە'),
+                    style: TextStyle(
+                      fontWeight: FontWeight.w800,
+                      fontSize: 13,
+                      color: active ? const Color(0xFF0F9D7A) : const Color(0xFFB45309),
+                    ),
+                  ),
+                ),
+                Switch(
+                  value: active,
+                  activeThumbColor: const Color(0xFF0F9D7A),
+                  onChanged: (v) => _setActive(req, v),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(width: 8),
+        IconButton.filledTonal(
+          key: ValueKey('vendor-delete-${req['id']}'),
+          tooltip: tr('سڕینەوە'),
+          style: IconButton.styleFrom(
+            backgroundColor: const Color(0xFFDC3545).withValues(alpha: 0.1),
+            foregroundColor: const Color(0xFFDC3545),
+          ),
+          onPressed: () => _deleteUser(req),
+          icon: const Icon(Icons.delete_outline_rounded),
+        ),
+      ],
     );
   }
 

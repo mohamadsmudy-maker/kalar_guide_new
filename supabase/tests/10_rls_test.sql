@@ -418,4 +418,35 @@ select t.check(not app_rate_hit('places', 50, 3), 'global limit counts everyone'
 select t.check(app_rate_hit('translate', 5, 5), 'limits are per function');
 select t.check(not has_table_privilege('api_usage', 'select'), 'usage table is not readable by clients');
 
+-- ── attachment cleanup ───────────────────────────────────────────
+reset role;
+select t.check((select count(*) from app_storage_refs('{"images": ["https://x.supabase.co/storage/v1/object/public/images/a.jpg", "https://x.supabase.co/storage/v1/object/public/complaints/v/1.m4a?t=1"], "other": "https://example.com/b.jpg"}'::jsonb)) = 2,
+               'finds storage files in any column, ignores other links');
+select t.check((select path from app_storage_refs('{"u": "https://x.supabase.co/storage/v1/object/public/complaints/v/1.m4a?t=1"}'::jsonb)) = 'v/1.m4a',
+               'query string is not part of the path');
+alter table news add column if not exists images jsonb;
+insert into news(title, store_id, images) values ('img news', 1, '["https://x.supabase.co/storage/v1/object/public/images/shared.jpg"]');
+select t.check(app_storage_in_use('images', 'shared.jpg'), 'a file used by a row is in use');
+select t.check(not app_storage_in_use('images', 'nobody.jpg'), 'an unused file is free to delete');
+delete from news where title = 'img news';
+select t.check(not app_storage_in_use('images', 'shared.jpg'), 'after the delete the file is unused');
+set role authenticated;
+
+-- ── suspending a vendor (admin «ڕاگرتن») ─────────────────────────
+reset role;
+update app_users set role = 'vendor', is_approved = true, store_id = 1 where phone = '07500000002';
+set role authenticated;
+select t.as_user('00000000-0000-0000-0000-0000000000b1');
+select app_login('07500000002', 'vendpass1');                                       -- vendor of store 1
+select t.check(app_role() = 'vendor', 'vendor before suspension');
+reset role;
+update app_users set role = 'vendor_suspended', is_approved = false where phone = '07500000002';
+set role authenticated;
+select t.check(app_role() = 'vendor_suspended', 'open session loses vendor rights at once');
+select t.check(t.rows($$update dukan set name = 'X' where id = 1$$) = 0, 'suspended vendor cannot edit the place');
+reset role;
+update app_users set role = 'vendor', is_approved = true where phone = '07500000002';
+set role authenticated;
+select t.check(app_role() = 'vendor', 'reactivated vendor gets rights back');
+
 \echo 'ALL RLS TESTS PASSED'

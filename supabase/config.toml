@@ -21,3 +21,9 @@ enabled = true
 # Database Webhook بانگی دەکات؛ notified_at ناردنی دووبارە ڕێگری دەکات.
 verify_jwt = false
 entrypoint = "./functions/send-neighborhood-alert/index.ts"
+
+[functions.delete-files]
+enabled = true
+# trigger ـی app_cleanup_files بانگی دەکات (بێ JWT). تەنها فایلی بێخاوەن دەسڕێتەوە.
+verify_jwt = false
+entrypoint = "./functions/delete-files/index.ts"
