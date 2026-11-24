@@ -341,19 +341,39 @@ class _VendorPlaceDashboardState extends State<VendorPlaceDashboard> {
         const SizedBox(height: 20),
 
         // ─── هەواڵەکانم ───
-        Text(tr('هەواڵەکانم'), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: text)),
-        const SizedBox(height: 10),
+        Row(children: [
+          Text(tr('هەواڵەکانم'), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: text)),
+          const SizedBox(width: 8),
+          if (!_loading && _news.isNotEmpty)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+              decoration: BoxDecoration(
+                color: AppColors.primary.withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Text(PlaceDisplay.digits(_news.length),
+                  style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w900, fontSize: 12)),
+            ),
+          const Spacer(),
+          if (!_loading && _news.isNotEmpty)
+            TextButton(onPressed: _openPage, child: Text(tr('بینینی لاپەڕەکە'))),
+        ]),
+        const SizedBox(height: 6),
         if (_loading)
           const Padding(padding: EdgeInsets.all(24), child: Center(child: CircularProgressIndicator()))
         else if (_news.isEmpty)
           Container(
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(color: card, borderRadius: BorderRadius.circular(16)),
-            child: Text(
-              tr('هێشتا هیچ هەواڵێکت بڵاو نەکردۆتەوە'),
-              textAlign: TextAlign.center,
-              style: TextStyle(color: sub, fontWeight: FontWeight.w700),
-            ),
+            padding: const EdgeInsets.all(24),
+            decoration: BoxDecoration(color: card, borderRadius: BorderRadius.circular(18)),
+            child: Column(children: [
+              Icon(Icons.newspaper_rounded, size: 40, color: AppColors.primary.withValues(alpha: 0.5)),
+              const SizedBox(height: 8),
+              Text(
+                tr('هێشتا هیچ هەواڵێکت بڵاو نەکردۆتەوە'),
+                textAlign: TextAlign.center,
+                style: TextStyle(color: sub, fontWeight: FontWeight.w700),
+              ),
+            ]),
           )
         else
           for (final n in _news) _newsTile(n, card, text, sub),
@@ -396,49 +416,125 @@ class _VendorPlaceDashboardState extends State<VendorPlaceDashboard> {
         ),
       );
 
+  static String _firstImage(dynamic raw) {
+    if (raw is List) return raw.isEmpty ? '' : '${raw.first}'.trim();
+    if (raw is String) {
+      final s = raw.replaceAll(RegExp(r'^\[|\]$'), '').replaceAll('"', '').replaceAll("'", '').trim();
+      return s.split(',').first.trim();
+    }
+    return '';
+  }
+
+  static (IconData, Color) _typeStyle(String t) => switch (t) {
+        'ئاگاداری' => (Icons.campaign_rounded, AppColors.toneAmber),
+        'هۆشداری' => (Icons.warning_amber_rounded, AppColors.toneRed),
+        'ڕووداو' => (Icons.event_rounded, AppColors.toneIndigo),
+        'خزمەتگوزاری' => (Icons.volunteer_activism_rounded, AppColors.toneTeal),
+        _ => (Icons.newspaper_rounded, AppColors.toneBlue),
+      };
+
+  /// کارتی هەواڵ: وێنە، جۆر، ناونیشان، ئامار، و ⋮ بۆ دەستکاری/سڕینەوە
   Widget _newsTile(Map<String, dynamic> n, Color card, Color text, Color sub) {
     final when = DateTime.tryParse('${n['created_at'] ?? ''}')?.toLocal();
     final date = when == null
         ? ''
         : PlaceDisplay.digits(
             '${when.year}/${when.month.toString().padLeft(2, '0')}/${when.day.toString().padLeft(2, '0')}');
-    return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.fromLTRB(14, 10, 6, 10),
-      decoration: BoxDecoration(color: card, borderRadius: BorderRadius.circular(16)),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+    final type = '${n['news_type'] ?? 'هەواڵ'}';
+    final (icon, color) = _typeStyle(type);
+    final img = _firstImage(n['images'] ?? n['img']);
+    Widget meta(IconData i, String v) => Row(mainAxisSize: MainAxisSize.min, children: [
+          Icon(i, size: 14, color: sub),
+          const SizedBox(width: 3),
+          Text(v, style: TextStyle(fontSize: 11.5, color: sub, fontWeight: FontWeight.w600)),
+        ]);
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Material(
+        color: card,
+        borderRadius: BorderRadius.circular(18),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => _addOrEditNews(n),
+          child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(10, 10, 2, 10),
+            child: Row(
               children: [
-                Text(
-                  tr((n['title']?.toString() ?? '').isEmpty ? '—' : n['title'].toString()),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontWeight: FontWeight.w900, color: text),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(14),
+                  child: SizedBox(
+                    width: 76,
+                    height: 76,
+                    child: img.startsWith('http')
+                        ? Image.network(img,
+                            fit: BoxFit.cover,
+                            errorBuilder: (_, __, ___) =>
+                                ColoredBox(color: color.withValues(alpha: 0.12), child: Icon(icon, color: color)))
+                        : ColoredBox(color: color.withValues(alpha: 0.12), child: Icon(icon, color: color, size: 30)),
+                  ),
                 ),
-                const SizedBox(height: 3),
-                Text(
-                  '${tr(n['news_type']?.toString() ?? 'هەواڵ')} • $date • 👁 ${PlaceDisplay.digits((n['views'] as num?)?.toInt() ?? 0)}',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 11, color: sub),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: color.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Row(mainAxisSize: MainAxisSize.min, children: [
+                          Icon(icon, size: 12, color: color),
+                          const SizedBox(width: 4),
+                          Text(tr(type), style: TextStyle(color: color, fontSize: 11, fontWeight: FontWeight.w800)),
+                        ]),
+                      ),
+                      const SizedBox(height: 5),
+                      Text(
+                        tr((n['title']?.toString() ?? '').isEmpty ? '—' : n['title'].toString()),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(fontWeight: FontWeight.w900, color: text, fontSize: 14, height: 1.35),
+                      ),
+                      const SizedBox(height: 5),
+                      Wrap(spacing: 12, children: [
+                        if (date.isNotEmpty) meta(Icons.schedule_rounded, date),
+                        meta(Icons.visibility_rounded, PlaceDisplay.digits((n['views'] as num?)?.toInt() ?? 0)),
+                        meta(Icons.thumb_up_rounded, PlaceDisplay.digits((n['likes'] as num?)?.toInt() ?? 0)),
+                      ]),
+                    ],
+                  ),
+                ),
+                PopupMenuButton<String>(
+                  key: ValueKey('my-news-menu-${n['id']}'),
+                  tooltip: tr('دەستکاری'),
+                  icon: Icon(Icons.more_vert_rounded, color: sub),
+                  onSelected: (v) => v == 'edit' ? _addOrEditNews(n) : _deleteNews(n),
+                  itemBuilder: (_) => [
+                    PopupMenuItem(
+                      value: 'edit',
+                      child: Row(children: [
+                        const Icon(Icons.edit_rounded, size: 20),
+                        const SizedBox(width: 10),
+                        Text(tr('دەستکاری')),
+                      ]),
+                    ),
+                    PopupMenuItem(
+                      value: 'delete',
+                      child: Row(children: [
+                        const Icon(Icons.delete_outline_rounded, size: 20, color: AppColors.toneRed),
+                        const SizedBox(width: 10),
+                        Text(tr('سڕینەوە'), style: const TextStyle(color: AppColors.toneRed)),
+                      ]),
+                    ),
+                  ],
                 ),
               ],
             ),
           ),
-          IconButton(
-            tooltip: tr('دەستکاری'),
-            onPressed: () => _addOrEditNews(n),
-            icon: const Icon(Icons.edit_rounded, color: AppColors.primary, size: 20),
-          ),
-          IconButton(
-            tooltip: tr('سڕینەوە'),
-            onPressed: () => _deleteNews(n),
-            icon: const Icon(Icons.delete_outline_rounded, color: AppColors.toneRed, size: 20),
-          ),
-        ],
+        ),
       ),
     );
   }

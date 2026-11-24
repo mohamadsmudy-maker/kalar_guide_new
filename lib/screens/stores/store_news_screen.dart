@@ -36,6 +36,88 @@ class _StoreNewsScreenState extends State<StoreNewsScreen> {
     super.dispose();
   }
 
+  /// ئەدمین، یان ڤێندەری هەمان شوێن: دەتوانێت هەواڵ زیاد/دەستکاری/سڕینەوە بکات
+  bool get _canManage {
+    final user = AuthSessionManager.currentUser;
+    return AuthSessionManager.isAdmin ||
+        (user != null && user['role'] == 'vendor' && user['store_id']?.toString() == widget.store['id']?.toString());
+  }
+
+  Future<void> _editNews(Map<String, dynamic> n) async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => AddNewsScreen(newsToEdit: n, forcedStoreId: widget.store['id'].toString())),
+    );
+    if (mounted) _fetchStoreNews();
+  }
+
+  Future<void> _deleteNews(Map<String, dynamic> n) async {
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => Directionality(
+        textDirection: AppLang.direction,
+        child: AlertDialog(
+          title: Text(tr('سڕینەوەی هەواڵ')),
+          content: Text(trf('«{0}» بە وێنەکانییەوە دەسڕێتەوە. دڵنیایت؟', [tr(n['title']?.toString() ?? '')])),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('پاشگەزبوونەوە'))),
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              style: TextButton.styleFrom(foregroundColor: const Color(0xFFDC3545)),
+              child: Text(tr('سڕینەوە')),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (yes != true || !mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      // .select() بۆ ئەوەی بزانین RLS ڕێگەی دا (٠ ڕیز = مۆڵەت نییە)
+      final res = await Supabase.instance.client.from('news').delete().eq('id', n['id']).select('id');
+      final ok = (res as List).isNotEmpty;
+      messenger.showSnackBar(SnackBar(
+        backgroundColor: ok ? const Color(0xFF0F9D7A) : const Color(0xFFDC3545),
+        content: Text(tr(ok ? '✅ هەواڵەکە سڕایەوە' : 'مۆڵەتی سڕینەوەی ئەم هەواڵەت نییە')),
+      ));
+      if (ok && mounted) _fetchStoreNews();
+    } catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(tr('هەڵەیەک ڕوویدا'))));
+    }
+  }
+
+  /// ⋮ دەستکاری / سڕینەوە (تەنها بۆ خاوەنی شوێن و ئەدمین)
+  Widget _manageMenu(Map<String, dynamic> n, {bool onImage = false}) {
+    return Material(
+      color: onImage ? Colors.black.withValues(alpha: 0.45) : Colors.transparent,
+      shape: const CircleBorder(),
+      child: PopupMenuButton<String>(
+        key: ValueKey('news-menu-${n['id']}'),
+        tooltip: tr('دەستکاری'),
+        icon: Icon(Icons.more_vert_rounded, color: onImage ? Colors.white : null),
+        onSelected: (v) => v == 'edit' ? _editNews(n) : _deleteNews(n),
+        itemBuilder: (_) => [
+          PopupMenuItem(
+            value: 'edit',
+            child: Row(children: [
+              const Icon(Icons.edit_rounded, size: 20),
+              const SizedBox(width: 10),
+              Text(tr('دەستکاری')),
+            ]),
+          ),
+          PopupMenuItem(
+            value: 'delete',
+            child: Row(children: [
+              const Icon(Icons.delete_outline_rounded, size: 20, color: Color(0xFFDC3545)),
+              const SizedBox(width: 10),
+              Text(tr('سڕینەوە'), style: const TextStyle(color: Color(0xFFDC3545))),
+            ]),
+          ),
+        ],
+      ),
+    );
+  }
+
   Future<void> _fetchStoreNews() async {
     setState(() => _isLoading = true);
     try {
@@ -106,9 +188,7 @@ class _StoreNewsScreenState extends State<StoreNewsScreen> {
       rawName = rawName.replaceFirst('فرۆشگا', '').trim();
     }
 
-    final user = AuthSessionManager.currentUser;
-    final canPost = AuthSessionManager.isAdmin ||
-        (user != null && user['role'] == 'vendor' && user['store_id']?.toString() == store['id']?.toString());
+    final canPost = _canManage;
 
     final bg = isDark ? AppColors.darkBackground : const Color(0xFFF4F6FA);
     final card = isDark ? AppColors.darkCard : Colors.white;
@@ -495,6 +575,8 @@ class _StoreNewsScreenState extends State<StoreNewsScreen> {
                             style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w800)),
                       ),
                     ),
+                    if (_canManage)
+                      PositionedDirectional(bottom: 8, end: 8, child: _manageMenu(n, onImage: true)),
                   ],
                 ),
               ),
@@ -577,6 +659,7 @@ class _StoreNewsScreenState extends State<StoreNewsScreen> {
                     ],
                   ),
                 ),
+                if (_canManage) _manageMenu(n),
               ],
             ),
           ),
