@@ -2277,6 +2277,7 @@ const Map<String, String> stringsEn = {
   'کاتی ماشێنی خۆڵ': 'Garbage truck times',
   'نرخەکان': 'Prices',
   'نوێژ': 'Prayer',
-  'هەموو شوێنەکانی شار': 'All the places in town',
   'وێنە و دەنگ': 'Photo & voice',
+  'هەموو گەڕەکەکانی کەلار': 'All of Kalar neighborhoods',
+  'زۆرترین شوێن لە شارەکەدا': 'The most places in town',
 };

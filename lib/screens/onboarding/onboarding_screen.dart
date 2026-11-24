@@ -79,7 +79,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ),
         _OnboardingData(
           icon: Icons.location_city_rounded,
-          title: tr('٥٩ گەڕەکی کەلار'),
+          title: tr('هەموو گەڕەکەکانی کەلار'),
           description: tr('هەموو گەڕەکان بە ناو و سنوور و زانیاری تەواو. لەسەر نەخشە بیانبینە و بیانناسە.'),
           color: AppColors.green,
           badges: const [Icons.map_rounded, Icons.notifications_active_rounded, Icons.local_shipping_rounded],
@@ -91,7 +91,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ),
         _OnboardingData(
           icon: Icons.storefront_rounded,
-          title: tr('هەموو شوێنەکانی شار'),
+          title: tr('زۆرترین شوێن لە شارەکەدا'),
           description: tr('نەخۆشخانە، قوتابخانە، بەنزینخانە، بانک، مۆڵ، و هەموو شوێنەکانی تر بە دووری و شوێن.'),
           color: AppColors.orange,
           badges: const [Icons.local_hospital_rounded, Icons.local_gas_station_rounded, Icons.school_rounded],
