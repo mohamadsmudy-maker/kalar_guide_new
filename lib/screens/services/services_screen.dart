@@ -8,7 +8,7 @@ import '../../services/app_control.dart';
 import '../complaints/complaint_instruction_dialog.dart';
 import '../departments/departments_screen.dart';
 import '../emergency/emergency_main_screen.dart';
-import '../events/events_screen.dart';
+import '../daily/qibla_finder_screen.dart';
 import '../gallery/gallery_screen.dart';
 import '../map_screen.dart';
 import '../neighborhoods/neighborhoods_screen.dart';
@@ -65,12 +65,12 @@ class ServicesScreen extends StatelessWidget {
           onTap: (c) => _open(c, const DepartmentsScreen()),
         ),
         _Service(
-          feature: 'events',
-          title: tr('ڕووداو و بۆنەکان'),
-          subtitle: tr('چالاکییەکانی شارەکەمان'),
-          icon: Icons.event_rounded,
+          feature: 'prayer',
+          title: tr('قیبلە'),
+          subtitle: tr('ئاراستەی قیبلە'),
+          icon: Icons.explore_rounded,
           color: _kCity,
-          onTap: (c) => _open(c, const EventsScreen()),
+          onTap: (c) => _open(c, const QiblaFinderScreen()),
         ),
       ]),
       _Section(tr('وێنە و ڤیدیۆ'), [

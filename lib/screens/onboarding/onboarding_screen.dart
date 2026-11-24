@@ -64,35 +64,56 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   // getter: هەر جار بە زمانی ئێستا دروست دەبێت
   List<_OnboardingData> get _pages => [
-    _OnboardingData(
-      icon: Icons.explore_rounded,
-      title: tr('بەخێربێیت بۆ ڕێبەری کەلار'),
-      description:
-      tr('هەموو شتێک دەربارەی شاری کەلار — گەڕەکان، شوێنەکان، ڕووداوەکان، و زۆر شتی تر.'),
-      color: AppColors.primary,
-    ),
-    _OnboardingData(
-      icon: Icons.location_city_rounded,
-      title: tr('٥٩ گەڕەکی کەلار'),
-      description:
-      tr('هەموو گەڕەکان بە ناو و سنوور و زانیاری تەواو. لەسەر نەخشە بیانبینە و بیانناسە.'),
-      color: AppColors.green,
-    ),
-    _OnboardingData(
-      icon: Icons.storefront_rounded,
-      title: tr('١٨٩ شوێن لە شارەکەدا'),
-      description:
-      tr('نەخۆشخانە، قوتابخانە، بەنزینخانە، بانک، مۆڵ، و هەموو شوێنەکانی تر بە دووری و شوێن.'),
-      color: AppColors.orange,
-    ),
-    _OnboardingData(
-      icon: Icons.campaign_rounded,
-      title: tr('سکاڵا و خزمەتگوزاری'),
-      description:
-      tr('سکاڵاکانت بنێرە، نرخی دراو و بەنزین ببینە، کاتەکانی نوێژ و قیبلە بدۆزەرەوە.'),
-      color: AppColors.pink,
-    ),
-  ];
+        _OnboardingData(
+          icon: Icons.explore_rounded,
+          logo: true,
+          title: tr('بەخێربێیت بۆ ڕێبەری کەلار'),
+          description: tr('هەموو ئەو شتانەی ڕۆژانە پێویستتن لە شاری کەلار، لە یەک ئەپدا.'),
+          color: AppColors.primary,
+          badges: const [Icons.newspaper_rounded, Icons.mosque_rounded, Icons.currency_exchange_rounded],
+          chips: [
+            (Icons.newspaper_rounded, tr('هەواڵ')),
+            (Icons.place_rounded, tr('شوێن')),
+            (Icons.campaign_rounded, tr('سکاڵا')),
+          ],
+        ),
+        _OnboardingData(
+          icon: Icons.location_city_rounded,
+          title: tr('هەموو گەڕەکەکانی کەلار'),
+          description: tr('هەموو گەڕەکان بە ناو و سنوور و زانیاری تەواو. لەسەر نەخشە بیانبینە و بیانناسە.'),
+          color: AppColors.green,
+          badges: const [Icons.map_rounded, Icons.notifications_active_rounded, Icons.local_shipping_rounded],
+          chips: [
+            (Icons.map_rounded, tr('نەخشە')),
+            (Icons.notifications_active_rounded, tr('ئاگاداریی گەڕەک')),
+            (Icons.local_shipping_rounded, tr('کاتی ماشێنی خۆڵ')),
+          ],
+        ),
+        _OnboardingData(
+          icon: Icons.storefront_rounded,
+          title: tr('زۆرترین شوێن لە شارەکەدا'),
+          description: tr('نەخۆشخانە، قوتابخانە، بەنزینخانە، بانک، مۆڵ، و هەموو شوێنەکانی تر بە دووری و شوێن.'),
+          color: AppColors.orange,
+          badges: const [Icons.local_hospital_rounded, Icons.local_gas_station_rounded, Icons.school_rounded],
+          chips: [
+            (Icons.near_me_rounded, tr('نزیکترین')),
+            (Icons.call_rounded, tr('پەیوەندی')),
+            (Icons.schedule_rounded, tr('کاتی کارکردن')),
+          ],
+        ),
+        _OnboardingData(
+          icon: Icons.campaign_rounded,
+          title: tr('سکاڵا و خزمەتگوزاری'),
+          description: tr('سکاڵاکانت بنێرە، نرخی دراو و بەنزین ببینە، کاتەکانی نوێژ و قیبلە بدۆزەرەوە.'),
+          color: AppColors.pink,
+          badges: const [Icons.photo_camera_rounded, Icons.local_gas_station_rounded, Icons.explore_rounded],
+          chips: [
+            (Icons.photo_camera_rounded, tr('وێنە و دەنگ')),
+            (Icons.price_change_rounded, tr('نرخەکان')),
+            (Icons.mosque_rounded, tr('نوێژ')),
+          ],
+        ),
+      ];
 
   @override
   void dispose() {
@@ -175,104 +196,156 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       );
     }
 
-    final currentColor = _pages[_currentPage].color;
+    final pages = _pages;
+    final last = _currentPage == pages.length - 1;
+    final accent = pages[_currentPage].color;
+    final text = isDark ? Colors.white : AppColors.textPrimary;
+    final sub = isDark ? Colors.white70 : AppColors.textSecondary;
 
     return Directionality(
       textDirection: AppLang.direction,
       child: Scaffold(
         backgroundColor: bgColor,
-        body: SafeArea(
-          child: Column(
-            children: [
-              // ⏭️ دوگمەی پەڕاندن
-              Align(
-                alignment: Alignment.centerLeft,
-                child: TextButton(
-                  onPressed: _isCompleting ? null : _complete,
-                  child: Text(
-                    tr('پەڕاندن'),
-                    style: TextStyle(
-                      color: isDark
-                          ? Colors.white54
-                          : AppColors.textSecondary,
-                      fontWeight: FontWeight.w700,
+        body: Stack(
+          children: [
+            // 🎨 سەرپەڕەی شین بە لێواری چەماوە (هەمان ڕەنگی ئەپ لە هەموو پەڕەکاندا)
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              height: MediaQuery.sizeOf(context).height * 0.52,
+              child: ClipPath(
+                clipper: _CurveClipper(),
+                child: DecoratedBox(
+                  decoration: const BoxDecoration(gradient: AppColors.heroGradient),
+                  child: CustomPaint(painter: _DotsPainter()),
+                ),
+              ),
+            ),
+            SafeArea(
+              child: Column(
+                children: [
+                  // ⏭️ پەڕاندن
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(8, 4, 8, 0),
+                      child: last
+                          ? const SizedBox(height: 48)
+                          : TextButton(
+                              key: const ValueKey('onboarding-skip'),
+                              onPressed: _isCompleting ? null : _complete,
+                              style: TextButton.styleFrom(foregroundColor: Colors.white),
+                              child: Text(tr('پەڕاندن'), style: const TextStyle(fontWeight: FontWeight.w800)),
+                            ),
                     ),
                   ),
-                ),
-              ),
-
-              // 🎨 شاشەکان
-              Expanded(
-                child: PageView.builder(
-                  controller: _controller,
-                  onPageChanged: (i) {
-                    HapticFeedback.selectionClick();
-                    setState(() => _currentPage = i);
-                  },
-                  itemCount: _pages.length,
-                  itemBuilder: (context, index) {
-                    return _buildPage(_pages[index], isDark);
-                  },
-                ),
-              ),
-
-              // 🔘 ئیندیکەیتەر
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 20),
-                child: SmoothPageIndicator(
-                  controller: _controller,
-                  count: _pages.length,
-                  effect: ExpandingDotsEffect(
-                    activeDotColor: currentColor,
-                    dotColor: currentColor.withValues(alpha: 0.3),
-                    dotHeight: 10,
-                    dotWidth: 10,
-                    expansionFactor: 4,
-                    spacing: 8,
-                  ),
-                ),
-              ),
-
-              // 🚀 دوگمەی داهاتوو
-              Padding(
-                padding: const EdgeInsets.all(20),
-                child: SizedBox(
-                  width: double.infinity,
-                  height: 56,
-                  child: ElevatedButton(
-                    onPressed: _isCompleting ? null : _next,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: currentColor,
-                      foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      elevation: 4,
-                      shadowColor: currentColor.withValues(alpha: 0.4),
-                    ),
-                    child: _isCompleting
-                        ? const SizedBox(
-                      width: 22,
-                      height: 22,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2.5,
-                        color: Colors.white,
-                      ),
-                    )
-                        : Text(
-                      tr(_currentPage == _pages.length - 1
-                          ? 'دەستپێکردن 🚀'
-                          : 'داهاتوو'),
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w900,
-                      ),
+                  Expanded(
+                    child: PageView.builder(
+                      controller: _controller,
+                      onPageChanged: (i) {
+                        HapticFeedback.selectionClick();
+                        setState(() => _currentPage = i);
+                      },
+                      itemCount: pages.length,
+                      itemBuilder: (context, index) => _buildPage(pages[index], isDark, text, sub),
                     ),
                   ),
-                ),
+                  SmoothPageIndicator(
+                    controller: _controller,
+                    count: pages.length,
+                    textDirection: AppLang.direction,
+                    effect: ExpandingDotsEffect(
+                      activeDotColor: AppColors.primary,
+                      dotColor: AppColors.primary.withValues(alpha: 0.2),
+                      dotHeight: 8,
+                      dotWidth: 8,
+                      expansionFactor: 4,
+                      spacing: 6,
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
+                    child: Row(
+                      children: [
+                        AnimatedSize(
+                          duration: const Duration(milliseconds: 250),
+                          child: _currentPage == 0
+                              ? const SizedBox.shrink()
+                              : Padding(
+                                  padding: const EdgeInsetsDirectional.only(end: 10),
+                                  child: SizedBox(
+                                    height: 56,
+                                    width: 56,
+                                    child: OutlinedButton(
+                                      key: const ValueKey('onboarding-back'),
+                                      onPressed: () => _controller.previousPage(
+                                        duration: const Duration(milliseconds: 400),
+                                        curve: Curves.easeOut,
+                                      ),
+                                      style: OutlinedButton.styleFrom(
+                                        padding: EdgeInsets.zero,
+                                        side: BorderSide(color: AppColors.primary.withValues(alpha: 0.3)),
+                                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                                      ),
+                                      child: Icon(
+                                        AppLang.isRtl ? Icons.arrow_forward_rounded : Icons.arrow_back_rounded,
+                                        color: AppColors.primary,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                        ),
+                        Expanded(
+                          child: SizedBox(
+                            height: 56,
+                            child: FilledButton(
+                              key: const ValueKey('onboarding-next'),
+                              onPressed: _isCompleting ? null : _next,
+                              style: FilledButton.styleFrom(
+                                backgroundColor: AppColors.primary,
+                                foregroundColor: Colors.white,
+                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                              ),
+                              child: _isCompleting
+                                  ? const SizedBox(
+                                      width: 22,
+                                      height: 22,
+                                      child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white),
+                                    )
+                                  : Row(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        Text(
+                                          tr(last ? 'دەستپێبکە' : 'داهاتوو'),
+                                          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900),
+                                        ),
+                                        const SizedBox(width: 8),
+                                        Icon(
+                                          last
+                                              ? Icons.check_rounded
+                                              : (AppLang.isRtl ? Icons.arrow_back_rounded : Icons.arrow_forward_rounded),
+                                          size: 20,
+                                        ),
+                                      ],
+                                    ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+            // ڕەنگی پەڕەکە بە هێڵێکی تەنک لە خوارەوە (هەستی جیاوازیی پەڕەکان)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: AnimatedContainer(duration: const Duration(milliseconds: 300), height: 3, color: accent),
+            ),
+          ],
         ),
       ),
     );
@@ -281,67 +354,138 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   // ═══════════════════════════════════════════════════════════
   // 🎴 Page
   // ═══════════════════════════════════════════════════════════
-  Widget _buildPage(_OnboardingData data, bool isDark) {
-    return Padding(
-      padding: const EdgeInsets.all(30),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          // 🎨 ئایکۆنی گەورە
-          Container(
-            width: 160,
-            height: 160,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: LinearGradient(
-                colors: [
-                  data.color.withValues(alpha: 0.2),
-                  data.color.withValues(alpha: 0.05),
+  Widget _buildPage(_OnboardingData data, bool isDark, Color text, Color sub) {
+    final card = isDark ? AppColors.darkSurface : Colors.white;
+    return LayoutBuilder(builder: (context, box) {
+      final art = (box.maxHeight * 0.48).clamp(170.0, 260.0);
+      return SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 24),
+        child: Column(
+          children: [
+            SizedBox(height: (box.maxHeight * 0.03).clamp(4.0, 24.0)),
+            // 🖼️ وێنەی پێکهاتوو: کارتی سەرەکی + نیشانە بچووکەکان
+            SizedBox(
+              width: art,
+              height: art,
+              child: Stack(
+                clipBehavior: Clip.none,
+                alignment: Alignment.center,
+                children: [
+                  Container(
+                    width: art * 0.92,
+                    height: art * 0.92,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Colors.white.withValues(alpha: 0.12),
+                    ),
+                  ),
+                  Container(
+                    width: art * 0.62,
+                    height: art * 0.62,
+                    decoration: BoxDecoration(
+                      color: card,
+                      borderRadius: BorderRadius.circular(art * 0.18),
+                      boxShadow: [
+                        BoxShadow(color: Colors.black.withValues(alpha: 0.18), blurRadius: 24, offset: const Offset(0, 12)),
+                      ],
+                    ),
+                    padding: EdgeInsets.all(data.logo ? art * 0.06 : 0),
+                    child: data.logo
+                        ? ClipRRect(
+                            borderRadius: BorderRadius.circular(art * 0.14),
+                            child: Image.asset('assets/images/kalar.png',
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, __, ___) => Icon(data.icon, size: art * 0.3, color: data.color)),
+                          )
+                        : Icon(data.icon, size: art * 0.3, color: data.color),
+                  ),
+                  for (final (i, b) in data.badges.indexed)
+                    Align(
+                      alignment: const [Alignment(-0.95, -0.55), Alignment(0.95, -0.2), Alignment(-0.55, 0.95)][i % 3],
+                      child: Container(
+                        width: art * 0.22,
+                        height: art * 0.22,
+                        decoration: BoxDecoration(
+                          color: card,
+                          shape: BoxShape.circle,
+                          boxShadow: [
+                            BoxShadow(color: Colors.black.withValues(alpha: 0.15), blurRadius: 12, offset: const Offset(0, 6)),
+                          ],
+                        ),
+                        child: Icon(b, size: art * 0.11, color: data.color),
+                      ),
+                    ),
                 ],
               ),
-              boxShadow: [
-                BoxShadow(
-                  color: data.color.withValues(alpha: 0.2),
-                  blurRadius: 30,
-                  spreadRadius: 5,
-                ),
+            ),
+            SizedBox(height: (box.maxHeight * 0.07).clamp(16.0, 48.0)),
+            Text(
+              data.title,
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: text, height: 1.3),
+            ),
+            const SizedBox(height: 10),
+            Text(
+              data.description,
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 14.5, height: 1.7, color: sub),
+            ),
+            const SizedBox(height: 16),
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final (icon, label) in data.chips)
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                    decoration: BoxDecoration(
+                      color: data.color.withValues(alpha: isDark ? 0.2 : 0.1),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      Icon(icon, size: 16, color: data.color),
+                      const SizedBox(width: 6),
+                      Text(label, style: TextStyle(color: data.color, fontWeight: FontWeight.w800, fontSize: 12.5)),
+                    ]),
+                  ),
               ],
             ),
-            child: Icon(
-              data.icon,
-              size: 80,
-              color: data.color,
-            ),
-          ),
-          const SizedBox(height: 40),
-
-          // 📝 ناونیشان
-          Text(
-            tr(data.title),
-            style: TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.w900,
-              color: isDark ? Colors.white : AppColors.textPrimary,
-              height: 1.3,
-            ),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 16),
-
-          // 📄 وەسف
-          Text(
-            tr(data.description),
-            style: TextStyle(
-              fontSize: 14,
-              height: 1.6,
-              color: isDark ? Colors.white70 : AppColors.textSecondary,
-            ),
-            textAlign: TextAlign.center,
-          ),
-        ],
-      ),
-    );
+            const SizedBox(height: 12),
+          ],
+        ),
+      );
+    });
   }
+}
+
+/// لێواری چەماوەی خوارەوەی سەرپەڕە
+class _CurveClipper extends CustomClipper<Path> {
+  @override
+  Path getClip(Size size) => Path()
+    ..lineTo(0, size.height - 48)
+    ..quadraticBezierTo(size.width / 2, size.height + 24, size.width, size.height - 48)
+    ..lineTo(size.width, 0)
+    ..close();
+
+  @override
+  bool shouldReclip(covariant CustomClipper<Path> oldClipper) => false;
+}
+
+/// خاڵی کاڵ لە پاشبنەمای سەرپەڕە
+class _DotsPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Paint()..color = Colors.white.withValues(alpha: 0.07);
+    for (double y = 18; y < size.height; y += 28) {
+      for (double x = 18; x < size.width; x += 28) {
+        canvas.drawCircle(Offset(x, y), 1.6, p);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -353,10 +497,22 @@ class _OnboardingData {
   final String description;
   final Color color;
 
+  /// لۆگۆی ئەپ لە جیاتی ئایکۆن (پەڕەی یەکەم)
+  final bool logo;
+
+  /// سێ نیشانەی بچووک لە دەوری وێنەکە
+  final List<IconData> badges;
+
+  /// تایبەتمەندییە سەرەکییەکان لە ژێر دەقەکە
+  final List<(IconData, String)> chips;
+
   const _OnboardingData({
     required this.icon,
     required this.title,
     required this.description,
     required this.color,
+    this.logo = false,
+    this.badges = const [],
+    this.chips = const [],
   });
 }

@@ -20,7 +20,7 @@ import '../../services/weather_service.dart';
 import '../currency/currency_rates_screen.dart';
 import '../fuel/fuel_types_screen.dart';
 import 'prayer_times_screen.dart';
-import 'qibla_finder_screen.dart';
+import '../events/events_screen.dart';
 import '../weather/weather_screen.dart';
 import '../../l10n/tr.dart';
 
@@ -374,20 +374,20 @@ class _DailyScreenState extends State<DailyScreen>
         onTap: () => _open(const CurrencyRatesScreen()),
       ),
       _ServiceData(
-        title: _t('qibla'),
-        subtitle: _t('qibla_sub'),
-        icon: Icons.explore_rounded,
-        color: AppColors.toneAmber,
-        feature: 'prayer',
-        onTap: () => _open(const QiblaFinderScreen()),
-      ),
-      _ServiceData(
         title: _t('fuel'),
         subtitle: _t('fuel_sub'),
         icon: Icons.local_gas_station_rounded,
         color: AppColors.toneAmber,
         feature: 'fuel_prices',
         onTap: () => _open(const FuelTypesScreen()),
+      ),
+      _ServiceData(
+        title: tr('ڕووداو و بۆنەکان'),
+        subtitle: tr('چالاکییەکانی شارەکەمان'),
+        icon: Icons.event_rounded,
+        color: AppColors.toneBlue,
+        feature: 'events',
+        onTap: () => _open(const EventsScreen()),
       ),
       _ServiceData(
         title: _t('weather'),
