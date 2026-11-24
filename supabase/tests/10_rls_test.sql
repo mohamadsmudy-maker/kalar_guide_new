@@ -432,4 +432,21 @@ delete from news where title = 'img news';
 select t.check(not app_storage_in_use('images', 'shared.jpg'), 'after the delete the file is unused');
 set role authenticated;
 
+-- ── suspending a vendor (admin «ڕاگرتن») ─────────────────────────
+reset role;
+update app_users set role = 'vendor', is_approved = true, store_id = 1 where phone = '07500000002';
+set role authenticated;
+select t.as_user('00000000-0000-0000-0000-0000000000b1');
+select app_login('07500000002', 'vendpass1');                                       -- vendor of store 1
+select t.check(app_role() = 'vendor', 'vendor before suspension');
+reset role;
+update app_users set role = 'vendor_suspended', is_approved = false where phone = '07500000002';
+set role authenticated;
+select t.check(app_role() = 'vendor_suspended', 'open session loses vendor rights at once');
+select t.check(t.rows($$update dukan set name = 'X' where id = 1$$) = 0, 'suspended vendor cannot edit the place');
+reset role;
+update app_users set role = 'vendor', is_approved = true where phone = '07500000002';
+set role authenticated;
+select t.check(app_role() = 'vendor', 'reactivated vendor gets rights back');
+
 \echo 'ALL RLS TESTS PASSED'

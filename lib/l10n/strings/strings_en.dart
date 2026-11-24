@@ -2260,4 +2260,13 @@ const Map<String, String> stringsEn = {
   "تەنها تۆ و ئەو کەسەی ژمارەکەی لێرە دادەنێیت دەتوانن بابەت بڵاو بکەنەوە. ئەو کەسە دەبێت بە هەمان ژمارە لە ئەپەکە چووبێتە ژوورەوە. ژمارەی پەیوەندی بۆ هاوڵاتیان لە سەرەوەی بەشەکە دەردەکەوێت.": "Only you and the person whose number you enter here can post. That person must be logged in to the app with the same number. The contact number is shown to citizens at the top of the section.",
   "ژمارەی پەیوەندی بۆ هاوڵاتیان": "Contact number for citizens",
   "ژمارەی بەڕێوەبەری بەشەکە (ئەکاونتەکەی)": "Section manager number (their account)",
+  "ڕاگرتنی ئەکاونت": "Suspend account",
+  "«{0}» ناتوانێت هیچ هەواڵ و زانیارییەک بڵاو بکاتەوە تا دووبارە چالاکی دەکەیتەوە. دڵنیایت؟": "“{0}” will not be able to publish anything until you reactivate them. Are you sure?",
+  "«{0}» چالاک کرایەوە ✅": "“{0}” reactivated ✅",
+  "«{0}» ڕاگیرا ⏸️": "“{0}” suspended ⏸️",
+  "هەڵەیەک ڕوویدا: {0}": "An error occurred: {0}",
+  "ئەکاونتی «{0}» بە تەواوی دەسڕێتەوە و دەبێت دووبارە تۆمار بکاتەوە. هەواڵە بڵاوکراوەکانی نەسڕێنەوە. دڵنیایت؟": "The account “{0}” will be deleted completely and must register again. Their published news is not deleted. Are you sure?",
+  "ئەکاونتی «{0}» سڕایەوە": "Account “{0}” deleted",
+  "ڕاگیراو": "Suspended",
+  "ڕاگیراوە": "Suspended",
 };
