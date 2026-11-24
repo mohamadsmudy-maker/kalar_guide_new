@@ -448,5 +448,8 @@ reset role;
 update app_users set role = 'vendor', is_approved = true where phone = '07500000002';
 set role authenticated;
 select t.check(app_role() = 'vendor', 'reactivated vendor gets rights back');
+select t.check(t.rows($$update news set title = 'edited' where store_id = 1$$) >= 1, 'vendor edits own news');
+select t.check(t.rows($$delete from news where store_id = 1$$) >= 1, 'vendor deletes own news');
+select t.check(t.rows($$delete from news where store_id = 2$$) = 0, 'vendor cannot delete another place''s news');
 
 \echo 'ALL RLS TESTS PASSED'
