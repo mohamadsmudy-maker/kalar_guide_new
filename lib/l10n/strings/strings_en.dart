@@ -2272,4 +2272,11 @@ const Map<String, String> stringsEn = {
   "«{0}» بە وێنەکانییەوە دەسڕێتەوە. دڵنیایت؟": "“{0}” and its photos will be deleted. Are you sure?",
   "مۆڵەتی سڕینەوەی ئەم هەواڵەت نییە": "You are not allowed to delete this news",
   "بینینی لاپەڕەکە": "View page",
+  'هەموو ئەو شتانەی ڕۆژانە پێویستتن لە شاری کەلار، لە یەک ئەپدا.': 'Everything you need every day in Kalar, in one app.',
+  'ئاگاداریی گەڕەک': 'Neighborhood alerts',
+  'کاتی ماشێنی خۆڵ': 'Garbage truck times',
+  'نرخەکان': 'Prices',
+  'نوێژ': 'Prayer',
+  'هەموو شوێنەکانی شار': 'All the places in town',
+  'وێنە و دەنگ': 'Photo & voice',
 };

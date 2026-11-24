@@ -68,4 +68,28 @@ void main() {
     expect(find.byKey(const ValueKey('lang-ku')), findsNothing);
     await tester.pumpWidget(const SizedBox());
   });
+
+  testWidgets('پەڕەکانی ناساندن لە شاشەی بچووکدا بێ overflow دەگەن بە کۆتایی', (tester) async {
+    SharedPreferences.setMockInitialValues({'language_id': 'ku'});
+    tester.view.physicalSize = const Size(720, 1280);
+    tester.view.devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
+    var done = false;
+    await tester.pumpWidget(ChangeNotifierProvider.value(
+      value: SettingsProvider(),
+      child: MaterialApp(home: OnboardingScreen(onComplete: () => done = true)),
+    ));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.byKey(const ValueKey('onboarding-back')), findsNothing);
+    for (var i = 0; i < 3; i++) {
+      await tester.tap(find.byKey(const ValueKey('onboarding-next')));
+      await tester.pumpAndSettle();
+    }
+    expect(find.byKey(const ValueKey('onboarding-back')), findsOneWidget);
+    expect(find.byKey(const ValueKey('onboarding-skip')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('onboarding-next')));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(done, isTrue);
+    expect(tester.takeException(), isNull);
+  });
 }
