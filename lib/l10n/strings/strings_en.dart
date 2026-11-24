@@ -2271,4 +2271,5 @@ const Map<String, String> stringsEn = {
   "ڕاگیراوە": "Suspended",
   "«{0}» بە وێنەکانییەوە دەسڕێتەوە. دڵنیایت؟": "“{0}” and its photos will be deleted. Are you sure?",
   "مۆڵەتی سڕینەوەی ئەم هەواڵەت نییە": "You are not allowed to delete this news",
+  "بینینی لاپەڕەکە": "View page",
 };
