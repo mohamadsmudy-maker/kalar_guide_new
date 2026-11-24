@@ -1,20 +1,17 @@
-import '../../config/app_links.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:url_launcher/url_launcher.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
 
-import 'package:kalar_guide_new/config/app_colors.dart';
+import '../../config/app_colors.dart';
+import '../../config/app_links.dart';
 import '../../l10n/tr.dart';
 import '../../widgets/official_status_note.dart';
-import 'package:kalar_guide_new/config/theme.dart'; // بۆ AppThemeColors
 
-part 'about_screen_ui.dart';
-
-/// 👨‍💻 شاشەی دەربارەی من — ULTRA PRO MAX V7
+/// 👨‍💻 دەربارە — دروستکەری ئەپ، پەیوەندی، هاوبەشکردن
 class AboutScreen extends StatefulWidget {
   const AboutScreen({super.key});
 
@@ -22,182 +19,116 @@ class AboutScreen extends StatefulWidget {
   State<AboutScreen> createState() => _AboutScreenState();
 }
 
-class _AboutScreenState extends State<AboutScreen>
-    with TickerProviderStateMixin {
-  // ═══════════════════════════════════════════════════════════
-  // 📊 Info
-  // ═══════════════════════════════════════════════════════════
+class _AboutScreenState extends State<AboutScreen> {
   static const String _developerName = 'محمد احمد محمد';
-  static const String _developerTitle = 'ئەندازیاری شارستانی';
+  static const String _photo = 'assets/images/developer.jpg';
   static const String _phone = '07701574997';
   static const String _whatsapp = '9647701574997';
-  /// QR و لینکی هاوبەشکردن: لینکی داگرتنی ئەپ (ئەدمین دەتوانێت بیگۆڕێت)
-  static String get _appUrl => AppLinks.downloadUrl;
-  static String get _playStoreUrl => AppLinks.playStoreUrl;
 
-  // 📊 ئاماری ڕاستەقینە لە بنکەدراوەوە — تا دەگات، ژمارە کۆنەکان نیشان دەدرێن
-  int? _neighborhoodCount;
-  int? _storeCount;
-  bool _reduceMotion = false;
-
-  String _appVersion = '1.0.0';
-  String _buildNumber = '1';
-
-  // ✨ Animations
-  late final AnimationController _headerController;
-  late final AnimationController _floatController;
-  late final AnimationController _pulseController;
-  late final AnimationController _entryController;
-  late final Animation<double> _headerAnimation;
-  late final Animation<double> _floatAnimation;
-  late final Animation<double> _pulseAnimation;
-
-  // ═══════════════════════════════════════════════════════════
-  // 🎯 Services Data (const — بۆ ئەدای باشتر)
-  // ═══════════════════════════════════════════════════════════
-  static final List<_ServiceItem> _services = [
-    _ServiceItem(
-      icon: Icons.business_rounded,
-      label: tr('دیزاینی بینا'),
-      color: AppColors.primary,
-    ),
-    _ServiceItem(
-      icon: Icons.architecture_rounded,
-      label: tr('نەخشەکێشان'),
-      color: AppColors.purple,
-    ),
-    _ServiceItem(
-      icon: Icons.engineering_rounded,
-      label: tr('سەرپەرشتی پڕۆژە'),
-      color: AppColors.green,
-    ),
-    _ServiceItem(
-      icon: Icons.calculate_rounded,
-      label: tr('حسابکردنی بڕیار'),
-      color: AppColors.orange,
-    ),
-    _ServiceItem(
-      icon: Icons.phone_android_rounded,
-      label: tr('گەشەپێدانی ئەپ'),
-      color: AppColors.pink, // ⚠️ دڵنیابە لەوەی ئەم ڕەنگە لە AppColors دا هەیە، ئەگەنا بیکە بە const Color(0xFFC2557A)
-    ),
-    _ServiceItem(
-      icon: Icons.palette_rounded,
-      label: tr('دیزاینی گرافیک'),
-      color: AppColors.teal,
-    ),
-  ];
+  int? _neighborhoods;
+  int? _places;
+  String _version = '';
 
   @override
   void initState() {
     super.initState();
-
-    _headerController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1000),
-    );
-    _headerAnimation = CurvedAnimation(
-      parent: _headerController,
-      curve: Curves.easeOutCubic,
-    );
-
-    _floatController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 3000),
-    )..repeat(reverse: true);
-    _floatAnimation = Tween<double>(begin: -8, end: 8).animate(
-      CurvedAnimation(parent: _floatController, curve: Curves.easeInOut),
-    );
-
-    _pulseController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 2000),
-    )..repeat(reverse: true);
-    _pulseAnimation = Tween<double>(begin: 0.95, end: 1.05).animate(
-      CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
-    );
-
-    _entryController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1200),
-    );
-
-    _headerController.forward();
-    _entryController.forward();
     _loadVersion();
     _loadStats();
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    // ♿ ڕێزگرتن لە «کەمکردنەوەی جووڵە»ی سیستەم
-    _reduceMotion = MediaQuery.disableAnimationsOf(context);
-    if (_reduceMotion) {
-      _floatController.stop();
-      _pulseController.stop();
-      _entryController.value = 1;
-    } else {
-      if (!_floatController.isAnimating) _floatController.repeat(reverse: true);
-      if (!_pulseController.isAnimating) _pulseController.repeat(reverse: true);
-    }
-  }
-
-  Future<int?> _count(String table) async {
-    try {
-      final res = await Supabase.instance.client.from(table).select('id').count();
-      return res.count;
-    } catch (e) {
-      debugPrint('⚠️ count $table: $e');
-      return null;
-    }
-  }
-
-  Future<void> _loadStats() async {
-    final results = await Future.wait([_count('neighborhoods'), _count('dukan')]);
-    if (!mounted) return;
-    setState(() {
-      _neighborhoodCount = results[0];
-      _storeCount = results[1];
-    });
-  }
-
-  static String _ku(Object n) => n.toString().replaceAllMapped(
-        RegExp(r'\d'),
-        (m) => '٠١٢٣٤٥٦٧٨٩'[int.parse(m[0]!)],
-      );
-
-  /// ١٠٠+ بۆ ژمارە گەورەکان، ژمارەی ڕاستەقینە بۆ بچووکەکان
-  String _statText(int? n, String fallback) {
-    if (n == null || n <= 0) return fallback;
-    if (n >= 1000) return '${_ku((n ~/ 100) * 100)}+';
-    if (n >= 100) return '${_ku((n ~/ 10) * 10)}+';
-    return _ku(n);
-  }
-
-  String get _neighborhoodsText => _statText(_neighborhoodCount, '٥٩');
-  String get _storesText => _statText(_storeCount, '١٠٠+');
-
-  @override
-  void dispose() {
-    _headerController.dispose();
-    _floatController.dispose();
-    _pulseController.dispose();
-    _entryController.dispose();
-    super.dispose();
   }
 
   Future<void> _loadVersion() async {
     try {
       final info = await PackageInfo.fromPlatform();
-      if (!mounted) return;
-      setState(() {
-        _appVersion = info.version;
-        _buildNumber = info.buildNumber;
-      });
-    } catch (e) {
-      debugPrint('⚠️ Version error: $e');
+      if (mounted) setState(() => _version = 'v${info.version} (${info.buildNumber})');
+    } catch (_) {}
+  }
+
+  Future<int?> _count(String table) async {
+    try {
+      return (await Supabase.instance.client.from(table).select('id').count()).count;
+    } catch (_) {
+      return null;
     }
+  }
+
+  Future<void> _loadStats() async {
+    final r = await Future.wait([_count('neighborhoods'), _count('dukan')]);
+    if (!mounted) return;
+    setState(() {
+      _neighborhoods = r[0];
+      _places = r[1];
+    });
+  }
+
+  /// ژمارەی ڕاستەقینە؛ گەورەکان بە «+» (٢٩٠+)
+  String _statText(int? n) {
+    if (n == null || n <= 0) return '—';
+    final v = n >= 100 ? (n ~/ 10) * 10 : n;
+    return trf(n >= 100 ? '{0}+' : '{0}', [v]);
+  }
+
+  // ═══════════════════════════════════════════════════════════
+  // 🛠️ Actions
+  // ═══════════════════════════════════════════════════════════
+  void _snack(String msg, {bool error = false}) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(
+        content: Text(msg, style: const TextStyle(fontWeight: FontWeight.w700)),
+        backgroundColor: error ? AppColors.red : AppColors.green,
+        behavior: SnackBarBehavior.floating,
+        duration: const Duration(seconds: 1),
+      ));
+  }
+
+  Future<void> _call() async {
+    HapticFeedback.lightImpact();
+    final ok = await launchUrl(Uri(scheme: 'tel', path: _phone)).catchError((_) => false);
+    if (!ok) _snack(tr('⚠️ نەتوانرا پەیوەندی بکرێت'), error: true);
+  }
+
+  Future<void> _openWhatsApp({String? text}) async {
+    HapticFeedback.lightImpact();
+    final msg = Uri.encodeComponent(text ?? tr('سڵاو! دەربارەی ئەپی ڕێبەری کەلار قسەم پێوە بکە'));
+    final uri = Uri.parse('https://wa.me/$_whatsapp?text=$msg');
+    var ok = false;
+    try {
+      ok = await launchUrl(uri, mode: LaunchMode.externalNonBrowserApplication);
+    } catch (_) {}
+    if (!ok) ok = await launchUrl(uri, mode: LaunchMode.externalApplication).catchError((_) => false);
+    if (!ok) _snack(tr('⚠️ واتسئاپ دەستنەکەوێت'), error: true);
+  }
+
+  Future<void> _share() async {
+    HapticFeedback.lightImpact();
+    try {
+      await Share.share(
+        trf('🏙️ ئەپی ڕێبەری کەلار — هەموو شتێکی شاری کەلار لە یەک ئەپدا\n\nداگرتن: {0}', [AppLinks.downloadUrl]),
+        subject: tr('ڕێبەری کەلار — ئەپی شاری کەلار'),
+      );
+    } catch (_) {
+      _snack(tr('⚠️ نەتوانرا هاوبەش بکرێت'), error: true);
+    }
+  }
+
+  void _copyLink() {
+    Clipboard.setData(ClipboardData(text: AppLinks.downloadUrl));
+    HapticFeedback.selectionClick();
+    _snack(tr('کۆپی کرا'));
+  }
+
+  Future<void> _rate() async {
+    var ok = false;
+    try {
+      ok = await launchUrl(Uri.parse('market://details?id=com.muhammad.kalar.kalar_guide'),
+          mode: LaunchMode.externalApplication);
+    } catch (_) {}
+    if (!ok) {
+      ok = await launchUrl(Uri.parse(AppLinks.playStoreUrl), mode: LaunchMode.externalApplication)
+          .catchError((_) => false);
+    }
+    if (!ok) _snack(tr('⚠️ نەتوانرا Play Store بکرێتەوە'), error: true);
   }
 
   // ═══════════════════════════════════════════════════════════
@@ -206,195 +137,368 @@ class _AboutScreenState extends State<AboutScreen>
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final bgColor = isDark ? AppColors.darkBackground : AppColors.background;
-    final textTheme = Theme.of(context).textTheme;
-
-    // ✅ بەکارهێنانی ThemeExtension بۆ ڕەنگی سەرکەوتوو و هەڵە
-    final ext = Theme.of(context).extension<AppThemeColors>();
-    final successColor = ext?.success ?? AppColors.green;
+    final bg = isDark ? AppColors.darkBackground : const Color(0xFFF4F6FA);
+    final card = isDark ? AppColors.darkSurface : Colors.white;
+    final text = isDark ? Colors.white : AppColors.textPrimary;
+    final sub = isDark ? Colors.white70 : AppColors.textSecondary;
 
     return Directionality(
       textDirection: AppLang.direction,
       child: Scaffold(
-      backgroundColor: bgColor,
-      body: CustomScrollView(
-        physics: const BouncingScrollPhysics(),
-        slivers: [
-          _buildAppBar(isDark),
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                children: [
-                  _buildSectionTitle(tr('📝 دەربارەی من'), isDark, textTheme),
-                  const SizedBox(height: 12),
-                  _buildBioCard(isDark, 0, textTheme),
-                  const SizedBox(height: 20),
-                  _buildSectionTitle(tr('📞 پەیوەندی'), isDark, textTheme),
-                  const SizedBox(height: 12),
-                  _buildContactCard(
-                    isDark: isDark,
-                    icon: Icons.phone_rounded,
-                    iconColor: successColor,
-                    title: tr('ژمارەی مۆبایل'),
-                    value: _phone,
-                    onTap: () => _call(_phone),
-                    itemIndex: 1,
-                    textTheme: textTheme,
-                  ),
-                  const SizedBox(height: 10),
-                  _buildContactCard(
-                    isDark: isDark,
-                    icon: Icons.chat_bubble_rounded,
-                    iconColor: const Color(0xFF25D366),
-                    title: tr('واتسئاپ'),
-                    value: _phone,
-                    onTap: () => _openWhatsApp(),
-                    itemIndex: 2,
-                    textTheme: textTheme,
-                  ),
-                  const SizedBox(height: 20),
-                  _buildSectionTitle(tr('🎯 خزمەتگوزارییەکان'), isDark, textTheme),
-                  const SizedBox(height: 12),
-                  _buildServicesCard(isDark, 3, textTheme),
-                  const SizedBox(height: 20),
-                  _buildSectionTitle(tr('🌐 هاوبەشکردن'), isDark, textTheme),
-                  const SizedBox(height: 12),
-                  _buildShareCard(isDark, 4, textTheme),
-                  const SizedBox(height: 20),
-                  _buildSectionTitle(tr('⭐ هەڵسەنگاندن'), isDark, textTheme),
-                  const SizedBox(height: 12),
-                  _buildRateCard(5, textTheme),
-                  const SizedBox(height: 24),
-                  _buildThanksCard(6),
-                  const SizedBox(height: 20),
-                  _buildVersionCard(isDark, 7, textTheme, successColor),
-                  const SizedBox(height: 10),
-                  _buildReportCard(isDark, 8, textTheme),
-                  const SizedBox(height: 14),
-                  // ⚖️ Google Play: فەرمی / نافەرمی (ئەدمین دەیگۆڕێت)
-                  const OfficialStatusNote(),
-                  const SizedBox(height: 18),
-                  // ODbL: هەندێک شوێن لە OpenStreetMap ـەوە هاتوون
-                  Text(
-                    tr('هەندێک داتای شوێنەکان: © OpenStreetMap contributors'),
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 11.5,
-                      color: isDark ? Colors.white60 : const Color(0xFF94A3B8),
-                    ),
-                  ),
-                  const SizedBox(height: 40),
-                ],
-              ),
+        backgroundColor: bg,
+        body: CustomScrollView(
+          physics: const BouncingScrollPhysics(),
+          slivers: [
+            _header(),
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(16, 20, 16, 40),
+              sliver: SliverList.list(children: [
+                _storyCard(card, text, sub, isDark),
+                const SizedBox(height: 14),
+                _contactCard(card, text, sub),
+                const SizedBox(height: 14),
+                _shareCard(card, text, sub, isDark),
+                const SizedBox(height: 14),
+                _linksCard(card, text, sub),
+                const SizedBox(height: 18),
+                const OfficialStatusNote(),
+                const SizedBox(height: 14),
+                Text(
+                  tr('هەندێک داتای شوێنەکان: © OpenStreetMap contributors'),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 11.5, color: sub.withValues(alpha: 0.8)),
+                ),
+              ]),
             ),
-          ),
-        ],
-      ),
+          ],
+        ),
       ),
     );
   }
 
-  // ═══════════════════════════════════════════════════════════
-  // 🛠️ Actions
-  // ═══════════════════════════════════════════════════════════
-  void _showSnack(String msg, Color color) {
-    if (!mounted) return;
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(
-            tr(msg),
-            style: const TextStyle(fontWeight: FontWeight.w700),
+  // 🎨 سەرپەڕە: وێنەی دروستکەر + ناو + پیشە
+  Widget _header() {
+    return SliverAppBar(
+      pinned: true,
+      expandedHeight: 330,
+      backgroundColor: AppColors.heroDark,
+      foregroundColor: Colors.white,
+      elevation: 0,
+      title: Text(tr('دەربارە'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
+      centerTitle: true,
+      flexibleSpace: FlexibleSpaceBar(
+        collapseMode: CollapseMode.parallax,
+        background: DecoratedBox(
+          decoration: const BoxDecoration(gradient: AppColors.heroGradient),
+          child: Stack(children: [
+            Positioned(
+              top: -70,
+              left: -50,
+              child: _blob(220, 0.07),
+            ),
+            Positioned(
+              bottom: -50,
+              right: -40,
+              child: _blob(170, 0.06),
+            ),
+            Positioned.fill(
+              child: SafeArea(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 56, 20, 24),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(4),
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: Colors.white,
+                          boxShadow: [
+                            BoxShadow(color: Colors.black.withValues(alpha: 0.3), blurRadius: 24, offset: const Offset(0, 10)),
+                          ],
+                        ),
+                        child: const CircleAvatar(
+                          radius: 62,
+                          backgroundColor: Color(0xFFE2E8F0),
+                          backgroundImage: AssetImage(_photo),
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                      const Text(
+                        _developerName,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w900),
+                      ),
+                      const SizedBox(height: 8),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.14),
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
+                        ),
+                        child: Row(mainAxisSize: MainAxisSize.min, children: [
+                          const Icon(Icons.engineering_rounded, color: Colors.white, size: 16),
+                          const SizedBox(width: 6),
+                          Text(
+                            tr('ئەندازیاری شارستانی'),
+                            style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w800),
+                          ),
+                        ]),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ]),
+        ),
+      ),
+    );
+  }
+
+  Widget _blob(double size, double alpha) => Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white.withValues(alpha: alpha)),
+      );
+
+  BoxDecoration _box(Color card) => BoxDecoration(
+        color: card,
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.04), blurRadius: 16, offset: const Offset(0, 6))],
+      );
+
+  Widget _label(String t, Color sub) => Padding(
+        padding: const EdgeInsetsDirectional.only(start: 4, bottom: 10),
+        child: Text(t, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: sub)),
+      );
+
+  // 💬 چیرۆکی ئەپ
+  Widget _storyCard(Color card, Color text, Color sub, bool isDark) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(20, 20, 20, 18),
+      decoration: _box(card),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          Container(
+            padding: const EdgeInsets.all(9),
+            decoration: BoxDecoration(
+              color: AppColors.primary.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: const Icon(Icons.format_quote_rounded, color: AppColors.primary, size: 20),
           ),
-          backgroundColor: color,
-          duration: const Duration(seconds: 1),
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(tr('ڕێبەری کەلار'),
+                style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: text)),
           ),
+        ]),
+        const SizedBox(height: 14),
+        Text(
+          tr('ئەم ئەپە لە لایەن ئەندازیاری شارستانی (محمد احمد محمد) دروستکراوە بۆ خزمەتکردنی دانیشتوانی شاری کەلار.'),
+          style: TextStyle(fontSize: 15, height: 1.8, color: text, fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          tr('ئامانجی ئەوەیە هەموو زانیاری و خزمەتگوزارییەکانی شار — هەواڵ، شوێن، نرخ، کاتی نوێژ و سکاڵا — لە یەک شوێندا، بە خۆڕایی و بە ئاسانی، بەردەستی هەمووان بێت.'),
+          style: TextStyle(fontSize: 14, height: 1.8, color: sub),
+        ),
+        const SizedBox(height: 16),
+        Row(children: [
+          _stat(Icons.location_city_rounded, _statText(_neighborhoods), tr('گەڕەک'), AppColors.green, isDark),
+          const SizedBox(width: 10),
+          _stat(Icons.storefront_rounded, _statText(_places), tr('شوێن'), AppColors.orange, isDark),
+        ]),
+        const SizedBox(height: 14),
+        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          const Icon(Icons.favorite_rounded, color: Color(0xFF16A34A), size: 16),
+          const SizedBox(width: 6),
+          Text(tr('بە خۆشەویستی دروستکراوە بۆ خەڵکی کەلار'),
+              style: const TextStyle(color: Color(0xFF16A34A), fontWeight: FontWeight.w800, fontSize: 13)),
+        ]),
+      ]),
+    );
+  }
+
+  Widget _stat(IconData icon, String value, String label, Color color, bool isDark) => Expanded(
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+          decoration: BoxDecoration(
+            color: color.withValues(alpha: isDark ? 0.18 : 0.08),
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: Row(children: [
+            Icon(icon, color: color, size: 22),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(value, style: TextStyle(color: color, fontSize: 18, fontWeight: FontWeight.w900)),
+                Text(label, style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w700)),
+              ]),
+            ),
+          ]),
         ),
       );
+
+  // 📞 پەیوەندی
+  Widget _contactCard(Color card, Color text, Color sub) {
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      _label(tr('پەیوەندی'), sub),
+      Container(
+        padding: const EdgeInsets.all(16),
+        decoration: _box(card),
+        child: Column(children: [
+          Row(children: [
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(tr('ژمارەی مۆبایل'), style: TextStyle(fontSize: 12, color: sub)),
+                const SizedBox(height: 2),
+                Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: Text(_phone,
+                      style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: text, letterSpacing: 0.5)),
+                ),
+              ]),
+            ),
+            IconButton.filledTonal(
+              tooltip: tr('کۆپی'),
+              onPressed: () {
+                Clipboard.setData(const ClipboardData(text: _phone));
+                _snack(tr('کۆپی کرا'));
+              },
+              icon: const Icon(Icons.copy_rounded, size: 20),
+            ),
+          ]),
+          const SizedBox(height: 14),
+          Row(children: [
+            Expanded(
+              child: _action(Icons.call_rounded, tr('پەیوەندی'), AppColors.primary, _call),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: _action(Icons.chat_rounded, tr('واتسئاپ'), const Color(0xFF1FAF55), () => _openWhatsApp()),
+            ),
+          ]),
+        ]),
+      ),
+    ]);
   }
 
-  Future<void> _call(String phone) async {
-    try {
-      final uri = Uri(scheme: 'tel', path: phone);
-      if (await canLaunchUrl(uri)) {
-        await launchUrl(uri);
-      } else {
-        _showSnack(tr('⚠️ نەتوانرا پەیوەندی بکرێت'), AppColors.red);
-      }
-    } catch (e) {
-      debugPrint('❌ Call error: $e');
-      _showSnack(tr('⚠️ هەڵە لە پەیوەندیدا'), AppColors.red);
-    }
-  }
-
-  Future<void> _openWhatsApp({String? text}) async {
-    try {
-      final message = Uri.encodeComponent(
-        text ?? 'سڵاو! دەربارەی ئەپی ڕێبەری کەلار قسەم پێوە بکە',
-      );
-      final uri = Uri.parse('https://wa.me/$_whatsapp?text=$message');
-      // ✅ canLaunchUrl لە Android 11+ بۆ https زۆرجار false دەداتەوە —
-      //    سەرەتا ئەپی واتسئاپ، ئەگەر نەبوو وێبگەڕ
-      var ok = false;
-      try {
-        ok = await launchUrl(uri, mode: LaunchMode.externalNonBrowserApplication);
-      } catch (_) {}
-      if (!ok) ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
-      if (!ok) _showSnack(tr('⚠️ واتسئاپ دەستنەکەوێت'), AppColors.red);
-    } catch (e) {
-      debugPrint('❌ WhatsApp error: $e');
-      _showSnack(tr('⚠️ هەڵە لە واتسئاپدا'), AppColors.red);
-    }
-  }
-
-  Future<void> _shareApp() async {
-    try {
-      await Share.share(
-        trf(
-          '🏙️ ئەپی ڕێبەری کەلار — ڕێبەری شاری کەلار\n\n✅ {0} گەڕەک\n✅ {1} شوێن\n✅ سکاڵا و ڕووداو\n✅ دراو و سووتەمەنی\n\nداگرتن: {2}',
-          [_neighborhoodsText, _storesText, _appUrl],
+  Widget _action(IconData icon, String label, Color color, VoidCallback onTap) => SizedBox(
+        height: 48,
+        child: FilledButton.icon(
+          onPressed: onTap,
+          style: FilledButton.styleFrom(
+            backgroundColor: color,
+            foregroundColor: Colors.white,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          ),
+          icon: Icon(icon, size: 20),
+          label: Text(label, style: const TextStyle(fontWeight: FontWeight.w800)),
         ),
-        subject: tr('ڕێبەری کەلار — ئەپی شاری کەلار'),
       );
-    } catch (e) {
-      debugPrint('❌ Share error: $e');
-      _showSnack(tr('⚠️ نەتوانرا هاوبەش بکرێت'), AppColors.red);
-    }
+
+  // 🔗 هاوبەشکردن
+  Widget _shareCard(Color card, Color text, Color sub, bool isDark) {
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      _label(tr('هاوبەشکردن'), sub),
+      Container(
+        padding: const EdgeInsets.all(16),
+        decoration: _box(card),
+        child: Row(children: [
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: const Color(0xFFE2E8F0)),
+            ),
+            child: QrImageView(
+              data: AppLinks.downloadUrl,
+              size: 104,
+              padding: EdgeInsets.zero,
+              backgroundColor: Colors.white,
+            ),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Text(tr('سکان بکە بۆ داگرتنی ئەپ'),
+                  style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: text)),
+              const SizedBox(height: 10),
+              SizedBox(
+                height: 42,
+                child: FilledButton.icon(
+                  onPressed: _share,
+                  style: FilledButton.styleFrom(
+                    backgroundColor: AppColors.primary,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  ),
+                  icon: const Icon(Icons.share_rounded, size: 18),
+                  label: Text(tr('هاوبەشکردن'), style: const TextStyle(fontWeight: FontWeight.w800)),
+                ),
+              ),
+              const SizedBox(height: 8),
+              SizedBox(
+                height: 42,
+                child: OutlinedButton.icon(
+                  onPressed: _copyLink,
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: isDark ? Colors.white : AppColors.primary,
+                    side: BorderSide(color: AppColors.primary.withValues(alpha: 0.35)),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  ),
+                  icon: const Icon(Icons.link_rounded, size: 18),
+                  label: Text(tr('کۆپیکردنی لینک'), style: const TextStyle(fontWeight: FontWeight.w800)),
+                ),
+              ),
+            ]),
+          ),
+        ]),
+      ),
+    ]);
   }
 
-  Future<void> _rateApp() async {
-    try {
-      // ✅ سەرەتا ئەپی Play Store، ئەگەر نەبوو وێبگەڕ
-      final market = Uri.parse('market://details?id=com.muhammad.kalar.kalar_guide');
-      var ok = false;
-      try {
-        ok = await launchUrl(market, mode: LaunchMode.externalApplication);
-      } catch (_) {}
-      if (!ok) ok = await launchUrl(Uri.parse(_playStoreUrl), mode: LaunchMode.externalApplication);
-      if (!ok) _showSnack(tr('⚠️ نەتوانرا Play Store بکرێتەوە'), AppColors.red);
-    } catch (e) {
-      debugPrint('❌ Rate error: $e');
-      _showSnack(tr('⚠️ هەڵە لە کردنەوەی Play Store'), AppColors.red);
-    }
+  // ⭐ هەڵسەنگاندن، ڕاپۆرتی کێشە، وەشان
+  Widget _linksCard(Color card, Color text, Color sub) {
+    Widget tile(IconData icon, Color color, String title, String subtitle, VoidCallback? onTap, {Widget? trailing}) =>
+        ListTile(
+          onTap: onTap,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+          leading: Container(
+            padding: const EdgeInsets.all(9),
+            decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(12)),
+            child: Icon(icon, color: color, size: 20),
+          ),
+          title: Text(title, style: TextStyle(fontWeight: FontWeight.w800, color: text, fontSize: 14.5)),
+          subtitle: Text(subtitle, style: TextStyle(color: sub, fontSize: 12.5)),
+          trailing: trailing ??
+              (onTap == null ? null : Icon(Icons.chevron_left_rounded, color: sub, textDirection: AppLang.direction)),
+        );
+
+    return Container(
+      decoration: _box(card),
+      clipBehavior: Clip.antiAlias,
+      child: Material(
+        type: MaterialType.transparency,
+        child: Column(children: [
+          tile(Icons.star_rounded, const Color(0xFFE0A100), tr('ئەپەکە بەدڵتە؟'), tr('تکایە ٥ ئەستێرەمان پێبدە ⭐'), _rate),
+          const Divider(height: 1, indent: 16, endIndent: 16),
+          tile(
+            Icons.bug_report_rounded,
+            AppColors.red,
+            tr('ناردنی ڕاپۆرتی کێشە'),
+            tr('ڕاستەوخۆ لە واتسئاپ، وەشانی ئەپەکەش دەنێردرێت'),
+            () => _openWhatsApp(
+              text: trf('سڵاو، کێشەیەکم هەیە لە ئەپی ڕێبەری کەلار:\n\n...\n\n— وەشان: {0}', [_version]),
+            ),
+          ),
+          const Divider(height: 1, indent: 16, endIndent: 16),
+          tile(Icons.info_rounded, AppColors.purple, tr('وەشانی ئەپ'), _version.isEmpty ? '—' : _version, null),
+        ]),
+      ),
+    );
   }
-}
-
-// ═══════════════════════════════════════════════════════════
-// 🧱 Data Model
-// ═══════════════════════════════════════════════════════════
-class _ServiceItem {
-  final IconData icon;
-  final String label;
-  final Color color;
-
-  const _ServiceItem({
-    required this.icon,
-    required this.label,
-    required this.color,
-  });
 }
