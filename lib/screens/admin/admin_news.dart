@@ -1,3 +1,4 @@
+import '../../utils/db_errors.dart';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -120,7 +121,7 @@ class _AdminNewsScreenState extends State<AdminNewsScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(trf("هەڵە: {0}", [e])), backgroundColor: const Color(0xFFDC3545)),
+          SnackBar(content: Text(friendlyDbError(e)), backgroundColor: const Color(0xFFDC3545)),
         );
       }
     } finally {
@@ -445,13 +446,13 @@ class _AddNewsScreenState extends State<AddNewsScreen> {
       uploadedUrls = [..._existingUrls, ...uploadedUrls];
 
       if (isEditing) {
-        await Supabase.instance.client.from('news').update({
+        expectChanged(await Supabase.instance.client.from('news').update({
           'title': _titleCtrl.text.trim(),
           'description': _descCtrl.text.trim(),
           'images': uploadedUrls,
           'store_id': _selectedStoreId,
           'news_type': _selectedNewsType,
-        }).eq('id', widget.newsToEdit!['id']);
+        }).eq('id', widget.newsToEdit!['id']).select('id'));
       } else {
         await Supabase.instance.client.from('news').insert({
           'title': _titleCtrl.text.trim(),
@@ -477,7 +478,7 @@ class _AddNewsScreenState extends State<AddNewsScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(trf("هەڵە: {0}", [e])), backgroundColor: const Color(0xFFDC3545)),
+          SnackBar(content: Text(friendlyDbError(e)), backgroundColor: const Color(0xFFDC3545)),
         );
       }
     } finally {

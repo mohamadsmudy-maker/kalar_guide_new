@@ -2286,4 +2286,6 @@ const Map<String, String> stringsEn = {
   'ئەم ئەپە لە لایەن ئەندازیاری شارستانی (محمد احمد محمد) دروستکراوە بۆ خزمەتکردنی دانیشتوانی شاری کەلار.': 'This app was built by civil engineer Mohammed Ahmed Mohammed to serve the people of Kalar.',
   'بە خۆشەویستی دروستکراوە بۆ خەڵکی کەلار': 'Made with love for the people of Kalar',
   'دەربارە': 'About',
+  'دەسەڵاتی ئەم کارەت نییە. تکایە لە هەژمارەکەت دەربچۆ و دووبارە بچۆرە ژوورەوە.': 'You don\'t have permission for this. Please sign out and sign in again.',
+  'چوونەژوورەوە تەواو نەبوو، تکایە دووبارە هەوڵ بدەرەوە': 'Sign-in did not complete, please try again',
 };
