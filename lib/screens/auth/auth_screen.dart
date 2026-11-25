@@ -316,6 +316,15 @@ class _AuthScreenState extends State<AuthScreen> {
       return;
     }
 
+    // 🔐 دڵنیابوونەوە کە سێرڤەر ئەم مۆبایلەی بە هەژمارەکەوە بەستووە؛
+    //    ئەگینا ئەپ ئەدمین نیشان دەدات بەڵام سێرڤەر ڕێگە نادات (RLS)
+    final bound = await Supabase.instance.client.rpc('app_current_user');
+    if (!mounted) return;
+    if (bound is! List || bound.isEmpty) {
+      _showSnackBar(tr('چوونەژوورەوە تەواو نەبوو، تکایە دووبارە هەوڵ بدەرەوە'), AppColors.red);
+      return;
+    }
+
     await AuthSessionManager.saveSession(
       phone: phone,
       name: userRes['name']?.toString(),

@@ -1,3 +1,4 @@
+import '../../utils/db_errors.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
@@ -479,17 +480,18 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
           return;
         }
       } else {
-        await Supabase.instance.client
+        expectChanged(await Supabase.instance.client
             .from('dukan')
             .update(storeData)
-            .eq('id', editingId);
+            .eq('id', editingId)
+            .select('id'));
         _showSnackBar(tr('نوێکرایەوە ✅'), const Color(0xFF0F9D7A));
       }
 
       if (mounted) Navigator.pop(context, true);
     } catch (e) {
       debugPrint('❌ Save store error: $e');
-      _showSnackBar(trf('هەڵە: {0}', [e]), const Color(0xFFDC3545));
+      _showSnackBar(friendlyDbError(e), const Color(0xFFDC3545));
     } finally {
       if (mounted) setState(() => _loading = false);
     }
