@@ -13,11 +13,15 @@ $WEB_DEFINES = @(
 )
 
 # 🗺️ کلیلی نەخشە لە android/local.properties ـەوە → web/maps_key.js
+#    GOOGLE_MAPS_WEB_KEY=...  (کلیلێکی جیا، سنووردار بۆ Websites + Maps JavaScript API)
 $maps = ""
 $lp = "$PSScriptRoot\..\android\local.properties"
 if (Test-Path $lp) {
-    $m = Select-String -Path $lp -Pattern '^GOOGLE_MAPS_API_KEY=(.+)$'
-    if ($m) { $maps = $m.Matches[0].Groups[1].Value.Trim() }
+    # یەکەم: کلیلی تایبەتی وێب (Websites)، ئەگینا کلیلی ئەندرۆید
+    foreach ($name in @('GOOGLE_MAPS_WEB_KEY', 'GOOGLE_MAPS_API_KEY')) {
+        $m = Select-String -Path $lp -Pattern "^$name=(.+)$"
+        if ($m) { $maps = $m.Matches[0].Groups[1].Value.Trim(); break }
+    }
 }
 $jsPath = "$PSScriptRoot\..\web\maps_key.js"
 if ($maps) {
