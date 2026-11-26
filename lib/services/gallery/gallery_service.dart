@@ -1,4 +1,4 @@
-import 'dart:io';
+import 'package:image_picker/image_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
@@ -43,17 +43,22 @@ class GalleryService {
 
   // ── WRITE ───────────────────────────────────────────────
   Future<GalleryImage> upload({
-    required File file,
+    required XFile file,
     required String title,
     required String categoryId,
   }) async {
-    final len = await file.length();
-    if (len > maxImageBytes) {
+    // XFile + bytes: لە مۆبایل و وێبیشدا کار دەکات
+    final bytes = await file.readAsBytes();
+    if (bytes.length > maxImageBytes) {
       throw Exception('قەبارەی وێنە زۆر گەورەیە');
     }
 
     final fileName = '${const Uuid().v4()}.jpg';
-    await _supabase.storage.from(_bucket).upload(fileName, file);
+    await _supabase.storage.from(_bucket).uploadBinary(
+          fileName,
+          bytes,
+          fileOptions: const FileOptions(contentType: 'image/jpeg'),
+        );
 
     final url = _supabase.storage.from(_bucket).getPublicUrl(fileName);
 

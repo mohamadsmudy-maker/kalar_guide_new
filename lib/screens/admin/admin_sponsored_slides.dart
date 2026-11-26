@@ -3,7 +3,7 @@
 // 📢 ئەدمین: ڕیکلامی بازرگانی لە سلایدی پەیجی سەرەکی. وێنە، ناونیشان،
 // دوگمە (پەیوەندی، واتسئاپ، لینک، شوێن)، ماوە، و ئاماری بینین و کرتە.
 
-import 'dart:io';
+import '../../widgets/common/picked_image.dart';
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -415,7 +415,7 @@ class _SponsoredSlideEditorState extends State<SponsoredSlideEditor> {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(16),
                   child: _picked != null
-                      ? Image.file(File(_picked!.path), fit: BoxFit.cover)
+                      ? pickedImage(_picked!.path, fit: BoxFit.cover)
                       : _imageUrl.isNotEmpty
                           ? OptimizedNetworkImage(imageUrl: _imageUrl, fit: BoxFit.cover)
                           : _imageHint(),

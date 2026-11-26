@@ -4,7 +4,7 @@ import 'dart:ui' show PlatformDispatcher;
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/foundation.dart' show kReleaseMode, kDebugMode;
+import 'package:flutter/foundation.dart' show kIsWeb, kReleaseMode, kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -27,6 +27,7 @@ import 'config/translations.dart';
 import 'l10n/tr.dart';
 import 'services/app_control.dart';
 import 'services/home_widget_service.dart';
+import 'widgets/common/wide_screen_frame.dart';
 import 'widgets/app_gate.dart';
 import 'services/prayer/prayer_scheduler.dart';
 import 'services/presence_service.dart';
@@ -217,12 +218,15 @@ Future<void> _start() async {
   // ✅ ئاگادارکردنەوە و تۆکنی push دوای دەرکەوتنی ئەپ — نەک پێشی
   // (پێشتر تا ١٠ چرکە زیاتر شاشەی سپلاش دەمایەوە لە ئینتەرنێتی خراپدا)
   unawaited(_initPushLate());
-  ComplaintQueue.start(); // 📮 سکاڵا هەڵگیراوەکانی بێ ئینتەرنێت
-  unawaited(WasteScheduleService.resync()); // 🗑️ ئاگادارکردنەوەی ئۆتۆمبێلی خۆڵ
+  if (!kIsWeb) {
+    // تەنها مۆبایل: فایلی ناوخۆیی و ئاگادارکردنەوەی خۆجێیی
+    ComplaintQueue.start(); // 📮 سکاڵا هەڵگیراوەکانی بێ ئینتەرنێت
+    unawaited(WasteScheduleService.resync()); // 🗑️ ئاگادارکردنەوەی ئۆتۆمبێلی خۆڵ
+  }
   _trackCrashContext();
   unawaited(LocalFavorites.ensureLoaded());
   unawaited(PresenceService.start()); // بەکارهێنەرانی چالاک
-  PrayerScheduler.instance.start(); // بانگەکانی ٧ ڕۆژی داهاتوو ڕێک دەخاتەوە
+  if (!kIsWeb) PrayerScheduler.instance.start(); // بانگەکانی ٧ ڕۆژی داهاتوو ڕێک دەخاتەوە
 
   runApp(
     ProviderScope(
@@ -274,7 +278,7 @@ void _trackCrashContext() {
 bool _pushInitDone = false;
 
 Future<void> _initPushLate() async {
-  if (_pushInitDone) return;
+  if (_pushInitDone || kIsWeb) return;
   _pushInitDone = true;
   await _initNotifications();
   await _refreshPushToken();
@@ -339,7 +343,7 @@ Future<void> _initSupabase() async {
     _supabaseReady = true;
     // کاشی ناوخۆیی، پاشان وەرگێڕانە هاوبەشە نوێکان (Supabase: text_translations)
     unawaited(PriceTypes.ensureLoaded());
-    HomeWidgetService.instance.start();
+    if (!kIsWeb) HomeWidgetService.instance.start();
     AppControl.instance.start(); // حالەتی چاککردن، ڕاگەیاندن، نوێکردنەوە، بەشەکان
     unawaited(TranslationService.loadDiskCache()
         .then((_) => TranslationService.syncShared(AppLang.code)));
@@ -351,6 +355,8 @@ Future<void> _initSupabase() async {
 }
 
 Future<void> _initFirebase() async {
+  // 🌐 وێب: Firebase (push/Crashlytics) تەنها بۆ مۆبایلە
+  if (kIsWeb) return;
   try {
     await Firebase.initializeApp().timeout(_kInitTimeout);
     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
@@ -588,7 +594,9 @@ class KalarGuideApp extends StatelessWidget {
             // ✅ ئاراستە بەپێی زمان: کوردی/عەرەبی ڕاست-بۆ-چەپ، ئینگلیزی چەپ-بۆ-ڕاست
             child: Directionality(
               textDirection: AppLang.direction,
-              child: OfflineBanner(child: AppGate(child: child ?? const SizedBox.shrink())),
+              child: WideScreenFrame(
+                child: OfflineBanner(child: AppGate(child: child ?? const SizedBox.shrink())),
+              ),
             ),
           ),
         );
@@ -754,6 +762,9 @@ class _MainContainerScreenState extends State<MainContainerScreen> {
       () => DailyScreen(onMenuTap: _openDrawer),
       () => const ProfileScreen(),
     ];
+
+    // 🌐 وێب: شێر و لینکی ناو ئەپ (platform channel) نییە
+    if (kIsWeb) return;
 
     // 📤 شێر لە Facebook و ئەپەکانی تر → فۆرمی هەواڵی پڕکراو (تەنها ئەدمین)
     _shareSub = ShareIntentService.stream.listen(_openSharedNews);

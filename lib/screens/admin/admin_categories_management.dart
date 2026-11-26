@@ -1,4 +1,4 @@
-import 'dart:io';
+import '../../widgets/common/picked_image.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -643,7 +643,7 @@ class _AddOrEditMainCategoryDialogState extends State<AddOrEditMainCategoryDialo
                     child: _pickedImage != null
                         ? ClipRRect(
                       borderRadius: BorderRadius.circular(12),
-                      child: Image.file(File(_pickedImage!.path), fit: BoxFit.cover),
+                      child: pickedImage(_pickedImage!.path, fit: BoxFit.cover),
                     )
                         : _existingImageUrl != null && _existingImageUrl!.isNotEmpty
                         ? ClipRRect(

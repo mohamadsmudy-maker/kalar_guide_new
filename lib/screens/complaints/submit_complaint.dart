@@ -1,4 +1,5 @@
 // lib/screens/complaints/submit_complaint.dart
+import '../../widgets/common/picked_image.dart';
 import '../../widgets/common/light_only.dart';
 import 'dart:async';
 import 'dart:io';
@@ -629,7 +630,7 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
             ClipRRect(
               borderRadius: BorderRadius.circular(20),
               child: InteractiveViewer(
-                child: Image.file(File(img.path), fit: BoxFit.contain),
+                child: pickedImage(img.path, fit: BoxFit.contain),
               ),
             ),
             Positioned(
@@ -1333,8 +1334,7 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
                       onTap: () => _previewImage(img),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(12),
-                        child: Image.file(
-                          File(img.path),
+                        child: pickedImage(img.path,
                           fit: BoxFit.cover,
                           cacheWidth: 300,
                           errorBuilder: (_, __, ___) => Container(

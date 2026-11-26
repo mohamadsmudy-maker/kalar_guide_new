@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
@@ -113,7 +112,7 @@ class _AdminGalleryState extends State<AdminGallery> {
     setState(() => _uploading = true);
     try {
       await _service.upload(
-        file: File(picked.path),
+        file: picked,
         title: result.title,
         categoryId: result.categoryId,
       );

@@ -118,3 +118,4 @@ symbols/
 
 # local DB backups (contain personal data)
 backups/
+web/maps_key.js
