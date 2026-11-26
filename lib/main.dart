@@ -5,6 +5,7 @@ import 'dart:ui' show PlatformDispatcher;
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart' show kIsWeb, kReleaseMode, kDebugMode;
+import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -240,6 +241,18 @@ Future<void> _start() async {
     ),
   );
 }
+
+/// 🖥️ لە شاشەی پان پەڕەکان لە ناوەڕاست دادەنرێن (شێوازی ماڵپەڕ)
+ThemeData _withWidePages(ThemeData t) => t.copyWith(
+      pageTransitionsTheme: const PageTransitionsTheme(builders: {
+        TargetPlatform.android: WidePageTransitionsBuilder(),
+        TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+        TargetPlatform.windows: WidePageTransitionsBuilder(),
+        TargetPlatform.macOS: WidePageTransitionsBuilder(),
+        TargetPlatform.linux: WidePageTransitionsBuilder(),
+        TargetPlatform.fuchsia: WidePageTransitionsBuilder(),
+      }),
+    );
 
 Future<void> _bootstrap() async {
   if (_kClearCacheOnStartup) {
@@ -566,8 +579,8 @@ class KalarGuideApp extends StatelessWidget {
         Locale('en', 'US'),
         Locale('fa', 'IR'),
       ],
-      theme: AppTheme.lightTheme(textTheme: lightTextTheme),
-      darkTheme: AppTheme.darkTheme(textTheme: darkTextTheme),
+      theme: _withWidePages(AppTheme.lightTheme(textTheme: lightTextTheme)),
+      darkTheme: _withWidePages(AppTheme.darkTheme(textTheme: darkTextTheme)),
       themeMode: themeMode,
       builder: (context, child) {
         final isDark = Theme.of(context).brightness == Brightness.dark;
@@ -594,9 +607,7 @@ class KalarGuideApp extends StatelessWidget {
             // ✅ ئاراستە بەپێی زمان: کوردی/عەرەبی ڕاست-بۆ-چەپ، ئینگلیزی چەپ-بۆ-ڕاست
             child: Directionality(
               textDirection: AppLang.direction,
-              child: WideScreenFrame(
-                child: OfflineBanner(child: AppGate(child: child ?? const SizedBox.shrink())),
-              ),
+              child: OfflineBanner(child: AppGate(child: child ?? const SizedBox.shrink())),
             ),
           ),
         );
@@ -913,6 +924,13 @@ class _MainContainerScreenState extends State<MainContainerScreen> {
       ),
     ];
 
+    // 🖥️ شاشەی پان: مێنیوی تەنیشت لە جیاتی شریتی خوارەوە
+    final wide = WideLayout.isWide(context);
+    final tabs = IndexedStack(
+      index: _currentIndex,
+      children: [for (var i = 0; i < _tabCount; i++) _pageAt(i)],
+    );
+
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) {
@@ -923,16 +941,147 @@ class _MainContainerScreenState extends State<MainContainerScreen> {
         // ناوەڕۆک لە سەرووی شریتەکەوە کۆتایی دێت، بۆیە بازنەکە دوایین کارت دانابۆشێت
         extendBody: false,
         drawer: _AppDrawer(lang: lang, isDark: isDark),
-        body: IndexedStack(
-          index: _currentIndex,
-          children: [for (var i = 0; i < _tabCount; i++) _pageAt(i)],
-        ),
-        bottomNavigationBar: ProBottomNav(
+        body: wide
+            ? Row(children: [
+                _WideSideNav(
+                  items: navItems,
+                  currentIndex: _currentIndex,
+                  onTap: _goTo,
+                  onMenu: _openDrawer,
+                  isDark: isDark,
+                ),
+                Expanded(
+                  child: CenteredPane(
+                    width: WideLayout.contentWidth,
+                    shadow: false,
+                    child: tabs,
+                  ),
+                ),
+              ])
+            : tabs,
+        bottomNavigationBar: wide ? null : ProBottomNav(
           currentIndex: _currentIndex,
           onTap: _goTo,
           items: navItems,
           enableHaptics: true,
           activeColor: isDark ? AppColors.secondary : AppColors.primary,
+        ),
+      ),
+    );
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// 🖥️ مێنیوی تەنیشت (شێوازی ماڵپەڕ)
+// ═══════════════════════════════════════════════════════════
+class _WideSideNav extends StatelessWidget {
+  const _WideSideNav({
+    required this.items,
+    required this.currentIndex,
+    required this.onTap,
+    required this.onMenu,
+    required this.isDark,
+  });
+
+  final List<ProNavItem> items;
+  final int currentIndex;
+  final ValueChanged<int> onTap;
+  final VoidCallback onMenu;
+  final bool isDark;
+
+  @override
+  Widget build(BuildContext context) {
+    final fg = isDark ? Colors.white : AppColors.textPrimary;
+    final sub = isDark ? Colors.white70 : AppColors.textSecondary;
+    final active = isDark ? AppColors.secondary : AppColors.primary;
+    return Container(
+      width: 248,
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.darkSurface : Colors.white,
+        border: BorderDirectional(
+          end: BorderSide(color: isDark ? Colors.white10 : const Color(0xFFE2E8F0)),
+        ),
+      ),
+      child: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(18, 22, 18, 18),
+              child: Row(children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Image.asset('assets/images/kalar.png', width: 42, height: 42, fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => Icon(Icons.explore_rounded, color: active, size: 36)),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(tr('ڕێبەری کەلار'),
+                        style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: fg)),
+                    Text(tr('ڕێبەری شاری کەلار'), style: TextStyle(fontSize: 12, color: sub)),
+                  ]),
+                ),
+              ]),
+            ),
+            const SizedBox(height: 6),
+            for (final (i, item) in items.indexed)
+              _tile(
+                icon: i == currentIndex ? item.activeIcon : item.icon,
+                label: item.label,
+                selected: i == currentIndex,
+                active: active,
+                fg: fg,
+                onTap: () => onTap(i),
+              ),
+            const Spacer(),
+            const Divider(height: 1),
+            _tile(
+              icon: Icons.menu_rounded,
+              label: tr('مێنیو'),
+              selected: false,
+              active: active,
+              fg: fg,
+              onTap: onMenu,
+            ),
+            const SizedBox(height: 12),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _tile({
+    required IconData icon,
+    required String label,
+    required bool selected,
+    required Color active,
+    required Color fg,
+    required VoidCallback onTap,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
+      child: Material(
+        color: selected ? active.withValues(alpha: 0.12) : Colors.transparent,
+        borderRadius: BorderRadius.circular(12),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            child: Row(children: [
+              Icon(icon, color: selected ? active : fg.withValues(alpha: 0.75), size: 22),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Text(label,
+                    style: TextStyle(
+                      fontSize: 14.5,
+                      fontWeight: selected ? FontWeight.w900 : FontWeight.w600,
+                      color: selected ? active : fg,
+                    )),
+              ),
+            ]),
+          ),
         ),
       ),
     );
