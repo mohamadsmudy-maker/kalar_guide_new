@@ -27,7 +27,9 @@ class AppEnv {
     defaultValue: '',
   );
 
-  static bool get isGoogleConfigured => googleWebClientId.isNotEmpty;
+  /// 🌐 وێب: google_sign_in ڕێگەیەکی تری دەوێت (renderButton)، بۆیە لە وێبدا
+  /// تەنها چوونەژوورەوە بە مۆبایل و پاسۆرد هەیە
+  static bool get isGoogleConfigured => !kIsWeb && googleWebClientId.isNotEmpty;
 
   // ═══════════════════════════════════════════════════════════
   // 🛠️ Debug Flags

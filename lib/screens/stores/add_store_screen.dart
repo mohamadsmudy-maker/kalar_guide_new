@@ -1,6 +1,6 @@
+import '../../widgets/common/picked_image.dart';
 import '../../utils/db_errors.dart';
 import 'dart:convert';
-import 'dart:io';
 import 'package:flutter/material.dart';
 import '../../models/opening_hours.dart';
 import '../../widgets/opening_hours_widgets.dart';
@@ -584,8 +584,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
                     child: _logoImage != null
                         ? ClipRRect(
                       borderRadius: BorderRadius.circular(12),
-                      child: Image.file(
-                        File(_logoImage!.path),
+                      child: pickedImage(_logoImage!.path,
                         fit: BoxFit.cover,
                       ),
                     )
@@ -660,8 +659,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
                       children: [
                         ClipRRect(
                           borderRadius: BorderRadius.circular(14),
-                          child: Image.file(
-                            File(entry.value.path),
+                          child: pickedImage(entry.value.path,
                             width: 100,
                             height: 100,
                             fit: BoxFit.cover,

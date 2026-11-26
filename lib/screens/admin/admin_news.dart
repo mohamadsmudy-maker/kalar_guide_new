@@ -1,5 +1,5 @@
+import '../../widgets/common/picked_image.dart';
 import '../../utils/db_errors.dart';
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
@@ -544,7 +544,7 @@ class _AddNewsScreenState extends State<AddNewsScreen> {
                     ? Image.network(url,
                         fit: BoxFit.cover,
                         errorBuilder: (_, __, ___) => Container(color: line, child: const Icon(Icons.broken_image)))
-                    : Image.file(File(file!.path), fit: BoxFit.cover),
+                    : pickedImage(file!.path, fit: BoxFit.cover),
               ),
               PositionedDirectional(
                 top: 4,

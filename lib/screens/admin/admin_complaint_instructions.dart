@@ -1,4 +1,4 @@
-import 'dart:io';
+import '../../widgets/common/picked_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
@@ -1069,7 +1069,7 @@ class _AdminEditComplaintInstructionScreenState extends State<AdminEditComplaint
 
     Widget content;
     if (_pickedImage != null) {
-      content = Image.file(File(_pickedImage!.path), fit: BoxFit.cover);
+      content = pickedImage(_pickedImage!.path, fit: BoxFit.cover);
     } else if (!_removedExisting && (_existingImageUrl ?? '').isNotEmpty) {
       content = OptimizedNetworkImage(imageUrl: _existingImageUrl!, fit: BoxFit.cover);
     } else {
