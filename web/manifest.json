@@ -6,7 +6,7 @@
     "background_color": "#0A1E46",
     "theme_color": "#0A1E46",
     "description": "ڕێبەری شاری کەلار — شوێن، هەواڵ، نرخ، سکاڵا و خزمەتگوزارییەکان",
-    "orientation": "portrait-primary",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {
@@ -31,5 +31,8 @@
             "type": "image/png",
             "purpose": "maskable"
         }
-    ]
+    ],
+    "lang": "ckb",
+    "dir": "rtl",
+    "id": "/"
 }
