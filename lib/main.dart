@@ -1030,7 +1030,66 @@ class _WideSideNav extends StatelessWidget {
                 fg: fg,
                 onTap: () => onTap(i),
               ),
+            // 🛠️ ئەدمین: ڕاستەوخۆ بۆ پانێڵی بەڕێوەبردن
+            ValueListenableBuilder<Map<String, dynamic>?>(
+              valueListenable: AuthSessionManager.userNotifier,
+              builder: (context, user, _) => user?['role'] == 'admin'
+                  ? Padding(
+                      padding: const EdgeInsets.only(top: 10),
+                      child: _tile(
+                        icon: Icons.admin_panel_settings_rounded,
+                        label: tr('پانێڵی بەڕێوەبردن'),
+                        selected: false,
+                        active: active,
+                        fg: fg,
+                        onTap: () => Navigator.of(context).pushNamed('/admin'),
+                      ),
+                    )
+                  : const SizedBox.shrink(),
+            ),
             const Spacer(),
+            // 👤 بەکارهێنەر
+            ValueListenableBuilder<Map<String, dynamic>?>(
+              valueListenable: AuthSessionManager.userNotifier,
+              builder: (context, user, _) {
+                final name = (user?['name'] ?? '').toString().trim();
+                return Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(14),
+                    onTap: () => onTap(items.length - 1),
+                    child: Container(
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.10),
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: Row(children: [
+                        CircleAvatar(
+                          radius: 17,
+                          backgroundColor: Colors.white,
+                          child: name.isEmpty
+                              ? const Icon(Icons.person_rounded, color: AppColors.primary, size: 20)
+                              : Text(name.characters.first,
+                                  style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w900)),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            Text(name.isEmpty ? tr('میوان') : name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(color: fg, fontWeight: FontWeight.w800, fontSize: 13.5)),
+                            if (user?['role'] == 'admin')
+                              Text(tr('ئەدمین'), style: const TextStyle(color: sub, fontSize: 11.5)),
+                          ]),
+                        ),
+                      ]),
+                    ),
+                  ),
+                );
+              },
+            ),
             const Divider(height: 1, color: Colors.white24),
             _tile(
               icon: Icons.menu_rounded,
