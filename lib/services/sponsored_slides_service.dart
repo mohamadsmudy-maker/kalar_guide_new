@@ -1,4 +1,5 @@
 // lib/services/sponsored_slides_service.dart
+import '../utils/db_errors.dart';
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -220,13 +221,13 @@ class SponsoredSlidesService {
     if (isNew) {
       await _db.from('sponsored_slides').insert(s.toRow());
     } else {
-      await _db.from('sponsored_slides').update(s.toRow()).eq('id', s.id);
+      expectChanged(await _db.from('sponsored_slides').update(s.toRow()).eq('id', s.id).select('id'));
     }
     await CacheService.remove(_cacheKey);
   }
 
   static Future<void> delete(int id) async {
-    await _db.from('sponsored_slides').delete().eq('id', id);
+    expectChanged(await _db.from('sponsored_slides').delete().eq('id', id).select('id'));
     await CacheService.remove(_cacheKey);
   }
 }

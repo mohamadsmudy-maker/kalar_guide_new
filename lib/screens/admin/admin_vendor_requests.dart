@@ -1,4 +1,5 @@
 // lib/screens/admin/admin_vendor_requests.dart
+import '../../utils/db_errors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -81,10 +82,10 @@ class _AdminVendorRequestsScreenState extends State<AdminVendorRequestsScreen>
   // ═══════════════════════════════════════════════════════════
   Future<void> _approveRequest(int userId, String name) async {
     try {
-      await Supabase.instance.client.from('app_users').update({
+      expectChanged(await Supabase.instance.client.from('app_users').update({
         'is_approved': true, // ⭐ چارەسەرکرا: ناوی کۆلۆمەکە گۆڕدرا
         'role': 'vendor',
-      }).eq('id', userId);
+      }).eq('id', userId).select('id'));
 
       if (mounted) {
         _showSnackBar(trf('بەڕێوبەرایەتی {0} پەسەند کرا ✅', [name]), const Color(0xFF0F9D7A));
@@ -112,10 +113,10 @@ class _AdminVendorRequestsScreenState extends State<AdminVendorRequestsScreen>
       if (!ok) return;
     }
     try {
-      await Supabase.instance.client.from('app_users').update({
+      expectChanged(await Supabase.instance.client.from('app_users').update({
         'role': active ? 'vendor' : vendorSuspended,
         'is_approved': active,
-      }).eq('id', user['id']);
+      }).eq('id', user['id']).select('id'));
       if (!mounted) return;
       _showSnackBar(
         active ? trf('«{0}» چالاک کرایەوە ✅', [name]) : trf('«{0}» ڕاگیرا ⏸️', [name]),
@@ -135,7 +136,7 @@ class _AdminVendorRequestsScreenState extends State<AdminVendorRequestsScreen>
     );
     if (!ok) return;
     try {
-      await Supabase.instance.client.from('app_users').delete().eq('id', user['id']);
+      expectChanged(await Supabase.instance.client.from('app_users').delete().eq('id', user['id']).select('id'));
       if (!mounted) return;
       _showSnackBar(trf('ئەکاونتی «{0}» سڕایەوە', [name]), const Color(0xFFDC3545));
       _fetchData();
@@ -155,10 +156,10 @@ class _AdminVendorRequestsScreenState extends State<AdminVendorRequestsScreen>
     if (!confirm) return;
 
     try {
-      await Supabase.instance.client
+      expectChanged(await Supabase.instance.client
           .from('app_users')
           .delete()
-          .eq('id', userId);
+          .eq('id', userId).select('id'));
 
       if (mounted) {
         _showSnackBar(trf('داواکاری {0} ڕەتکرایەوە ❌', [name]), const Color(0xFFDC3545));

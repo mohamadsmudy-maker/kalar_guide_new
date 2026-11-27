@@ -1,3 +1,4 @@
+import '../../utils/db_errors.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -101,7 +102,7 @@ class _AdminEventsScreenState extends State<AdminEventsScreen>
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(trf('هەڵە: {0}', [e])),
+            content: Text(friendlyDbError(e)),
             backgroundColor: const Color(0xFFDC3545),
           ),
         );

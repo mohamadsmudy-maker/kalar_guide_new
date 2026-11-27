@@ -1,3 +1,4 @@
+import '../../utils/db_errors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -105,10 +106,10 @@ class _AdminDepartmentsScreenState extends State<AdminDepartmentsScreen> {
       if (department == null) {
         await Supabase.instance.client.from('departments').insert(result);
       } else {
-        await Supabase.instance.client
+        expectChanged(await Supabase.instance.client
             .from('departments')
             .update(result)
-            .eq('id', department['id']);
+            .eq('id', department['id']).select('id'));
       }
 
       await _fetchDepartments();
@@ -125,7 +126,7 @@ class _AdminDepartmentsScreenState extends State<AdminDepartmentsScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(trf('هەڵە: {0}', [e])), backgroundColor: const Color(0xFFDC3545)),
+          SnackBar(content: Text(friendlyDbError(e)), backgroundColor: const Color(0xFFDC3545)),
         );
       }
     }
@@ -172,7 +173,7 @@ class _AdminDepartmentsScreenState extends State<AdminDepartmentsScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(trf('هەڵە: {0}', [e])),
+            content: Text(friendlyDbError(e)),
             backgroundColor: const Color(0xFFDC3545),
           ),
         );
@@ -227,10 +228,10 @@ class _AdminDepartmentsScreenState extends State<AdminDepartmentsScreen> {
     if (mounted) setState(() => _isDeleting = true);
 
     try {
-      await Supabase.instance.client
+      expectChanged(await Supabase.instance.client
           .from('departments')
           .delete()
-          .eq('id', department['id']);
+          .eq('id', department['id']).select('id'));
 
       await _fetchDepartments();
 
@@ -246,7 +247,7 @@ class _AdminDepartmentsScreenState extends State<AdminDepartmentsScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(trf('هەڵە: {0}', [e])), backgroundColor: const Color(0xFFDC3545)),
+          SnackBar(content: Text(friendlyDbError(e)), backgroundColor: const Color(0xFFDC3545)),
         );
       }
     } finally {

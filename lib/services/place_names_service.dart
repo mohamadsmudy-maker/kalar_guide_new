@@ -1,4 +1,5 @@
 // lib/services/place_names_service.dart
+import '../utils/db_errors.dart';
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -42,7 +43,7 @@ class PlaceNamesService {
   static Future<void> rename(Object id, {required String oldName, required String newName}) async {
     final name = newName.trim();
     if (name.isEmpty || name == oldName) return;
-    await _db.from('dukan').update({'name': name}).eq('id', id);
+    expectChanged(await _db.from('dukan').update({'name': name}).eq('id', id).select('id'));
     if (isLatinName(oldName)) {
       try {
         await _db.from('text_translations').upsert({

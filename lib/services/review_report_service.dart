@@ -1,4 +1,5 @@
 // lib/services/review_report_service.dart
+import '../utils/db_errors.dart';
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -121,7 +122,7 @@ class ReviewReportService {
         .update({'status': 'dismissed'})
         .eq('review_id', reviewId)
         .eq('status', 'open');
-    await _db.from('reviews').update({'is_approved': true}).eq('id', reviewId);
+    expectChanged(await _db.from('reviews').update({'is_approved': true}).eq('id', reviewId).select('id'));
   }
 
   /// ئەدمین: هەڵسەنگاندنەکە دەسڕێتەوە
@@ -131,6 +132,6 @@ class ReviewReportService {
         .update({'status': 'removed'})
         .eq('review_id', reviewId)
         .eq('status', 'open');
-    await _db.from('reviews').delete().eq('id', reviewId);
+    expectChanged(await _db.from('reviews').delete().eq('id', reviewId).select('id'));
   }
 }

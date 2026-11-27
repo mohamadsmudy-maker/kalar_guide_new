@@ -287,7 +287,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
 
       _showSnackBar(tr('GPS وەرگیرا ✅'), const Color(0xFF0F9D7A));
     } catch (e) {
-      _showSnackBar(trf('هەڵە: {0}', [e]), const Color(0xFFDC3545));
+      _showSnackBar(friendlyDbError(e), const Color(0xFFDC3545));
     } finally {
       if (mounted) setState(() => _gettingLocation = false);
     }

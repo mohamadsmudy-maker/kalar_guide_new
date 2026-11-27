@@ -1,4 +1,5 @@
 // lib/screens/admin/admin_translations.dart
+import '../../utils/db_errors.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -382,11 +383,11 @@ class _AdminTranslationsScreenState extends State<AdminTranslationsScreen> {
     );
     if (ok != true) return;
     try {
-      await _db
+      expectChanged(await _db
           .from('text_translations')
           .delete()
           .eq('lang', _lang)
-          .eq('source_hash', '${row['source_hash']}');
+          .eq('source_hash', '${row['source_hash']}').select('id'));
       _load();
     } catch (e) {
       _snack(tr('هەڵەیەک ڕوویدا'), ok: false);

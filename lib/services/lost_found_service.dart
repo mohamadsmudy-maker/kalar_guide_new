@@ -1,4 +1,5 @@
 // lib/services/lost_found_service.dart
+import '../utils/db_errors.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// 🔎 بابەتێکی ونبوو یان دۆزراوە (مایگرەیشنی ٣٢)
@@ -100,9 +101,10 @@ class LostFoundService {
     if (item.id == null) {
       await _db.from('lost_items').insert(row);
     } else {
-      await _db.from('lost_items').update(row).eq('id', item.id!);
+      expectChanged(await _db.from('lost_items').update(row).eq('id', item.id!).select('id'));
     }
   }
 
-  static Future<void> delete(int id) => _db.from('lost_items').delete().eq('id', id);
+  static Future<void> delete(int id) async =>
+      expectChanged(await _db.from('lost_items').delete().eq('id', id).select('id'));
 }

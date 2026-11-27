@@ -1,4 +1,5 @@
 // lib/services/featured_places.dart
+import '../utils/db_errors.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app_control.dart';
@@ -46,10 +47,10 @@ class FeaturedPlaces {
     final value = days == null
         ? null
         : DateTime.now().toUtc().add(Duration(days: days));
-    await Supabase.instance.client
+    expectChanged(await Supabase.instance.client
         .from('dukan')
         .update({'featured_until': value?.toIso8601String()})
-        .eq('id', placeId);
+        .eq('id', placeId).select('id'));
     return value;
   }
 }

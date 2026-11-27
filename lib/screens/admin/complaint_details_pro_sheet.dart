@@ -1,3 +1,4 @@
+import '../../utils/db_errors.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -135,10 +136,10 @@ class _ComplaintDetailsProSheetState extends State<ComplaintDetailsProSheet> {
   Future<void> _saveNote() async {
     setState(() => _savingNote = true);
     try {
-      await Supabase.instance.client
+      expectChanged(await Supabase.instance.client
           .from('complaints')
           .update({'admin_notes': _noteCtrl.text.trim()}).eq(
-              'id', widget.complaint['id']);
+              'id', widget.complaint['id']).select('id'));
 
       widget.complaint['admin_notes'] = _noteCtrl.text.trim();
 
@@ -155,7 +156,7 @@ class _ComplaintDetailsProSheetState extends State<ComplaintDetailsProSheet> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(trf('هەڵە: {0}', [e])),
+            content: Text(friendlyDbError(e)),
             backgroundColor: const Color(0xFFDC3545),
           ),
         );
@@ -190,9 +191,9 @@ class _ComplaintDetailsProSheetState extends State<ComplaintDetailsProSheet> {
   // ═══════════════════════════════════════════════════════════
   Future<void> _updateStatus(String newStatus) async {
     try {
-      await Supabase.instance.client
+      expectChanged(await Supabase.instance.client
           .from('complaints')
-          .update({'status': newStatus}).eq('id', widget.complaint['id']);
+          .update({'status': newStatus}).eq('id', widget.complaint['id']).select('id'));
 
       widget.complaint['status'] = newStatus;
 
@@ -234,7 +235,7 @@ class _ComplaintDetailsProSheetState extends State<ComplaintDetailsProSheet> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(trf('هەڵە: {0}', [e])),
+            content: Text(friendlyDbError(e)),
             backgroundColor: const Color(0xFFDC3545),
           ),
         );

@@ -1,3 +1,4 @@
+import '../../utils/db_errors.dart';
 import '../../widgets/common/picked_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -221,11 +222,11 @@ class _AdminComplaintInstructionsListScreenState
     });
 
     try {
-      await Supabase.instance.client.from(_kTable).update({'is_active': value}).eq('id', id);
+      expectChanged(await Supabase.instance.client.from(_kTable).update({'is_active': value}).eq('id', id).select('id'));
     } catch (e) {
       if (!mounted) return;
       setState(() => item['is_active'] = old);
-      _toast(messenger, trf("هەڵە: {0}", [e]), isError: true);
+      _toast(messenger, friendlyDbError(e), isError: true);
     } finally {
       if (mounted) setState(() => _togglingIds.remove(id));
     }
@@ -242,11 +243,11 @@ class _AdminComplaintInstructionsListScreenState
     if (!confirm) return;
 
     try {
-      await Supabase.instance.client.from(_kTable).delete().eq('id', id);
+      expectChanged(await Supabase.instance.client.from(_kTable).delete().eq('id', id).select('id'));
       await _fetchInstructions(silent: true);
       _toast(messenger, tr("بە سەرکەوتوویی سڕایەوە 🗑️"));
     } catch (e) {
-      _toast(messenger, trf("هەڵە: {0}", [e]), isError: true);
+      _toast(messenger, friendlyDbError(e), isError: true);
     }
   }
 
@@ -949,7 +950,7 @@ class _AdminEditComplaintInstructionScreenState extends State<AdminEditComplaint
       if (!isEditing) {
         await table.insert(data);
       } else {
-        await table.update(data).eq('id', widget.itemToEdit!['id']);
+        expectChanged(await table.update(data).eq('id', widget.itemToEdit!['id']).select('id'));
       }
 
       if (!mounted) return;

@@ -1,3 +1,4 @@
+import '../../utils/db_errors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -121,7 +122,7 @@ class _AdminPriceTypesScreenState extends State<AdminPriceTypesScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() => _rows = before);
-      _snack(trf('هەڵە: {0}', [e]), error: true);
+      _snack(friendlyDbError(e), error: true);
     }
   }
 
@@ -151,7 +152,7 @@ class _AdminPriceTypesScreenState extends State<AdminPriceTypesScreen> {
       await _load();
       if (mounted) _snack(tr('✅ پاشەکەوتکرا'));
     } catch (e) {
-      if (mounted) _snack(trf('هەڵە: {0}', [e]), error: true);
+      if (mounted) _snack(friendlyDbError(e), error: true);
     }
   }
 
@@ -195,7 +196,7 @@ class _AdminPriceTypesScreenState extends State<AdminPriceTypesScreen> {
       HapticFeedback.mediumImpact();
       _snack(tr('✅ جۆرەکە سڕایەوە'));
     } catch (e) {
-      if (mounted) _snack(trf('هەڵە: {0}', [e]), error: true);
+      if (mounted) _snack(friendlyDbError(e), error: true);
     }
   }
 
@@ -204,7 +205,7 @@ class _AdminPriceTypesScreenState extends State<AdminPriceTypesScreen> {
       await widget.store.restoreDefaults(widget.kind);
       await _load();
     } catch (e) {
-      if (mounted) _snack(trf('هەڵە: {0}', [e]), error: true);
+      if (mounted) _snack(friendlyDbError(e), error: true);
     }
   }
 
