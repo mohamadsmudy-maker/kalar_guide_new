@@ -1,3 +1,4 @@
+import '../../utils/db_errors.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -117,15 +118,15 @@ class GalleryService {
   }
 
   Future<void> updateTitle(String id, String title) async {
-    await _supabase.from(_table).update({'title': title}).eq('id', id);
+    expectChanged(await _supabase.from(_table).update({'title': title}).eq('id', id).select('id'));
   }
 
   Future<void> updateCategory(String id, String categoryId) async {
-    await _supabase.from(_table).update({'category': categoryId}).eq('id', id);
+    expectChanged(await _supabase.from(_table).update({'category': categoryId}).eq('id', id).select('id'));
   }
 
   Future<void> delete(GalleryImage image) async {
-    await _supabase.from(_table).delete().eq('id', image.id);
+    expectChanged(await _supabase.from(_table).delete().eq('id', image.id).select('id'));
     final path = image.imagePath ?? _extractPath(image.imageUrl);
     if (path != null && path.isNotEmpty) {
       try {

@@ -1,3 +1,4 @@
+import '../utils/db_errors.dart';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -154,21 +155,21 @@ class PriceTypes {
   }
 
   static Future<void> update(dynamic id, Map<String, dynamic> row) async {
-    await _db.from('price_types').update(row).eq('id', id);
+    expectChanged(await _db.from('price_types').update(row).eq('id', id).select('id'));
     await refresh();
   }
 
   static Future<void> delete(dynamic id) async {
-    await _db.from('price_types').delete().eq('id', id);
+    expectChanged(await _db.from('price_types').delete().eq('id', id).select('id'));
     await refresh();
   }
 
   /// ڕیزکردنی نوێ: `orderedIds` بەپێی ئەو ڕیزەی ئەدمین دایناوە
   static Future<void> saveOrder(List<dynamic> orderedIds) async {
     for (var i = 0; i < orderedIds.length; i++) {
-      await _db
+      expectChanged(await _db
           .from('price_types')
-          .update({'sort_order': i + 1}).eq('id', orderedIds[i]);
+          .update({'sort_order': i + 1}).eq('id', orderedIds[i]).select('id'));
     }
     await refresh();
   }

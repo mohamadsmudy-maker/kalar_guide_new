@@ -105,7 +105,7 @@ class _AdminNewsScreenState extends State<AdminNewsScreen> {
     setState(() => _isDeleting = true);
 
     try {
-      await Supabase.instance.client.from('news').delete().eq('id', news['id']);
+      expectChanged(await Supabase.instance.client.from('news').delete().eq('id', news['id']).select('id'));
       try {
         await StorageService.deleteNewsFiles(news: news);
       } catch (e) {

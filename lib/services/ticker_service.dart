@@ -1,4 +1,5 @@
 // lib/services/ticker_service.dart
+import '../utils/db_errors.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class NewsTicker {
@@ -76,20 +77,20 @@ class TickerService {
     if (data.containsKey('id')) {
       final id = data['id'] as int;
       final payload = Map<String, dynamic>.from(data)..remove('id');
-      await _db.from('news_tickers').update(payload).eq('id', id);
+      expectChanged(await _db.from('news_tickers').update(payload).eq('id', id).select('id'));
     } else {
       await _db.from('news_tickers').insert(data);
     }
   }
 
   static Future<void> delete(int id) async {
-    await _db.from('news_tickers').delete().eq('id', id);
+    expectChanged(await _db.from('news_tickers').delete().eq('id', id).select('id'));
   }
 
   static Future<void> setActive(int id, {required bool active}) async {
-    await _db
+    expectChanged(await _db
         .from('news_tickers')
         .update({'is_active': active})
-        .eq('id', id);
+        .eq('id', id).select('id'));
   }
 }

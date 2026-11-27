@@ -1,3 +1,4 @@
+import '../../utils/db_errors.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -91,7 +92,7 @@ class _AdminVideosScreenState extends State<AdminVideosScreen> {
     if (mounted) setState(() => _isDeleting = true);
 
     try {
-      await Supabase.instance.client.from('videos').delete().eq('id', id);
+      expectChanged(await Supabase.instance.client.from('videos').delete().eq('id', id).select('id'));
       await _fetchVideos();
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -106,7 +107,7 @@ class _AdminVideosScreenState extends State<AdminVideosScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(trf("هەڵە: {0}", [e])),
+            content: Text(friendlyDbError(e)),
             backgroundColor: const Color(0xFFDC3545),
           ),
         );
@@ -409,7 +410,7 @@ class _VideoEditorSheetState extends State<_VideoEditorSheet> {
         data['created_at'] = DateTime.now().toIso8601String();
         await table.insert(data);
       } else {
-        await table.update(data).eq('id', widget.videoToEdit!['id']);
+        expectChanged(await table.update(data).eq('id', widget.videoToEdit!['id']).select('id'));
       }
       if (mounted) Navigator.pop(context, true);
     } catch (e) {
@@ -417,7 +418,7 @@ class _VideoEditorSheetState extends State<_VideoEditorSheet> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(trf("هەڵە: {0}", [e])),
+            content: Text(friendlyDbError(e)),
             backgroundColor: const Color(0xFFDC3545),
           ),
         );

@@ -1,3 +1,4 @@
+import '../../utils/db_errors.dart';
 import '../../widgets/common/picked_image.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -139,11 +140,11 @@ class _AdminCategoriesManagementScreenState
     if (!confirm) return;
 
     try {
-      await Supabase.instance.client.from('main_categories').delete().eq('id', catId);
+      expectChanged(await Supabase.instance.client.from('main_categories').delete().eq('id', catId).select('id'));
       _fetchData();
       _showSnackBar(tr("بەشەکە بە سەرکەوتوویی سڕایەوە 🗑"));
     } catch (e) {
-      _showSnackBar(trf("هەڵە: {0}", [e]), isError: true);
+      _showSnackBar(friendlyDbError(e), isError: true);
     }
   }
 
@@ -698,10 +699,10 @@ class _AddOrEditMainCategoryDialogState extends State<AddOrEditMainCategoryDialo
                         }
 
                         if (isEditing) {
-                          await Supabase.instance.client.from('main_categories').update({
+                          expectChanged(await Supabase.instance.client.from('main_categories').update({
                             'name': _titleCtrl.text.trim(),
                             'image': imageUrl,
-                          }).eq('id', widget.category!['id']);
+                          }).eq('id', widget.category!['id']).select('id'));
                         } else {
                           await Supabase.instance.client.from('main_categories').insert({
                             'name': _titleCtrl.text.trim(),
@@ -808,7 +809,7 @@ class _AdminSubCategoriesScreenState extends State<AdminSubCategoriesScreen> {
       _fetchSubCategories();
       _showSnackBar(tr("ژێربەشەکە بە سەرکەوتوویی زیادکرا ✅"));
     } catch (e) {
-      _showSnackBar(trf("هەڵە: {0}", [e]), isError: true);
+      _showSnackBar(friendlyDbError(e), isError: true);
     } finally {
       if (mounted) setState(() => _isAdding = false);
     }
@@ -842,11 +843,11 @@ class _AdminSubCategoriesScreenState extends State<AdminSubCategoriesScreen> {
     if (!confirm) return;
 
     try {
-      await Supabase.instance.client.from('sub_categories').delete().eq('id', subId);
+      expectChanged(await Supabase.instance.client.from('sub_categories').delete().eq('id', subId).select('id'));
       _fetchSubCategories();
       _showSnackBar(tr("بە سەرکەوتوویی سڕایەوە 🗑"));
     } catch (e) {
-      _showSnackBar(trf("هەڵە: {0}", [e]), isError: true);
+      _showSnackBar(friendlyDbError(e), isError: true);
     }
   }
 

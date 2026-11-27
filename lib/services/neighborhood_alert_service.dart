@@ -3,6 +3,7 @@
 // 📍 ئاگاداریی گەڕەک: هاوڵاتی گەڕەکێک هەڵدەبژێرێت → topic ـی nbh_<id> ـی
 // Firebase. ئەدمین ئاگادارییەک دەنووسێت → send-neighborhood-alert دەینێرێت.
 
+import '../utils/db_errors.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -138,6 +139,6 @@ class NeighborhoodAlertService {
   }
 
   static Future<void> delete(int id) async {
-    await _db.from('neighborhood_alerts').delete().eq('id', id);
+    expectChanged(await _db.from('neighborhood_alerts').delete().eq('id', id).select('id'));
   }
 }

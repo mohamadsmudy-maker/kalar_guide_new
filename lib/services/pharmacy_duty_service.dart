@@ -1,3 +1,4 @@
+import '../utils/db_errors.dart';
 import 'dart:io';
 // lib/services/pharmacy_duty_service.dart
 //
@@ -168,6 +169,6 @@ class PharmacyDutyService {
   }
 
   static Future<void> delete(int id) async {
-    await _db.from('pharmacy_duty').delete().eq('id', id);
+    expectChanged(await _db.from('pharmacy_duty').delete().eq('id', id).select('id'));
   }
 }

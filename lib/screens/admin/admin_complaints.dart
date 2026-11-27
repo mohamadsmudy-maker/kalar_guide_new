@@ -1,4 +1,5 @@
 // lib/screens/admin/admin_complaints.dart
+import '../../utils/db_errors.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -843,9 +844,9 @@ class _AdminComplaintsProScreenState extends State<AdminComplaintsProScreen>
     });
 
     try {
-      await Supabase.instance.client
+      expectChanged(await Supabase.instance.client
           .from('complaints')
-          .update({'status': newStatus}).eq('id', c['id']);
+          .update({'status': newStatus}).eq('id', c['id']).select('id'));
     } catch (e) {
       debugPrint('❌ quickUpdate error: $e');
       if (!mounted) return;
@@ -881,9 +882,9 @@ class _AdminComplaintsProScreenState extends State<AdminComplaintsProScreen>
 
   Future<void> _revertStatus(Map<String, dynamic> c, String old) async {
     try {
-      await Supabase.instance.client
+      expectChanged(await Supabase.instance.client
           .from('complaints')
-          .update({'status': old}).eq('id', c['id']);
+          .update({'status': old}).eq('id', c['id']).select('id'));
       if (!mounted) return;
       setState(() {
         c['status'] = old;
@@ -904,9 +905,9 @@ class _AdminComplaintsProScreenState extends State<AdminComplaintsProScreen>
     };
 
     try {
-      await Supabase.instance.client
+      expectChanged(await Supabase.instance.client
           .from('complaints')
-          .update({'status': status}).inFilter('id', ids);
+          .update({'status': status}).inFilter('id', ids).select('id'));
     } catch (e) {
       debugPrint('❌ bulk status error: $e');
       _snack(tr('گۆڕین سەرنەکەوت، دووبارە هەوڵبدەوە'), const Color(0xFFDC3545));
@@ -935,9 +936,9 @@ class _AdminComplaintsProScreenState extends State<AdminComplaintsProScreen>
             final groups = <String, List<String>>{};
             previous.forEach((id, s) => (groups[s] ??= []).add(id));
             for (final e in groups.entries) {
-              await Supabase.instance.client
+              expectChanged(await Supabase.instance.client
                   .from('complaints')
-                  .update({'status': e.key}).inFilter('id', e.value);
+                  .update({'status': e.key}).inFilter('id', e.value).select('id'));
             }
             await _fetchComplaints(showLoader: false);
           } catch (_) {
@@ -959,10 +960,10 @@ class _AdminComplaintsProScreenState extends State<AdminComplaintsProScreen>
 
     setState(() => _isDeleting = true);
     try {
-      await Supabase.instance.client
+      expectChanged(await Supabase.instance.client
           .from('complaints')
           .delete()
-          .eq('id', c['id']);
+          .eq('id', c['id']).select('id'));
 
       try {
         await StorageService.deleteComplaintFiles(complaint: c);
@@ -1002,10 +1003,10 @@ class _AdminComplaintsProScreenState extends State<AdminComplaintsProScreen>
       final toDelete =
           _complaints.where((c) => ids.contains(c['id'].toString())).toList();
 
-      await Supabase.instance.client
+      expectChanged(await Supabase.instance.client
           .from('complaints')
           .delete()
-          .inFilter('id', ids);
+          .inFilter('id', ids).select('id'));
 
       for (final c in toDelete) {
         try {

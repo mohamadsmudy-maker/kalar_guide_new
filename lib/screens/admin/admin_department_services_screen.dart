@@ -1,3 +1,4 @@
+import '../../utils/db_errors.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../l10n/tr.dart';
@@ -113,10 +114,10 @@ class _AdminDepartmentServicesScreenState extends State<AdminDepartmentServicesS
     if (confirm != true) return;
 
     try {
-      await Supabase.instance.client
+      expectChanged(await Supabase.instance.client
           .from('department_services')
           .delete()
-          .eq('id', service['id']);
+          .eq('id', service['id']).select('id'));
 
       await _fetchServices();
 
@@ -131,7 +132,7 @@ class _AdminDepartmentServicesScreenState extends State<AdminDepartmentServicesS
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(trf('هەڵە: {0}', [e])), backgroundColor: const Color(0xFFDC3545)),
+          SnackBar(content: Text(friendlyDbError(e)), backgroundColor: const Color(0xFFDC3545)),
         );
       }
     }

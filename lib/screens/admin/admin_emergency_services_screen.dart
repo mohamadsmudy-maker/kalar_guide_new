@@ -1,3 +1,4 @@
+import '../../utils/db_errors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -85,7 +86,7 @@ class _AdminEmergencyServicesScreenState
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(trf('هەڵە: {0}', [e])),
+            content: Text(friendlyDbError(e)),
             backgroundColor: const Color(0xFFDC3545),
           ),
         );
@@ -150,7 +151,7 @@ class _AdminEmergencyServicesScreenState
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(trf('هەڵە: {0}', [e])),
+            content: Text(friendlyDbError(e)),
             backgroundColor: const Color(0xFFDC3545),
           ),
         );

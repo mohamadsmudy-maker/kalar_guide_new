@@ -1,3 +1,4 @@
+import '../../utils/db_errors.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -167,10 +168,10 @@ class _AdminStoresScreenState extends State<AdminStoresScreen> {
     if (!confirm) return;
 
     try {
-      await Supabase.instance.client
+      expectChanged(await Supabase.instance.client
           .from('dukan')
           .delete()
-          .eq('id', storeId);
+          .eq('id', storeId).select('id'));
       _fetchStores();
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -183,7 +184,7 @@ class _AdminStoresScreenState extends State<AdminStoresScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(trf("هەڵە: {0}", [e])), backgroundColor: const Color(0xFFDC3545)),
+          SnackBar(content: Text(friendlyDbError(e)), backgroundColor: const Color(0xFFDC3545)),
         );
       }
     }

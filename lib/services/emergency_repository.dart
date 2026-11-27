@@ -1,3 +1,4 @@
+import '../utils/db_errors.dart';
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/emergency_service.dart';
@@ -82,10 +83,10 @@ class EmergencyServiceRepository {
   static Future<bool> updateService(
       String id, Map<String, dynamic> data) async {
     try {
-      await _client
+      expectChanged(await _client
           .from('emergency_services')
           .update(data)
-          .eq('id', id);
+          .eq('id', id).select('id'));
       return true;
     } catch (e) {
       debugPrint('❌ updateService error: $e');
@@ -95,7 +96,7 @@ class EmergencyServiceRepository {
 
   static Future<bool> deleteService(String id) async {
     try {
-      await _client.from('emergency_services').delete().eq('id', id);
+      expectChanged(await _client.from('emergency_services').delete().eq('id', id).select('id'));
       return true;
     } catch (e) {
       debugPrint('❌ deleteService error: $e');

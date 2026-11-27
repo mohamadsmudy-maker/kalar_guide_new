@@ -1,4 +1,5 @@
 // lib/screens/admin/admin_neighborhoods_screen.dart
+import '../../utils/db_errors.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import '../../models/neighborhood.dart';
@@ -72,7 +73,7 @@ class _AdminNeighborhoodsScreenState extends State<AdminNeighborhoodsScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(trf('هەڵە: {0}', [e])),
+            content: Text(friendlyDbError(e)),
             backgroundColor: const Color(0xFFDC3545),
           ),
         );
@@ -134,7 +135,7 @@ class _AdminNeighborhoodsScreenState extends State<AdminNeighborhoodsScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(trf('هەڵە: {0}', [e])),
+            content: Text(friendlyDbError(e)),
             backgroundColor: const Color(0xFFDC3545),
           ),
         );

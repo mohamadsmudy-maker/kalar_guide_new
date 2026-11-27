@@ -1,4 +1,5 @@
 // lib/screens/admin/admin_place_suggestions.dart
+import '../../utils/db_errors.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -112,11 +113,11 @@ class _AdminPlaceSuggestionsScreenState
 
     setState(() => _busy.add(id));
     try {
-      await _db.from('place_suggestions').update({
+      expectChanged(await _db.from('place_suggestions').update({
         'status': 'approved',
         'dukan_id': dukanId,
         'reviewed_at': DateTime.now().toUtc().toIso8601String(),
-      }).eq('id', id);
+      }).eq('id', id).select('id'));
       _snack(tr('شوێنەکە زیاد کرا'), AppColors.toneTeal);
       _load();
     } catch (_) {
@@ -130,10 +131,10 @@ class _AdminPlaceSuggestionsScreenState
     final id = (s['id'] as num).toInt();
     setState(() => _busy.add(id));
     try {
-      await _db.from('place_suggestions').update({
+      expectChanged(await _db.from('place_suggestions').update({
         'status': 'rejected',
         'reviewed_at': DateTime.now().toUtc().toIso8601String(),
-      }).eq('id', id);
+      }).eq('id', id).select('id'));
       _load();
     } catch (_) {
       _snack(tr('هەڵەیەک ڕوویدا'), AppColors.toneRed);

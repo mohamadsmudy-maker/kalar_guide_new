@@ -1,3 +1,4 @@
+import '../utils/db_errors.dart';
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/neighborhood.dart';
@@ -222,12 +223,12 @@ class NeighborhoodService {
       Map<String, dynamic> data,
       ) async {
     try {
-      await _client
+      expectChanged(await _client
           .from('neighborhoods')
           .update({
         ...data,
         'updated_at': DateTime.now().toIso8601String(),
-      }).eq('id', id);
+      }).eq('id', id).select('id'));
       return true;
     } catch (e) {
       debugPrint('❌ updateNeighborhood error: $e');
@@ -240,7 +241,7 @@ class NeighborhoodService {
   // ═══════════════════════════════════════════════════════════
   static Future<bool> deleteNeighborhood(String id) async {
     try {
-      await _client.from('neighborhoods').delete().eq('id', id);
+      expectChanged(await _client.from('neighborhoods').delete().eq('id', id).select('id'));
       return true;
     } catch (e) {
       debugPrint('❌ deleteNeighborhood error: $e');
