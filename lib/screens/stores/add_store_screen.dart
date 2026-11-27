@@ -1,3 +1,4 @@
+import 'dart:async';
 import '../../widgets/common/picked_image.dart';
 import '../../utils/db_errors.dart';
 import 'dart:convert';
@@ -361,6 +362,8 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
   }
 
   Future<void> _saveStore() async {
+    // وێنە تازە بارکراوەکان — ئەگەر پاشەکەوت شکستی هێنا دەسڕێنەوە
+    final newImageUrls = <String>[];
     if (_nameController.text.trim().isEmpty) {
       _showSnackBar(tr('ناوی شوێن بنووسە ⚠'), const Color(0xFFD9822B));
       return;
@@ -399,7 +402,6 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
         return;
       }
 
-      final newImageUrls = <String>[];
       if (_storeImages.isNotEmpty) {
         for (final img in _storeImages) {
           try {
@@ -419,6 +421,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
       if (_logoImage != null) {
         try {
           logoUrl = await ImageCompressionService.uploadImage(_logoImage!);
+          newImageUrls.add(logoUrl);
         } catch (e) {
           debugPrint('❌ Logo upload error: $e');
         }
@@ -491,6 +494,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
       if (mounted) Navigator.pop(context, true);
     } catch (e) {
       debugPrint('❌ Save store error: $e');
+      unawaited(ImageCompressionService.discard(newImageUrls));
       _showSnackBar(friendlyDbError(e), const Color(0xFFDC3545));
     } finally {
       if (mounted) setState(() => _loading = false);

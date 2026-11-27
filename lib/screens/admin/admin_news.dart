@@ -1,3 +1,4 @@
+import 'dart:async';
 import '../../widgets/common/picked_image.dart';
 import '../../utils/db_errors.dart';
 import 'package:flutter/material.dart';
@@ -435,11 +436,13 @@ class _AddNewsScreenState extends State<AddNewsScreen> {
     }
 
     setState(() => _loading = true);
+    final fresh = <String>[]; // وێنە تازەکان — ئەگەر پاشەکەوت شکستی هێنا دەسڕێنەوە
     try {
       List<String> uploadedUrls = [];
       for (var img in _newsImages) {
         String url = await ImageCompressionService.uploadImage(img);
         uploadedUrls.add(url);
+        fresh.add(url);
       }
 
       // وێنە کۆنەکان (ئەوانەی نەسڕاونەتەوە) + وێنە نوێیەکان
@@ -476,6 +479,7 @@ class _AddNewsScreenState extends State<AddNewsScreen> {
         );
       }
     } catch (e) {
+      unawaited(ImageCompressionService.discard(fresh));
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(friendlyDbError(e)), backgroundColor: const Color(0xFFDC3545)),

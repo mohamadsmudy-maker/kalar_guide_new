@@ -31,4 +31,27 @@ class ImageCompressionService {
 
     return Supabase.instance.client.storage.from('images').getPublicUrl(fileName);
   }
+
+  /// 🧹 وێنەی تازە بارکراو کاتێک پاشەکەوتکردن شکستی هێنا.
+  /// delete-files تەنها فایلێک دەسڕێتەوە کە لە هیچ شوێنێک بەکارنەهاتبێت.
+  static Future<void> discard(Iterable<String> urls) async {
+    final files = urls.map(storageRef).whereType<Map<String, String>>().toList();
+    if (files.isEmpty) return;
+    try {
+      await Supabase.instance.client.functions.invoke('delete-files', body: {'files': files});
+    } catch (e) {
+      debugPrint('⚠️ discard uploads: $e');
+    }
+  }
+
+  /// لینکی گشتی Storage → {bucket, path}
+  static Map<String, String>? storageRef(String url) {
+    const marker = '/storage/v1/object/public/';
+    final i = url.indexOf(marker);
+    if (i < 0) return null;
+    final rest = url.substring(i + marker.length).split('?').first;
+    final slash = rest.indexOf('/');
+    if (slash <= 0 || slash == rest.length - 1) return null;
+    return {'bucket': rest.substring(0, slash), 'path': rest.substring(slash + 1)};
+  }
 }
