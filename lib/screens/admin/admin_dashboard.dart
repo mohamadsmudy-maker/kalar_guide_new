@@ -1,3 +1,5 @@
+import '../../widgets/common/wide_screen_frame.dart';
+import '../../widgets/common/wide_tile_grid.dart';
 import '../../widgets/stale_prices_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -155,7 +157,7 @@ class _Entry extends StatelessWidget {
 }
 
 /// 👑 پانێڵی بەڕێوەبەر — ULTRA PRO MAX V6
-class AdminDashboardScreen extends StatefulWidget {
+class AdminDashboardScreen extends StatefulWidget implements WidePage {
   const AdminDashboardScreen({super.key});
 
   @override
@@ -966,7 +968,21 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen>
                 ),
               ),
             ),
-            Container(
+            LayoutBuilder(
+              builder: (context, box) => WideTileGrid.fits(box.maxWidth)
+                  // 🖥️ کۆمپیوتەر: تۆڕی کارت
+                  ? WideTileGrid(tiles: [
+                      for (final item in section.items)
+                        WideTile(
+                          icon: item.icon,
+                          color: item.color,
+                          title: item.title,
+                          subtitle: item.subtitle,
+                          badge: item.badge ?? 0,
+                          onTap: () => _open(item),
+                        ),
+                    ])
+                  : Container(
               decoration: BoxDecoration(
                 color: p.card,
                 borderRadius: BorderRadius.circular(20),
@@ -990,6 +1006,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen>
                   ],
                 ),
               ),
+            ),
             ),
           ],
         ),

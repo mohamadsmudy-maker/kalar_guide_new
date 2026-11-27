@@ -1,3 +1,4 @@
+import '../../widgets/common/wide_screen_frame.dart';
 import 'dart:async';
 
 import 'package:fl_chart/fl_chart.dart';
@@ -14,7 +15,7 @@ import '../../utils/place_display.dart';
 import 'admin_live_users.dart';
 
 /// 🎛️ ناوەندی کۆنترۆڵی ئەپ — ئامار، کۆنترۆڵ، و دۆخی سیستەم.
-class AdminControlCenterScreen extends StatefulWidget {
+class AdminControlCenterScreen extends StatefulWidget implements WidePage {
   /// بۆ تێست: لەبری سێرڤەر
   final Future<AdminStats> Function(int days)? statsLoader;
   final Future<bool> Function(String key, Object value)? saver;
@@ -450,7 +451,8 @@ class _StatsTabState extends State<_StatsTab> {
       GridView.count(
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
-        crossAxisCount: 2,
+        // 🖥️ کۆمپیوتەر: ستوونی زیاتر
+        crossAxisCount: (MediaQuery.sizeOf(context).width / 240).floor().clamp(2, 4),
         mainAxisSpacing: 10,
         crossAxisSpacing: 10,
         childAspectRatio: 1.45,

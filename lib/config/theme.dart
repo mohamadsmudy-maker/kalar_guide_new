@@ -291,6 +291,8 @@ class AppTheme {
       ),
       dialogTheme: DialogThemeData(
         backgroundColor: dialogBg,
+        // 🖥️ کۆمپیوتەر: دیالۆگ بە هەموو شاشەکەدا ناکشێت
+        constraints: const BoxConstraints(minWidth: 280, maxWidth: 560),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(radiusLarge),
         ),
@@ -308,6 +310,8 @@ class AppTheme {
       ),
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: sheetBg,
+        // 🖥️ کۆمپیوتەر: پەنجەرەی خوارەوە بە هەموو شاشەکەدا ناکشێت
+        constraints: const BoxConstraints(maxWidth: 640),
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(
             top: Radius.circular(radiusXLarge),

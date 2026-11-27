@@ -177,8 +177,9 @@ extension _StoresScreenStateWidgets on _StoresScreenState {
       return SliverPadding(
         padding: const EdgeInsets.all(16),
         sliver: SliverGrid(
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            // 🖥️ کۆمپیوتەر: ستوونی زیاتر
+            crossAxisCount: (MediaQuery.sizeOf(context).width / 260).floor().clamp(2, 5),
             crossAxisSpacing: 12,
             mainAxisSpacing: 12,
             childAspectRatio: 0.75,

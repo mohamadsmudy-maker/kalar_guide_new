@@ -2,6 +2,7 @@ import '../lost_found/lost_found_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../widgets/common/wide_tile_grid.dart';
 import '../../config/app_colors.dart';
 import '../../l10n/tr.dart';
 import '../../services/app_control.dart';
@@ -178,7 +179,21 @@ class ServicesScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              _SectionCard(items: s.items, isDark: isDark),
+              LayoutBuilder(
+                builder: (context, box) => WideTileGrid.fits(box.maxWidth)
+                    // 🖥️ کۆمپیوتەر: تۆڕی کارت
+                    ? WideTileGrid(tiles: [
+                        for (final i in s.items)
+                          WideTile(
+                            icon: i.icon,
+                            color: i.color,
+                            title: i.title,
+                            subtitle: i.subtitle,
+                            onTap: () => i.onTap(context),
+                          ),
+                      ])
+                    : _SectionCard(items: s.items, isDark: isDark),
+              ),
             ],
           ],
         ),
