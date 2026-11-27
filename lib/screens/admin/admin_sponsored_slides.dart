@@ -1,3 +1,4 @@
+import 'dart:async';
 // lib/screens/admin/admin_sponsored_slides.dart
 //
 // 📢 ئەدمین: ڕیکلامی بازرگانی لە سلایدی پەیجی سەرەکی. وێنە، ناونیشان،
@@ -328,8 +329,9 @@ class _SponsoredSlideEditorState extends State<SponsoredSlideEditor> {
       return;
     }
     setState(() => _saving = true);
+    String? fresh;
     try {
-      if (_picked != null) _imageUrl = await ImageCompressionService.uploadImage(_picked!);
+      if (_picked != null) _imageUrl = fresh = await ImageCompressionService.uploadImage(_picked!);
       final s = SponsoredSlide(
         id: widget.slide?.id ?? 0,
         title: _title.text,
@@ -346,6 +348,7 @@ class _SponsoredSlideEditorState extends State<SponsoredSlideEditor> {
       if (mounted) Navigator.pop(context, true);
     } catch (e) {
       debugPrint('❌ save sponsored: $e');
+      if (fresh != null) unawaited(ImageCompressionService.discard([fresh]));
       if (!mounted) return;
       setState(() => _saving = false);
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('هەڵەیەک ڕوویدا'))));

@@ -1,3 +1,4 @@
+import 'dart:async';
 import '../../utils/db_errors.dart';
 import '../../widgets/common/picked_image.dart';
 import 'package:flutter/material.dart';
@@ -933,10 +934,11 @@ class _AdminEditComplaintInstructionScreenState extends State<AdminEditComplaint
     }
 
     setState(() => _loading = true);
+    String? fresh;
     try {
       String imageUrl = _removedExisting ? '' : (_existingImageUrl ?? '');
       if (_pickedImage != null) {
-        imageUrl = await ImageCompressionService.uploadImage(_pickedImage!);
+        imageUrl = fresh = await ImageCompressionService.uploadImage(_pickedImage!);
       }
 
       final data = {
@@ -958,7 +960,8 @@ class _AdminEditComplaintInstructionScreenState extends State<AdminEditComplaint
       navigator.pop(true);
       _toast(messenger, tr("بە سەرکەوتوویی پاشەکەوت کرا ✅"));
     } catch (e) {
-      _toast(messenger, trf("هەڵە ڕووی دا: {0}", [e]), isError: true);
+      if (fresh != null) unawaited(ImageCompressionService.discard([fresh]));
+      _toast(messenger, friendlyDbError(e), isError: true);
     } finally {
       if (mounted) setState(() => _loading = false);
     }
