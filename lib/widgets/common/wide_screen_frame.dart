@@ -10,11 +10,14 @@ class WideLayout {
   /// لەم پانییە بەرەوژوور شێوازی ماڵپەڕ چالاک دەبێت
   static const double breakpoint = 900;
 
-  /// پانی پەڕەکان (فۆرم، وردەکاری، ئەدمین)
+  /// پانی پەڕەکان (فۆرم، وردەکاری)
   static const double pageWidth = 880;
 
+  /// پانی پەڕە پانەکان ([WidePage]: داشبۆردی ئەدمین، لیستەکان)
+  static const double widePageWidth = 1280;
+
   /// پانی ناوەڕۆکی شاشەی سەرەکی (لە تەنیشت مێنیوەکە)
-  static const double contentWidth = 820;
+  static const double contentWidth = 1180;
 
   static bool isWide(BuildContext context) =>
       MediaQuery.sizeOf(context).width >= breakpoint;
@@ -24,6 +27,10 @@ class WideLayout {
           ? const Color(0xFF07090F)
           : const Color(0xFFE9EDF3);
 }
+
+/// ئەو شاشانەی ئەمە implement دەکەن لە کۆمپیوتەر بە پانی [WideLayout.widePageWidth]
+/// دەکرێنەوە (وەک داشبۆرد)، نەک پانی فۆرم.
+abstract interface class WidePage {}
 
 /// ناوەڕۆکێک لە ناوەڕاست بە پانی دیاریکراو؛ شاشەکان پانی ڕاستەقینەی خۆیان دەبینن
 class CenteredPane extends StatelessWidget {
@@ -80,7 +87,11 @@ class WidePageTransitionsBuilder extends PageTransitionsBuilder {
   ) {
     var page = child;
     if (WideLayout.isWide(context) && route.settings.name != '/main') {
-      page = CenteredPane(width: WideLayout.pageWidth, child: child);
+      final wide = route is MaterialPageRoute<T> && route.builder(context) is WidePage;
+      page = CenteredPane(
+        width: wide ? WideLayout.widePageWidth : WideLayout.pageWidth,
+        child: child,
+      );
     }
     return _base.buildTransitions(route, context, animation, secondaryAnimation, page);
   }

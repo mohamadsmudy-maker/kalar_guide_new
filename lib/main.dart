@@ -991,17 +991,13 @@ class _WideSideNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = isDark ? Colors.white : AppColors.textPrimary;
-    final sub = isDark ? Colors.white70 : AppColors.textSecondary;
-    final active = isDark ? AppColors.secondary : AppColors.primary;
+    // 🎨 شینی تۆخی ئەپ (هەمان ڕەنگی سەرپەڕەکان)
+    const fg = Colors.white;
+    const sub = Colors.white70;
+    const active = Colors.white;
     return Container(
-      width: 248,
-      decoration: BoxDecoration(
-        color: isDark ? AppColors.darkSurface : Colors.white,
-        border: BorderDirectional(
-          end: BorderSide(color: isDark ? Colors.white10 : const Color(0xFFE2E8F0)),
-        ),
-      ),
+      width: 256,
+      decoration: const BoxDecoration(gradient: AppColors.heroGradient),
       child: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1012,14 +1008,14 @@ class _WideSideNav extends StatelessWidget {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(12),
                   child: Image.asset('assets/images/kalar.png', width: 42, height: 42, fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => Icon(Icons.explore_rounded, color: active, size: 36)),
+                      errorBuilder: (_, __, ___) => const Icon(Icons.explore_rounded, color: active, size: 36)),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(tr('ڕێبەری کەلار'),
-                        style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: fg)),
-                    Text(tr('ڕێبەری شاری کەلار'), style: TextStyle(fontSize: 12, color: sub)),
+                        style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: fg)),
+                    Text(tr('ڕێبەری شاری کەلار'), style: const TextStyle(fontSize: 12, color: sub)),
                   ]),
                 ),
               ]),
@@ -1035,7 +1031,7 @@ class _WideSideNav extends StatelessWidget {
                 onTap: () => onTap(i),
               ),
             const Spacer(),
-            const Divider(height: 1),
+            const Divider(height: 1, color: Colors.white24),
             _tile(
               icon: Icons.menu_rounded,
               label: tr('مێنیو'),
@@ -1062,7 +1058,7 @@ class _WideSideNav extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
       child: Material(
-        color: selected ? active.withValues(alpha: 0.12) : Colors.transparent,
+        color: selected ? active.withValues(alpha: 0.16) : Colors.transparent,
         borderRadius: BorderRadius.circular(12),
         child: InkWell(
           borderRadius: BorderRadius.circular(12),
