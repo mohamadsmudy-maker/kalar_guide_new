@@ -243,7 +243,7 @@ class StoreCard extends StatelessWidget {
                                   text: address,
                                   lang: lang,
                                   style: TextStyle(
-                                    fontSize: 11,
+                                    fontSize: 12,
                                     fontWeight: FontWeight.w600,
                                     color: isDark
                                         ? Colors.white60
@@ -269,7 +269,7 @@ class StoreCard extends StatelessWidget {
                                       text: category,
                                       lang: lang,
                                       style: TextStyle(
-                                        fontSize: 9,
+                                        fontSize: 11,
                                         fontWeight: FontWeight.w900,
                                         color: accent,
                                       ),
@@ -287,7 +287,7 @@ class StoreCard extends StatelessWidget {
                                         Text(
                                           tr(distanceText),
                                           style: const TextStyle(
-                                            fontSize: 9,
+                                            fontSize: 11,
                                             color: AppColors.toneSlate,
                                             fontWeight: FontWeight.w900,
                                           ),

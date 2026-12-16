@@ -14,7 +14,7 @@ extension _FullMapScreenStateUi on _FullMapScreenState {
         decoration: _floatDecoration(isDark),
         child: Row(
           children: [
-            const Icon(Icons.cloud_off_rounded, color: Color(0xFFD9822B)),
+            const Icon(Icons.cloud_off_rounded, color: Color(0xFFAD5F1C)),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
@@ -57,7 +57,7 @@ extension _FullMapScreenStateUi on _FullMapScreenState {
           const SizedBox(width: 6),
           Text(tr(label),
               style: TextStyle(
-                  fontSize: 10,
+                  fontSize: 12,
                   fontWeight: FontWeight.bold,
                   color: textColor)),
         ],
@@ -76,16 +76,16 @@ extension _FullMapScreenStateUi on _FullMapScreenState {
           children: [
             Text(tr('ڕەنگی پینەکان'),
                 style: const TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w900,
                     color: Color(0xFF757575))),
             const SizedBox(height: 8),
-            item(const Color(0xFF0F9D7A), 'حکومی'),
-            item(const Color(0xFF1E88E5), 'ناحکومی'),
-            item(const Color(0xFFD9822B), 'خواردن'),
+            item(const Color(0xFF0C8466), 'حکومی'),
+            item(const Color(0xFF1976D2), 'ناحکومی'),
+            item(const Color(0xFFAD5F1C), 'خواردن'),
             item(const Color(0xFFDC3545), 'تەندروستی'),
             item(const Color(0xFF4F5BD5), 'پەروەردە'),
-            item(const Color(0xFFD9822B), 'بازاڕ و دوکان'),
+            item(const Color(0xFFAD5F1C), 'بازاڕ و دوکان'),
           ],
         ),
       ),
@@ -161,7 +161,7 @@ extension _FullMapScreenStateUi on _FullMapScreenState {
                     Text(
                       tr('شوێنەکانی نەخشە'),
                       style: TextStyle(
-                        fontSize: 10,
+                        fontSize: 12,
                         fontWeight: FontWeight.w700,
                         color: isDark ? Colors.white54 : Colors.grey.shade600,
                       ),
@@ -183,10 +183,10 @@ extension _FullMapScreenStateUi on _FullMapScreenState {
                         ),
                         if (mapped > 0)
                           _miniBadge(trf('{0} لەسەر نەخشە', [_ku(mapped)]),
-                              Icons.location_on_rounded, const Color(0xFF0F9D7A)),
+                              Icons.location_on_rounded, const Color(0xFF0C8466)),
                         if (noLocation > 0)
                           _miniBadge(trf('{0} بێ لۆکەیشن', [_ku(noLocation)]),
-                              Icons.location_off_rounded, const Color(0xFFD9822B)),
+                              Icons.location_off_rounded, const Color(0xFFAD5F1C)),
                       ],
                     ),
                   ],
@@ -223,7 +223,7 @@ extension _FullMapScreenStateUi on _FullMapScreenState {
           const SizedBox(width: 2),
           Text(tr(text),
               style: TextStyle(
-                  fontSize: 9, fontWeight: FontWeight.w900, color: color)),
+                  fontSize: 11, fontWeight: FontWeight.w900, color: color)),
         ],
       ),
     );

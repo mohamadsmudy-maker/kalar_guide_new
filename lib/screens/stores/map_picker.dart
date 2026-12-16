@@ -527,7 +527,7 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
             ),
             subtitle: Text(
               tr(result['address']?.toString() ?? ''),
-              style: const TextStyle(fontSize: 11, color: Color(0xFF757575)),
+              style: const TextStyle(fontSize: 12, color: Color(0xFF757575)),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
@@ -710,7 +710,7 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
                         Text(
                           "📍 ${_selectedPOI!['address']}",
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 12,
                             color: Colors.grey.shade600,
                           ),
                           maxLines: 2,
@@ -723,8 +723,8 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
                         Text(
                           "📞 ${_selectedPOI!['phone']}",
                           style: const TextStyle(
-                            fontSize: 11,
-                            color: Color(0xFF0F9D7A),
+                            fontSize: 12,
+                            color: Color(0xFF0C8466),
                             fontWeight: FontWeight.bold,
                           ),
                         ),

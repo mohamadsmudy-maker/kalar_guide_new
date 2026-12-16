@@ -310,7 +310,7 @@ class _InstructionsScreenState extends State<InstructionsScreen> {
                               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Colors.white)),
                           const SizedBox(height: 2),
                           Text('📍 ${tr(data.office)}',
-                              style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Colors.white70)),
+                              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Colors.white70)),
                         ],
                       ),
                     ),
@@ -323,7 +323,7 @@ class _InstructionsScreenState extends State<InstructionsScreen> {
                         ),
                         child: Text(
                           '${_ku(done)}/${_ku(docs.length)}',
-                          style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w900),
+                          style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w900),
                         ),
                       ),
                     const SizedBox(width: 6),
@@ -423,7 +423,7 @@ class _InstructionsScreenState extends State<InstructionsScreen> {
                   Text(
                     tr(item.value),
                     style: textTheme.bodySmall?.copyWith(
-                      fontSize: 11,
+                      fontSize: 12,
                       color: isDark ? Colors.white60 : AppColors.textSecondary,
                     ),
                   ),
@@ -616,7 +616,7 @@ class _InstructionsScreenState extends State<InstructionsScreen> {
                     Text(
                       tr(contact.label),
                       style: textTheme.labelSmall?.copyWith(
-                        fontSize: 11,
+                        fontSize: 12,
                         color: isDark ? Colors.white54 : Colors.grey,
                         fontWeight: FontWeight.bold,
                       ),

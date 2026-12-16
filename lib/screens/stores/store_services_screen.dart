@@ -73,13 +73,13 @@ class _StoreServicesScreenState extends State<StoreServicesScreen> {
         body: _loading
             ? const Center(
           child: CircularProgressIndicator(
-            color: Color(0xFF1E88E5),
+            color: Color(0xFF1976D2),
           ),
         )
             : _services.isEmpty
             ? _buildEmpty(isDark)
             : RefreshIndicator(
-          color: const Color(0xFF1E88E5),
+          color: const Color(0xFF1976D2),
           onRefresh: _loadData,
           child: ListView.builder(
             padding: const EdgeInsets.all(16),
@@ -99,7 +99,7 @@ class _StoreServicesScreenState extends State<StoreServicesScreen> {
       if (hex.length == 6) hex = 'FF$hex';
       color = Color(int.parse(hex, radix: 16));
     } catch (_) {
-      color = const Color(0xFF1E88E5);
+      color = const Color(0xFF1976D2);
     }
 
     return GestureDetector(
@@ -179,7 +179,7 @@ class _StoreServicesScreenState extends State<StoreServicesScreen> {
                     Text(
                       tr(service.description!),
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 12,
                         color: isDark ? Colors.white54 : Colors.grey.shade600,
                         height: 1.4,
                       ),
@@ -195,7 +195,7 @@ class _StoreServicesScreenState extends State<StoreServicesScreen> {
                         _buildSmallBadge(
                           Icons.attach_money_rounded,
                           trf('{0} تێچوو', [service.fees.length]),
-                          const Color(0xFF0F9D7A),
+                          const Color(0xFF0C8466),
                         ),
                       const SizedBox(width: 6),
                       // 📄 ژمارەی پێداویستی
@@ -238,7 +238,7 @@ class _StoreServicesScreenState extends State<StoreServicesScreen> {
           Text(
             tr(label),
             style: TextStyle(
-              fontSize: 9,
+              fontSize: 11,
               fontWeight: FontWeight.w900,
               color: color,
             ),
@@ -277,13 +277,13 @@ class _StoreServicesScreenState extends State<StoreServicesScreen> {
           Container(
             padding: const EdgeInsets.all(28),
             decoration: BoxDecoration(
-              color: const Color(0xFF1E88E5).withValues(alpha: 0.1),
+              color: const Color(0xFF1976D2).withValues(alpha: 0.1),
               shape: BoxShape.circle,
             ),
             child: const Icon(
               Icons.description_outlined,
               size: 60,
-              color: Color(0xFF1E88E5),
+              color: Color(0xFF1976D2),
             ),
           ),
           const SizedBox(height: 16),

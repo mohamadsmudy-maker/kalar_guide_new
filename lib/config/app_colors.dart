@@ -8,7 +8,7 @@ class AppColors {
   // ═══════════════════════════════════════════════════════════
   // 🎯 ڕەنگی سەرەکی
   // ═══════════════════════════════════════════════════════════
-  static const Color primary = Color(0xFF1E88E5);
+  static const Color primary = Color(0xFF1976D2);
   static const Color secondary = Color(0xFF4F5BD5); // ئیندیگۆی ئارام
   static const Color background = Color(0xFFF5F6FA);
   static const Color text = Color(0xFF1A1A22);
@@ -17,24 +17,24 @@ class AppColors {
   // ✏️ ڕەنگی نووسین
   // ═══════════════════════════════════════════════════════════
   static const Color textPrimary = Color(0xFF1A1A22);
-  static const Color textSecondary = Color(0xFF6B7280);
-  static const Color textTertiary = Color(0xFF9CA3AF);
+  static const Color textSecondary = Color(0xFF5B6270);
+  static const Color textTertiary = Color(0xFF6F7682);
   static const Color textOnPrimary = Color(0xFFFFFFFF);
 
   // ═══════════════════════════════════════════════════════════
   // 🎨 ڕەنگی یاریدەدەر
   // ═══════════════════════════════════════════════════════════
   static const Color red = Color(0xFFDC3545);
-  static const Color green = Color(0xFF0F9D7A);
-  static const Color orange = Color(0xFFD9822B);
+  static const Color green = Color(0xFF0C8466);
+  static const Color orange = Color(0xFFAD5F1C);
   static const Color yellow = Color(0xFFE0B341);
   static const Color purple = Color(0xFF5B5FC7);
-  static const Color teal = Color(0xFF0E8C8C);
-  static const Color pink = Color(0xFFC2557A);
+  static const Color teal = Color(0xFF0B7B7B);
+  static const Color pink = Color(0xFFB44A6E);
 
-  static const Color success = Color(0xFF0F9D7A);
-  static const Color warning = Color(0xFFD9822B);
-  static const Color info = Color(0xFF1E88E5);
+  static const Color success = Color(0xFF0C8466);
+  static const Color warning = Color(0xFFAD5F1C);
+  static const Color info = Color(0xFF1976D2);
   static const Color error = Color(0xFFDC3545);
   static const Color danger = Color(0xFFDC3545);
 
@@ -70,52 +70,52 @@ class AppColors {
   static const Color darkDivider = Color(0xFF252530);
   static const Color darkTextPrimary = Color(0xFFFFFFFF);
   static const Color darkTextSecondary = Color(0xFFB0B0B8);
-  static const Color darkTextTertiary = Color(0xFF6B6B75);
+  static const Color darkTextTertiary = Color(0xFF8A8A94);
   static const Color darkShadow = Color(0x66000000);
 
   // ═══════════════════════════════════════════════════════════
   // 🌈 Gradients
   // ═══════════════════════════════════════════════════════════
   static const LinearGradient primaryGradient = LinearGradient(
-    colors: [Color(0xFF1E88E5), Color(0xFF3F51B5)],
+    colors: [Color(0xFF1976D2), Color(0xFF3F51B5)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
   /// سەرپەڕەی هەموو بەشەکان (یەک ڕەنگ بۆ هەموو ئەپەکە)
   static const LinearGradient heroGradient = LinearGradient(
-    colors: [Color(0xFF0D47A1), Color(0xFF1E88E5)],
+    colors: [Color(0xFF0D47A1), Color(0xFF1976D2)],
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
   );
   static const Color heroDark = Color(0xFF0D47A1);
 
   static const LinearGradient blueGradient = LinearGradient(
-    colors: [Color(0xFF1E88E5), Color(0xFF64B5F6)],
+    colors: [Color(0xFF1976D2), Color(0xFF64B5F6)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
   static const LinearGradient complaintGradient = LinearGradient(
-    colors: [Color(0xFF4F5BD5), Color(0xFF1E88E5)],
+    colors: [Color(0xFF4F5BD5), Color(0xFF1976D2)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
   static const LinearGradient newsGradient = LinearGradient(
-    colors: [Color(0xFF1E88E5), Color(0xFF1565C0)],
+    colors: [Color(0xFF1976D2), Color(0xFF1565C0)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
   static const LinearGradient greenGradient = LinearGradient(
-    colors: [Color(0xFF0F9D7A), Color(0xFF14B8A6)],
+    colors: [Color(0xFF0C8466), Color(0xFF14B8A6)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
   static const LinearGradient orangeGradient = LinearGradient(
-    colors: [Color(0xFFD9822B), Color(0xFFE0A044)],
+    colors: [Color(0xFFAD5F1C), Color(0xFFE0A044)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
@@ -129,12 +129,12 @@ class AppColors {
   // ═══════════════════════════════════════════════════════════
   // 🏷️ ڕەنگی بەشەکان
   // ═══════════════════════════════════════════════════════════
-  static const Color catHealth = Color(0xFF0F9D7A);
-  static const Color catEducation = Color(0xFF1E88E5);
+  static const Color catHealth = Color(0xFF0C8466);
+  static const Color catEducation = Color(0xFF1976D2);
   static const Color catGovernment = Color(0xFF4F5BD5);
-  static const Color catHigherEd = Color(0xFF0E8C8C);
-  static const Color catFood = Color(0xFFD9822B);
-  static const Color catShopping = Color(0xFFC2557A);
+  static const Color catHigherEd = Color(0xFF0B7B7B);
+  static const Color catFood = Color(0xFFAD5F1C);
+  static const Color catShopping = Color(0xFFB44A6E);
 
   static const Map<String, Color> categoryColors = {
     'health': catHealth,
@@ -161,9 +161,9 @@ class AppColors {
   // ═══════════════════════════════════════════════════════════
   static const Color toneBlue = primary;
   static const Color toneIndigo = Color(0xFF4F5BD5);
-  static const Color toneTeal = Color(0xFF0F9D7A);
-  static const Color toneAmber = Color(0xFFD9822B);
-  static const Color toneRose = Color(0xFFC2557A);
+  static const Color toneTeal = Color(0xFF0C8466);
+  static const Color toneAmber = Color(0xFFAD5F1C);
+  static const Color toneRose = Color(0xFFB44A6E);
   static const Color toneRed = Color(0xFFDC3545);
   static const Color toneSlate = Color(0xFF5B6B82);
 

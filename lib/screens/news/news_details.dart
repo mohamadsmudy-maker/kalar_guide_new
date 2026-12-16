@@ -593,7 +593,7 @@ class _NewsDetailsScreenState extends State<NewsDetailsScreen> {
                             child: Text(
                               tr(PlaceDisplay.address(store['address'])),
                               style: TextStyle(
-                                fontSize: 11,
+                                fontSize: 12,
                                 color: isDark
                                     ? Colors.white54
                                     : AppColors.textSecondary,
@@ -844,7 +844,7 @@ class _NewsDetailsScreenState extends State<NewsDetailsScreen> {
                       textDirection: TextDirection.ltr,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 11,
+                        fontSize: 12,
                         fontWeight: FontWeight.w700,
                       ),
                     ),

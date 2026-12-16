@@ -38,7 +38,7 @@ class OpenBadge extends StatelessWidget {
     final h = hours;
     if (h == null) return const SizedBox.shrink();
     final open = h.is24h || h.statusAt(now ?? DateTime.now()).open;
-    final c = open ? const Color(0xFF0F9D7A) : const Color(0xFFDC3545);
+    final c = open ? const Color(0xFF0C8466) : const Color(0xFFDC3545);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
@@ -51,7 +51,7 @@ class OpenBadge extends StatelessWidget {
           Container(width: 6, height: 6, decoration: BoxDecoration(color: c, shape: BoxShape.circle)),
           const SizedBox(width: 5),
           Text(open ? tr('کراوە') : tr('داخراو'),
-              style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w900, color: c)),
+              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: c)),
         ],
       ),
     );
@@ -69,7 +69,7 @@ class OpeningHoursView extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final n = now ?? DateTime.now();
     final open = hours.is24h || hours.statusAt(n).open;
-    final c = open ? const Color(0xFF0F9D7A) : const Color(0xFFDC3545);
+    final c = open ? const Color(0xFF0C8466) : const Color(0xFFDC3545);
     final todayKey = OpeningHours.keyOfWeekday(n.weekday);
     return Theme(
       data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
@@ -82,7 +82,7 @@ class OpeningHoursView extends StatelessWidget {
           style: TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: c),
         ),
         subtitle: Text(tr('کاتی کارکردن'),
-            style: TextStyle(fontSize: 11.5, color: isDark ? Colors.white54 : const Color(0xFF8A90A0))),
+            style: TextStyle(fontSize: 12, color: isDark ? Colors.white54 : const Color(0xFF8A90A0))),
         children: [
           if (hours.is24h)
             Padding(
@@ -104,7 +104,7 @@ class OpeningHoursView extends StatelessWidget {
                           fontWeight: k == todayKey ? FontWeight.w900 : FontWeight.w600,
                           color: k == todayKey
                               ? (isDark ? Colors.white : const Color(0xFF1A1A2E))
-                              : (isDark ? Colors.white60 : const Color(0xFF6B7280)),
+                              : (isDark ? Colors.white60 : const Color(0xFF5B6270)),
                         ),
                       ),
                     ),
@@ -205,7 +205,7 @@ class _OpeningHoursEditorState extends State<OpeningHoursEditor> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final fg = isDark ? Colors.white : const Color(0xFF1A1A2E);
     final muted = isDark ? Colors.white54 : Colors.grey.shade600;
-    const blue = Color(0xFF1E88E5);
+    const blue = Color(0xFF1976D2);
     Widget chip(String id, IconData icon, String label) => ActionChip(
           key: ValueKey('hours-$id'),
           avatar: Icon(icon, size: 16, color: blue),

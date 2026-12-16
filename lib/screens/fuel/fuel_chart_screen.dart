@@ -254,7 +254,7 @@ class _FuelChartScreenState extends State<FuelChartScreen>
                                           trf('{0} تۆمار', [sorted.length]),
                                           style: const TextStyle(
                                             color: Colors.white,
-                                            fontSize: 11,
+                                            fontSize: 12,
                                             fontWeight: FontWeight.bold,
                                           ),
                                         ),
@@ -285,7 +285,7 @@ class _FuelChartScreenState extends State<FuelChartScreen>
                                                 'Zoom',
                                                 style: TextStyle(
                                                   color: Colors.amber,
-                                                  fontSize: 10,
+                                                  fontSize: 12,
                                                   fontWeight: FontWeight.bold,
                                                 ),
                                               ),

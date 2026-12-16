@@ -81,7 +81,7 @@ class EmergencyCategories {
       nameAr: 'الشرطة',
       nameEn: 'Police',
       icon: 'local_police',
-      color: Color(0xFF1E88E5),
+      color: Color(0xFF1976D2),
     ),
     EmergencyCategory(
       key: 'fire',
@@ -105,7 +105,7 @@ class EmergencyCategories {
       nameAr: 'المستشفى',
       nameEn: 'Hospital',
       icon: 'local_hospital',
-      color: Color(0xFF0F9D7A),
+      color: Color(0xFF0C8466),
     ),
     EmergencyCategory(
       key: 'power',
@@ -113,7 +113,7 @@ class EmergencyCategories {
       nameAr: 'الكهرباء',
       nameEn: 'Power',
       icon: 'electric_bolt',
-      color: Color(0xFFD9822B),
+      color: Color(0xFFAD5F1C),
     ),
     EmergencyCategory(
       key: 'water',
@@ -121,7 +121,7 @@ class EmergencyCategories {
       nameAr: 'المياه',
       nameEn: 'Water',
       icon: 'water_drop',
-      color: Color(0xFF1E88E5),
+      color: Color(0xFF1976D2),
     ),
     EmergencyCategory(
       key: 'utility',

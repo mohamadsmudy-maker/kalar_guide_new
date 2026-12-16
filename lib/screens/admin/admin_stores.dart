@@ -178,7 +178,7 @@ class _AdminStoresScreenState extends State<AdminStoresScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(tr("شوێنەکە سڕایەوە 🗑")),
-            backgroundColor: const Color(0xFF0F9D7A),
+            backgroundColor: const Color(0xFF0C8466),
           ),
         );
       }
@@ -325,13 +325,13 @@ class _AdminStoresScreenState extends State<AdminStoresScreen> {
                   _buildFilterChip(
                     label: trf('بە لۆکەیشن ({0})', [_withLocationCount]),
                     value: 'with_location',
-                    color: const Color(0xFF0F9D7A),
+                    color: const Color(0xFF0C8466),
                   ),
                   const SizedBox(width: 6),
                   _buildFilterChip(
                     label: trf('بێ لۆکەیشن ({0})', [_withoutLocationCount]),
                     value: 'without_location',
-                    color: const Color(0xFFD9822B),
+                    color: const Color(0xFFAD5F1C),
                   ),
                 ],
               ),
@@ -473,7 +473,7 @@ class _AdminStoresScreenState extends State<AdminStoresScreen> {
                         text: "📍 ${store['address'] ?? ''}",
                         lang: lang,
                         style: const TextStyle(
-                          fontSize: 11,
+                          fontSize: 12,
                           color: Color(0xFF757575),
                         ),
                         maxLines: 1,
@@ -484,7 +484,7 @@ class _AdminStoresScreenState extends State<AdminStoresScreen> {
                           Text(
                             trf('📞 {0}', [tr(store['phone'] ?? 'نییە')]),
                             style: const TextStyle(
-                              fontSize: 11,
+                              fontSize: 12,
                               color: Color(0xFF757575),
                             ),
                           ),
@@ -514,7 +514,7 @@ class _AdminStoresScreenState extends State<AdminStoresScreen> {
                                   Text(
                                     tr('لۆکەیشن'),
                                     style: TextStyle(
-                                      fontSize: 9,
+                                      fontSize: 11,
                                       color: Colors.green.shade700,
                                       fontWeight: FontWeight.bold,
                                     ),
@@ -547,7 +547,7 @@ class _AdminStoresScreenState extends State<AdminStoresScreen> {
                                   Text(
                                     tr('بێ لۆکەیشن'),
                                     style: TextStyle(
-                                      fontSize: 9,
+                                      fontSize: 11,
                                       color: Colors.orange.shade700,
                                       fontWeight: FontWeight.bold,
                                     ),
@@ -607,7 +607,7 @@ class _AdminStoresScreenState extends State<AdminStoresScreen> {
                     child: _buildActionButton(
                       icon: Icons.edit_rounded,
                       label: tr('دەستکاری'),
-                      color: const Color(0xFF1E88E5),
+                      color: const Color(0xFF1976D2),
                       onTap: () => _openEditStore(store),
                     ),
                   ),
@@ -652,7 +652,7 @@ class _AdminStoresScreenState extends State<AdminStoresScreen> {
               tr(label),
               style: TextStyle(
                 color: color,
-                fontSize: 11,
+                fontSize: 12,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -787,7 +787,7 @@ class _AdminStoresScreenState extends State<AdminStoresScreen> {
             child: Text(
               tr(label),
               style: TextStyle(
-                fontSize: 10,
+                fontSize: 12,
                 fontWeight: FontWeight.bold,
                 color: isSelected ? Colors.white : Colors.black87,
               ),

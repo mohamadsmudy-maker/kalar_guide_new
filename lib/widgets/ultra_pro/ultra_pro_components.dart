@@ -33,7 +33,7 @@ class ProCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = glowColor ?? const Color(0xFF1E88E5);
+    final color = glowColor ?? const Color(0xFF1976D2);
 
     return Container(
       margin: margin ?? const EdgeInsets.only(bottom: 14),
@@ -476,7 +476,7 @@ class ProSectionHeader extends StatelessWidget {
                 Text(
                   tr(subtitle!),
                   style: TextStyle(
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.w600,
                     color: isDark ? Colors.white54 : Colors.grey.shade600,
                   ),
@@ -506,7 +506,7 @@ class ProSectionHeader extends StatelessWidget {
                   Text(
                     tr(moreLabel ?? 'هەموو'),
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: 12,
                       fontWeight: FontWeight.w900,
                       color: color,
                     ),
@@ -576,7 +576,7 @@ class ProBadge extends StatelessWidget {
           Text(
             tr(label),
             style: TextStyle(
-              fontSize: 10,
+              fontSize: 12,
               fontWeight: FontWeight.w900,
               color: isFilled ? Colors.white : color,
               letterSpacing: 0.2,

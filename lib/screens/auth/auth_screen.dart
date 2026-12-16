@@ -739,7 +739,7 @@ class _AuthScreenState extends State<AuthScreen> {
                       Text(tr(sub),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
+                          style: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8))),
                     ],
                   ),
                 ),

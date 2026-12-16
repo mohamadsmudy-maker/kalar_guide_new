@@ -643,7 +643,7 @@ class _NeighborhoodDetailsScreenState extends State<NeighborhoodDetailsScreen> {
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
-                                        fontSize: 10.5, fontWeight: FontWeight.w800, color: color),
+                                        fontSize: 12, fontWeight: FontWeight.w800, color: color),
                                   ),
                                 ),
                               ),
@@ -660,7 +660,7 @@ class _NeighborhoodDetailsScreenState extends State<NeighborhoodDetailsScreen> {
                                 child: Text(
                                   tr(address),
                                   style: TextStyle(
-                                    fontSize: 11,
+                                    fontSize: 12,
                                     color: isDark ? Colors.white54 : AppColors.textSecondary,
                                   ),
                                   maxLines: 1,
@@ -723,7 +723,7 @@ class _NeighborhoodDetailsScreenState extends State<NeighborhoodDetailsScreen> {
             Text(
               trf('گەڕەک: {0}', [name]),
               style: TextStyle(
-                fontSize: 11,
+                fontSize: 12,
                 color: isDark ? Colors.white60 : AppColors.textTertiary,
               ),
             ),
@@ -758,7 +758,7 @@ class _NeighborhoodDetailsScreenState extends State<NeighborhoodDetailsScreen> {
               tr(error.length > 100 ? '${error.substring(0, 100)}...' : error),
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 11,
+                fontSize: 12,
                 color: isDark ? Colors.white60 : AppColors.textTertiary,
               ),
             ),
@@ -817,7 +817,7 @@ class _NeighborhoodDetailsScreenState extends State<NeighborhoodDetailsScreen> {
           Text(
             tr(label),
             style: TextStyle(
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: FontWeight.w700,
               color: isDark ? Colors.white54 : AppColors.textSecondary,
             ),

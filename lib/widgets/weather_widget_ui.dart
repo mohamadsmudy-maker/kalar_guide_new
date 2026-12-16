@@ -82,7 +82,7 @@ extension _WeatherWidgetStateUi on _WeatherWidgetState {
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                 decoration: BoxDecoration(
                   color: c.official
-                      ? const Color(0xFFD9822B).withValues(alpha: 0.3)
+                      ? const Color(0xFFAD5F1C).withValues(alpha: 0.3)
                       : Colors.white.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(6),
                 ),
@@ -90,7 +90,7 @@ extension _WeatherWidgetStateUi on _WeatherWidgetState {
                   tr(c.official ? _t('official') : _t('live')),
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 9,
+                    fontSize: 11,
                     fontWeight: FontWeight.w900,
                   ),
                 ),
@@ -102,7 +102,7 @@ extension _WeatherWidgetStateUi on _WeatherWidgetState {
                   child: const Padding(
                     padding: EdgeInsetsDirectional.only(end: 6),
                     child: Icon(Icons.cloud_off_rounded,
-                        color: Color(0xFFD9822B), size: 13),
+                        color: Color(0xFFAD5F1C), size: 13),
                   ),
                 ),
               Icon(Icons.access_time_rounded,
@@ -112,7 +112,7 @@ extension _WeatherWidgetStateUi on _WeatherWidgetState {
                 tr(_hm(c.updatedAt)),
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.7),
-                  fontSize: 10,
+                  fontSize: 12,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -307,7 +307,7 @@ extension _WeatherWidgetStateUi on _WeatherWidgetState {
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
             color: Colors.white.withValues(alpha: 0.7),
-            fontSize: 11,
+            fontSize: 12,
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -348,7 +348,7 @@ extension _WeatherWidgetStateUi on _WeatherWidgetState {
             decoration: isNow
                 ? BoxDecoration(
               gradient: const LinearGradient(
-                colors: [Color(0xFF1E88E5), Color(0xFF1E88E5)],
+                colors: [Color(0xFF1976D2), Color(0xFF1976D2)],
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
               ),
@@ -369,7 +369,7 @@ extension _WeatherWidgetStateUi on _WeatherWidgetState {
                   tr(isNow ? _t('now') : _hm(h.time)),
                   maxLines: 1,
                   style: TextStyle(
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.w800,
                     color: isNow ? Colors.white : _sub(isDark),
                     height: 1.2,
@@ -389,9 +389,9 @@ extension _WeatherWidgetStateUi on _WeatherWidgetState {
                 Text(
                   tr((rain != null && rain >= 20) ? '💧${_n(rain)}%' : ' '),
                   style: TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w800,
-                    color: isNow ? Colors.white : const Color(0xFF1E88E5),
+                    color: isNow ? Colors.white : const Color(0xFF1976D2),
                     height: 1.2,
                   ),
                 ),
@@ -433,7 +433,7 @@ extension _WeatherWidgetStateUi on _WeatherWidgetState {
                   color: _text(isDark))),
           Text(tr(label),
               style: TextStyle(
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: FontWeight.w600,
                   color: _sub(isDark))),
         ],
@@ -451,13 +451,13 @@ extension _WeatherWidgetStateUi on _WeatherWidgetState {
             Row(
               children: [
                 end(Icons.wb_twilight_rounded, _t('sunrise'), _hm(rise),
-                    const Color(0xFFD9822B)),
+                    const Color(0xFFAD5F1C)),
                 const Spacer(),
                 end(Icons.hourglass_bottom_rounded, _t('daylight'),
                     _n(daylight), _WeatherWidgetState._accent),
                 const Spacer(),
                 end(Icons.nights_stay_rounded, _t('sunset'), _hm(set),
-                    const Color(0xFFD9822B)),
+                    const Color(0xFFAD5F1C)),
               ],
             ),
             const SizedBox(height: 16),
@@ -481,9 +481,9 @@ extension _WeatherWidgetStateUi on _WeatherWidgetState {
                               begin: AlignmentDirectional.centerStart,
                               end: AlignmentDirectional.centerEnd,
                               colors: [
-                                Color(0xFFD9822B),
-                                Color(0xFFD9822B),
-                                Color(0xFFD9822B),
+                                Color(0xFFAD5F1C),
+                                Color(0xFFAD5F1C),
+                                Color(0xFFAD5F1C),
                               ],
                             ),
                           ),
@@ -498,7 +498,7 @@ extension _WeatherWidgetStateUi on _WeatherWidgetState {
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             color: isDayNow
-                                ? const Color(0xFFD9822B)
+                                ? const Color(0xFFAD5F1C)
                                 : const Color(0xFF4F5BD5),
                             border: Border.all(color: Colors.white, width: 2),
                             boxShadow: [
@@ -543,7 +543,7 @@ extension _WeatherWidgetStateUi on _WeatherWidgetState {
       _tile(
         isDark: isDark,
         icon: const Icon(Icons.wb_sunny_rounded),
-        color: const Color(0xFFD9822B),
+        color: const Color(0xFFAD5F1C),
         label: _t('uv'),
         value: uv == null ? '--' : _n(uv.round()),
         sub: uvL?.text,
@@ -552,7 +552,7 @@ extension _WeatherWidgetStateUi on _WeatherWidgetState {
       _tile(
         isDark: isDark,
         icon: const Icon(Icons.visibility_rounded),
-        color: const Color(0xFF0F9D7A),
+        color: const Color(0xFF0C8466),
         label: _t('visibility'),
         value: vis == null ? '--' : '${_n(_fmt1(vis))} ${_t('km')}',
       ),
@@ -570,7 +570,7 @@ extension _WeatherWidgetStateUi on _WeatherWidgetState {
           angle: ((c.windDir ?? 0) + 180) * math.pi / 180,
           child: const Icon(Icons.navigation_rounded),
         ),
-        color: const Color(0xFF1E88E5),
+        color: const Color(0xFF1976D2),
         label: _t('wind_dir'),
         value: c.windDir == null ? '--' : _compass(c.windDir!),
         sub: c.windDir == null ? null : '${_n(c.windDir!)}°',
@@ -585,7 +585,7 @@ extension _WeatherWidgetStateUi on _WeatherWidgetState {
       _tile(
         isDark: isDark,
         icon: const Icon(Icons.umbrella_rounded),
-        color: const Color(0xFF1E88E5),
+        color: const Color(0xFF1976D2),
         label: _t('rain'),
         value: rainMm == null ? '--' : '${_n(_fmt1(rainMm))} ${_t('mm')}',
         sub: today?.rainChance == null
@@ -652,7 +652,7 @@ extension _WeatherWidgetStateUi on _WeatherWidgetState {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.w600,
                     color: _sub(isDark),
                   ),
@@ -674,7 +674,7 @@ extension _WeatherWidgetStateUi on _WeatherWidgetState {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w800,
                     color: subColor ?? _sub(isDark),
                   ),
@@ -708,11 +708,11 @@ extension _WeatherWidgetStateUi on _WeatherWidgetState {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-                fontSize: 11,
+                fontSize: 12,
                 fontWeight: FontWeight.w700,
                 color: _sub(isDark))),
         Text('µg/m³',
-            style: TextStyle(fontSize: 9, color: _sub(isDark))),
+            style: TextStyle(fontSize: 11, color: _sub(isDark))),
       ],
     );
 
@@ -758,7 +758,7 @@ extension _WeatherWidgetStateUi on _WeatherWidgetState {
                       ),
                     ),
                     Text('US AQI',
-                        style: TextStyle(fontSize: 11, color: _sub(isDark))),
+                        style: TextStyle(fontSize: 12, color: _sub(isDark))),
                   ],
                 ),
               ),
@@ -779,15 +779,15 @@ extension _WeatherWidgetStateUi on _WeatherWidgetState {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               decoration: BoxDecoration(
-                color: const Color(0xFFD9822B).withValues(alpha: 0.12),
+                color: const Color(0xFFAD5F1C).withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                    color: const Color(0xFFD9822B).withValues(alpha: 0.4)),
+                    color: const Color(0xFFAD5F1C).withValues(alpha: 0.4)),
               ),
               child: Row(
                 children: [
                   const Icon(Icons.warning_amber_rounded,
-                      color: Color(0xFFD9822B), size: 20),
+                      color: Color(0xFFAD5F1C), size: 20),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -875,9 +875,9 @@ extension _WeatherWidgetStateUi on _WeatherWidgetState {
                       ? Text(
                     '${_n(day.rainChance!)}%',
                     style: const TextStyle(
-                      fontSize: 11,
+                      fontSize: 12,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF1E88E5),
+                      color: Color(0xFF1976D2),
                     ),
                   )
                       : const SizedBox.shrink(),
@@ -987,7 +987,7 @@ extension _WeatherWidgetStateUi on _WeatherWidgetState {
             const SizedBox(height: 2),
             Text(
               _t('error_sub'),
-              style: const TextStyle(color: Colors.white70, fontSize: 11),
+              style: const TextStyle(color: Colors.white70, fontSize: 12),
             ),
             const SizedBox(height: 10),
             OutlinedButton.icon(

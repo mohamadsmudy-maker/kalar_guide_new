@@ -232,7 +232,7 @@ class NotificationService {
           importance: Importance.high,
           priority: Priority.high,
           icon: '@mipmap/ic_launcher',
-          color: Color(0xFF1E88E5),
+          color: Color(0xFF1976D2),
           enableLights: true,
           enableVibration: true,
           playSound: true,

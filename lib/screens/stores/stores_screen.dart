@@ -545,7 +545,7 @@ class _StoresScreenState extends State<StoresScreen>
                                     ]),
                           lang: lang,
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 12,
                             fontWeight: FontWeight.w600,
                             color:
                                 isDark ? Colors.white54 : Colors.grey.shade600,
@@ -658,7 +658,7 @@ class _StoresScreenState extends State<StoresScreen>
                 height: 48,
                 decoration: BoxDecoration(
                   color: _openNowOnly
-                      ? const Color(0xFF0F9D7A)
+                      ? const Color(0xFF0C8466)
                       : (isDark ? AppColors.darkCard : Colors.white),
                   borderRadius: BorderRadius.circular(14),
                 ),
@@ -681,12 +681,12 @@ class _StoresScreenState extends State<StoresScreen>
               height: 48,
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [Color(0xFF1E88E5), Color(0xFF1E88E5)],
+                  colors: [Color(0xFF1976D2), Color(0xFF1976D2)],
                 ),
                 borderRadius: BorderRadius.circular(14),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFF1E88E5).withValues(alpha: 0.3),
+                    color: const Color(0xFF1976D2).withValues(alpha: 0.3),
                     blurRadius: 10,
                     offset: const Offset(0, 4),
                   ),
@@ -859,7 +859,7 @@ class _StoresScreenState extends State<StoresScreen>
                 Text(
                   PlaceDisplay.digits(count),
                   style: TextStyle(
-                    fontSize: 11.5,
+                    fontSize: 12,
                     fontWeight: FontWeight.w900,
                     color: selected ? Colors.white70 : accent,
                   ),
@@ -917,13 +917,13 @@ class _StoresScreenState extends State<StoresScreen>
               onPressed: _clearFilters,
               style: TextButton.styleFrom(
                 visualDensity: VisualDensity.compact,
-                foregroundColor: const Color(0xFFC2557A),
+                foregroundColor: const Color(0xFFB44A6E),
                 padding: const EdgeInsets.symmetric(horizontal: 8),
               ),
               icon: const Icon(Icons.close_rounded, size: 14),
               label: Text(tr('سڕینەوەی فلتەرەکان'),
                   style: const TextStyle(
-                      fontSize: 11, fontWeight: FontWeight.w800)),
+                      fontSize: 12, fontWeight: FontWeight.w800)),
             ),
           ],
           const Spacer(),
@@ -945,7 +945,7 @@ class _StoresScreenState extends State<StoresScreen>
               label: Text(
                 byName ? tr('بەپێی ناو') : tr('نزیکترین'),
                 style:
-                    const TextStyle(fontSize: 11, fontWeight: FontWeight.w800),
+                    const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
               ),
             ),
         ],

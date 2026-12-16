@@ -9,8 +9,8 @@ import '../../services/currency_service.dart';
 import '../../services/fuel_service.dart';
 import '../../services/price_types.dart';
 
-const _fuelColor = Color(0xFFD9822B);
-const _currencyColor = Color(0xFF0F9D7A);
+const _fuelColor = Color(0xFFAD5F1C);
+const _currencyColor = Color(0xFF0C8466);
 
 /// کارتی سەرەوەی لیستی ئەدمین کە شاشەی نرخی گشتی دەکاتەوە
 class GeneralPricesCard extends StatelessWidget {
@@ -73,7 +73,7 @@ class GeneralPricesCard extends StatelessWidget {
                           ? 'هەموویان ناچالاکن — ئێستا هاوڵاتیان ئەم نرخانە دەبینن'
                           : 'تەنها کاتێک پیشان دەدرێت کە هەموویان ناچالاک بن'),
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 12,
                         fontWeight: FontWeight.w600,
                         color: allInactive ? color : (isDark ? Colors.white54 : Colors.grey.shade600),
                       ),
@@ -191,7 +191,7 @@ class _AdminGeneralPricesScreenState extends State<AdminGeneralPricesScreen> {
     setState(() => _saving = false);
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       behavior: SnackBarBehavior.floating,
-      backgroundColor: ok ? const Color(0xFF0F9D7A) : const Color(0xFFDC3545),
+      backgroundColor: ok ? const Color(0xFF0C8466) : const Color(0xFFDC3545),
       content: Text(tr(ok ? 'نرخی گشتی پاشەکەوت کرا' : 'پاشەکەوت نەکرا. دووبارە هەوڵ بدەرەوە.')),
     ));
     if (ok) Navigator.pop(context, true);

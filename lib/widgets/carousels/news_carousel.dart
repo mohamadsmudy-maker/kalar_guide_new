@@ -223,16 +223,16 @@ class _NewsCarouselState extends State<NewsCarousel>
   Color _getTypeColor(String type) {
     switch (type) {
       case 'ئاگاداری':
-        return const Color(0xFFD9822B);
+        return const Color(0xFFAD5F1C);
       case 'هۆشداری':
         return const Color(0xFFDC3545);
       case 'ڕووداو':
         return const Color(0xFF4F5BD5);
       case 'خزمەتگوزاری':
-        return const Color(0xFF1E88E5);
+        return const Color(0xFF1976D2);
       case 'هەواڵ':
       default:
-        return const Color(0xFF0F9D7A);
+        return const Color(0xFF0C8466);
     }
   }
 
@@ -468,7 +468,7 @@ class _NewsCarouselState extends State<NewsCarousel>
             tr(newsType),
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: FontWeight.bold,
               fontFamily: 'Rabar',
             ),
@@ -488,7 +488,7 @@ class _NewsCarouselState extends State<NewsCarousel>
       overflow: TextOverflow.ellipsis,
       style: TextStyle(
         color: Colors.white.withValues(alpha: 0.72),
-        fontSize: 10.5,
+        fontSize: 12,
         fontWeight: FontWeight.w600,
       ),
     );
@@ -530,7 +530,7 @@ class _NewsCarouselState extends State<NewsCarousel>
                   text: tr(name),
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
@@ -539,7 +539,7 @@ class _NewsCarouselState extends State<NewsCarousel>
                     text: '  •  $ago',
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.72),
-                      fontSize: 10,
+                      fontSize: 12,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -641,7 +641,7 @@ class _NewsCarouselState extends State<NewsCarousel>
           '${_ku(_currentIndex + 1)} / ${_ku(total)}',
           textDirection: TextDirection.ltr,
           style: const TextStyle(
-            fontSize: 11,
+            fontSize: 12,
             fontWeight: FontWeight.w900,
             color: AppColors.primary,
           ),

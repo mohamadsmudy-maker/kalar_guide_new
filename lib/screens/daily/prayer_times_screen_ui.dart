@@ -36,7 +36,7 @@ extension _PrayerTimesScreenStateUi on _PrayerTimesScreenState {
                   maxLines: 1,
                   style: const TextStyle(
                     color: AppColors.orange,
-                    fontSize: 9,
+                    fontSize: 11,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -164,7 +164,7 @@ extension _PrayerTimesScreenStateUi on _PrayerTimesScreenState {
                   _digits(_gregorianDate),
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.7),
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -325,7 +325,7 @@ extension _PrayerTimesScreenStateUi on _PrayerTimesScreenState {
           maxLines: 1,
           style: TextStyle(
             color: Colors.white.withValues(alpha: 0.7),
-            fontSize: 10,
+            fontSize: 12,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -370,7 +370,7 @@ extension _PrayerTimesScreenStateUi on _PrayerTimesScreenState {
               const SizedBox(height: 4),
               Text(tr(label),
                   style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.7), fontSize: 11, fontWeight: FontWeight.w700)),
+                      color: Colors.white.withValues(alpha: 0.7), fontSize: 12, fontWeight: FontWeight.w700)),
               const SizedBox(height: 2),
               Text(tr(_formatDisplay(hm)),
                   textDirection: TextDirection.ltr,

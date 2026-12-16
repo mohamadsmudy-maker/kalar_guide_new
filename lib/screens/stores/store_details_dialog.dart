@@ -126,7 +126,7 @@ class _StoreDetailsDialogContentState extends State<_StoreDetailsDialogContent> 
   Future<void> _toggleFavorite() async {
     final user = AuthSessionManager.currentUser;
     if (user == null || user['id'] == null) {
-      _showSnackBarOnParent('تکایە سەرەتا بچۆ ژوورەوە ⚠', const Color(0xFFD9822B));
+      _showSnackBarOnParent('تکایە سەرەتا بچۆ ژوورەوە ⚠', const Color(0xFFAD5F1C));
       return;
     }
 
@@ -151,7 +151,7 @@ class _StoreDetailsDialogContentState extends State<_StoreDetailsDialogContent> 
         });
         if (mounted) {
           setState(() => _isFav = true);
-          _showSnackBarOnParent('بۆ دڵخوازەکان زیادکرا ❤️', const Color(0xFF0F9D7A));
+          _showSnackBarOnParent('بۆ دڵخوازەکان زیادکرا ❤️', const Color(0xFF0C8466));
         }
       }
     } catch (e) {
@@ -478,7 +478,7 @@ class _StoreDetailsDialogContentState extends State<_StoreDetailsDialogContent> 
                                       lang: lang,
                                       style: const TextStyle(
                                         color: Colors.white,
-                                        fontSize: 11.5,
+                                        fontSize: 12,
                                         fontWeight: FontWeight.w800,
                                       ),
                                       maxLines: 1,
@@ -564,7 +564,7 @@ class _StoreDetailsDialogContentState extends State<_StoreDetailsDialogContent> 
                                         text: category,
                                         lang: lang,
                                         style: TextStyle(
-                                          fontSize: 11.5,
+                                          fontSize: 12,
                                           fontWeight: FontWeight.w800,
                                           color: isDark ? Colors.white70 : accent,
                                         ),
@@ -908,7 +908,7 @@ class _QuickAction extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 11.5,
+                  fontSize: 12,
                   fontWeight: FontWeight.w800,
                   color: isDark ? Colors.white70 : const Color(0xFF4A5568),
                 ),
@@ -964,7 +964,7 @@ class _InfoRow extends StatelessWidget {
                   Text(
                     label,
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: 12,
                       color: isDark ? Colors.white54 : const Color(0xFF8A94A6),
                       fontWeight: FontWeight.w700,
                     ),

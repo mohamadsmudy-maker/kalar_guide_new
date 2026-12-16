@@ -118,7 +118,7 @@ class _AdminNewsScreenState extends State<AdminNewsScreen> {
       if (mounted) refreshNewsFeed(context);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(tr("✅ هەواڵەکە سڕایەوە")), backgroundColor: const Color(0xFF0F9D7A)),
+          SnackBar(content: Text(tr("✅ هەواڵەکە سڕایەوە")), backgroundColor: const Color(0xFF0C8466)),
         );
       }
     } catch (e) {
@@ -249,7 +249,7 @@ class _AdminNewsScreenState extends State<AdminNewsScreen> {
         ),
         subtitle: Text(
           tr(news['description'] ?? ''),
-          style: TextStyle(fontSize: 11, color: isDark ? Colors.white54 : Colors.grey.shade600),
+          style: TextStyle(fontSize: 12, color: isDark ? Colors.white54 : Colors.grey.shade600),
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
         ),
@@ -257,7 +257,7 @@ class _AdminNewsScreenState extends State<AdminNewsScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             IconButton(
-              icon: const Icon(Icons.edit, color: Color(0xFF1E88E5), size: 20),
+              icon: const Icon(Icons.edit, color: Color(0xFF1976D2), size: 20),
               onPressed: () => _openAddNewsDialog(newsToEdit: news),
             ),
             IconButton(
@@ -525,7 +525,7 @@ class _AddNewsScreenState extends State<AddNewsScreen> {
         _selectedStoreId == null ||
         _selectedNewsType == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(tr("تکایە هەموو خانەکان پڕ بکەرەوە ⚠")), backgroundColor: const Color(0xFFD9822B)),
+        SnackBar(content: Text(tr("تکایە هەموو خانەکان پڕ بکەرەوە ⚠")), backgroundColor: const Color(0xFFAD5F1C)),
       );
       return;
     }
@@ -571,7 +571,7 @@ class _AddNewsScreenState extends State<AddNewsScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
               content: Text(tr(isEditing ? "✅ دەستکاری کرا" : "✅ بڵاوکرایەوە")),
-              backgroundColor: const Color(0xFF0F9D7A)),
+              backgroundColor: const Color(0xFF0C8466)),
         );
       }
     } catch (e) {
@@ -733,7 +733,7 @@ class _AddNewsScreenState extends State<AddNewsScreen> {
                       Text(tr('وێنە زیاد بکە'),
                           style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w900, fontSize: 15)),
                       const SizedBox(height: 2),
-                      Text(tr('یەکەم وێنە دەبێتە وێنەی سەرەکی هەواڵەکە'), style: TextStyle(color: sub, fontSize: 11.5)),
+                      Text(tr('یەکەم وێنە دەبێتە وێنەی سەرەکی هەواڵەکە'), style: TextStyle(color: sub, fontSize: 12)),
                     ],
                   ),
                 ),
@@ -766,7 +766,7 @@ class _AddNewsScreenState extends State<AddNewsScreen> {
                               const SizedBox(height: 4),
                               Text(tr('زیادکردن'),
                                   style: const TextStyle(
-                                      color: AppColors.primary, fontSize: 11.5, fontWeight: FontWeight.w800)),
+                                      color: AppColors.primary, fontSize: 12, fontWeight: FontWeight.w800)),
                             ],
                           ),
                         ),
@@ -867,7 +867,7 @@ class _AddNewsScreenState extends State<AddNewsScreen> {
               maxLength: 120,
               buildCounter: (_, {required currentLength, required isFocused, maxLength}) => Text(
                 PlaceDisplay.digits('$currentLength / $maxLength'),
-                style: TextStyle(fontSize: 11, color: sub),
+                style: TextStyle(fontSize: 12, color: sub),
               ),
               textInputAction: TextInputAction.next,
               onChanged: (_) => setState(() {}),
@@ -886,7 +886,7 @@ class _AddNewsScreenState extends State<AddNewsScreen> {
               maxLength: 2000,
               buildCounter: (_, {required currentLength, required isFocused, maxLength}) => Text(
                 PlaceDisplay.digits('$currentLength / $maxLength'),
-                style: TextStyle(fontSize: 11, color: sub),
+                style: TextStyle(fontSize: 12, color: sub),
               ),
               onChanged: (_) => setState(() {}),
               style: TextStyle(color: text, height: 1.6),

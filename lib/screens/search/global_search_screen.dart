@@ -380,7 +380,7 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
   // ═══════════════════════════════════════════════════════════
   static (String, IconData, Color) _meta(SearchKind k) => switch (k) {
         SearchKind.section => (tr('بەشەکانی ئەپ'), Icons.apps_rounded, AppColors.primary),
-        SearchKind.place => (tr('شوێنەکان'), Icons.place_rounded, const Color(0xFF0F9D7A)),
+        SearchKind.place => (tr('شوێنەکان'), Icons.place_rounded, const Color(0xFF0C8466)),
         SearchKind.department => (
             tr('فەرمانگەکان'),
             Icons.account_balance_rounded,
@@ -394,11 +394,11 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
         SearchKind.neighborhood => (
             tr('گەڕەکان'),
             Icons.location_city_rounded,
-            const Color(0xFFD9822B)
+            const Color(0xFFAD5F1C)
           ),
         SearchKind.emergency => (tr('فریاکەوتن'), Icons.emergency_rounded, AppColors.red),
         SearchKind.event => (tr('ڕووداوەکان'), Icons.event_rounded, const Color(0xFF4F5BD5)),
-        SearchKind.news => (tr('هەواڵەکان'), Icons.article_rounded, const Color(0xFF0F9D7A)),
+        SearchKind.news => (tr('هەواڵەکان'), Icons.article_rounded, const Color(0xFF0C8466)),
       };
 
   static const _order = [
@@ -507,13 +507,13 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
             margin: const EdgeInsets.only(bottom: 12),
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: const Color(0xFFD9822B).withValues(alpha: 0.12),
+              color: const Color(0xFFAD5F1C).withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(14),
             ),
             child: Row(
               children: [
                 const Icon(Icons.cloud_off_rounded,
-                    color: Color(0xFFD9822B), size: 20),
+                    color: Color(0xFFAD5F1C), size: 20),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
@@ -741,7 +741,7 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                       it.subtitle,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 11.5, color: sub),
+                      style: TextStyle(fontSize: 12, color: sub),
                     ),
                   ],
                 ],

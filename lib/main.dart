@@ -496,7 +496,7 @@ class _BootErrorAppState extends State<_BootErrorApp> {
                         maxLines: 4,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          color: Color(0xFFD9822B),
+                          color: Color(0xFFAD5F1C),
                           fontSize: 10,
                         ),
                       ),
@@ -865,7 +865,7 @@ class _MainContainerScreenState extends State<MainContainerScreen> {
     if (saved == true && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(tr('✅ ڤیدیۆکە بڵاوکرایەوە')),
-        backgroundColor: const Color(0xFF0F9D7A),
+        backgroundColor: const Color(0xFF0C8466),
       ));
     }
   }

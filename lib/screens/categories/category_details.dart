@@ -508,7 +508,7 @@ class _CategoryDetailsScreenState extends State<CategoryDetailsScreen>
               style: TextStyle(
                 fontWeight:
                 isSelected ? FontWeight.w900 : FontWeight.w700,
-                fontSize: 11,
+                fontSize: 12,
                 color: isSelected
                     ? AppColors.primary
                     : (isDark ? Colors.white70 : Colors.black87),
@@ -662,7 +662,7 @@ class _CategoryDetailsScreenState extends State<CategoryDetailsScreen>
                             child: Text(
                               tr(PlaceDisplay.address(store['address'])),
                               style: TextStyle(
-                                fontSize: 11,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w600,
                                 color: isDark
                                     ? Colors.white54

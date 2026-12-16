@@ -102,7 +102,7 @@ class _AdminPriceTypesScreenState extends State<AdminPriceTypesScreen> {
       SnackBar(
         content: Text(msg),
         backgroundColor:
-            error ? const Color(0xFFDC3545) : const Color(0xFF0F9D7A),
+            error ? const Color(0xFFDC3545) : const Color(0xFF0C8466),
       ),
     );
   }
@@ -405,7 +405,7 @@ class _AdminPriceTypesScreenState extends State<AdminPriceTypesScreen> {
                     subtitle,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 11.5, color: sub),
+                    style: TextStyle(fontSize: 12, color: sub),
                   ),
                 ],
               ),
@@ -537,7 +537,7 @@ class _PriceTypeEditorState extends State<_PriceTypeEditor> {
 
   void _warn(String m) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(m), backgroundColor: const Color(0xFFD9822B)),
+      SnackBar(content: Text(m), backgroundColor: const Color(0xFFAD5F1C)),
     );
   }
 
@@ -641,7 +641,7 @@ class _PriceTypeEditorState extends State<_PriceTypeEditor> {
                             trf('کلیل: {0} (ناگۆڕدرێت، چونکە نرخە پاشەکەوتکراوەکان پێوەی بەستراون)',
                                 ['${widget.row!['key']}']),
                             style: TextStyle(
-                                fontSize: 11,
+                                fontSize: 12,
                                 color: isDark
                                     ? Colors.white60
                                     : const Color(0xFF8A90A0)),

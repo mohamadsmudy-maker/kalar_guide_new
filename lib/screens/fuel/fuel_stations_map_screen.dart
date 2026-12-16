@@ -91,7 +91,7 @@ class _FuelStationsMapScreenState extends State<FuelStationsMapScreen> {
         ),
         body: _loading
             ? const Center(
-          child: CircularProgressIndicator(color: Color(0xFFD9822B)),
+          child: CircularProgressIndicator(color: Color(0xFFAD5F1C)),
         )
             : Stack(
           children: [
@@ -131,8 +131,8 @@ class _FuelStationsMapScreenState extends State<FuelStationsMapScreen> {
                       decoration: BoxDecoration(
                         gradient: const LinearGradient(
                           colors: [
-                            Color(0xFFD9822B),
-                            Color(0xFFD9822B),
+                            Color(0xFFAD5F1C),
+                            Color(0xFFAD5F1C),
                           ],
                         ),
                         borderRadius: BorderRadius.circular(12),
@@ -162,7 +162,7 @@ class _FuelStationsMapScreenState extends State<FuelStationsMapScreen> {
                             tr('لەسەر نەخشە نیشان دراون'),
                             style: const TextStyle(
                               color: Colors.white54,
-                              fontSize: 11,
+                              fontSize: 12,
                             ),
                           ),
                         ],
@@ -171,7 +171,7 @@ class _FuelStationsMapScreenState extends State<FuelStationsMapScreen> {
                     IconButton(
                       icon: const Icon(
                         Icons.my_location_rounded,
-                        color: Color(0xFFD9822B),
+                        color: Color(0xFFAD5F1C),
                       ),
                       onPressed: () {
                         _mapController?.animateCamera(

@@ -193,14 +193,14 @@ extension _AdminComplaintsProScreenStateHelpers
   Color _color(String? s) {
     switch (s) {
       case 'pending':
-        return const Color(0xFFD9822B);
+        return const Color(0xFFAD5F1C);
       case 'approved':
       case 'in_progress':
-        return const Color(0xFF0F9D7A);
+        return const Color(0xFF0C8466);
       case 'rejected':
         return const Color(0xFFDC3545);
       case 'completed':
-        return const Color(0xFF1E88E5);
+        return const Color(0xFF1976D2);
       default:
         return Colors.grey;
     }
@@ -313,7 +313,7 @@ extension _AdminComplaintsProScreenStateHelpers
             ),
             child: Text(tr(_ku(count)),
                 style: const TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w900,
                     color: AppColors.primary)),
           ),
@@ -484,9 +484,9 @@ extension _AdminComplaintsProScreenStateHelpers
                         fontWeight: FontWeight.w900, fontSize: 16)),
               ),
               tile('in_progress', 'پەسەندکردن', Icons.verified_rounded,
-                  const Color(0xFF0F9D7A)),
+                  const Color(0xFF0C8466)),
               tile('completed', 'جێبەجێکردن (تەواو)',
-                  Icons.check_circle_rounded, const Color(0xFF1E88E5)),
+                  Icons.check_circle_rounded, const Color(0xFF1976D2)),
               tile('rejected', 'ڕەتکردنەوە', Icons.cancel_rounded,
                   const Color(0xFFDC3545)),
               const Divider(),

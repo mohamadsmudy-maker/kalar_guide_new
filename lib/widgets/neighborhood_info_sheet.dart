@@ -182,7 +182,7 @@ class NeighborhoodInfoSheet extends StatelessWidget {
                                 Text(
                                   '${distance(distanceMeters!)} ${t('away')}',
                                   style: TextStyle(
-                                    fontSize: 11,
+                                    fontSize: 12,
                                     fontWeight: FontWeight.w800,
                                     color: color,
                                   ),
@@ -225,7 +225,7 @@ class NeighborhoodInfoSheet extends StatelessWidget {
                           icon: Icons.people_rounded,
                           value: number(n.population),
                           label: t('population'),
-                          color: const Color(0xFF0F9D7A),
+                          color: const Color(0xFF0C8466),
                           isDark: isDark,
                         ),
                       ),
@@ -238,7 +238,7 @@ class NeighborhoodInfoSheet extends StatelessWidget {
                           value:
                           '${AppLang.localDecimal(n.areaKm2.toStringAsFixed(n.areaKm2 < 1 ? 3 : 1), lang)} ${lang == 'en' ? 'km²' : 'کم²'}',
                           label: t('area'),
-                          color: const Color(0xFFD9822B),
+                          color: const Color(0xFFAD5F1C),
                           isDark: isDark,
                         ),
                       ),
@@ -286,7 +286,7 @@ class NeighborhoodInfoSheet extends StatelessWidget {
                         isFavorite ? t('fav_remove') : t('fav_add'),
                         child: Material(
                           color: isFavorite
-                              ? const Color(0xFFC2557A).withValues(alpha: 0.15)
+                              ? const Color(0xFFB44A6E).withValues(alpha: 0.15)
                               : (isDark
                               ? Colors.white.withValues(alpha: 0.06)
                               : Colors.grey.withValues(alpha: 0.12)),
@@ -307,7 +307,7 @@ class NeighborhoodInfoSheet extends StatelessWidget {
                                       : Icons.favorite_border_rounded,
                                   key: ValueKey(isFavorite),
                                   color: isFavorite
-                                      ? const Color(0xFFC2557A)
+                                      ? const Color(0xFFB44A6E)
                                       : (isDark
                                       ? Colors.white70
                                       : Colors.grey[700]),
@@ -376,7 +376,7 @@ class _StatChip extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              fontSize: 10,
+              fontSize: 12,
               fontWeight: FontWeight.w600,
               color: isDark ? Colors.white60 : Colors.grey[700],
             ),

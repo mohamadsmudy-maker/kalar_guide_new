@@ -77,7 +77,7 @@ class _AdminReviewReportsScreenState extends State<AdminReviewReportsScreen> {
       setState(() => _items = _items?.where((x) => x.reviewId != r.reviewId).toList());
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: const Color(0xFF0F9D7A),
+        backgroundColor: const Color(0xFF0C8466),
         content: Text(tr(remove ? '✅ کۆمێنت سڕایەوە' : 'کۆمێنتەکە هێڵرایەوە')),
       ));
     } catch (_) {
@@ -165,11 +165,11 @@ class _AdminReviewReportsScreenState extends State<AdminReviewReportsScreen> {
             if (hidden) ...[
               const SizedBox(width: 6),
               Text(tr('(شاردراوەتەوە)'),
-                  style: TextStyle(fontSize: 11, color: Colors.grey.shade600, fontWeight: FontWeight.w700)),
+                  style: TextStyle(fontSize: 12, color: Colors.grey.shade600, fontWeight: FontWeight.w700)),
             ],
             const Spacer(),
             if (rating > 0)
-              Text('★' * rating, style: const TextStyle(color: Color(0xFFD9822B), fontSize: 13)),
+              Text('★' * rating, style: const TextStyle(color: Color(0xFFAD5F1C), fontSize: 13)),
           ]),
           const SizedBox(height: 10),
           if (review == null)
@@ -190,7 +190,7 @@ class _AdminReviewReportsScreenState extends State<AdminReviewReportsScreen> {
                 visualDensity: VisualDensity.compact,
                 label: Text(
                   '${tr(reviewReportReasons[e.key] ?? e.key)} × ${AppLang.localDigits('${e.value}')}',
-                  style: const TextStyle(fontSize: 11),
+                  style: const TextStyle(fontSize: 12),
                 ),
               ),
           ]),

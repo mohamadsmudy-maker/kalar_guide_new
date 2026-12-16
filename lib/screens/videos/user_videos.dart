@@ -95,7 +95,7 @@ class _UserVideosScreenState extends State<UserVideosScreen> {
               if (snapshot.hasError) {
                 return _message(
                   icon: Icons.wifi_off_rounded,
-                  color: const Color(0xFFD9822B),
+                  color: const Color(0xFFAD5F1C),
                   title: tr('بارکردن سەرکەوتوو نەبوو'),
                   subtitle: tr('پەیوەندی ئینتەرنێت بپشکنە و دووبارە هەوڵ بدەرەوە'),
                   action: true,
@@ -213,7 +213,7 @@ class _UserVideosScreenState extends State<UserVideosScreen> {
                           style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
                       const SizedBox(height: 2),
                       Text(tr('سەبسکرایب بکە تا ڤیدیۆ نوێکان لەدەست نەدەیت'),
-                          style: TextStyle(fontSize: 11.5, color: isDark ? Colors.white54 : Colors.grey.shade600)),
+                          style: TextStyle(fontSize: 12, color: isDark ? Colors.white54 : Colors.grey.shade600)),
                     ],
                   ),
                 ),
@@ -333,7 +333,7 @@ class _UserVideosScreenState extends State<UserVideosScreen> {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: const Text('Shorts',
-                              style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w800)),
+                              style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w800)),
                         ),
                       ),
                     // ❤️ دڵخواز

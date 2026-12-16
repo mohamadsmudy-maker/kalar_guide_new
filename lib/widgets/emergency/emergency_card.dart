@@ -144,7 +144,7 @@ class EmergencyCard extends StatelessWidget {
                         Text(
                           tr('٢٤ سەعات'),
                           style: TextStyle(
-                            fontSize: 9,
+                            fontSize: 11,
                             fontWeight: FontWeight.w700,
                             color: color.withValues(alpha: 0.8),
                           ),

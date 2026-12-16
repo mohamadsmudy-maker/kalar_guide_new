@@ -166,7 +166,7 @@ class _AboutScreenState extends State<AboutScreen> {
                 Text(
                   tr('هەندێک داتای شوێنەکان: © OpenStreetMap contributors'),
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 11.5, color: sub.withValues(alpha: 0.8)),
+                  style: TextStyle(fontSize: 12, color: sub.withValues(alpha: 0.8)),
                 ),
               ]),
             ),

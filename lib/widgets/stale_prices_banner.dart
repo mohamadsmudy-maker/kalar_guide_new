@@ -80,7 +80,7 @@ class _StalePricesBannerState extends State<StalePricesBanner> {
               Text('• $l', style: const TextStyle(fontSize: 12.5, height: 1.6, color: Color(0xFF92400E))),
             const SizedBox(height: 4),
             Text(tr('نوێیان بکەرەوە یان بەشەکە لە ناوەندی کۆنترۆڵ بکوژێنەرەوە.'),
-                style: const TextStyle(fontSize: 11.5, color: Color(0xFFB45309))),
+                style: const TextStyle(fontSize: 12, color: Color(0xFFB45309))),
           ]),
         ),
       ]),

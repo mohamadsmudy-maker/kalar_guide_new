@@ -236,9 +236,9 @@ class _CurrencyStationsByTypeScreenState extends State<CurrencyStationsByTypeScr
         children: [
           Row(
             children: [
-              _summaryTile(t('best_sell'), CurrencyService.formatPrice(_bestSell, lang), const Color(0xFF0F9D7A)),
+              _summaryTile(t('best_sell'), CurrencyService.formatPrice(_bestSell, lang), const Color(0xFF0C8466)),
               const SizedBox(width: 8),
-              _summaryTile(t('best_buy'), CurrencyService.formatPrice(_bestBuy, lang), const Color(0xFF1E88E5)),
+              _summaryTile(t('best_buy'), CurrencyService.formatPrice(_bestBuy, lang), const Color(0xFF1976D2)),
               const SizedBox(width: 8),
               _summaryTile(t('stations'), CurrencyService.localizeDigits('${_stations.length}', lang), Colors.white),
             ],
@@ -288,7 +288,7 @@ class _CurrencyStationsByTypeScreenState extends State<CurrencyStationsByTypeScr
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(tr(label), style: const TextStyle(color: Colors.white54, fontSize: 10, fontWeight: FontWeight.bold)),
+            Text(tr(label), style: const TextStyle(color: Colors.white54, fontSize: 12, fontWeight: FontWeight.bold)),
             const SizedBox(height: 2),
             FittedBox(
               fit: BoxFit.scaleDown,
@@ -329,7 +329,7 @@ class _CurrencyStationsByTypeScreenState extends State<CurrencyStationsByTypeScr
 
     final textColor = isDark ? Colors.white : const Color(0xFF1E293B);
     final sub = isDark ? Colors.white54 : Colors.grey.shade600;
-    const best = Color(0xFF0F9D7A);
+    const best = Color(0xFF0C8466);
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
@@ -393,7 +393,7 @@ class _CurrencyStationsByTypeScreenState extends State<CurrencyStationsByTypeScr
                                       const Icon(Icons.emoji_events_rounded, color: Colors.white, size: 11),
                                       const SizedBox(width: 2),
                                       Text(t('best'),
-                                          style: const TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.bold)),
+                                          style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold)),
                                     ],
                                   ),
                                 ),
@@ -408,7 +408,7 @@ class _CurrencyStationsByTypeScreenState extends State<CurrencyStationsByTypeScr
                                 const SizedBox(width: 3),
                                 Expanded(
                                   child: Text(tr(address),
-                                      style: TextStyle(fontSize: 11, color: sub),
+                                      style: TextStyle(fontSize: 12, color: sub),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis),
                                 ),
@@ -420,11 +420,11 @@ class _CurrencyStationsByTypeScreenState extends State<CurrencyStationsByTypeScr
                             Row(
                               children: [
                                 Icon(stale ? Icons.warning_amber_rounded : Icons.schedule_rounded,
-                                    size: 12, color: stale ? const Color(0xFFD9822B) : sub),
+                                    size: 12, color: stale ? const Color(0xFFAD5F1C) : sub),
                                 const SizedBox(width: 3),
                                 Text(
                                   tr(CurrencyStrings.timeAgo(updatedAt, lang)),
-                                  style: TextStyle(fontSize: 10, color: stale ? const Color(0xFFD9822B) : sub, fontWeight: FontWeight.w600),
+                                  style: TextStyle(fontSize: 12, color: stale ? const Color(0xFFAD5F1C) : sub, fontWeight: FontWeight.w600),
                                 ),
                               ],
                             ),
@@ -439,7 +439,7 @@ class _CurrencyStationsByTypeScreenState extends State<CurrencyStationsByTypeScr
                   children: [
                     Expanded(child: _priceCell(t('sell'), sell, best, lang, highlight: _sort == _Sort.sell)),
                     const SizedBox(width: 8),
-                    Expanded(child: _priceCell(t('buy'), buy, const Color(0xFF1E88E5), lang, highlight: _sort == _Sort.buy)),
+                    Expanded(child: _priceCell(t('buy'), buy, const Color(0xFF1976D2), lang, highlight: _sort == _Sort.buy)),
                   ],
                 ),
                 if (diff != null && diff > 0) ...[
@@ -448,7 +448,7 @@ class _CurrencyStationsByTypeScreenState extends State<CurrencyStationsByTypeScr
                     alignment: AlignmentDirectional.centerStart,
                     child: Text(
                       '${CurrencyService.formatPrice(diff, lang)} ${t('iqd')} ${lang == 'en' ? 'from best' : (lang == 'ar' ? 'عن الأفضل' : trTo(lang, 'جیاوازی لە باشترین'))}',
-                      style: const TextStyle(fontSize: 10, color: Color(0xFFD9822B), fontWeight: FontWeight.w700),
+                      style: const TextStyle(fontSize: 12, color: Color(0xFFAD5F1C), fontWeight: FontWeight.w700),
                     ),
                   ),
                 ],
@@ -456,7 +456,7 @@ class _CurrencyStationsByTypeScreenState extends State<CurrencyStationsByTypeScr
                 Row(
                   children: [
                     if (phone.isNotEmpty)
-                      Expanded(child: _actionBtn(Icons.call_rounded, t('call'), const Color(0xFF0F9D7A), () => _call(phone))),
+                      Expanded(child: _actionBtn(Icons.call_rounded, t('call'), const Color(0xFF0C8466), () => _call(phone))),
                     if (phone.isNotEmpty) const SizedBox(width: 8),
                     Expanded(child: _actionBtn(Icons.share_rounded, t('share'), const Color(0xFF4F5BD5), () => _share(s, lang))),
                     if (canEdit) ...[
@@ -483,7 +483,7 @@ class _CurrencyStationsByTypeScreenState extends State<CurrencyStationsByTypeScr
       ),
       child: Row(
         children: [
-          Text(tr(label), style: TextStyle(fontSize: 11, color: c, fontWeight: FontWeight.w800)),
+          Text(tr(label), style: TextStyle(fontSize: 12, color: c, fontWeight: FontWeight.w800)),
           const Spacer(),
           Flexible(
             child: FittedBox(
@@ -515,7 +515,7 @@ class _CurrencyStationsByTypeScreenState extends State<CurrencyStationsByTypeScr
             const SizedBox(width: 4),
             Flexible(
               child: Text(tr(label),
-                  style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: color),
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: color),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis),
             ),

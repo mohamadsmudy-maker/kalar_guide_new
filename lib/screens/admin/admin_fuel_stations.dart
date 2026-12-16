@@ -161,7 +161,7 @@ class _AdminFuelStationsScreenState extends State<AdminFuelStationsScreen> {
                 height: 18,
                 child: CircularProgressIndicator(
                   strokeWidth: 2,
-                  color: Color(0xFFD9822B),
+                  color: Color(0xFFAD5F1C),
                 ),
               )
                   : const Icon(Icons.picture_as_pdf_rounded),
@@ -176,10 +176,10 @@ class _AdminFuelStationsScreenState extends State<AdminFuelStationsScreen> {
         ),
         body: _loading
             ? const Center(
-          child: CircularProgressIndicator(color: Color(0xFFD9822B)),
+          child: CircularProgressIndicator(color: Color(0xFFAD5F1C)),
         )
             : RefreshIndicator(
-          color: const Color(0xFFD9822B),
+          color: const Color(0xFFAD5F1C),
           onRefresh: _loadAllData,
           child: CustomScrollView(
             slivers: [
@@ -316,7 +316,7 @@ class _AdminFuelStationsScreenState extends State<AdminFuelStationsScreen> {
           ),
           prefixIcon: const Icon(
             Icons.search_rounded,
-            color: Color(0xFFD9822B),
+            color: Color(0xFFAD5F1C),
           ),
           suffixIcon: _searchQuery.isNotEmpty
               ? IconButton(
@@ -343,11 +343,11 @@ class _AdminFuelStationsScreenState extends State<AdminFuelStationsScreen> {
   Widget _buildTypeFilter(bool isDark) {
     final types = [
       {'key': 'all', 'label': 'هەموو', 'color': Colors.grey},
-      {'key': 'normal', 'label': 'ئاسایی', 'color': const Color(0xFF1E88E5)},
+      {'key': 'normal', 'label': 'ئاسایی', 'color': const Color(0xFF1976D2)},
       {'key': 'super', 'label': 'سوپەر', 'color': const Color(0xFFDC3545)},
-      {'key': 'muhassen', 'label': 'محەسەن', 'color': const Color(0xFFD9822B)},
-      {'key': 'oil', 'label': 'زەیت', 'color': const Color(0xFF0F9D7A)},
-      {'key': 'iraqi_gas', 'label': 'گازی عێراقی', 'color': const Color(0xFF0F9D7A)},
+      {'key': 'muhassen', 'label': 'محەسەن', 'color': const Color(0xFFAD5F1C)},
+      {'key': 'oil', 'label': 'زەیت', 'color': const Color(0xFF0C8466)},
+      {'key': 'iraqi_gas', 'label': 'گازی عێراقی', 'color': const Color(0xFF0C8466)},
       {'key': 'iranian_gas', 'label': 'گازی ئێرانی', 'color': const Color(0xFF4F5BD5)},
     ];
 
@@ -415,14 +415,14 @@ class _AdminFuelStationsScreenState extends State<AdminFuelStationsScreen> {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           decoration: BoxDecoration(
-            color: const Color(0xFFD9822B).withValues(alpha: 0.15),
+            color: const Color(0xFFAD5F1C).withValues(alpha: 0.15),
             borderRadius: BorderRadius.circular(10),
           ),
           child: Row(
             children: [
               const Icon(
                 Icons.storefront_rounded,
-                color: Color(0xFFD9822B),
+                color: Color(0xFFAD5F1C),
                 size: 14,
               ),
               const SizedBox(width: 6),
@@ -431,7 +431,7 @@ class _AdminFuelStationsScreenState extends State<AdminFuelStationsScreen> {
                 style: const TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFFD9822B),
+                  color: Color(0xFFAD5F1C),
                 ),
               ),
             ],
@@ -467,7 +467,7 @@ class _AdminFuelStationsScreenState extends State<AdminFuelStationsScreen> {
                   Text(
                     tr('لابردنی فلتەر'),
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: 12,
                       fontWeight: FontWeight.bold,
                       color: isDark ? Colors.white70 : Colors.black54,
                     ),
@@ -512,7 +512,7 @@ class _AdminFuelStationsScreenState extends State<AdminFuelStationsScreen> {
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: isVerified
-                ? const Color(0xFF1E88E5).withValues(alpha: 0.3)
+                ? const Color(0xFF1976D2).withValues(alpha: 0.3)
                 : (isDark
                 ? Colors.white.withValues(alpha: 0.05)
                 : Colors.grey.shade200),
@@ -533,14 +533,14 @@ class _AdminFuelStationsScreenState extends State<AdminFuelStationsScreen> {
               height: 56,
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [Color(0xFFD9822B), Color(0xFFD9822B)],
+                  colors: [Color(0xFFAD5F1C), Color(0xFFAD5F1C)],
                   begin: Alignment.topRight,
                   end: Alignment.bottomLeft,
                 ),
                 borderRadius: BorderRadius.circular(14),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFFD9822B).withValues(alpha: 0.3),
+                    color: const Color(0xFFAD5F1C).withValues(alpha: 0.3),
                     blurRadius: 10,
                     offset: const Offset(0, 4),
                   ),
@@ -567,7 +567,7 @@ class _AdminFuelStationsScreenState extends State<AdminFuelStationsScreen> {
                         ),
                         child: const Icon(
                           Icons.verified_rounded,
-                          color: Color(0xFF1E88E5),
+                          color: Color(0xFF1976D2),
                           size: 12,
                         ),
                       ),
@@ -597,7 +597,7 @@ class _AdminFuelStationsScreenState extends State<AdminFuelStationsScreen> {
                     Text(
                       tr('ناچالاک — نرخەکانی پیشان نادرێن'),
                       style: const TextStyle(
-                        fontSize: 11,
+                        fontSize: 12,
                         fontWeight: FontWeight.bold,
                         color: Color(0xFFDC3545),
                       ),
@@ -618,7 +618,7 @@ class _AdminFuelStationsScreenState extends State<AdminFuelStationsScreen> {
                           child: Text(
                             tr(address),
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 12,
                               color: isDark
                                   ? Colors.white54
                                   : Colors.grey.shade600,
@@ -641,17 +641,17 @@ class _AdminFuelStationsScreenState extends State<AdminFuelStationsScreen> {
                       child: SizedBox(
                         width: 20,
                         height: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFFD9822B)),
+                        child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFFAD5F1C)),
                       ),
                     )
                   : Switch(
                       value: active,
-                      activeThumbColor: const Color(0xFF0F9D7A),
+                      activeThumbColor: const Color(0xFF0C8466),
                       onChanged: (v) => _setActive(station, v),
                     ),
             const Icon(
               Icons.chevron_right_rounded,
-              color: Color(0xFFD9822B),
+              color: Color(0xFFAD5F1C),
               size: 22,
             ),
           ],

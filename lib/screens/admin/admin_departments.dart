@@ -120,7 +120,7 @@ class _AdminDepartmentsScreenState extends State<AdminDepartmentsScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(tr(department == null ? '✅ زیادکرا' : '✅ نوێکرایەوە')),
-            backgroundColor: const Color(0xFF0F9D7A),
+            backgroundColor: const Color(0xFF0C8466),
           ),
         );
       }
@@ -165,7 +165,7 @@ class _AdminDepartmentsScreenState extends State<AdminDepartmentsScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(tr('✅ فەرمانگە زیادکرا — ئێستا مامەڵەکانی زیاد بکە')),
-          backgroundColor: const Color(0xFF0F9D7A),
+          backgroundColor: const Color(0xFF0C8466),
         ),
       );
       // ڕاستەوخۆ بۆ زیادکردنی مامەڵەکانی ئەم فەرمانگەیە
@@ -241,7 +241,7 @@ class _AdminDepartmentsScreenState extends State<AdminDepartmentsScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(tr('✅ فەرمانگە سڕایەوە')),
-            backgroundColor: const Color(0xFF0F9D7A),
+            backgroundColor: const Color(0xFF0C8466),
           ),
         );
       }
@@ -292,7 +292,7 @@ class _AdminDepartmentsScreenState extends State<AdminDepartmentsScreen> {
               color: Colors.white,
             ),
           ),
-          backgroundColor: const Color(0xFF0F9D7A),
+          backgroundColor: const Color(0xFF0C8466),
           foregroundColor: Colors.white,
           elevation: 0,
           centerTitle: true,
@@ -305,7 +305,7 @@ class _AdminDepartmentsScreenState extends State<AdminDepartmentsScreen> {
         ),
         body: _isLoading
             ? const Center(
-          child: CircularProgressIndicator(color: Color(0xFF0F9D7A)),
+          child: CircularProgressIndicator(color: Color(0xFF0C8466)),
         )
             : Column(
           children: [
@@ -340,7 +340,7 @@ class _AdminDepartmentsScreenState extends State<AdminDepartmentsScreen> {
                       ),
                       prefixIcon: const Icon(
                         Icons.search_rounded,
-                        color: Color(0xFF0F9D7A),
+                        color: Color(0xFF0C8466),
                       ),
                       border: InputBorder.none,
                       contentPadding: const EdgeInsets.symmetric(
@@ -371,7 +371,7 @@ class _AdminDepartmentsScreenState extends State<AdminDepartmentsScreen> {
         floatingActionButton: isVendor
             ? null
             : FloatingActionButton.extended(
-          backgroundColor: const Color(0xFF0F9D7A),
+          backgroundColor: const Color(0xFF0C8466),
           foregroundColor: Colors.white,
           onPressed: _addFromPlaces,
           icon: const Icon(Icons.add_rounded),
@@ -485,7 +485,7 @@ class _AdminDepartmentsScreenState extends State<AdminDepartmentsScreen> {
                               child: Text(
                                 tr(address),
                                 style: TextStyle(
-                                  fontSize: 11,
+                                  fontSize: 12,
                                   color: isDark
                                       ? Colors.white54
                                       : Colors.grey.shade600,
@@ -510,7 +510,7 @@ class _AdminDepartmentsScreenState extends State<AdminDepartmentsScreen> {
                             Text(
                               tr(phone),
                               style: TextStyle(
-                                fontSize: 11,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w900,
                                 color: color,
                               ),
@@ -560,7 +560,7 @@ class _AdminDepartmentsScreenState extends State<AdminDepartmentsScreen> {
                   child: _buildActionButton(
                     icon: Icons.edit_rounded,
                     label: tr('دەستکاری'),
-                    color: const Color(0xFF1E88E5),
+                    color: const Color(0xFF1976D2),
                     onTap: _isDeleting
                         ? null
                         : () => _openEditor(department: department),
@@ -611,7 +611,7 @@ class _AdminDepartmentsScreenState extends State<AdminDepartmentsScreen> {
               tr(label),
               style: TextStyle(
                 color: color,
-                fontSize: 11,
+                fontSize: 12,
                 fontWeight: FontWeight.w900,
               ),
             ),
@@ -629,13 +629,13 @@ class _AdminDepartmentsScreenState extends State<AdminDepartmentsScreen> {
           Container(
             padding: const EdgeInsets.all(28),
             decoration: BoxDecoration(
-              color: const Color(0xFF0F9D7A).withValues(alpha: 0.1),
+              color: const Color(0xFF0C8466).withValues(alpha: 0.1),
               shape: BoxShape.circle,
             ),
             child: const Icon(
               Icons.business_outlined,
               size: 60,
-              color: Color(0xFF0F9D7A),
+              color: Color(0xFF0C8466),
             ),
           ),
           const SizedBox(height: 16),
@@ -658,7 +658,7 @@ class _AdminDepartmentsScreenState extends State<AdminDepartmentsScreen> {
       if (hex.length == 6) hex = 'FF$hex';
       return Color(int.parse(hex, radix: 16));
     } catch (_) {
-      return const Color(0xFF0F9D7A);
+      return const Color(0xFF0C8466);
     }
   }
 }

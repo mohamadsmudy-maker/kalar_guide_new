@@ -10,7 +10,7 @@ import '../../models/neighborhood.dart';
 import '../../services/neighborhood_service.dart';
 import '../../services/waste_schedule_service.dart';
 
-const _green = Color(0xFF0F9D7A);
+const _green = Color(0xFF0C8466);
 
 class AdminWasteScheduleScreen extends StatefulWidget {
   const AdminWasteScheduleScreen({super.key, this.neighborhoods, this.schedules, this.saver});

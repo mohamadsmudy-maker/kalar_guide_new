@@ -68,7 +68,7 @@ class _StoreReviewsScreenState extends State<StoreReviewsScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(tr('تکایە سەرەتا بچۆ ژوورەوە ⚠')),
-          backgroundColor: const Color(0xFFD9822B),
+          backgroundColor: const Color(0xFFAD5F1C),
         ),
       );
       return;
@@ -225,7 +225,7 @@ class _StoreReviewsScreenState extends State<StoreReviewsScreen> {
               RatingStars(
                 rating: avg,
                 size: 18,
-                color: const Color(0xFFD9822B),
+                color: const Color(0xFFAD5F1C),
               ),
               const SizedBox(height: 6),
               Text(
@@ -268,14 +268,14 @@ class _StoreReviewsScreenState extends State<StoreReviewsScreen> {
               '$stars',
               style: const TextStyle(
                 color: Colors.white,
-                fontSize: 11,
+                fontSize: 12,
                 fontWeight: FontWeight.w900,
               ),
             ),
           ),
           const Icon(
             Icons.star_rounded,
-            color: Color(0xFFD9822B),
+            color: Color(0xFFAD5F1C),
             size: 12,
           ),
           const SizedBox(width: 6),
@@ -285,7 +285,7 @@ class _StoreReviewsScreenState extends State<StoreReviewsScreen> {
               child: LinearProgressIndicator(
                 value: percent / 100,
                 backgroundColor: Colors.white.withValues(alpha: 0.2),
-                valueColor: const AlwaysStoppedAnimation(Color(0xFFD9822B)),
+                valueColor: const AlwaysStoppedAnimation(Color(0xFFAD5F1C)),
                 minHeight: 6,
               ),
             ),
@@ -297,7 +297,7 @@ class _StoreReviewsScreenState extends State<StoreReviewsScreen> {
               '$count',
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.85),
-                fontSize: 10,
+                fontSize: 12,
                 fontWeight: FontWeight.w700,
               ),
               textAlign: TextAlign.end,
@@ -361,7 +361,7 @@ class _StoreReviewsScreenState extends State<StoreReviewsScreen> {
                         ? 'کۆمێنتەکەت نوێ بکەرەوە'
                         : 'ئەزموونی خۆت لەگەڵ ئەم شوێنە باس بکە'),
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: 12,
                       color: isDark ? Colors.white54 : Colors.grey.shade600,
                     ),
                   ),
@@ -463,7 +463,7 @@ class _StoreReviewsScreenState extends State<StoreReviewsScreen> {
                             child: Text(
                               tr('تۆ'),
                               style: const TextStyle(
-                                fontSize: 9,
+                                fontSize: 11,
                                 color: AppColors.primary,
                                 fontWeight: FontWeight.w900,
                               ),
@@ -478,13 +478,13 @@ class _StoreReviewsScreenState extends State<StoreReviewsScreen> {
                         RatingStars(
                           rating: review.rating.toDouble(),
                           size: 13,
-                          color: const Color(0xFFD9822B),
+                          color: const Color(0xFFAD5F1C),
                         ),
                         const SizedBox(width: 6),
                         Text(
                           tr(review.getTimeAgo()),
                           style: TextStyle(
-                            fontSize: 10,
+                            fontSize: 12,
                             color: isDark
                                 ? Colors.white54
                                 : Colors.grey.shade600,
@@ -583,7 +583,7 @@ class _StoreReviewsScreenState extends State<StoreReviewsScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(tr('✅ کۆمێنت سڕایەوە')),
-          backgroundColor: const Color(0xFF0F9D7A),
+          backgroundColor: const Color(0xFF0C8466),
         ),
       );
       _loadData();

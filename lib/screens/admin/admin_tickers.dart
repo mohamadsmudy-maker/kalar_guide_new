@@ -271,7 +271,7 @@ class _AdminTickersScreenState extends State<AdminTickersScreen> {
       child: Text(
         code.toUpperCase(),
         style: TextStyle(
-          fontSize: 9,
+          fontSize: 11,
           fontWeight: FontWeight.bold,
           color: has ? AppColors.primary : Colors.grey.shade600,
         ),

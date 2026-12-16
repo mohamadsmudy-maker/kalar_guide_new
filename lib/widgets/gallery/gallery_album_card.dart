@@ -119,7 +119,7 @@ class GalleryAlbumCard extends StatelessWidget {
                               Text(
                                 toLocalDigits('$count'),
                                 style: const TextStyle(
-                                    color: Colors.white, fontSize: 11, fontWeight: FontWeight.w900),
+                                    color: Colors.white, fontSize: 12, fontWeight: FontWeight.w900),
                               ),
                             ],
                           ),
@@ -143,7 +143,7 @@ class GalleryAlbumCard extends StatelessWidget {
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
                                       color: Colors.white.withValues(alpha: 0.85),
-                                      fontSize: 10.5,
+                                      fontSize: 12,
                                       fontWeight: FontWeight.w700,
                                     ),
                                   ),

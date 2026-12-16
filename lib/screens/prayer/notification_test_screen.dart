@@ -325,7 +325,7 @@ class _NotificationTestScreenState extends State<NotificationTestScreen> {
                       : 'تکایە مۆڵەت بدە'),
                   style: const TextStyle(
                     color: Colors.white70,
-                    fontSize: 11,
+                    fontSize: 12,
                   ),
                 ),
               ],
@@ -395,7 +395,7 @@ class _NotificationTestScreenState extends State<NotificationTestScreen> {
                         tr(subtitle),
                         style: const TextStyle(
                           color: Colors.white54,
-                          fontSize: 11,
+                          fontSize: 12,
                         ),
                       ),
                     ],
@@ -457,7 +457,7 @@ class _NotificationTestScreenState extends State<NotificationTestScreen> {
                   tr(p.body ?? ''),
                   style: const TextStyle(
                     color: Colors.white54,
-                    fontSize: 10,
+                    fontSize: 12,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -469,7 +469,7 @@ class _NotificationTestScreenState extends State<NotificationTestScreen> {
             '#${p.id}',
             style: const TextStyle(
               color: Color(0xFFFFD700),
-              fontSize: 10,
+              fontSize: 12,
               fontWeight: FontWeight.w900,
             ),
           ),

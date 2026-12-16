@@ -117,7 +117,7 @@ class _ComplaintFilterSheetState extends State<ComplaintFilterSheet> {
               padding: const EdgeInsets.all(16),
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [Color(0xFF4F5BD5), Color(0xFFC2557A)],
+                  colors: [Color(0xFF4F5BD5), Color(0xFFB44A6E)],
                 ),
                 borderRadius: BorderRadius.vertical(
                   top: Radius.circular(28),
@@ -193,7 +193,7 @@ class _ComplaintFilterSheetState extends State<ComplaintFilterSheet> {
                       padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
                         gradient: const LinearGradient(
-                          colors: [Color(0xFFD9822B), Color(0xFFD9822B)],
+                          colors: [Color(0xFFAD5F1C), Color(0xFFAD5F1C)],
                         ),
                         borderRadius: BorderRadius.circular(14),
                       ),
@@ -294,7 +294,7 @@ class _ComplaintFilterSheetState extends State<ComplaintFilterSheet> {
                       tr('تەنها دەنگ هەیە'),
                       style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
                     ),
-                    secondary: const Icon(Icons.mic_rounded, color: Color(0xFF1E88E5)),
+                    secondary: const Icon(Icons.mic_rounded, color: Color(0xFF1976D2)),
                   ),
                   SwitchListTile(
                     value: _onlyWithImages,
@@ -303,7 +303,7 @@ class _ComplaintFilterSheetState extends State<ComplaintFilterSheet> {
                       tr('تەنها وێنە هەیە'),
                       style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
                     ),
-                    secondary: const Icon(Icons.image_rounded, color: Color(0xFFC2557A)),
+                    secondary: const Icon(Icons.image_rounded, color: Color(0xFFB44A6E)),
                   ),
 
                   const SizedBox(height: 20),
@@ -456,7 +456,7 @@ class _ComplaintFilterSheetState extends State<ComplaintFilterSheet> {
                   Text(
                     tr(subtitle),
                     style: TextStyle(
-                      fontSize: 10,
+                      fontSize: 12,
                       color: isDark ? Colors.white54 : Colors.grey.shade600,
                     ),
                   ),

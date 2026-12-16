@@ -218,7 +218,7 @@ class _ComplaintInstructionContentState
                                 height: 14,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2,
-                                  color: Color(0xFFD9822B),
+                                  color: Color(0xFFAD5F1C),
                                 ),
                               ),
                               const SizedBox(width: 8),
@@ -259,8 +259,8 @@ class _ComplaintInstructionContentState
                           gradient: _enableButton
                               ? const LinearGradient(
                             colors: [
-                              Color(0xFF0F9D7A),
-                              Color(0xFF0F9D7A),
+                              Color(0xFF0C8466),
+                              Color(0xFF0C8466),
                             ],
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
@@ -274,7 +274,7 @@ class _ComplaintInstructionContentState
                           boxShadow: [
                             BoxShadow(
                               color: _enableButton
-                                  ? const Color(0xFF0F9D7A)
+                                  ? const Color(0xFF0C8466)
                                   .withValues(alpha: 0.5)
                                   : Colors.black.withValues(alpha: 0.3),
                               blurRadius: _enableButton ? 20 : 10,
@@ -316,7 +316,7 @@ class _ComplaintInstructionContentState
                               : "چاوەڕوانی چالاکبوون..."),
                           style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 11,
+                            fontSize: 12,
                             fontWeight: FontWeight.bold,
                           ),
                         ),

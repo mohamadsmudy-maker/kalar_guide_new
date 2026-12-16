@@ -22,7 +22,7 @@ extension _MapScreenStateUi on _MapScreenState {
                 height: 90,
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Color(0xFF1E88E5), Color(0xFF4F5BD5)],
+                    colors: [Color(0xFF1976D2), Color(0xFF4F5BD5)],
                   ),
                   shape: BoxShape.circle,
                   boxShadow: [
@@ -50,7 +50,7 @@ extension _MapScreenStateUi on _MapScreenState {
             Text(
               _t('کەمێک چاوەڕوان بە', 'Please wait a moment'),
               style: TextStyle(
-                fontSize: 11,
+                fontSize: 12,
                 color: isDark ? Colors.white54 : Colors.grey.shade600,
               ),
             ),

@@ -323,7 +323,7 @@ class _AdminOsmImportScreenState extends State<AdminOsmImportScreen> {
             SelectableText(_error!,
                 textAlign: TextAlign.center,
                 textDirection: TextDirection.ltr,
-                style: const TextStyle(fontSize: 11.5, color: Color(0xFF94A3B8))),
+                style: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8))),
           ],
           const SizedBox(height: 20),
           FilledButton.icon(
@@ -626,6 +626,6 @@ class _AdminOsmImportScreenState extends State<AdminOsmImportScreen> {
           color: color.withValues(alpha: 0.10),
           borderRadius: BorderRadius.circular(8),
         ),
-        child: Text(text, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: color)),
+        child: Text(text, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: color)),
       );
 }

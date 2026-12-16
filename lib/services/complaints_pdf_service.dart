@@ -18,18 +18,18 @@ class ComplaintsPdfService {
   // ═══════════════════════════════════════════════════════════
   // 🎨 ڕەنگەکان (هەموویان ڕەق)
   // ═══════════════════════════════════════════════════════════
-  static const PdfColor _blue = PdfColor.fromInt(0xFF1E88E5);
+  static const PdfColor _blue = PdfColor.fromInt(0xFF1976D2);
   static const PdfColor _blueDark = PdfColor.fromInt(0xFF1565C0);
   static const PdfColor _blueSoft = PdfColor.fromInt(0xFFE8F2FD);
   static const PdfColor _onBlueSub = PdfColor.fromInt(0xFFD3E7FB);
   static const PdfColor _ink = PdfColor.fromInt(0xFF1A1A2E);
-  static const PdfColor _grey = PdfColor.fromInt(0xFF6B7280);
+  static const PdfColor _grey = PdfColor.fromInt(0xFF5B6270);
   static const PdfColor _line = PdfColor.fromInt(0xFFE5E7EB);
   static const PdfColor _zebra = PdfColor.fromInt(0xFFF7F8FA);
   static const PdfColor _card = PdfColor.fromInt(0xFFF4F6FA);
 
-  static const PdfColor _orange = PdfColor.fromInt(0xFFD9822B);
-  static const PdfColor _green = PdfColor.fromInt(0xFF0F9D7A);
+  static const PdfColor _orange = PdfColor.fromInt(0xFFAD5F1C);
+  static const PdfColor _green = PdfColor.fromInt(0xFF0C8466);
   static const PdfColor _red = PdfColor.fromInt(0xFFDC3545);
   static const PdfColor _teal = PdfColor.fromInt(0xFF00897B);
   static const PdfColor _purple = PdfColor.fromInt(0xFF6C5CE7);

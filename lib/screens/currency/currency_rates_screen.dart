@@ -39,7 +39,7 @@ class _CurrencyRatesScreenState extends State<CurrencyRatesScreen> {
   bool _liveFlash = false;
 
   static const Color _dark = Color(0xFF0F172A);
-  static const Color _green = Color(0xFF0F9D7A);
+  static const Color _green = Color(0xFF0C8466);
 
   @override
   void initState() {
@@ -106,7 +106,7 @@ class _CurrencyRatesScreenState extends State<CurrencyRatesScreen> {
     final history = _snapshot?.history ?? const [];
     if (history.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(tr(CurrencyStrings.of(lang, 'no_history'))), backgroundColor: const Color(0xFFD9822B)),
+        SnackBar(content: Text(tr(CurrencyStrings.of(lang, 'no_history'))), backgroundColor: const Color(0xFFAD5F1C)),
       );
       return;
     }
@@ -116,7 +116,7 @@ class _CurrencyRatesScreenState extends State<CurrencyRatesScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('${CurrencyStrings.of(lang, 'error')}: $e'), backgroundColor: const Color(0xFFDC3545)),
+          SnackBar(content: Text(CurrencyStrings.of(lang, 'error')), backgroundColor: const Color(0xFFDC3545)),
         );
       }
     } finally {
@@ -254,7 +254,7 @@ class _CurrencyRatesScreenState extends State<CurrencyRatesScreen> {
                   const SizedBox(height: 6),
                   Text(
                     '${t('best_sell')} • ${t('per')} ${CurrencyService.localizeDigits('${CurrencyService.getQuoteUnit('usd')}', lang)} ${CurrencyService.getUnitName('usd', lang)}',
-                    style: const TextStyle(color: Colors.white60, fontSize: 11, fontWeight: FontWeight.w600),
+                    style: const TextStyle(color: Colors.white60, fontSize: 12, fontWeight: FontWeight.w600),
                   ),
                   const SizedBox(height: 12),
                   Row(
@@ -271,7 +271,7 @@ class _CurrencyRatesScreenState extends State<CurrencyRatesScreen> {
                         const Icon(Icons.schedule_rounded, size: 13, color: Colors.white54),
                         const SizedBox(width: 4),
                         Text('${t('updated')} ${CurrencyStrings.timeAgo(updated, lang)}',
-                            style: const TextStyle(color: Colors.white54, fontSize: 11)),
+                            style: const TextStyle(color: Colors.white54, fontSize: 12)),
                       ],
                     ),
                   ],
@@ -297,7 +297,7 @@ class _CurrencyRatesScreenState extends State<CurrencyRatesScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(tr(label), style: const TextStyle(color: Colors.white54, fontSize: 10, fontWeight: FontWeight.bold)),
+            Text(tr(label), style: const TextStyle(color: Colors.white54, fontSize: 12, fontWeight: FontWeight.bold)),
             const SizedBox(height: 2),
             FittedBox(
               fit: BoxFit.scaleDown,
@@ -333,7 +333,7 @@ class _CurrencyRatesScreenState extends State<CurrencyRatesScreen> {
             child: Text(
               tr(CurrencyStrings.of(lang, key)),
               style: TextStyle(
-                fontSize: 11,
+                fontSize: 12,
                 fontWeight: FontWeight.w800,
                 color: active ? Colors.white : (isDark ? Colors.white70 : Colors.grey.shade700),
               ),
@@ -504,7 +504,7 @@ class _MarketCard extends StatelessWidget {
                                   ? '${CurrencyService.localizeDigits('${m!.stationCount}', lang)} ${t('stations')}'
                                       '${m.lastUpdated != null ? ' • ${CurrencyStrings.timeAgo(m.lastUpdated, lang)}' : ''}'
                                   : t('no_prices')),
-                              style: TextStyle(fontSize: 11, color: stale ? const Color(0xFFD9822B) : sub, fontWeight: FontWeight.w600),
+                              style: TextStyle(fontSize: 12, color: stale ? const Color(0xFFAD5F1C) : sub, fontWeight: FontWeight.w600),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -526,7 +526,7 @@ class _MarketCard extends StatelessWidget {
                             label: t('best_sell'),
                             value: CurrencyService.formatPrice(m!.bestSellPrice, lang),
                             station: m.bestSell?['station_name']?.toString(),
-                            color: const Color(0xFF0F9D7A),
+                            color: const Color(0xFF0C8466),
                             isDark: isDark,
                           ),
                         ),
@@ -536,7 +536,7 @@ class _MarketCard extends StatelessWidget {
                             label: t('best_buy'),
                             value: CurrencyService.formatPrice(m.bestBuyPrice, lang),
                             station: m.bestBuy?['station_name']?.toString(),
-                            color: const Color(0xFF1E88E5),
+                            color: const Color(0xFF1976D2),
                             isDark: isDark,
                           ),
                         ),
@@ -547,14 +547,14 @@ class _MarketCard extends StatelessWidget {
                       children: [
                         Text(
                           '${t('per')} ${CurrencyService.localizeDigits('${CurrencyService.getQuoteUnit(key)}', lang)} ${type['unit']}',
-                          style: TextStyle(fontSize: 10, color: sub, fontWeight: FontWeight.w600),
+                          style: TextStyle(fontSize: 12, color: sub, fontWeight: FontWeight.w600),
                         ),
                         const Spacer(),
                         // جیاوازی نەرێنی (کڕین > فرۆشتن لە دوو نوسینگەی جیاواز) تێکەڵکەرە
                         if (m.spread != null && m.spread! > 0)
                           Text(
                             '${t('spread')}: ${CurrencyService.formatPrice(m.spread, lang)}',
-                            style: TextStyle(fontSize: 10, color: sub, fontWeight: FontWeight.w700),
+                            style: TextStyle(fontSize: 12, color: sub, fontWeight: FontWeight.w700),
                           ),
                       ],
                     ),
@@ -595,7 +595,7 @@ class _PriceBox extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(tr(label), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: color)),
+          Text(tr(label), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: color)),
           const SizedBox(height: 2),
           FittedBox(
             fit: BoxFit.scaleDown,
@@ -606,7 +606,7 @@ class _PriceBox extends StatelessWidget {
               tr(station!),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 10, color: isDark ? Colors.white54 : Colors.grey.shade600),
+              style: TextStyle(fontSize: 12, color: isDark ? Colors.white54 : Colors.grey.shade600),
             ),
         ],
       ),
@@ -626,7 +626,7 @@ class _ChangeChip extends StatelessWidget {
   Widget build(BuildContext context) {
     if (change == 0) return const SizedBox.shrink();
     final up = change > 0;
-    final color = up ? const Color(0xFFDC3545) : const Color(0xFF0F9D7A);
+    final color = up ? const Color(0xFFDC3545) : const Color(0xFF0C8466);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
@@ -640,7 +640,7 @@ class _ChangeChip extends StatelessWidget {
           const SizedBox(width: 2),
           Text(
             tr(CurrencyService.formatPrice(change.abs(), lang)),
-            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w900, color: onDark ? Colors.white : color),
+            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: onDark ? Colors.white : color),
           ),
         ],
       ),

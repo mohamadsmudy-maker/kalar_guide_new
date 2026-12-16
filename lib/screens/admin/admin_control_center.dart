@@ -272,7 +272,7 @@ class _DailyLine extends StatelessWidget {
                   reservedSize: 28,
                   getTitlesWidget: (v, m) => (v == m.max || v != v.roundToDouble())
                       ? const SizedBox.shrink()
-                      : Text(PlaceDisplay.digits(v.toInt()), style: TextStyle(fontSize: 10, color: _sub(d))),
+                      : Text(PlaceDisplay.digits(v.toInt()), style: TextStyle(fontSize: 12, color: _sub(d))),
                 ),
               ),
               bottomTitles: AxisTitles(
@@ -285,7 +285,7 @@ class _DailyLine extends StatelessWidget {
                     if (i < 0 || i >= points.length || i % step != 0) return const SizedBox.shrink();
                     return Padding(
                       padding: const EdgeInsets.only(top: 6),
-                      child: Text(label(i), style: TextStyle(fontSize: 10, color: _sub(d))),
+                      child: Text(label(i), style: TextStyle(fontSize: 12, color: _sub(d))),
                     );
                   },
                 ),
@@ -297,7 +297,7 @@ class _DailyLine extends StatelessWidget {
                   for (final s in spots)
                     LineTooltipItem(
                       '${label(s.x.toInt())}\n${PlaceDisplay.digits(s.y.toInt())}',
-                      const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 11),
+                      const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 12),
                     ),
                 ],
               ),
@@ -750,7 +750,7 @@ class _Kpi extends StatelessWidget {
           children: [
             Icon(up ? Icons.arrow_upward_rounded : Icons.arrow_downward_rounded, size: 11, color: c),
             Text('${PlaceDisplay.digits(pct.abs().round())}%',
-                style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w900, color: c)),
+                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: c)),
           ],
         ),
       );
@@ -783,7 +783,7 @@ class _Kpi extends StatelessWidget {
           Text(label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: _sub(d))),
+              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: _sub(d))),
         ],
       ),
     );
@@ -795,10 +795,10 @@ class _StatusDonut extends StatelessWidget {
   const _StatusDonut({required this.status});
 
   static const _meta = {
-    'pending': ('چاوەڕوان', Color(0xFFD9822B)),
-    'approved': ('پەسەندکراو', Color(0xFF0F9D7A)),
-    'in_progress': ('لە ئارادایە', Color(0xFF0E8C8C)),
-    'completed': ('جێبەجێکرا', Color(0xFF1E88E5)),
+    'pending': ('چاوەڕوان', Color(0xFFAD5F1C)),
+    'approved': ('پەسەندکراو', Color(0xFF0C8466)),
+    'in_progress': ('لە ئارادایە', Color(0xFF0B7B7B)),
+    'completed': ('جێبەجێکرا', Color(0xFF1976D2)),
     'rejected': ('ڕەتکراو', Color(0xFFDC3545)),
   };
 
@@ -1051,7 +1051,7 @@ class _ControlsTabState extends State<_ControlsTab> {
         ),
         _Card(
           icon: Icons.delete_rounded,
-          color: const Color(0xFF0F9D7A),
+          color: const Color(0xFF0C8466),
           title: tr('جۆری سکاڵاکان'),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1065,7 +1065,7 @@ class _ControlsTabState extends State<_ControlsTab> {
                 contentPadding: EdgeInsets.zero,
                 title: Text(tr('تەنها خۆڵ و خاشاک'), style: const TextStyle(fontWeight: FontWeight.w800)),
                 value: _wasteOnly,
-                activeThumbColor: const Color(0xFF0F9D7A),
+                activeThumbColor: const Color(0xFF0C8466),
                 onChanged: (v) => setState(() => _wasteOnly = v),
               ),
               _field(tr('ناوی لایەنی وەرگر'), _wasteAuthority),
@@ -1076,7 +1076,7 @@ class _ControlsTabState extends State<_ControlsTab> {
         ),
         _Card(
           icon: Icons.verified_rounded,
-          color: const Color(0xFF0F9D7A),
+          color: const Color(0xFF0C8466),
           title: tr('ئەپی فەرمی'),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1090,7 +1090,7 @@ class _ControlsTabState extends State<_ControlsTab> {
                 contentPadding: EdgeInsets.zero,
                 title: Text(tr('ئەپی فەرمییە'), style: const TextStyle(fontWeight: FontWeight.w800)),
                 value: _official,
-                activeThumbColor: const Color(0xFF0F9D7A),
+                activeThumbColor: const Color(0xFF0C8466),
                 onChanged: (v) => setState(() => _official = v),
               ),
               _field(tr('ناوی دامەزراوە (بۆ نموونە: شارەوانیی کەلار)'), _officialOrg),
@@ -1358,7 +1358,7 @@ class _SystemTabState extends State<_SystemTab> {
                                 child: Text(files[e.key]!,
                                     textDirection: TextDirection.ltr,
                                     overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(fontSize: 10.5, color: AppColors.red)),
+                                    style: const TextStyle(fontSize: 12, color: AppColors.red)),
                               ),
                           ],
                         ),
@@ -1368,7 +1368,7 @@ class _SystemTabState extends State<_SystemTab> {
                       Text(
                         '${tr('ئەم فایلانە لە Supabase جێبەجێ بکە (SQL Editor):')}\n${missing.join('\n')}',
                         textDirection: TextDirection.ltr,
-                        style: TextStyle(fontSize: 11.5, height: 1.6, color: _sub(d)),
+                        style: TextStyle(fontSize: 12, height: 1.6, color: _sub(d)),
                       ),
                     ],
                     const SizedBox(height: 8),

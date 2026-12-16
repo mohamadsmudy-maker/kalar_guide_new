@@ -623,7 +623,7 @@ class _SectionHeader extends StatelessWidget {
                   children: [
                     Text(tr(moreLabel),
                         style: TextStyle(
-                            fontSize: 11.5,
+                            fontSize: 12,
                             fontWeight: FontWeight.w800,
                             color: color)),
                     const SizedBox(width: 6),
@@ -914,7 +914,7 @@ class _NewsTile extends StatelessWidget {
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
-                                      fontSize: 10.5,
+                                      fontSize: 12,
                                       color: subColor,
                                       fontWeight: FontWeight.w700),
                                 ),
@@ -969,7 +969,7 @@ class _Stat extends StatelessWidget {
           const SizedBox(width: 4),
           Text(tr(value),
               style: TextStyle(
-                  fontSize: 10.5, color: color, fontWeight: FontWeight.w800)),
+                  fontSize: 12, color: color, fontWeight: FontWeight.w800)),
         ],
       ),
     );
@@ -1129,7 +1129,7 @@ class _NoNewsCard extends StatelessWidget {
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-                fontSize: 11,
+                fontSize: 12,
                 color: isDark ? Colors.white54 : AppColors.textSecondary),
           ),
           const SizedBox(height: 10),
@@ -1238,7 +1238,7 @@ class _ComplaintBannerState extends State<_ComplaintBanner>
         borderRadius: BorderRadius.circular(_radius),
         clipBehavior: Clip.antiAlias,
         elevation: 2,
-        shadowColor: const Color(0xFF0F9D7A).withValues(alpha: 0.35),
+        shadowColor: const Color(0xFF0C8466).withValues(alpha: 0.35),
         child: Ink(
           decoration: const BoxDecoration(
             gradient: LinearGradient(

@@ -119,7 +119,7 @@ class _DepartmentsScreenState extends State<DepartmentsScreen>
                 ? const SliverFillRemaining(
               child: Center(
                 child: CircularProgressIndicator(
-                  color: Color(0xFF0F9D7A),
+                  color: Color(0xFF0C8466),
                 ),
               ),
             )
@@ -171,12 +171,12 @@ class _DepartmentsScreenState extends State<DepartmentsScreen>
         icon: Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: const Color(0xFF0F9D7A).withValues(alpha: 0.15),
+            color: const Color(0xFF0C8466).withValues(alpha: 0.15),
             borderRadius: BorderRadius.circular(12),
           ),
           child: Icon(
             Icons.arrow_forward_rounded,
-            color: isDark ? Colors.white : const Color(0xFF0F9D7A),
+            color: isDark ? Colors.white : const Color(0xFF0C8466),
             size: 20,
           ),
         ),
@@ -203,7 +203,7 @@ class _DepartmentsScreenState extends State<DepartmentsScreen>
                     height: 58,
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(
-                        colors: [Color(0xFF0F9D7A), Color(0xFF0F9D7A)],
+                        colors: [Color(0xFF0C8466), Color(0xFF0C8466)],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
@@ -211,7 +211,7 @@ class _DepartmentsScreenState extends State<DepartmentsScreen>
                       boxShadow: [
                         BoxShadow(
                           color:
-                          const Color(0xFF0F9D7A).withValues(alpha: 0.45),
+                          const Color(0xFF0C8466).withValues(alpha: 0.45),
                           blurRadius: 20,
                           offset: const Offset(0, 8),
                           spreadRadius: -4,
@@ -276,7 +276,7 @@ class _DepartmentsScreenState extends State<DepartmentsScreen>
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
           color: _searchQuery.isNotEmpty
-              ? const Color(0xFF0F9D7A).withValues(alpha: 0.5)
+              ? const Color(0xFF0C8466).withValues(alpha: 0.5)
               : (isDark
               ? Colors.white.withValues(alpha: 0.06)
               : Colors.grey.shade200),
@@ -296,7 +296,7 @@ class _DepartmentsScreenState extends State<DepartmentsScreen>
           const SizedBox(width: 16),
           const Icon(
             Icons.search_rounded,
-            color: Color(0xFF0F9D7A),
+            color: Color(0xFF0C8466),
             size: 22,
           ),
           const SizedBox(width: 10),
@@ -343,12 +343,12 @@ class _DepartmentsScreenState extends State<DepartmentsScreen>
       int index,
       ) {
     final palettes = [
-      [const Color(0xFF1E88E5), const Color(0xFF1E88E5)],
-      [const Color(0xFFC2557A), const Color(0xFFC2557A)],
-      [const Color(0xFF0F9D7A), const Color(0xFF0F9D7A)],
-      [const Color(0xFFD9822B), const Color(0xFFD9822B)],
+      [const Color(0xFF1976D2), const Color(0xFF1976D2)],
+      [const Color(0xFFB44A6E), const Color(0xFFB44A6E)],
+      [const Color(0xFF0C8466), const Color(0xFF0C8466)],
+      [const Color(0xFFAD5F1C), const Color(0xFFAD5F1C)],
       [const Color(0xFF4F5BD5), const Color(0xFFA78BFA)],
-      [const Color(0xFF0F9D7A), const Color(0xFF0F9D7A)],
+      [const Color(0xFF0C8466), const Color(0xFF0C8466)],
       [const Color(0xFFDC3545), const Color(0xFFDC3545)],
       [const Color(0xFF4F5BD5), const Color(0xFF4F5BD5)],
     ];
@@ -494,7 +494,7 @@ class _DepartmentsScreenState extends State<DepartmentsScreen>
                                   text: tr('بینینی مامەڵەکان'),
                                   lang: lang,
                                   style: TextStyle(
-                                    fontSize: 10,
+                                    fontSize: 12,
                                     fontWeight: FontWeight.w900,
                                     color: primaryColor,
                                   ),
@@ -541,13 +541,13 @@ class _DepartmentsScreenState extends State<DepartmentsScreen>
           Container(
             padding: const EdgeInsets.all(28),
             decoration: BoxDecoration(
-              color: const Color(0xFF0F9D7A).withValues(alpha: 0.1),
+              color: const Color(0xFF0C8466).withValues(alpha: 0.1),
               shape: BoxShape.circle,
             ),
             child: const Icon(
               Icons.business_outlined,
               size: 60,
-              color: Color(0xFF0F9D7A),
+              color: Color(0xFF0C8466),
             ),
           ),
           const SizedBox(height: 16),

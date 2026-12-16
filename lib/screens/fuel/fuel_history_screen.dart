@@ -70,7 +70,7 @@ class _FuelHistoryScreenState extends State<FuelHistoryScreen> {
       languageId: lang,
       initialFrom: _fromDate,
       initialTo: _toDate,
-      primaryColor: const Color(0xFFD9822B),
+      primaryColor: const Color(0xFFAD5F1C),
     );
 
     if (picked != null) {
@@ -139,7 +139,7 @@ class _FuelHistoryScreenState extends State<FuelHistoryScreen> {
                     ? '${widget.stationName} • ${FuelService.getNameKu(widget.fuelType!)}'
                     : widget.stationName),
                 style: const TextStyle(
-                  fontSize: 11,
+                  fontSize: 12,
                   color: Colors.white70,
                 ),
               ),
@@ -158,7 +158,7 @@ class _FuelHistoryScreenState extends State<FuelHistoryScreen> {
                 height: 18,
                 child: CircularProgressIndicator(
                   strokeWidth: 2,
-                  color: Color(0xFFD9822B),
+                  color: Color(0xFFAD5F1C),
                 ),
               )
                   : const Icon(Icons.picture_as_pdf_rounded),
@@ -174,12 +174,12 @@ class _FuelHistoryScreenState extends State<FuelHistoryScreen> {
         ),
         body: _loading
             ? const Center(
-          child: CircularProgressIndicator(color: Color(0xFFD9822B)),
+          child: CircularProgressIndicator(color: Color(0xFFAD5F1C)),
         )
             : _history.isEmpty
             ? _buildEmptyState(isDark)
             : RefreshIndicator(
-          color: const Color(0xFFD9822B),
+          color: const Color(0xFFAD5F1C),
           onRefresh: _loadHistory,
           child: ListView(
             padding: const EdgeInsets.all(16),
@@ -239,12 +239,12 @@ class _FuelHistoryScreenState extends State<FuelHistoryScreen> {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           gradient: const LinearGradient(
-            colors: [Color(0xFF0D47A1), Color(0xFF1E88E5)],
+            colors: [Color(0xFF0D47A1), Color(0xFF1976D2)],
           ),
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
-              color: const Color(0xFFD9822B).withValues(alpha: 0.3),
+              color: const Color(0xFFAD5F1C).withValues(alpha: 0.3),
               blurRadius: 12,
               offset: const Offset(0, 4),
             ),
@@ -333,7 +333,7 @@ class _FuelHistoryScreenState extends State<FuelHistoryScreen> {
           child: _buildStatBox(
             'نزمترین',
             minPrice.toStringAsFixed(0),
-            const Color(0xFF0F9D7A),
+            const Color(0xFF0C8466),
             Icons.arrow_downward_rounded,
             isDark,
           ),
@@ -343,7 +343,7 @@ class _FuelHistoryScreenState extends State<FuelHistoryScreen> {
           child: _buildStatBox(
             'تێکڕا',
             avgPrice.toStringAsFixed(0),
-            const Color(0xFF1E88E5),
+            const Color(0xFF1976D2),
             Icons.show_chart_rounded,
             isDark,
           ),
@@ -386,7 +386,7 @@ class _FuelHistoryScreenState extends State<FuelHistoryScreen> {
           Text(
             tr(label),
             style: TextStyle(
-              fontSize: 10,
+              fontSize: 12,
               color: isDark ? Colors.white54 : Colors.grey.shade600,
               fontWeight: FontWeight.bold,
             ),
@@ -403,7 +403,7 @@ class _FuelHistoryScreenState extends State<FuelHistoryScreen> {
           Text(
             tr('د.ع'),
             style: TextStyle(
-              fontSize: 9,
+              fontSize: 11,
               color: color.withValues(alpha: 0.7),
               fontWeight: FontWeight.bold,
             ),
@@ -441,7 +441,7 @@ class _FuelHistoryScreenState extends State<FuelHistoryScreen> {
       changeColor = const Color(0xFFDC3545);
       changeIcon = Icons.arrow_upward_rounded;
     } else if (isDecrease) {
-      changeColor = const Color(0xFF0F9D7A);
+      changeColor = const Color(0xFF0C8466);
       changeIcon = Icons.arrow_downward_rounded;
     } else {
       changeColor = Colors.grey;
@@ -517,15 +517,15 @@ class _FuelHistoryScreenState extends State<FuelHistoryScreen> {
                                 vertical: 2,
                               ),
                               decoration: BoxDecoration(
-                                color: const Color(0xFF0F9D7A)
+                                color: const Color(0xFF0C8466)
                                     .withValues(alpha: 0.15),
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: Text(
                                 tr('نوێترین'),
                                 style: const TextStyle(
-                                  fontSize: 9,
-                                  color: Color(0xFF0F9D7A),
+                                  fontSize: 11,
+                                  color: Color(0xFF0C8466),
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -538,7 +538,7 @@ class _FuelHistoryScreenState extends State<FuelHistoryScreen> {
                         Text(
                           tr(_formatFullDate(createdAt)),
                           style: TextStyle(
-                            fontSize: 10,
+                            fontSize: 12,
                             color: isDark ? Colors.white54 : Colors.grey.shade600,
                           ),
                         ),
@@ -573,7 +573,7 @@ class _FuelHistoryScreenState extends State<FuelHistoryScreen> {
                     Text(
                       tr('د.ع'),
                       style: const TextStyle(
-                        fontSize: 9,
+                        fontSize: 11,
                         fontWeight: FontWeight.bold,
                         color: Color(0xFF757575),
                       ),
@@ -606,7 +606,7 @@ class _FuelHistoryScreenState extends State<FuelHistoryScreen> {
                   Text(
                     tr('گۆڕانکاری:'),
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: 12,
                       color: changeColor,
                       fontWeight: FontWeight.w900,
                     ),
@@ -633,7 +633,7 @@ class _FuelHistoryScreenState extends State<FuelHistoryScreen> {
                     child: Text(
                       '${isIncrease ? '+' : '-'}${(newPrice - oldPrice).abs().toStringAsFixed(0)}',
                       style: TextStyle(
-                        fontSize: 10,
+                        fontSize: 12,
                         color: changeColor,
                         fontWeight: FontWeight.bold,
                       ),
@@ -667,7 +667,7 @@ class _FuelHistoryScreenState extends State<FuelHistoryScreen> {
                 Text(
                   tr(updatedBy),
                   style: TextStyle(
-                    fontSize: 11,
+                    fontSize: 12,
                     color: isDark ? Colors.white54 : Colors.grey.shade600,
                   ),
                 ),
@@ -677,7 +677,7 @@ class _FuelHistoryScreenState extends State<FuelHistoryScreen> {
                     child: Text(
                       '• $notes',
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 12,
                         color: isDark ? Colors.white70 : Colors.grey.shade700,
                         fontStyle: FontStyle.italic,
                       ),
@@ -705,7 +705,7 @@ class _FuelHistoryScreenState extends State<FuelHistoryScreen> {
           height: 20,
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-              colors: [Color(0xFF0D47A1), Color(0xFF1E88E5)],
+              colors: [Color(0xFF0D47A1), Color(0xFF1976D2)],
             ),
             borderRadius: BorderRadius.circular(4),
           ),
@@ -790,7 +790,7 @@ class _FuelHistoryScreenState extends State<FuelHistoryScreen> {
       if (hex.length == 6) hex = 'FF$hex';
       return Color(int.parse(hex, radix: 16));
     } catch (_) {
-      return const Color(0xFFD9822B);
+      return const Color(0xFFAD5F1C);
     }
   }
 }

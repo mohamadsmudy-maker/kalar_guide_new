@@ -39,7 +39,7 @@ class _AdminDatabaseViewerScreenState
       'key': 'news',
       'name': 'هەواڵەکان',
       'icon': Icons.newspaper_rounded,
-      'color': Color(0xFF0F9D7A),
+      'color': Color(0xFF0C8466),
       'columns': 'id, title, description, images, likes, views, created_at, store_id',
     },
     {
@@ -54,14 +54,14 @@ class _AdminDatabaseViewerScreenState
       'key': 'main_categories',
       'name': 'بەشە سەرەکییەکان',
       'icon': Icons.category_rounded,
-      'color': Color(0xFFC2557A),
+      'color': Color(0xFFB44A6E),
       'columns': 'id, name, image, sort_order',
     },
     {
       'key': 'sub_categories',
       'name': 'ژێربەشەکان',
       'icon': Icons.subdirectory_arrow_right_rounded,
-      'color': Color(0xFFD9822B),
+      'color': Color(0xFFAD5F1C),
       'columns': 'id, name, parent',
     },
     {
@@ -75,7 +75,7 @@ class _AdminDatabaseViewerScreenState
       'key': 'neighborhoods',
       'name': 'گەڕەکەکان',
       'icon': Icons.location_city_rounded,
-      'color': Color(0xFF1E88E5),
+      'color': Color(0xFF1976D2),
       'columns': 'id, name_ku, description_ku, color, is_active',
     },
     {
@@ -238,7 +238,7 @@ class _AdminDatabaseViewerScreenState
                             Text(
                               trf("{0} • {1} ستوون", [tableName, row.length]),
                               style: TextStyle(
-                                fontSize: 11,
+                                fontSize: 12,
                                 color: Colors.grey.shade600,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -312,13 +312,13 @@ class _AdminDatabaseViewerScreenState
     required int index,
   }) {
     final colors = [
-      const Color(0xFF1E88E5),
+      const Color(0xFF1976D2),
       const Color(0xFF4F5BD5),
-      const Color(0xFF0F9D7A),
-      const Color(0xFFD9822B),
-      const Color(0xFFC2557A),
+      const Color(0xFF0C8466),
+      const Color(0xFFAD5F1C),
+      const Color(0xFFB44A6E),
       const Color(0xFF4F5BD5),
-      const Color(0xFF0F9D7A),
+      const Color(0xFF0C8466),
       const Color(0xFFDC3545),
     ];
     final color = colors[(index - 1) % colors.length];
@@ -457,8 +457,8 @@ class _AdminDatabaseViewerScreenState
         Text(
           tr(imageUrl),
           style: const TextStyle(
-            fontSize: 10,
-            color: Color(0xFF1E88E5),
+            fontSize: 12,
+            color: Color(0xFF1976D2),
             height: 1.4,
           ),
           maxLines: 2,
@@ -541,7 +541,7 @@ class _AdminDatabaseViewerScreenState
                                     Text(
                                       trf("خشتەی: {0}", [tableName]),
                                       style: const TextStyle(
-                                        fontSize: 11,
+                                        fontSize: 12,
                                         color: Colors.white70,
                                         fontWeight: FontWeight.bold,
                                       ),
@@ -564,7 +564,7 @@ class _AdminDatabaseViewerScreenState
                                   children: [
                                     const Icon(
                                       Icons.dataset_rounded,
-                                      color: Color(0xFFD9822B),
+                                      color: Color(0xFFAD5F1C),
                                       size: 14,
                                     ),
                                     const SizedBox(width: 4),
@@ -752,7 +752,7 @@ class _AdminDatabaseViewerScreenState
             Text(
               tr(name),
               style: TextStyle(
-                fontSize: 10,
+                fontSize: 12,
                 fontWeight: FontWeight.w900,
                 color: isSelected ? Colors.white : Colors.black87,
               ),
@@ -850,7 +850,7 @@ class _AdminDatabaseViewerScreenState
                       Text(
                         tr(mainSubtitle),
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 12,
                           color: Colors.grey.shade600,
                           fontWeight: FontWeight.w600,
                         ),

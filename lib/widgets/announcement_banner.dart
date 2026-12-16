@@ -40,9 +40,9 @@ class _AnnouncementBannerState extends State<AnnouncementBanner> {
           return const SizedBox.shrink();
         }
         final (color, icon) = switch (s.announcementLevel) {
-          AnnounceLevel.warning => (const Color(0xFFD9822B), Icons.warning_amber_rounded),
-          AnnounceLevel.success => (const Color(0xFF0F9D7A), Icons.check_circle_rounded),
-          AnnounceLevel.info => (const Color(0xFF1E88E5), Icons.campaign_rounded),
+          AnnounceLevel.warning => (const Color(0xFFAD5F1C), Icons.warning_amber_rounded),
+          AnnounceLevel.success => (const Color(0xFF0C8466), Icons.check_circle_rounded),
+          AnnounceLevel.info => (const Color(0xFF1976D2), Icons.campaign_rounded),
         };
         return Container(
           margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),

@@ -460,21 +460,21 @@ class _ProfileScreenState extends State<ProfileScreen>
       child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: const Color(0xFFD9822B).withValues(alpha: 0.12),
+          color: const Color(0xFFAD5F1C).withValues(alpha: 0.12),
           borderRadius: BorderRadius.circular(14),
           border:
-              Border.all(color: const Color(0xFFD9822B).withValues(alpha: 0.4)),
+              Border.all(color: const Color(0xFFAD5F1C).withValues(alpha: 0.4)),
         ),
         child: Row(
           children: [
             const Icon(Icons.cloud_off_rounded,
-                color: Color(0xFFD9822B), size: 20),
+                color: Color(0xFFAD5F1C), size: 20),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
                 tr('نەتوانرا زانیارییەکانی پرۆفایل نوێ بکرێنەوە'),
                 style: TextStyle(
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.w700,
                     color: _text(isDark)),
               ),
@@ -579,9 +579,9 @@ class _ProfileScreenState extends State<ProfileScreen>
                   shape: BoxShape.circle,
                   gradient: const LinearGradient(
                     colors: [
-                      Color(0xFF1E88E5),
+                      Color(0xFF1976D2),
                       Color(0xFF4F5BD5),
-                      Color(0xFFC2557A)
+                      Color(0xFFB44A6E)
                     ],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
@@ -635,7 +635,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                         HapticFeedback.selectionClick();
                         Clipboard.setData(ClipboardData(text: phone));
                         _snack(
-                            tr('📋 ژمارە کۆپی کرا'), const Color(0xFF0F9D7A));
+                            tr('📋 ژمارە کۆپی کرا'), const Color(0xFF0C8466));
                       },
                       child: Container(
                         padding: const EdgeInsets.symmetric(
@@ -672,7 +672,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                   Container(
                     padding: const EdgeInsets.all(5),
                     decoration: const BoxDecoration(
-                        color: Color(0xFF0F9D7A), shape: BoxShape.circle),
+                        color: Color(0xFF0C8466), shape: BoxShape.circle),
                     child: const Icon(Icons.verified_rounded,
                         color: Colors.white, size: 12),
                   ),
@@ -741,7 +741,7 @@ class _ProfileScreenState extends State<ProfileScreen>
               icon: Icons.favorite_rounded,
               value: _favoritesCount,
               label: tr('دڵخواز'),
-              color: const Color(0xFFC2557A),
+              color: const Color(0xFFB44A6E),
               onTap: () => _push(const FavoritesScreen()),
             ),
             _divider(isDark),
@@ -750,7 +750,7 @@ class _ProfileScreenState extends State<ProfileScreen>
               icon: Icons.assignment_rounded,
               value: _complaintsCount,
               label: tr('سکاڵاکانم'),
-              color: const Color(0xFFD9822B),
+              color: const Color(0xFFAD5F1C),
             ),
           ],
         ),
@@ -776,7 +776,7 @@ class _ProfileScreenState extends State<ProfileScreen>
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w900,
-                color: isDark ? Colors.white60 : const Color(0xFF6B7280),
+                color: isDark ? Colors.white60 : const Color(0xFF5B6270),
               ),
             ),
           ),
@@ -863,7 +863,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                       _ku(badge),
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 10.5,
+                        fontSize: 12,
                         fontWeight: FontWeight.w900,
                       ),
                     ),
@@ -878,7 +878,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 11.5,
+                  fontSize: 12,
                   fontWeight: FontWeight.w500,
                   color: isDark ? Colors.white54 : const Color(0xFF8A90A0),
                 ),
@@ -1016,7 +1016,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                 Text(
                   tr(label),
                   style: TextStyle(
-                      fontSize: 10,
+                      fontSize: 12,
                       fontWeight: FontWeight.w600,
                       color: _sub(isDark)),
                 ),
@@ -1144,7 +1144,7 @@ class _ProfileScreenState extends State<ProfileScreen>
         _favoritesCount = 0;
         _complaintsCount = 0;
       });
-      _snack(tr('✅ بە سەرکەوتوویی چوویتە دەرەوە'), const Color(0xFF0F9D7A));
+      _snack(tr('✅ بە سەرکەوتوویی چوویتە دەرەوە'), const Color(0xFF0C8466));
       await _loadAll();
     } catch (e) {
       debugPrint('❌ Logout error: $e');
@@ -1197,7 +1197,7 @@ class _ProfileScreenState extends State<ProfileScreen>
         _favoritesCount = 0;
         _complaintsCount = 0;
       });
-      _snack(tr('ئەکاونتەکەت سڕایەوە'), const Color(0xFF0F9D7A));
+      _snack(tr('ئەکاونتەکەت سڕایەوە'), const Color(0xFF0C8466));
       await _loadAll();
     } else {
       _snack(tr('سڕینەوە سەرکەوتوو نەبوو، دواتر هەوڵ بدەرەوە'),
@@ -1263,26 +1263,26 @@ class _ProfileScreenState extends State<ProfileScreen>
   Color _getRoleColor(String role) {
     switch (role.toLowerCase()) {
       case 'admin':
-        return const Color(0xFFD9822B);
+        return const Color(0xFFAD5F1C);
       case 'vendor':
-        return const Color(0xFFC2557A);
+        return const Color(0xFFB44A6E);
       case 'department':
         return const Color(0xFF4F5BD5);
       default:
-        return const Color(0xFF1E88E5);
+        return const Color(0xFF1976D2);
     }
   }
 
   List<Color> _getRoleGradient(String role) {
     switch (role.toLowerCase()) {
       case 'admin':
-        return const [Color(0xFFD9822B), Color(0xFFD9822B)];
+        return const [Color(0xFFAD5F1C), Color(0xFFAD5F1C)];
       case 'vendor':
-        return const [Color(0xFFC2557A), Color(0xFFC2557A)];
+        return const [Color(0xFFB44A6E), Color(0xFFB44A6E)];
       case 'department':
         return const [Color(0xFF4F5BD5), Color(0xFF4F5BD5)];
       default:
-        return const [Color(0xFF1E88E5), Color(0xFF4F5BD5)];
+        return const [Color(0xFF1976D2), Color(0xFF4F5BD5)];
     }
   }
 }

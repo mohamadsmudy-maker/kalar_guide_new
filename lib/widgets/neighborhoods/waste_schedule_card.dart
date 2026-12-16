@@ -30,7 +30,7 @@ class WasteScheduleCard extends StatefulWidget {
 }
 
 class _WasteScheduleCardState extends State<WasteScheduleCard> {
-  static const _green = Color(0xFF0F9D7A);
+  static const _green = Color(0xFF0C8466);
   WasteSchedule? _s;
   bool _loaded = false;
   bool _remind = false;
@@ -115,7 +115,7 @@ class _WasteScheduleCardState extends State<WasteScheduleCard> {
                 trf('داهاتوو: {0}', [_nextLabel(s)]),
                 key: const ValueKey('waste-next'),
                 style: const TextStyle(
-                    fontSize: 11.5, color: _green, fontWeight: FontWeight.w800),
+                    fontSize: 12, color: _green, fontWeight: FontWeight.w800),
               ),
             ),
           ]),
@@ -154,7 +154,7 @@ class _WasteScheduleCardState extends State<WasteScheduleCard> {
                   style: const TextStyle(
                       fontWeight: FontWeight.w800, fontSize: 13)),
               subtitle: Text(tr('کاتژمێر ٨ ی ئێوارە، شەوی پێش هاتنی ئۆتۆمبێل'),
-                  style: TextStyle(fontSize: 11.5, color: muted)),
+                  style: TextStyle(fontSize: 12, color: muted)),
               value: _remind,
               onChanged: _busy ? null : _toggle,
             ),

@@ -17,7 +17,7 @@ class ServiceDetailWidgets {
   ServiceDetailWidgets._();
 
   static const Color _purple = Color(0xFF4F5BD5);
-  static const Color _green = Color(0xFF0F9D7A);
+  static const Color _green = Color(0xFF0C8466);
 
   static Color _fg(bool isDark) =>
       isDark ? Colors.white : const Color(0xFF1A1A2E);
@@ -73,7 +73,7 @@ class ServiceDetailWidgets {
             child: Text(
               tr(badge),
               style: TextStyle(
-                fontSize: 11,
+                fontSize: 12,
                 fontWeight: FontWeight.w900,
                 color: color,
               ),
@@ -107,7 +107,7 @@ class ServiceDetailWidgets {
               child: Text(
                 tr(_digits('$index', lang)),
                 style: const TextStyle(
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: FontWeight.w900,
                   color: _purple,
                 ),
@@ -228,9 +228,9 @@ class ServiceDetailWidgets {
               Text(
                 tr('ئەم سەرجەمە تەنها ئەو تێچووانە دەگرێتەوە کە بڕیان بە دینار دیارە'),
                 style: TextStyle(
-                  fontSize: 11,
+                  fontSize: 12,
                   height: 1.4,
-                  color: isDark ? Colors.white54 : const Color(0xFF6B7280),
+                  color: isDark ? Colors.white54 : const Color(0xFF5B6270),
                 ),
               ),
             ],
@@ -279,7 +279,7 @@ class ServiceDetailWidgets {
                 Text(
                   tr(label),
                   style: TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     color: isDark ? Colors.white54 : Colors.grey.shade600,
                     fontWeight: FontWeight.bold,
                   ),
@@ -385,7 +385,7 @@ class ServiceDetailWidgets {
   /// 🎨 ڕەنگ لە hex — #RGB، #RRGGBB، #AARRGGBB، 0xAARRGGBB
   static Color hexToColor(
       String hex, {
-        Color fallback = const Color(0xFF1E88E5),
+        Color fallback = const Color(0xFF1976D2),
       }) {
     try {
       var h = hex.trim().replaceAll('#', '');

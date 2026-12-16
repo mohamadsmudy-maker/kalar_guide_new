@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/tr.dart';
 import '../../services/place_claim_service.dart';
 
-const _blue = Color(0xFF1E88E5);
+const _blue = Color(0xFF1976D2);
 
 class AdminPlaceClaimsScreen extends StatefulWidget {
   const AdminPlaceClaimsScreen({super.key, this.loader, this.reviewer});

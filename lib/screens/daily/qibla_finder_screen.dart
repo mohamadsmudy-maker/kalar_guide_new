@@ -568,7 +568,7 @@ class _QiblaFinderScreenState extends State<QiblaFinderScreen>
           Expanded(
             child: Text(
               trf('{0} — ئاراستە بەپێی کەلار هەژمارکراوە', [reason]),
-              style: const TextStyle(color: Colors.white70, fontSize: 11, fontWeight: FontWeight.w700),
+              style: const TextStyle(color: Colors.white70, fontSize: 12, fontWeight: FontWeight.w700),
             ),
           ),
           TextButton(
@@ -577,7 +577,7 @@ class _QiblaFinderScreenState extends State<QiblaFinderScreen>
               foregroundColor: AppColors.orange,
               visualDensity: VisualDensity.compact,
             ),
-            child: Text(tr(action), style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 11)),
+            child: Text(tr(action), style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 12)),
           ),
         ],
       ),
@@ -725,7 +725,7 @@ class _QiblaFinderScreenState extends State<QiblaFinderScreen>
           decoration: BoxDecoration(
             gradient: LinearGradient(
               colors: _facing
-                  ? [AppColors.green, const Color(0xFF0F9D7A)]
+                  ? [AppColors.green, const Color(0xFF0C8466)]
                   : [AppColors.orange, AppColors.yellow],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
@@ -751,7 +751,7 @@ class _QiblaFinderScreenState extends State<QiblaFinderScreen>
           ),
           child: Text(
             tr(_facing ? 'دروست ✅' : 'قیبلە'),
-            style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w900),
+            style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w900),
           ),
         ),
       ],
@@ -811,7 +811,7 @@ class _QiblaFinderScreenState extends State<QiblaFinderScreen>
                     const SizedBox(width: 3),
                     Text(
                       trf('{0}٪', [_toLocalDigits((_confidence * 100).toStringAsFixed(0))]),
-                      style: TextStyle(fontSize: 10, fontWeight: FontWeight.w900, color: confColor),
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: confColor),
                     ),
                   ],
                 ),
@@ -988,7 +988,7 @@ class _QiblaFinderScreenState extends State<QiblaFinderScreen>
           Expanded(
             child: Text(
               tr(tip),
-              style: const TextStyle(color: Colors.white60, fontSize: 11, height: 1.4),
+              style: const TextStyle(color: Colors.white60, fontSize: 12, height: 1.4),
             ),
           ),
         ],
@@ -1067,7 +1067,7 @@ class _DialPainter extends CustomPainter {
     if (q != null) {
       final a = (q - 90) * math.pi / 180;
       final p = center + Offset(math.cos(a), math.sin(a)) * (r * 0.84);
-      canvas.drawCircle(p, r * 0.025, Paint()..color = const Color(0xFF0F9D7A));
+      canvas.drawCircle(p, r * 0.025, Paint()..color = const Color(0xFF0C8466));
     }
 
     // N E S W

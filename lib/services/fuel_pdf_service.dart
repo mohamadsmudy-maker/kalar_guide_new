@@ -10,7 +10,7 @@ class FuelPdfService {
   // 🎨 ڕەنگەکان
   static const PdfColor _primaryDark = PdfColor.fromInt(0xFF1A1B2E);
   static const PdfColor _primaryGold = PdfColor.fromInt(0xFFFFD700);
-  static const PdfColor _primaryBlue = PdfColor.fromInt(0xFF1E88E5);
+  static const PdfColor _primaryBlue = PdfColor.fromInt(0xFF1976D2);
   static const PdfColor _successGreen = PdfColor.fromInt(0xFF10B981);
   static const PdfColor _dangerRed = PdfColor.fromInt(0xFFEF4444);
   static const PdfColor _grey = PdfColors.grey600;

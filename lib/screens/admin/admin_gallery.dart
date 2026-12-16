@@ -661,7 +661,7 @@ class _AdminGalleryState extends State<AdminGallery> {
                       const SizedBox(height: 6),
                       Text(tr('ئەلبومی نوێ'),
                           textAlign: TextAlign.center,
-                          style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w900, color: AppColors.primary)),
+                          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: AppColors.primary)),
                     ],
                   ),
                 ),

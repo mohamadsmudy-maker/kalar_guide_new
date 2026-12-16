@@ -205,7 +205,7 @@ class _GalleryScreenState extends State<GalleryScreen> {
               end: Alignment.bottomCenter,
               colors: isDark
                   ? const [Color(0xFF1A1A22), Color(0xFF232334)]
-                  : const [Color(0xFF1E88E5), Color(0xFF42A5F5)],
+                  : const [Color(0xFF1976D2), Color(0xFF42A5F5)],
             ),
           ),
           child: SafeArea(
@@ -378,7 +378,7 @@ class _GalleryScreenState extends State<GalleryScreen> {
               ),
               child: Text(
                 toLocalDigits('$count'),
-                style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w900, color: AppColors.primary),
+                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: AppColors.primary),
               ),
             ),
           ],
@@ -440,7 +440,7 @@ class _GalleryScreenState extends State<GalleryScreen> {
                           horizontal: 10, vertical: 5),
                       decoration: BoxDecoration(
                         gradient: const LinearGradient(
-                          colors: [Color(0xFFD9822B), Color(0xFFF2A65A)],
+                          colors: [Color(0xFFAD5F1C), Color(0xFFF2A65A)],
                         ),
                         borderRadius: BorderRadius.circular(20),
                         boxShadow: const [
@@ -457,7 +457,7 @@ class _GalleryScreenState extends State<GalleryScreen> {
                             tr('بەرچاوترین'),
                             style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 10.5,
+                              fontSize: 12,
                               fontWeight: FontWeight.w900,
                             ),
                           ),
@@ -496,7 +496,7 @@ class _GalleryScreenState extends State<GalleryScreen> {
                               tr(cat.label),
                               style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.9),
-                                fontSize: 11,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
@@ -508,7 +508,7 @@ class _GalleryScreenState extends State<GalleryScreen> {
                               toLocalDigits('${img.views}'),
                               style: const TextStyle(
                                 color: Colors.white,
-                                fontSize: 11,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w800,
                               ),
                             ),

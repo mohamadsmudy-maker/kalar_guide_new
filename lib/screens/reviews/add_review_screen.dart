@@ -65,13 +65,13 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
     // ✅ پشکنینی چوونەژوورەوە
     final user = AuthSessionManager.currentUser;
     if (user == null) {
-      _showSnack(tr('تکایە سەرەتا بچۆ ژوورەوە ⚠'), const Color(0xFFD9822B));
+      _showSnack(tr('تکایە سەرەتا بچۆ ژوورەوە ⚠'), const Color(0xFFAD5F1C));
       return;
     }
 
     // ✅ پشکنینی Rating
     if (_rating < 1 || _rating > 5) {
-      _showSnack(tr('تکایە ئەستێرەیەک هەڵبژێرە ⭐'), const Color(0xFFD9822B));
+      _showSnack(tr('تکایە ئەستێرەیەک هەڵبژێرە ⭐'), const Color(0xFFAD5F1C));
       return;
     }
 
@@ -112,7 +112,7 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
                 ),
               ],
             ),
-            backgroundColor: const Color(0xFF0F9D7A),
+            backgroundColor: const Color(0xFF0C8466),
             behavior: SnackBarBehavior.floating,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
@@ -290,7 +290,7 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
                 Text(
                   tr('تۆ هەڵسەنگاندن دەکەیت بۆ:'),
                   style: TextStyle(
-                    fontSize: 11,
+                    fontSize: 12,
                     color: isDark ? Colors.white54 : Colors.grey.shade600,
                     fontWeight: FontWeight.w600,
                   ),
@@ -411,7 +411,7 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
             Text(
               tr('(ئارەزوومەندانە)'),
               style: TextStyle(
-                fontSize: 10,
+                fontSize: 12,
                 color: isDark ? Colors.white60 : Colors.grey.shade600,
               ),
             ),
@@ -419,7 +419,7 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
             Text(
               '$_charCount/500',
               style: TextStyle(
-                fontSize: 10,
+                fontSize: 12,
                 fontWeight: FontWeight.bold,
                 color: _charCount > 450
                     ? const Color(0xFFDC3545)
@@ -534,10 +534,10 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0xFFD9822B).withValues(alpha: 0.08),
+        color: const Color(0xFFAD5F1C).withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: const Color(0xFFD9822B).withValues(alpha: 0.25),
+          color: const Color(0xFFAD5F1C).withValues(alpha: 0.25),
         ),
       ),
       child: Row(
@@ -546,12 +546,12 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
           Container(
             padding: const EdgeInsets.all(6),
             decoration: BoxDecoration(
-              color: const Color(0xFFD9822B).withValues(alpha: 0.15),
+              color: const Color(0xFFAD5F1C).withValues(alpha: 0.15),
               shape: BoxShape.circle,
             ),
             child: const Icon(
               Icons.lightbulb_rounded,
-              color: Color(0xFFD9822B),
+              color: Color(0xFFAD5F1C),
               size: 14,
             ),
           ),
@@ -561,8 +561,8 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
               '${tr('کۆمێنتی ڕاستەقینە و بەسوود یارمەتی بەکارهێنەرانی تر دەدات بۆ هەڵبژاردنی باشترین شوێن.')}\n'
               '${tr('بە ناردنی کۆمێنت، ڕازی دەبیت جنێو، ڕیکلام، درۆ یان زانیاریی کەسیی خەڵکی تر نەنووسیت. کۆمێنتی وا دەسڕێتەوە.')}',
               style: const TextStyle(
-                fontSize: 11,
-                color: Color(0xFFD9822B),
+                fontSize: 12,
+                color: Color(0xFFAD5F1C),
                 height: 1.5,
                 fontWeight: FontWeight.w600,
               ),
@@ -638,7 +638,7 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(tr('✅ کۆمێنت سڕایەوە')),
-            backgroundColor: const Color(0xFF0F9D7A),
+            backgroundColor: const Color(0xFF0C8466),
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -669,8 +669,8 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
   }
 
   Color _getRatingColor(int rating) {
-    if (rating >= 4) return const Color(0xFF0F9D7A);
-    if (rating == 3) return const Color(0xFFD9822B);
+    if (rating >= 4) return const Color(0xFF0C8466);
+    if (rating == 3) return const Color(0xFFAD5F1C);
     return const Color(0xFFDC3545);
   }
 }

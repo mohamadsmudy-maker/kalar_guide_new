@@ -341,7 +341,7 @@ class _WeatherWidgetState extends State<WeatherWidget>
         return const [Color(0xFF78909C), Color(0xFF546E7A), Color(0xFF37474F)];
       }
       if ((code >= 71 && code <= 77) || code == 85 || code == 86) {
-        return const [Color(0xFF90CAF9), Color(0xFF64B5F6), Color(0xFF1E88E5)];
+        return const [Color(0xFF90CAF9), Color(0xFF64B5F6), Color(0xFF1976D2)];
       }
       if (code == 45 || code == 48) {
         return const [Color(0xFFB0BEC5), Color(0xFF90A4AE), Color(0xFF607D8B)];
@@ -478,7 +478,7 @@ class _WeatherWidgetState extends State<WeatherWidget>
       _tile(
         isDark: isDark,
         icon: const Icon(Icons.umbrella_rounded),
-        color: const Color(0xFF1E88E5),
+        color: const Color(0xFF1976D2),
         label: _t('rain'),
         value: day.rainMm == null
             ? '--'

@@ -86,12 +86,12 @@ class _AdminCurrencyPricesScreenState
               Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF0F9D7A).withValues(alpha: 0.15),
+                  color: const Color(0xFF0C8466).withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: const Icon(
                   Icons.edit_rounded,
-                  color: Color(0xFF0F9D7A),
+                  color: Color(0xFF0C8466),
                   size: 22,
                 ),
               ),
@@ -161,7 +161,7 @@ class _AdminCurrencyPricesScreenState
                     labelText: tr('نرخی کڕین (د.ع)'),
                     prefixIcon: const Icon(
                       Icons.shopping_cart_rounded,
-                      color: Color(0xFF1E88E5),
+                      color: Color(0xFF1976D2),
                     ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -169,7 +169,7 @@ class _AdminCurrencyPricesScreenState
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
                       borderSide: const BorderSide(
-                        color: Color(0xFF1E88E5),
+                        color: Color(0xFF1976D2),
                         width: 2,
                       ),
                     ),
@@ -185,7 +185,7 @@ class _AdminCurrencyPricesScreenState
                     labelText: tr('نرخی فرۆشتن (د.ع)'),
                     prefixIcon: const Icon(
                       Icons.sell_rounded,
-                      color: Color(0xFF0F9D7A),
+                      color: Color(0xFF0C8466),
                     ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -193,7 +193,7 @@ class _AdminCurrencyPricesScreenState
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
                       borderSide: const BorderSide(
-                        color: Color(0xFF0F9D7A),
+                        color: Color(0xFF0C8466),
                         width: 2,
                       ),
                     ),
@@ -210,7 +210,7 @@ class _AdminCurrencyPricesScreenState
                     hintText: tr('بۆ نموونە: بەهۆی گۆڕانی بازاڕ'),
                     prefixIcon: const Icon(
                       Icons.note_rounded,
-                      color: Color(0xFF0F9D7A),
+                      color: Color(0xFF0C8466),
                     ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -218,7 +218,7 @@ class _AdminCurrencyPricesScreenState
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
                       borderSide: const BorderSide(
-                        color: Color(0xFF0F9D7A),
+                        color: Color(0xFF0C8466),
                         width: 2,
                       ),
                     ),
@@ -234,7 +234,7 @@ class _AdminCurrencyPricesScreenState
             ),
             ElevatedButton.icon(
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF0F9D7A),
+                backgroundColor: const Color(0xFF0C8466),
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
@@ -248,7 +248,7 @@ class _AdminCurrencyPricesScreenState
                   ScaffoldMessenger.of(ctx).showSnackBar(
                     SnackBar(
                       content: Text(tr('تکایە نرخێکی دروست بنووسە')),
-                      backgroundColor: const Color(0xFFD9822B),
+                      backgroundColor: const Color(0xFFAD5F1C),
                     ),
                   );
                   return;
@@ -258,7 +258,7 @@ class _AdminCurrencyPricesScreenState
                   ScaffoldMessenger.of(ctx).showSnackBar(
                     SnackBar(
                       content: Text(tr('تکایە لانیکەم یەک نرخ بنووسە')),
-                      backgroundColor: const Color(0xFFD9822B),
+                      backgroundColor: const Color(0xFFAD5F1C),
                     ),
                   );
                   return;
@@ -318,7 +318,7 @@ class _AdminCurrencyPricesScreenState
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(tr('✅ نرخ نوێکرایەوە')),
-            backgroundColor: const Color(0xFF0F9D7A),
+            backgroundColor: const Color(0xFF0C8466),
           ),
         );
       }
@@ -361,7 +361,7 @@ class _AdminCurrencyPricesScreenState
         ),
         body: _loading
             ? const Center(
-          child: CircularProgressIndicator(color: Color(0xFF0F9D7A)),
+          child: CircularProgressIndicator(color: Color(0xFF0C8466)),
         )
             : ListView(
           padding: const EdgeInsets.all(16),
@@ -391,12 +391,12 @@ class _AdminCurrencyPricesScreenState
         ),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: const Color(0xFF0F9D7A).withValues(alpha: 0.3),
+          color: const Color(0xFF0C8466).withValues(alpha: 0.3),
           width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF0F9D7A).withValues(alpha: 0.15),
+            color: const Color(0xFF0C8466).withValues(alpha: 0.15),
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),
@@ -408,12 +408,12 @@ class _AdminCurrencyPricesScreenState
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [Color(0xFF0F9D7A), Color(0xFF0F9D7A)],
+                colors: [Color(0xFF0C8466), Color(0xFF0C8466)],
               ),
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFF0F9D7A).withValues(alpha: 0.4),
+                  color: const Color(0xFF0C8466).withValues(alpha: 0.4),
                   blurRadius: 15,
                 ),
               ],
@@ -446,7 +446,7 @@ class _AdminCurrencyPricesScreenState
                     children: [
                       const Icon(
                         Icons.location_on_rounded,
-                        color: Color(0xFF0F9D7A),
+                        color: Color(0xFF0C8466),
                         size: 12,
                       ),
                       const SizedBox(width: 4),
@@ -455,7 +455,7 @@ class _AdminCurrencyPricesScreenState
                           tr(address),
                           style: const TextStyle(
                             color: Colors.white70,
-                            fontSize: 11,
+                            fontSize: 12,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -480,7 +480,7 @@ class _AdminCurrencyPricesScreenState
           height: 20,
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-              colors: [Color(0xFF0F9D7A), Color(0xFF0F9D7A)],
+              colors: [Color(0xFF0C8466), Color(0xFF0C8466)],
             ),
             borderRadius: BorderRadius.circular(4),
           ),
@@ -588,7 +588,7 @@ class _AdminCurrencyPricesScreenState
                           Text(
                             tr('کلیک بکە بۆ دەستکاری'),
                             style: const TextStyle(
-                              fontSize: 10,
+                              fontSize: 12,
                               color: Color(0xFF757575),
                             ),
                           ),
@@ -608,16 +608,16 @@ class _AdminCurrencyPricesScreenState
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF1E88E5)
+                          color: const Color(0xFF1976D2)
                               .withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
                           trf('کڕین: {0}', [buyPrice.toStringAsFixed(0)]),
                           style: const TextStyle(
-                            fontSize: 11,
+                            fontSize: 12,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF1E88E5),
+                            color: Color(0xFF1976D2),
                           ),
                         ),
                       ),
@@ -691,7 +691,7 @@ class _AdminCurrencyPricesScreenState
                     Text(
                       tr('بینینی مێژووی گۆڕانکاری'),
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 12,
                         color: color,
                         fontWeight: FontWeight.bold,
                       ),
@@ -718,7 +718,7 @@ class _AdminCurrencyPricesScreenState
       if (hex.length == 6) hex = 'FF$hex';
       return Color(int.parse(hex, radix: 16));
     } catch (_) {
-      return const Color(0xFF0F9D7A);
+      return const Color(0xFF0C8466);
     }
   }
 }

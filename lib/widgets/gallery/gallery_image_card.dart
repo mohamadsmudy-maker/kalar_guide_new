@@ -93,7 +93,7 @@ class GalleryImageCard extends StatelessWidget {
                           tr(cat.label),
                           style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 10,
+                            fontSize: 12,
                             fontWeight: FontWeight.w900,
                           ),
                         ),
@@ -128,7 +128,7 @@ class GalleryImageCard extends StatelessWidget {
                           toLocalDigits(image.views.toString()),
                           style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 11,
+                            fontSize: 12,
                             fontWeight: FontWeight.w800,
                           ),
                         ),

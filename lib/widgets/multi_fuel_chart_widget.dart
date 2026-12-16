@@ -376,7 +376,7 @@ class _MultiFuelChartWidgetState extends State<MultiFuelChartWidget> {
                   const SizedBox(width: 3),
                   Text(
                     tr('Zoom بە دوو پەنجە'),
-                    style: const TextStyle(fontSize: 9, color: Color(0xFF757575)),
+                    style: const TextStyle(fontSize: 11, color: Color(0xFF757575)),
                   ),
                 ],
               ),
@@ -392,7 +392,7 @@ class _MultiFuelChartWidgetState extends State<MultiFuelChartWidget> {
           child: Text(
             '${_selectedTypes.length}/5',
             style: const TextStyle(
-              fontSize: 10,
+              fontSize: 12,
               fontWeight: FontWeight.bold,
               color: Color(0xFFB8860B),
             ),
@@ -449,7 +449,7 @@ class _MultiFuelChartWidgetState extends State<MultiFuelChartWidget> {
                 child: Text(
                   tr(range['label']!),
                   style: TextStyle(
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.w900,
                     color: isSelected
                         ? const Color(0xFF0F1421)
@@ -508,7 +508,7 @@ class _MultiFuelChartWidgetState extends State<MultiFuelChartWidget> {
             child: Text(
               tr(_names[type] ?? type),
               style: TextStyle(
-                fontSize: 11,
+                fontSize: 12,
                 fontWeight: FontWeight.w900,
                 color: isSelected
                     ? Colors.white
@@ -551,7 +551,7 @@ class _MultiFuelChartWidgetState extends State<MultiFuelChartWidget> {
           Text(
             tr(_isZoomed ? 'Zoom کراوە' : 'دۆخی ئاسایی'),
             style: TextStyle(
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: FontWeight.bold,
               color: _isZoomed
                   ? const Color(0xFFFFD700)
@@ -672,7 +672,7 @@ class _MultiFuelChartWidgetState extends State<MultiFuelChartWidget> {
                     return Text(
                       value.toStringAsFixed(0),
                       style: TextStyle(
-                        fontSize: 9,
+                        fontSize: 11,
                         color:
                         widget.isDark ? Colors.white54 : Colors.grey.shade600,
                         fontWeight: FontWeight.bold,
@@ -698,7 +698,7 @@ class _MultiFuelChartWidgetState extends State<MultiFuelChartWidget> {
                       child: Text(
                         '${date.day}/${date.month}',
                         style: TextStyle(
-                          fontSize: 9,
+                          fontSize: 11,
                           color: widget.isDark
                               ? Colors.white54
                               : Colors.grey.shade600,
@@ -736,7 +736,7 @@ class _MultiFuelChartWidgetState extends State<MultiFuelChartWidget> {
                       TextStyle(
                         color: color,
                         fontWeight: FontWeight.w900,
-                        fontSize: 11,
+                        fontSize: 12,
                       ),
                       children: [
                         TextSpan(
@@ -873,7 +873,7 @@ class _MultiFuelChartWidgetState extends State<MultiFuelChartWidget> {
                           ? '٦ مانگ'
                           : '١ ساڵ'),
                       style: TextStyle(
-                        fontSize: 9,
+                        fontSize: 11,
                         color: widget.isDark
                             ? Colors.white54
                             : Colors.grey.shade600,
@@ -914,7 +914,7 @@ class _MultiFuelChartWidgetState extends State<MultiFuelChartWidget> {
                         Text(
                           '${isUp ? "+" : ""}${percent.toStringAsFixed(1)}%',
                           style: TextStyle(
-                            fontSize: 10,
+                            fontSize: 12,
                             fontWeight: FontWeight.w900,
                             color: isUp
                                 ? const Color(0xFFEF4444)
@@ -927,7 +927,7 @@ class _MultiFuelChartWidgetState extends State<MultiFuelChartWidget> {
                     Text(
                       tr('بێ گۆڕانکاری'),
                       style: TextStyle(
-                        fontSize: 9,
+                        fontSize: 11,
                         color:
                         widget.isDark ? Colors.white54 : Colors.grey.shade600,
                       ),
@@ -976,7 +976,7 @@ class _MultiFuelChartWidgetState extends State<MultiFuelChartWidget> {
           Text(
             tr('ماوەیەکی تر هەڵبژێرە'),
             style: TextStyle(
-              fontSize: 11,
+              fontSize: 12,
               color: widget.isDark ? Colors.white60 : Colors.grey.shade600,
             ),
           ),

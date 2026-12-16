@@ -60,20 +60,20 @@ extension _MapScreenStateHelpers on _MapScreenState {
 
   Color _colorFor(Neighborhood n, int index) {
     final name = n.nameKu;
-    if (name.contains('زانکۆ')) return const Color(0xFF1E88E5);
+    if (name.contains('زانکۆ')) return const Color(0xFF1976D2);
     if (name.contains('شاری') || name.contains('سیتی')) {
       return const Color(0xFFDC3545);
     }
     if (name.contains('زۆنی') || name.contains('دریم لاند')) {
       return const Color(0xFF4F5BD5);
     }
-    if (name.contains('گەڕەکی')) return const Color(0xFF0F9D7A);
-    if (name.contains('شارەوانی')) return const Color(0xFFD9822B);
+    if (name.contains('گەڕەکی')) return const Color(0xFF0C8466);
+    if (name.contains('شارەوانی')) return const Color(0xFFAD5F1C);
     if (name.contains('پارک') || name.contains('باخ')) {
-      return const Color(0xFF0F9D7A);
+      return const Color(0xFF0C8466);
     }
     if (name.contains('مەطار') || name.contains('وێستگە')) {
-      return const Color(0xFF0F9D7A);
+      return const Color(0xFF0C8466);
     }
     return _MapScreenState
         ._vibrantPalette[index % _MapScreenState._vibrantPalette.length];

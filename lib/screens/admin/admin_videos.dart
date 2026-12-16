@@ -14,7 +14,7 @@ import '../../utils/db_errors.dart';
 import '../../widgets/common/optimized_network_image.dart';
 
 const _red = Color(0xFFDC3545);
-const _green = Color(0xFF0F9D7A);
+const _green = Color(0xFF0C8466);
 const _ytRed = Color(0xFFFF0033);
 
 void _snack(BuildContext context, String text, Color color) {
@@ -198,7 +198,7 @@ class _AdminVideosScreenState extends State<AdminVideosScreen> {
     if (result == null || !mounted) return;
     final uri = Uri.tryParse(result);
     if (result.isNotEmpty && (uri == null || !uri.host.contains('youtube.com'))) {
-      _snack(context, tr('لینکی کەناڵی یوتیووب دروست نییە'), const Color(0xFFD9822B));
+      _snack(context, tr('لینکی کەناڵی یوتیووب دروست نییە'), const Color(0xFFAD5F1C));
       return;
     }
     final ok = await AppSettingsService.setString(AppSettingsService.youtubeChannel, result);
@@ -310,7 +310,7 @@ class _AdminVideosScreenState extends State<AdminVideosScreen> {
                       Text(label,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: 11, color: isDark ? Colors.white54 : const Color(0xFF8A90A0))),
+                          style: TextStyle(fontSize: 12, color: isDark ? Colors.white54 : const Color(0xFF8A90A0))),
                     ],
                   ),
                 ),
@@ -325,7 +325,7 @@ class _AdminVideosScreenState extends State<AdminVideosScreen> {
         stat('${total - hidden}', tr('دیار'), Icons.visibility_rounded, _green),
         const SizedBox(width: 8),
         stat(hidden > 0 ? '$hidden' : '$shorts', hidden > 0 ? tr('شاراوە') : 'Shorts',
-            hidden > 0 ? Icons.visibility_off_rounded : Icons.smartphone_rounded, hidden > 0 ? const Color(0xFFD9822B) : _ytRed),
+            hidden > 0 ? Icons.visibility_off_rounded : Icons.smartphone_rounded, hidden > 0 ? const Color(0xFFAD5F1C) : _ytRed),
       ],
     );
   }
@@ -366,7 +366,7 @@ class _AdminVideosScreenState extends State<AdminVideosScreen> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       textDirection: has ? TextDirection.ltr : null,
-                      style: TextStyle(fontSize: 11.5, color: isDark ? Colors.white54 : const Color(0xFF8A90A0)),
+                      style: TextStyle(fontSize: 12, color: isDark ? Colors.white54 : const Color(0xFF8A90A0)),
                     ),
                   ],
                 ),
@@ -571,7 +571,7 @@ class _AdminVideosScreenState extends State<AdminVideosScreen> {
                           runSpacing: 4,
                           children: [
                             _badge(tr(YoutubeService.categoryLabel(cat)), AppColors.primary),
-                            if (!active) _badge(tr('شاراوە'), const Color(0xFFD9822B)),
+                            if (!active) _badge(tr('شاراوە'), const Color(0xFFAD5F1C)),
                           ],
                         ),
                       ],
@@ -638,7 +638,7 @@ class _AdminVideosScreenState extends State<AdminVideosScreen> {
 Widget _badge(String text, Color color) => Container(
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
       decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(8)),
-      child: Text(text, style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, color: color)),
+      child: Text(text, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: color)),
     );
 
 // ═══════════════════════════════════════════════════════════
@@ -721,7 +721,7 @@ class _VideoEditorSheetState extends State<VideoEditorSheet> {
     final text = data?.text?.trim() ?? '';
     final url = RegExp(r'https?://\S+').firstMatch(text)?.group(0) ?? text;
     if (url.isEmpty) {
-      if (mounted) _snack(context, tr('هیچ لینکێک لە کلیپبۆرددا نییە'), const Color(0xFFD9822B));
+      if (mounted) _snack(context, tr('هیچ لینکێک لە کلیپبۆرددا نییە'), const Color(0xFFAD5F1C));
       return;
     }
     _urlCtrl.text = url;
@@ -765,12 +765,12 @@ class _VideoEditorSheetState extends State<VideoEditorSheet> {
     final raw = _urlCtrl.text.trim();
     final title = _titleCtrl.text.trim();
     if (title.isEmpty || raw.isEmpty) {
-      _snack(context, tr('تکایە ناونیشان و لینکی ڤیدیۆ پڕبکەرەوە'), const Color(0xFFD9822B));
+      _snack(context, tr('تکایە ناونیشان و لینکی ڤیدیۆ پڕبکەرەوە'), const Color(0xFFAD5F1C));
       return;
     }
     final id = YoutubeService.videoId(raw);
     if (id == null) {
-      _snack(context, tr('ئەمە لینکی ڤیدیۆی یوتیووب نییە'), const Color(0xFFD9822B));
+      _snack(context, tr('ئەمە لینکی ڤیدیۆی یوتیووب نییە'), const Color(0xFFAD5F1C));
       return;
     }
     final url = YoutubeService.canonicalUrl(raw)!;
@@ -783,7 +783,7 @@ class _VideoEditorSheetState extends State<VideoEditorSheet> {
       final dupList = List<Map<String, dynamic>>.from(dup as List);
       if (dupList.isNotEmpty && '${dupList.first['id']}' != '${widget.videoToEdit?['id']}') {
         if (mounted) {
-          _snack(context, trf('ئەم ڤیدیۆیە پێشتر زیادکراوە: {0}', ['${dupList.first['title']}']), const Color(0xFFD9822B));
+          _snack(context, trf('ئەم ڤیدیۆیە پێشتر زیادکراوە: {0}', ['${dupList.first['title']}']), const Color(0xFFAD5F1C));
         }
         return;
       }
@@ -915,7 +915,7 @@ class _VideoEditorSheetState extends State<VideoEditorSheet> {
                   title: Text(tr('بۆ هەمووان دەربکەوێت'), style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: fg)),
                   subtitle: Text(
                     _active ? tr('لە بەشی ڤیدیۆکان دەردەکەوێت') : tr('شاراوەیە — تەنها ئەدمین دەیبینێت'),
-                    style: TextStyle(fontSize: 11.5, color: isDark ? Colors.white54 : const Color(0xFF8A90A0)),
+                    style: TextStyle(fontSize: 12, color: isDark ? Colors.white54 : const Color(0xFF8A90A0)),
                   ),
                 ),
                 const SizedBox(height: 8),

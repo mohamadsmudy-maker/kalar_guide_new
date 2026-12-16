@@ -33,7 +33,7 @@ Future<void> showReportReviewSheet(
       ReportResult.failed => 'ناردن سەرکەوتوو نەبوو، دووبارە هەوڵبدەرەوە',
     })),
     backgroundColor:
-        result == ReportResult.failed ? AppColors.red : const Color(0xFF0F9D7A),
+        result == ReportResult.failed ? AppColors.red : const Color(0xFF0C8466),
   ));
 }
 

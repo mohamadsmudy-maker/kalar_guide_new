@@ -20,7 +20,7 @@ class CustomBottomNav extends StatelessWidget {
     required this.currentIndex,
     required this.onTap,
     required this.items,
-    this.activeColor = const Color(0xFF1E88E5),
+    this.activeColor = const Color(0xFF1976D2),
   });
 
   @override
@@ -208,7 +208,7 @@ class _NavButton extends StatelessWidget {
                               tr(badgeText),
                               style: const TextStyle(
                                 color: Colors.white,
-                                fontSize: 9,
+                                fontSize: 11,
                                 fontWeight: FontWeight.w900,
                                 height: 1.0,
                               ),

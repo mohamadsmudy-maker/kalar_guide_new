@@ -212,7 +212,7 @@ class _FullMapScreenState extends State<FullMapScreen> {
     final gradient = ui.Gradient.linear(
       Offset.zero,
       Offset(size, size),
-      [const Color(0xFF1E88E5), const Color(0xFF4F5BD5)],
+      [const Color(0xFF1976D2), const Color(0xFF4F5BD5)],
     );
     canvas.drawCircle(center, radius, Paint()..shader = gradient);
 
@@ -492,7 +492,7 @@ class _FullMapScreenState extends State<FullMapScreen> {
       if (!mounted) return;
       if (pos == null) {
         _snack(tr('نەتوانرا شوێنی تۆ بدۆزرێتەوە — GPS و مۆڵەتەکان بپشکنە'),
-            const Color(0xFFD9822B));
+            const Color(0xFFAD5F1C));
         return;
       }
       final here = gmaps.LatLng(pos.latitude, pos.longitude);
@@ -582,7 +582,7 @@ class _FullMapScreenState extends State<FullMapScreen> {
   Future<void> _goToStore(Map<String, dynamic> store) async {
     final p = _StorePoint.from(store);
     if (p.pos == null) {
-      _snack(tr('ئەم شوێنە لۆکەیشنی نییە'), const Color(0xFFD9822B));
+      _snack(tr('ئەم شوێنە لۆکەیشنی نییە'), const Color(0xFFAD5F1C));
       return;
     }
 
@@ -695,14 +695,14 @@ class _FullMapScreenState extends State<FullMapScreen> {
                     _buildMapButton(
                       icon: Icons.center_focus_strong_rounded,
                       tooltip: tr('نیشاندانی هەموو شوێنەکان'),
-                      color: const Color(0xFF0F9D7A),
+                      color: const Color(0xFF0C8466),
                       onTap: _fitAll,
                     ),
                     const SizedBox(height: 10),
                     _buildMapButton(
                       icon: Icons.my_location_rounded,
                       tooltip: tr('شوێنی من'),
-                      color: const Color(0xFF1E88E5),
+                      color: const Color(0xFF1976D2),
                       onTap: _goToCurrentLocation,
                     ),
                     const SizedBox(height: 10),
@@ -907,7 +907,7 @@ class _FullMapScreenState extends State<FullMapScreen> {
                                 ? Colors.white
                                 : (isDark ? Colors.white70 : Colors.black87),
                             fontWeight: FontWeight.w900,
-                            fontSize: 11,
+                            fontSize: 12,
                             letterSpacing: 0.2,
                           ),
                         ),
@@ -1099,7 +1099,7 @@ class _StoreListSheetState extends State<_StoreListSheet> {
                                   ? trf('{0} شوێن • نزیکترین یەکەم', [_ku(list.length)])
                                   : trf('{0} شوێن', [_ku(list.length)])),
                               style: TextStyle(
-                                fontSize: 11,
+                                fontSize: 12,
                                 color: isDark
                                     ? Colors.white54
                                     : Colors.grey.shade600,
@@ -1206,7 +1206,7 @@ class _StoreListSheetState extends State<_StoreListSheet> {
     final address = PlaceDisplay.address(store['address']);
     final image = store['image']?.toString() ?? '';
     final isGov = (store['type']?.toString() ?? '') == 'حکومی';
-    final accent = isGov ? const Color(0xFF0F9D7A) : AppColors.primary;
+    final accent = isGov ? const Color(0xFF0C8466) : AppColors.primary;
     final dist = _dist[p];
 
     return Semantics(
@@ -1280,7 +1280,7 @@ class _StoreListSheetState extends State<_StoreListSheet> {
                             text: address,
                             lang: lang,
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 12,
                               fontWeight: FontWeight.w600,
                               color:
                               isDark ? Colors.white54 : Colors.grey.shade600,
@@ -1296,10 +1296,10 @@ class _StoreListSheetState extends State<_StoreListSheet> {
                         children: [
                           if (dist != null)
                             _tag(_distanceText(dist), Icons.near_me_rounded,
-                                const Color(0xFF1E88E5)),
+                                const Color(0xFF1976D2)),
                           if (p.pos == null)
                             _tag(tr('بێ لۆکەیشن'), Icons.location_off_rounded,
-                                const Color(0xFFD9822B)),
+                                const Color(0xFFAD5F1C)),
                         ],
                       ),
                     ],
@@ -1335,7 +1335,7 @@ class _StoreListSheetState extends State<_StoreListSheet> {
           const SizedBox(width: 3),
           Text(tr(text),
               style: TextStyle(
-                  fontSize: 9, fontWeight: FontWeight.w900, color: color)),
+                  fontSize: 11, fontWeight: FontWeight.w900, color: color)),
         ],
       ),
     );

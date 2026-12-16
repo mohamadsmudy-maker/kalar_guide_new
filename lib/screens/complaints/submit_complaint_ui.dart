@@ -76,7 +76,7 @@ extension _SubmitComplaintScreenStateUi on _SubmitComplaintScreenState {
           tooltip: tr('پاشەکەوتکردنی ڕەشنووس'),
           onPressed: () async {
             await _saveDraft();
-            _showSnackBar(tr('💾 ڕەشنووس پاشەکەوت کرا'), const Color(0xFF0F9D7A));
+            _showSnackBar(tr('💾 ڕەشنووس پاشەکەوت کرا'), const Color(0xFF0C8466));
           },
         ),
       ],
@@ -133,7 +133,7 @@ extension _SubmitComplaintScreenStateUi on _SubmitComplaintScreenState {
                       const SizedBox(width: 4),
                       Text(tr(labels[i]),
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 12,
                             fontWeight: FontWeight.bold,
                             color: done[i]
                                 ? Colors.green.shade700
@@ -145,7 +145,7 @@ extension _SubmitComplaintScreenStateUi on _SubmitComplaintScreenState {
               }),
               Text(trf('{0} لە ٣', [_ku(_doneCount)]),
                   style: const TextStyle(
-                      fontSize: 11,
+                      fontSize: 12,
                       fontWeight: FontWeight.w900,
                       color: AppColors.primary)),
             ],
@@ -229,7 +229,7 @@ extension _SubmitComplaintScreenStateUi on _SubmitComplaintScreenState {
             ),
             Text(tr(t != null ? 'گۆڕین' : ''),
                 style: TextStyle(
-                    fontSize: 11, fontWeight: FontWeight.bold, color: color)),
+                    fontSize: 12, fontWeight: FontWeight.bold, color: color)),
             Icon(Icons.keyboard_arrow_down_rounded, color: color),
           ],
         ),
@@ -311,7 +311,7 @@ extension _SubmitComplaintScreenStateUi on _SubmitComplaintScreenState {
                 Text(tr(label),
                     style: TextStyle(
                         color: on ? Colors.white70 : Colors.grey.shade600,
-                        fontSize: 10,
+                        fontSize: 12,
                         fontWeight: FontWeight.bold)),
                 const SizedBox(height: 2),
                 Text(tr(value),
@@ -352,13 +352,13 @@ extension _SubmitComplaintScreenStateUi on _SubmitComplaintScreenState {
               width: 20,
               height: 20,
               child: CircularProgressIndicator(
-                  strokeWidth: 2, color: Color(0xFF1E88E5)),
+                  strokeWidth: 2, color: Color(0xFF1976D2)),
             ),
             const SizedBox(width: 12),
             Text(tr('دۆزینەوەی گەڕەک...'),
                 style: const TextStyle(
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF1E88E5),
+                    color: Color(0xFF1976D2),
                     fontSize: 13)),
           ],
         ),
@@ -387,7 +387,7 @@ extension _SubmitComplaintScreenStateUi on _SubmitComplaintScreenState {
   Widget _buildMapSection() {
     final hasFix = _locIssue != _LocIssue.none ||
         (!_hasLocation && !_locationBusy);
-    final okColor = _hasLocation ? const Color(0xFF0F9D7A) : const Color(0xFFD9822B);
+    final okColor = _hasLocation ? const Color(0xFF0C8466) : const Color(0xFFAD5F1C);
 
     return Column(
       children: [
@@ -419,8 +419,8 @@ extension _SubmitComplaintScreenStateUi on _SubmitComplaintScreenState {
                         circleId: const gmaps.CircleId('accuracy'),
                         center: gmaps.LatLng(_lat!, _lng!),
                         radius: _accuracy!.clamp(5, 200).toDouble(),
-                        fillColor: const Color(0xFF1E88E5).withValues(alpha: 0.12),
-                        strokeColor: const Color(0xFF1E88E5).withValues(alpha: 0.4),
+                        fillColor: const Color(0xFF1976D2).withValues(alpha: 0.12),
+                        strokeColor: const Color(0xFF1976D2).withValues(alpha: 0.4),
                         strokeWidth: 1,
                       ),
                     }
@@ -495,7 +495,7 @@ extension _SubmitComplaintScreenStateUi on _SubmitComplaintScreenState {
                       ? '$_locationStatusText  (±${_ku(_accuracy!.round())} م)'
                       : _locationStatusText),
                   style: TextStyle(
-                      fontSize: 11,
+                      fontSize: 12,
                       color: okColor,
                       fontWeight: FontWeight.bold),
                 ),
@@ -513,7 +513,7 @@ extension _SubmitComplaintScreenStateUi on _SubmitComplaintScreenState {
                         ? 'ڕێکخستن'
                         : 'دووبارە'),
                     style: const TextStyle(
-                        fontSize: 11, fontWeight: FontWeight.w900),
+                        fontSize: 12, fontWeight: FontWeight.w900),
                   ),
                 ),
             ],
@@ -533,13 +533,13 @@ extension _SubmitComplaintScreenStateUi on _SubmitComplaintScreenState {
       ),
       child: Row(
         children: [
-          const Icon(Icons.check_circle_rounded, color: Color(0xFF0F9D7A), size: 18),
+          const Icon(Icons.check_circle_rounded, color: Color(0xFF0C8466), size: 18),
           const SizedBox(width: 8),
           Expanded(
             child: Text(tr('دەنگەکە تۆمارکرا و ئامادەیە بۆ ناردن'),
                 style: const TextStyle(
                     fontSize: 12,
-                    color: Color(0xFF0F9D7A),
+                    color: Color(0xFF0C8466),
                     fontWeight: FontWeight.bold)),
           ),
         ],
@@ -565,7 +565,7 @@ extension _SubmitComplaintScreenStateUi on _SubmitComplaintScreenState {
         hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF757575)),
         filled: true,
         fillColor: Colors.white,
-        counterStyle: TextStyle(fontSize: 11, color: Colors.grey.shade600),
+        counterStyle: TextStyle(fontSize: 12, color: Colors.grey.shade600),
         prefixIcon: const Padding(
           padding: EdgeInsets.only(bottom: 60),
           child: Icon(Icons.description_outlined, color: AppColors.primary),

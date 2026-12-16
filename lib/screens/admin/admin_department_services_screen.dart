@@ -72,7 +72,7 @@ class _AdminDepartmentServicesScreenState extends State<AdminDepartmentServicesS
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(tr('✅ پاشەکەوتکرا')),
-          backgroundColor: const Color(0xFF0F9D7A),
+          backgroundColor: const Color(0xFF0C8466),
         ),
       );
     }
@@ -126,7 +126,7 @@ class _AdminDepartmentServicesScreenState extends State<AdminDepartmentServicesS
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(tr('✅ مامەڵە سڕایەوە')),
-            backgroundColor: const Color(0xFF0F9D7A),
+            backgroundColor: const Color(0xFF0C8466),
           ),
         );
       }
@@ -290,14 +290,14 @@ class _AdminDepartmentServicesScreenState extends State<AdminDepartmentServicesS
             const SizedBox(height: 10),
             Row(
               children: [
-                const Icon(Icons.schedule_rounded, size: 14, color: Color(0xFF1E88E5)),
+                const Icon(Icons.schedule_rounded, size: 14, color: Color(0xFF1976D2)),
                 const SizedBox(width: 6),
                 Text(
                   trf('ماوە: {0}', [duration]),
                   style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF1E88E5),
+                    color: Color(0xFF1976D2),
                   ),
                 ),
               ],
@@ -308,14 +308,14 @@ class _AdminDepartmentServicesScreenState extends State<AdminDepartmentServicesS
             const SizedBox(height: 10),
             Row(
               children: [
-                const Icon(Icons.description_outlined, size: 14, color: Color(0xFF0F9D7A)),
+                const Icon(Icons.description_outlined, size: 14, color: Color(0xFF0C8466)),
                 const SizedBox(width: 6),
                 Text(
                   tr('پێداویستییەکان:'),
                   style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF0F9D7A),
+                    color: Color(0xFF0C8466),
                   ),
                 ),
               ],
@@ -325,13 +325,13 @@ class _AdminDepartmentServicesScreenState extends State<AdminDepartmentServicesS
               padding: const EdgeInsets.only(right: 20, bottom: 3),
               child: Row(
                 children: [
-                  const Icon(Icons.circle, size: 5, color: Color(0xFF0F9D7A)),
+                  const Icon(Icons.circle, size: 5, color: Color(0xFF0C8466)),
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(
                       doc.toString(),
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 12,
                         color: isDark ? Colors.white70 : Colors.grey.shade700,
                       ),
                     ),
@@ -345,14 +345,14 @@ class _AdminDepartmentServicesScreenState extends State<AdminDepartmentServicesS
             const SizedBox(height: 10),
             Row(
               children: [
-                const Icon(Icons.attach_money_rounded, size: 14, color: Color(0xFFD9822B)),
+                const Icon(Icons.attach_money_rounded, size: 14, color: Color(0xFFAD5F1C)),
                 const SizedBox(width: 6),
                 Text(
                   tr('نرخ:'),
                   style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFFD9822B),
+                    color: Color(0xFFAD5F1C),
                   ),
                 ),
               ],
@@ -362,13 +362,13 @@ class _AdminDepartmentServicesScreenState extends State<AdminDepartmentServicesS
               padding: const EdgeInsets.only(right: 20, bottom: 3),
               child: Row(
                 children: [
-                  const Icon(Icons.circle, size: 5, color: Color(0xFFD9822B)),
+                  const Icon(Icons.circle, size: 5, color: Color(0xFFAD5F1C)),
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(
                       fee.toString(),
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 12,
                         color: isDark ? Colors.white70 : Colors.grey.shade700,
                       ),
                     ),
@@ -420,7 +420,7 @@ class _AdminDepartmentServicesScreenState extends State<AdminDepartmentServicesS
       if (hex.length == 6) hex = 'FF$hex';
       return Color(int.parse(hex, radix: 16));
     } catch (_) {
-      return const Color(0xFF1E88E5);
+      return const Color(0xFF1976D2);
     }
   }
 }

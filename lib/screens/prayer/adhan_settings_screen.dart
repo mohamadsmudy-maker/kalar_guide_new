@@ -429,7 +429,7 @@ class _AdhanSettingsScreenState extends State<AdhanSettingsScreen> {
                 const SizedBox(height: 4),
                 Text(
                   tr('دەتوانیت بۆ هەر نوێژێک دەنگی جیاواز هەڵبژێریت'),
-                  style: const TextStyle(color: Colors.white70, fontSize: 11),
+                  style: const TextStyle(color: Colors.white70, fontSize: 12),
                 ),
               ],
             ),

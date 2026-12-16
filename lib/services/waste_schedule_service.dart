@@ -188,7 +188,7 @@ class WasteScheduleService {
               importance: Importance.high,
               priority: Priority.high,
               icon: '@mipmap/ic_launcher',
-              color: Color(0xFF0F9D7A),
+              color: Color(0xFF0C8466),
             ),
           ),
           androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,

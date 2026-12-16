@@ -470,7 +470,7 @@ class _PrayerWeeklyViewState extends State<PrayerWeeklyView>
                     color: isToday
                         ? const Color(0xFF0F1421)
                         : Colors.white,
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.w900,
                   ),
                 ),
@@ -499,7 +499,7 @@ class _PrayerWeeklyViewState extends State<PrayerWeeklyView>
                     tr('🔥 ئەمڕۆ'),
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 9,
+                      fontSize: 11,
                       fontWeight: FontWeight.w900,
                     ),
                   ),
@@ -510,7 +510,7 @@ class _PrayerWeeklyViewState extends State<PrayerWeeklyView>
                 '${hijri['day']} ${hijri['month']['ar']}',
                 style: const TextStyle(
                   color: Color(0xFFFFD700),
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -557,7 +557,7 @@ class _PrayerWeeklyViewState extends State<PrayerWeeklyView>
             tr(name),
             style: TextStyle(
               color: color,
-              fontSize: 10,
+              fontSize: 12,
               fontWeight: FontWeight.w900,
             ),
           ),
@@ -566,7 +566,7 @@ class _PrayerWeeklyViewState extends State<PrayerWeeklyView>
             tr(KalarPrayerTimes.format12(time, kurdishDigits: _kurdishDigits)),
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: FontWeight.w900,
             ),
           ),

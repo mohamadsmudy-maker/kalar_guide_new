@@ -176,9 +176,9 @@ class _AdminSponsoredSlidesScreenState extends State<AdminSponsoredSlidesScreen>
                                         const SizedBox(height: 2),
                                         Text('${tr(status)} · ${d(s.startsOn)} → ${d(s.endsOn)}',
                                             style: TextStyle(
-                                                fontSize: 11.5,
+                                                fontSize: 12,
                                                 fontWeight: FontWeight.w700,
-                                                color: live ? const Color(0xFF0F9D7A) : Colors.grey.shade600)),
+                                                color: live ? const Color(0xFF0C8466) : Colors.grey.shade600)),
                                         const SizedBox(height: 6),
                                         Text(
                                           trf('👁 {0} بینین · 👆 {1} کرتە · {2}٪', [
@@ -428,7 +428,7 @@ class _SponsoredSlideEditorState extends State<SponsoredSlideEditor> {
             if (_picked != null)
               Padding(
                 padding: const EdgeInsets.only(top: 6),
-                child: Text(tr('✅ وێنەیەکی نوێ هەڵبژێردرا'), style: const TextStyle(color: Color(0xFF0F9D7A))),
+                child: Text(tr('✅ وێنەیەکی نوێ هەڵبژێردرا'), style: const TextStyle(color: Color(0xFF0C8466))),
               ),
             const SizedBox(height: 14),
             TextField(controller: _title, maxLength: 80, decoration: deco(tr('ناونیشان'))),

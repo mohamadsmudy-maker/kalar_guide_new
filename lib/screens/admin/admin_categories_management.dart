@@ -74,7 +74,7 @@ class _AdminCategoriesManagementScreenState
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(tr(msg), style: const TextStyle(fontWeight: FontWeight.bold)),
-        backgroundColor: isError ? const Color(0xFFDC3545) : const Color(0xFF0F9D7A),
+        backgroundColor: isError ? const Color(0xFFDC3545) : const Color(0xFF0C8466),
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -115,7 +115,7 @@ class _AdminCategoriesManagementScreenState
                 child: Text(tr(catName), style: const TextStyle(fontWeight: FontWeight.w900, color: Color(0xFFDC3545), fontSize: 14)),
               ),
               const SizedBox(height: 10),
-              Text(tr("تێبینی: بە سڕینەوەی ئەم بەشە، هەموو ژێربەشەکانیشی دەسڕێنەوە."), style: TextStyle(fontSize: 11, color: Colors.red.shade700)),
+              Text(tr("تێبینی: بە سڕینەوەی ئەم بەشە، هەموو ژێربەشەکانیشی دەسڕێنەوە."), style: TextStyle(fontSize: 12, color: Colors.red.shade700)),
             ],
           ),
           actions: [
@@ -210,7 +210,7 @@ class _AdminCategoriesManagementScreenState
                             children: [
                               _buildStatChip("${_mainCategories.length}", "بەشی سەرەکی", Icons.apps_rounded, AppColors.primary),
                               const SizedBox(width: 8),
-                              _buildStatChip("${_subCategories.length}", "ژێربەش", Icons.subdirectory_arrow_right_rounded, const Color(0xFF0F9D7A)),
+                              _buildStatChip("${_subCategories.length}", "ژێربەش", Icons.subdirectory_arrow_right_rounded, const Color(0xFF0C8466)),
                             ],
                           ),
                         ],
@@ -315,7 +315,7 @@ class _AdminCategoriesManagementScreenState
           const SizedBox(width: 6),
           Text(tr(value), style: TextStyle(color: color, fontWeight: FontWeight.w900, fontSize: 14)),
           const SizedBox(width: 4),
-          Text(tr(label), style: const TextStyle(color: Colors.white70, fontSize: 10, fontWeight: FontWeight.bold)),
+          Text(tr(label), style: const TextStyle(color: Colors.white70, fontSize: 12, fontWeight: FontWeight.bold)),
         ],
       ),
     );
@@ -386,7 +386,7 @@ class _AdminCategoriesManagementScreenState
                             const SizedBox(width: 3),
                             Text(
                               trf("{0} ژێربەش", [subCount]),
-                              style: const TextStyle(fontSize: 10, color: AppColors.primary, fontWeight: FontWeight.bold),
+                              style: const TextStyle(fontSize: 12, color: AppColors.primary, fontWeight: FontWeight.bold),
                             ),
                           ],
                         ),
@@ -408,7 +408,7 @@ class _AdminCategoriesManagementScreenState
                   child: _buildActionButton(
                     icon: Icons.edit_rounded,
                     label: tr("دەستکاری"),
-                    color: const Color(0xFF1E88E5),
+                    color: const Color(0xFF1976D2),
                     onTap: () {
                       showDialog(
                         context: context,
@@ -458,7 +458,7 @@ class _AdminCategoriesManagementScreenState
           children: [
             Icon(icon, color: color, size: 16),
             const SizedBox(width: 4),
-            Text(tr(label), style: TextStyle(color: color, fontSize: 11, fontWeight: FontWeight.bold)),
+            Text(tr(label), style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.bold)),
           ],
         ),
       ),
@@ -665,7 +665,7 @@ class _AddOrEditMainCategoryDialogState extends State<AddOrEditMainCategoryDialo
                         const SizedBox(height: 4),
                         Text(
                           tr("ئەگەر وێنەت هەڵنەبژارد، AI خۆی بۆی دادەنێت 🤖"),
-                          style: TextStyle(fontSize: 10, color: isDark ? Colors.white60 : Colors.blueGrey),
+                          style: TextStyle(fontSize: 12, color: isDark ? Colors.white60 : Colors.blueGrey),
                         ),
                       ],
                     ),
@@ -687,7 +687,7 @@ class _AddOrEditMainCategoryDialogState extends State<AddOrEditMainCategoryDialo
                     onPressed: () async {
                       if (_titleCtrl.text.trim().isEmpty) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text(tr("تکایە ناوی بەش بنووسە ⚠")), backgroundColor: const Color(0xFFD9822B)),
+                          SnackBar(content: Text(tr("تکایە ناوی بەش بنووسە ⚠")), backgroundColor: const Color(0xFFAD5F1C)),
                         );
                         return;
                       }
@@ -716,7 +716,7 @@ class _AddOrEditMainCategoryDialogState extends State<AddOrEditMainCategoryDialo
                         if (context.mounted) {
                           Navigator.pop(context);
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text(tr("بە سەرکەوتوویی پاشەکەوت کرا ✅")), backgroundColor: const Color(0xFF0F9D7A)),
+                            SnackBar(content: Text(tr("بە سەرکەوتوویی پاشەکەوت کرا ✅")), backgroundColor: const Color(0xFF0C8466)),
                           );
                         }
                       } catch (e) {
@@ -861,7 +861,7 @@ class _AdminSubCategoriesScreenState extends State<AdminSubCategoriesScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(tr(msg), style: const TextStyle(fontWeight: FontWeight.bold)),
-        backgroundColor: isError ? const Color(0xFFDC3545) : const Color(0xFF0F9D7A),
+        backgroundColor: isError ? const Color(0xFFDC3545) : const Color(0xFF0C8466),
         behavior: SnackBarBehavior.floating,
       ),
     );

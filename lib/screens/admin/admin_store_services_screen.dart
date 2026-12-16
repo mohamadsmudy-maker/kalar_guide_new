@@ -128,7 +128,7 @@ class _AdminStoreServicesScreenState
         body: _loading
             ? const Center(
           child: CircularProgressIndicator(
-            color: Color(0xFF1E88E5),
+            color: Color(0xFF1976D2),
           ),
         )
             : _services.isEmpty
@@ -141,7 +141,7 @@ class _AdminStoreServicesScreenState
         ),
         floatingActionButton: FloatingActionButton.extended(
           onPressed: () => _openEditor(),
-          backgroundColor: const Color(0xFF1E88E5),
+          backgroundColor: const Color(0xFF1976D2),
           foregroundColor: Colors.white,
           icon: const Icon(Icons.add_rounded),
           label: Text(
@@ -160,7 +160,7 @@ class _AdminStoreServicesScreenState
       if (hex.length == 6) hex = 'FF$hex';
       color = Color(int.parse(hex, radix: 16));
     } catch (_) {
-      color = const Color(0xFF1E88E5);
+      color = const Color(0xFF1976D2);
     }
 
     return Container(
@@ -214,7 +214,7 @@ class _AdminStoreServicesScreenState
                   child: Text(
                     tr('ناچالاک'),
                     style: const TextStyle(
-                      fontSize: 9,
+                      fontSize: 11,
                       fontWeight: FontWeight.w900,
                     ),
                   ),
@@ -223,7 +223,7 @@ class _AdminStoreServicesScreenState
               IconButton(
                 icon: const Icon(
                   Icons.edit_rounded,
-                  color: Color(0xFF1E88E5),
+                  color: Color(0xFF1976D2),
                   size: 20,
                 ),
                 onPressed: () => _openEditor(service: service),
@@ -251,7 +251,7 @@ class _AdminStoreServicesScreenState
               _buildMiniInfo(
                 Icons.attach_money_rounded,
                 trf('{0} تێچوو', [service.fees.length]),
-                const Color(0xFF0F9D7A),
+                const Color(0xFF0C8466),
                 isDark,
               ),
             ],
@@ -271,7 +271,7 @@ class _AdminStoreServicesScreenState
         Text(
           tr(text),
           style: TextStyle(
-            fontSize: 10,
+            fontSize: 12,
             fontWeight: FontWeight.w700,
             color: isDark ? Colors.white54 : Colors.grey.shade600,
           ),
@@ -288,13 +288,13 @@ class _AdminStoreServicesScreenState
           Container(
             padding: const EdgeInsets.all(28),
             decoration: BoxDecoration(
-              color: const Color(0xFF1E88E5).withValues(alpha: 0.1),
+              color: const Color(0xFF1976D2).withValues(alpha: 0.1),
               shape: BoxShape.circle,
             ),
             child: const Icon(
               Icons.description_outlined,
               size: 60,
-              color: Color(0xFF1E88E5),
+              color: Color(0xFF1976D2),
             ),
           ),
           const SizedBox(height: 16),
@@ -416,7 +416,7 @@ class _ServiceEditorDialogState extends State<_ServiceEditorDialog> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(tr('ناونیشان پێویستە')),
-          backgroundColor: const Color(0xFFD9822B),
+          backgroundColor: const Color(0xFFAD5F1C),
         ),
       );
       return;
@@ -496,7 +496,7 @@ class _ServiceEditorDialogState extends State<_ServiceEditorDialog> {
                   children: [
                     const Icon(
                       Icons.description_rounded,
-                      color: Color(0xFF1E88E5),
+                      color: Color(0xFF1976D2),
                     ),
                     const SizedBox(width: 8),
                     Text(
@@ -539,12 +539,12 @@ class _ServiceEditorDialogState extends State<_ServiceEditorDialog> {
                         height: 44,
                         decoration: BoxDecoration(
                           color: isSelected
-                              ? const Color(0xFF1E88E5)
+                              ? const Color(0xFF1976D2)
                               : Colors.grey.shade100,
                           borderRadius: BorderRadius.circular(10),
                           border: Border.all(
                             color: isSelected
-                                ? const Color(0xFF1E88E5)
+                                ? const Color(0xFF1976D2)
                                 : Colors.grey.shade300,
                             width: 2,
                           ),
@@ -581,7 +581,7 @@ class _ServiceEditorDialogState extends State<_ServiceEditorDialog> {
                       if (hex.length == 6) hex = 'FF$hex';
                       color = Color(int.parse(hex, radix: 16));
                     } catch (_) {
-                      color = const Color(0xFF1E88E5);
+                      color = const Color(0xFF1976D2);
                     }
                     final isSelected = _selectedColor == c;
 
@@ -660,7 +660,7 @@ class _ServiceEditorDialogState extends State<_ServiceEditorDialog> {
                   height: 50,
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF1E88E5),
+                      backgroundColor: const Color(0xFF1976D2),
                       foregroundColor: Colors.white,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),

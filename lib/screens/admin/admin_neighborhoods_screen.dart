@@ -64,7 +64,7 @@ class _AdminNeighborhoodsScreenState extends State<AdminNeighborhoodsScreen> {
             content: Text(
               tr(neighborhood == null ? '✅ زیادکرا' : '✅ نوێکرایەوە'),
             ),
-            backgroundColor: const Color(0xFF0F9D7A),
+            backgroundColor: const Color(0xFF0C8466),
           ),
         );
       }
@@ -126,7 +126,7 @@ class _AdminNeighborhoodsScreenState extends State<AdminNeighborhoodsScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(tr('✅ گەڕەک سڕایەوە')),
-            backgroundColor: const Color(0xFF0F9D7A),
+            backgroundColor: const Color(0xFF0C8466),
           ),
         );
       }
@@ -177,7 +177,7 @@ class _AdminNeighborhoodsScreenState extends State<AdminNeighborhoodsScreen> {
         ),
         body: _loading
             ? const Center(
-          child: CircularProgressIndicator(color: Color(0xFF1E88E5)),
+          child: CircularProgressIndicator(color: Color(0xFF1976D2)),
         )
             : _neighborhoods.isEmpty
             ? _buildEmpty(isDark)
@@ -191,7 +191,7 @@ class _AdminNeighborhoodsScreenState extends State<AdminNeighborhoodsScreen> {
         ),
         floatingActionButton: FloatingActionButton.extended(
           onPressed: () => _openEditor(),
-          backgroundColor: const Color(0xFF1E88E5),
+          backgroundColor: const Color(0xFF1976D2),
           foregroundColor: Colors.white,
           icon: const Icon(Icons.add_rounded),
           label: Text(
@@ -258,7 +258,7 @@ class _AdminNeighborhoodsScreenState extends State<AdminNeighborhoodsScreen> {
                     ? trf('{0} خاڵی سنوور', [n.boundaryPoints.length])
                     : 'بێ سنوور'),
                 style: TextStyle(
-                  fontSize: 11,
+                  fontSize: 12,
                   color: isDark ? Colors.white54 : Colors.grey.shade600,
                   fontWeight: FontWeight.w600,
                 ),
@@ -269,7 +269,7 @@ class _AdminNeighborhoodsScreenState extends State<AdminNeighborhoodsScreen> {
                   '${n.centerLatitude!.toStringAsFixed(4)}, '
                       '${n.centerLongitude!.toStringAsFixed(4)}',
                   style: TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     color: isDark ? Colors.white60 : Colors.grey.shade600,
                   ),
                 ),
@@ -283,7 +283,7 @@ class _AdminNeighborhoodsScreenState extends State<AdminNeighborhoodsScreen> {
             IconButton(
               icon: const Icon(
                 Icons.edit_rounded,
-                color: Color(0xFF1E88E5),
+                color: Color(0xFF1976D2),
                 size: 22,
               ),
               onPressed: () => _openEditor(neighborhood: n),
@@ -310,13 +310,13 @@ class _AdminNeighborhoodsScreenState extends State<AdminNeighborhoodsScreen> {
           Container(
             padding: const EdgeInsets.all(28),
             decoration: BoxDecoration(
-              color: const Color(0xFF1E88E5).withValues(alpha: 0.1),
+              color: const Color(0xFF1976D2).withValues(alpha: 0.1),
               shape: BoxShape.circle,
             ),
             child: const Icon(
               Icons.location_city_outlined,
               size: 60,
-              color: Color(0xFF1E88E5),
+              color: Color(0xFF1976D2),
             ),
           ),
           const SizedBox(height: 16),
@@ -426,7 +426,7 @@ class _NeighborhoodEditorDialogState
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(tr('ناوی گەڕەک پێویستە')),
-          backgroundColor: const Color(0xFFD9822B),
+          backgroundColor: const Color(0xFFAD5F1C),
         ),
       );
       return;
@@ -445,7 +445,7 @@ class _NeighborhoodEditorDialogState
             content: Text(
               trf('⚠️ سنوور دەبێت لانیکەم ٣ خاڵ بێت (ئێستا: {0})', [boundaryPoints.length]),
             ),
-            backgroundColor: const Color(0xFFD9822B),
+            backgroundColor: const Color(0xFFAD5F1C),
           ),
         );
         return;
@@ -498,7 +498,7 @@ class _NeighborhoodEditorDialogState
                   children: [
                     const Icon(
                       Icons.location_city_rounded,
-                      color: Color(0xFF1E88E5),
+                      color: Color(0xFF1976D2),
                     ),
                     const SizedBox(width: 8),
                     Text(
@@ -553,7 +553,7 @@ class _NeighborhoodEditorDialogState
                         child: Text(
                           tr('خاڵەکانی سنوور بەم شێوەیە بنووسە:\n34.6189,45.3156;34.6195,45.3162;...\n⚠️ پێویستە لانیکەم ٣ خاڵ بێت'),
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 12,
                             color: Colors.blue.shade900,
                             height: 1.5,
                           ),
@@ -568,7 +568,7 @@ class _NeighborhoodEditorDialogState
                   height: 50,
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF1E88E5),
+                      backgroundColor: const Color(0xFF1976D2),
                       foregroundColor: Colors.white,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),

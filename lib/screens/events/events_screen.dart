@@ -179,7 +179,7 @@ class _EventsScreenState extends State<EventsScreen>
         background: Container(
           decoration: const BoxDecoration(
             gradient: LinearGradient(
-              colors: [Color(0xFF0D47A1), Color(0xFF1E88E5)],
+              colors: [Color(0xFF0D47A1), Color(0xFF1976D2)],
               begin: Alignment.topRight,
               end: Alignment.bottomLeft,
             ),
@@ -268,7 +268,7 @@ class _EventsScreenState extends State<EventsScreen>
                 decoration: BoxDecoration(
                   gradient: isSelected
                       ? const LinearGradient(
-                    colors: [Color(0xFF4F5BD5), Color(0xFFC2557A)],
+                    colors: [Color(0xFF4F5BD5), Color(0xFFB44A6E)],
                   )
                       : null,
                   color: isSelected

@@ -221,7 +221,7 @@ class _GalleryAlbumScreenState extends State<GalleryAlbumScreen> {
             Text(text,
                 style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 11.5,
+                    fontSize: 12,
                     fontWeight: FontWeight.w800)),
           ],
         ),

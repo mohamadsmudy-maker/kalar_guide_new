@@ -344,7 +344,7 @@ class _SettingsScreenState extends State<SettingsScreen>
           icon: Icons.light_mode_rounded,
           title: tr('ڕووناک'),
           subtitle: 'Light',
-          color: const Color(0xFFD9822B),
+          color: const Color(0xFFAD5F1C),
         ),
         option(
           mode: ThemeMode.dark,
@@ -358,7 +358,7 @@ class _SettingsScreenState extends State<SettingsScreen>
           icon: Icons.settings_brightness_rounded,
           title: tr('سیستەم'),
           subtitle: 'System',
-          color: const Color(0xFF1E88E5),
+          color: const Color(0xFF1976D2),
         ),
       ],
     );
@@ -406,7 +406,7 @@ class _SettingsScreenState extends State<SettingsScreen>
           icon: Icons.newspaper_rounded,
           title: tr('هەواڵی بەپەلە'),
           subtitle: tr('ئاگادارکردنەوەی خێرا بۆ هەواڵی گرنگ'),
-          color: const Color(0xFF1E88E5),
+          color: const Color(0xFF1976D2),
           value: settings.newsNotifications,
           onChanged: settings.setNewsNotifications,
         ),
@@ -422,7 +422,7 @@ class _SettingsScreenState extends State<SettingsScreen>
           icon: Icons.volume_up_rounded,
           title: tr('دەنگ'),
           subtitle: tr('دەنگی ئاگادارکردنەوە'),
-          color: const Color(0xFFD9822B),
+          color: const Color(0xFFAD5F1C),
           value: settings.soundEnabled,
           onChanged: settings.setSoundEnabled,
         ),
@@ -430,7 +430,7 @@ class _SettingsScreenState extends State<SettingsScreen>
           icon: Icons.vibration_rounded,
           title: tr('لەرینەوە'),
           subtitle: tr('لەرینەوەی مۆبایل'),
-          color: const Color(0xFF0F9D7A),
+          color: const Color(0xFF0C8466),
           value: settings.vibrationEnabled,
           onChanged: settings.setVibrationEnabled,
         ),
@@ -599,7 +599,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                       tr('پاشەکەوت کرا'),
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 11,
+                        fontSize: 12,
                         fontWeight: FontWeight.w900,
                       ),
                     ),
@@ -659,7 +659,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                 const SizedBox(height: 2),
                 Text(
                   tr('هەر گۆڕانکارییەک دەستبەجێ پاشەکەوت دەکرێت'),
-                  style: TextStyle(fontSize: 10, color: pal.subText),
+                  style: TextStyle(fontSize: 12, color: pal.subText),
                 ),
               ],
             ),
@@ -911,7 +911,7 @@ class _Pal {
   final bool isDark;
   const _Pal(this.isDark);
 
-  static const success = Color(0xFF0F9D7A);
+  static const success = Color(0xFF0C8466);
 
   Color get bg => isDark ? const Color(0xFF0F0F14) : const Color(0xFFF5F6FA);
   Color get surface => isDark ? const Color(0xFF1A1A22) : Colors.white;
@@ -1087,7 +1087,7 @@ class _SelectTile extends StatelessWidget {
                           Text(
                             tr(subtitle!),
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 12,
                               color: pal.subText,
                             ),
                           ),
@@ -1160,7 +1160,7 @@ class _SwitchTile extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       tr(subtitle),
-                      style: TextStyle(fontSize: 11, color: pal.subText),
+                      style: TextStyle(fontSize: 12, color: pal.subText),
                     ),
                   ],
                 ),

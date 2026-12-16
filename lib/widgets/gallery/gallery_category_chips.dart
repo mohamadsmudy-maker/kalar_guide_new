@@ -113,7 +113,7 @@ class GalleryCategoryChips extends StatelessWidget {
                 child: Text(
                   AppLang.isRtl ? toLocalDigits('$count') : '$count',
                   style: TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w900,
                     color: selected ? Colors.white : color,
                   ),

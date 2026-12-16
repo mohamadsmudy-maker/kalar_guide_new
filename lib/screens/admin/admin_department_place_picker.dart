@@ -89,7 +89,7 @@ class DepartmentPlacePickerSheet extends StatefulWidget {
 
 class _DepartmentPlacePickerSheetState
     extends State<DepartmentPlacePickerSheet> {
-  static const _green = Color(0xFF0F9D7A);
+  static const _green = Color(0xFF0C8466);
 
   bool _loading = true;
   String? _error;
@@ -360,7 +360,7 @@ class _DepartmentPlacePickerSheetState
                           line,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: 11.5, color: sub),
+                          style: TextStyle(fontSize: 12, color: sub),
                         ),
                       ],
                     ],
@@ -371,7 +371,7 @@ class _DepartmentPlacePickerSheetState
                     ? Text(
                         tr('زیادکراوە'),
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 12,
                           fontWeight: FontWeight.w800,
                           color: sub,
                         ),

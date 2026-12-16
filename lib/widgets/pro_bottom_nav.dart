@@ -89,7 +89,7 @@ class _ProBottomNavState extends State<ProBottomNav> with SingleTickerProviderSt
     final bottomPadding = MediaQuery.paddingOf(context).bottom;
 
     final active =
-        widget.activeColor ?? (isDark ? const Color(0xFF8B5CF6) : const Color(0xFF1E88E5));
+        widget.activeColor ?? (isDark ? const Color(0xFF8B5CF6) : const Color(0xFF1976D2));
     // ڕەنگێکی جیاواز لە پاشبنەمای شاشە بۆ ئەوەی شریتەکە دیار بێت
     // ڕووناک: شریتی سپی + سێبەرێکی نەرم لە سەرەوە (بێ هێڵی تیژ)
     final barColor = isDark ? const Color(0xFF1E2233) : Colors.white;
@@ -390,7 +390,7 @@ class _NavTile extends StatelessWidget {
                               tr(item.badge > 99 ? '99+' : '${item.badge}'),
                               style: const TextStyle(
                                 color: Colors.white,
-                                fontSize: 9,
+                                fontSize: 11,
                                 fontWeight: FontWeight.w900,
                                 height: 1.2,
                               ),
@@ -408,7 +408,7 @@ class _NavTile extends StatelessWidget {
               child: AnimatedDefaultTextStyle(
                 duration: const Duration(milliseconds: 300),
                 style: (Theme.of(context).textTheme.labelSmall ?? const TextStyle()).copyWith(
-                  fontSize: 10.5,
+                  fontSize: 12,
                   fontWeight: isActive ? FontWeight.w900 : FontWeight.w600,
                   color: isActive ? activeColor : inactiveColor,
                   height: 1.0,

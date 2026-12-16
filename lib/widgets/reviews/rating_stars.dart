@@ -19,7 +19,7 @@ class RatingStars extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final starColor = color ?? const Color(0xFFD9822B);
+    final starColor = color ?? const Color(0xFFAD5F1C);
 
     return Row(
       mainAxisSize: MainAxisSize.min,
@@ -97,7 +97,7 @@ class RatingInput extends StatelessWidget {
                 isSelected ? Icons.star_rounded : Icons.star_border_rounded,
                 size: size,
                 color: isSelected
-                    ? const Color(0xFFD9822B)
+                    ? const Color(0xFFAD5F1C)
                     : Colors.grey.shade400,
               ),
             ),

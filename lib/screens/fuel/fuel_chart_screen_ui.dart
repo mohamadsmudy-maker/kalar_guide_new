@@ -237,7 +237,7 @@ extension _FuelChartScreenStateUi on _FuelChartScreenState {
                           child: Text(
                             value.toStringAsFixed(0),
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 12,
                               color: isDark
                                   ? Colors.white54
                                   : Colors.grey.shade600,
@@ -266,7 +266,7 @@ extension _FuelChartScreenStateUi on _FuelChartScreenState {
                             child: Text(
                               DateFormat('dd/MM').format(date),
                               style: TextStyle(
-                                fontSize: 10,
+                                fontSize: 12,
                                 color: isDark
                                     ? Colors.white54
                                     : Colors.grey.shade600,
@@ -317,7 +317,7 @@ extension _FuelChartScreenStateUi on _FuelChartScreenState {
                                   color: isDark
                                       ? Colors.white70
                                       : Colors.grey.shade700,
-                                  fontSize: 11,
+                                  fontSize: 12,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
@@ -473,7 +473,7 @@ extension _FuelChartScreenStateUi on _FuelChartScreenState {
                     Text(
                       '${percentChange.toStringAsFixed(1)}%',
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 12,
                         color: isDark ? Colors.white54 : Colors.grey.shade600,
                       ),
                     ),
@@ -498,7 +498,7 @@ extension _FuelChartScreenStateUi on _FuelChartScreenState {
                   Text(
                     tr('د.ع'),
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: 12,
                       color: isDark ? Colors.white54 : Colors.grey.shade600,
                       fontWeight: FontWeight.bold,
                     ),
@@ -524,7 +524,7 @@ extension _FuelChartScreenStateUi on _FuelChartScreenState {
               child: _buildMiniStat(
                 tr('تێکڕا'),
                 avgPrice,
-                const Color(0xFF1E88E5),
+                const Color(0xFF1976D2),
                 isDark,
               ),
             ),
@@ -590,7 +590,7 @@ extension _FuelChartScreenStateUi on _FuelChartScreenState {
         _buildBigStatCard(
           'تێکڕای نرخ',
           avgPrice,
-          const Color(0xFF1E88E5),
+          const Color(0xFF1976D2),
           Icons.show_chart_rounded,
           isDark,
         ),
@@ -674,7 +674,7 @@ extension _FuelChartScreenStateUi on _FuelChartScreenState {
                   Text(
                     tr(subtitle),
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: 12,
                       color: color.withValues(alpha: 0.7),
                       fontWeight: FontWeight.bold,
                     ),
@@ -709,7 +709,7 @@ extension _FuelChartScreenStateUi on _FuelChartScreenState {
           Text(
             tr(label),
             style: TextStyle(
-              fontSize: 10,
+              fontSize: 12,
               fontWeight: FontWeight.bold,
               color: isDark ? Colors.white54 : Colors.grey.shade600,
             ),
@@ -726,7 +726,7 @@ extension _FuelChartScreenStateUi on _FuelChartScreenState {
           Text(
             tr('د.ع'),
             style: TextStyle(
-              fontSize: 9,
+              fontSize: 11,
               color: color.withValues(alpha: 0.7),
               fontWeight: FontWeight.bold,
             ),
@@ -850,7 +850,7 @@ extension _FuelChartScreenStateUi on _FuelChartScreenState {
                               child: Text(
                                 tr('نوێترین'),
                                 style: const TextStyle(
-                                  fontSize: 9,
+                                  fontSize: 11,
                                   color: Color(0xFF10B981),
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -864,7 +864,7 @@ extension _FuelChartScreenStateUi on _FuelChartScreenState {
                         Text(
                           trf('لە {0} د.ع', [oldPrice.toStringAsFixed(0)]),
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 12,
                             color: isDark ? Colors.white54 : Colors.grey.shade600,
                           ),
                         ),
@@ -915,7 +915,7 @@ extension _FuelChartScreenStateUi on _FuelChartScreenState {
                   Text(
                     tr(updatedBy),
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: 12,
                       color: isDark ? Colors.white54 : Colors.grey.shade600,
                       fontWeight: FontWeight.w600,
                     ),
@@ -926,7 +926,7 @@ extension _FuelChartScreenStateUi on _FuelChartScreenState {
                         ? DateFormat('dd/MM/yyyy • HH:mm').format(createdAt)
                         : '-'),
                     style: TextStyle(
-                      fontSize: 10,
+                      fontSize: 12,
                       color: isDark ? Colors.white54 : Colors.grey.shade600,
                     ),
                   ),
@@ -957,7 +957,7 @@ extension _FuelChartScreenStateUi on _FuelChartScreenState {
                       child: Text(
                         tr(notes),
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 12,
                           color: isDark
                               ? Colors.white70
                               : const Color(0xFF5D4037),

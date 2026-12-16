@@ -180,7 +180,7 @@ class _NeighborhoodMapScreenState extends State<NeighborhoodMapScreen> {
                             Text(
                               trf('{0} شوێن', [PlaceDisplay.digits(mapped.length)]),
                               style: TextStyle(
-                                  fontSize: 11.5,
+                                  fontSize: 12,
                                   color: Theme.of(context)
                                       .colorScheme
                                       .onSurface
