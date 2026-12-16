@@ -196,7 +196,18 @@ class OsmMapView extends StatelessWidget {
                 child: _Pin(marker: mk),
               ),
           ]),
-        const fm.SimpleAttributionWidget(source: Text('OpenStreetMap')),
+        // مافی OpenStreetMap (پێویستە دیار بێت)
+        const Align(
+          alignment: AlignmentDirectional.bottomEnd,
+          child: ColoredBox(
+            color: Color(0xCCFFFFFF),
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+              child: Text('© OpenStreetMap',
+                  style: TextStyle(fontSize: 11, color: Color(0xFF333333))),
+            ),
+          ),
+        ),
       ],
     );
   }

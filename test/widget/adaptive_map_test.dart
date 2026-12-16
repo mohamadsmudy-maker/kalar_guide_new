@@ -14,23 +14,26 @@ void main() {
     LatLng? tapped;
     var markerTaps = 0;
     await t.pumpWidget(MaterialApp(
-      home: SizedBox(
-        width: 400,
-        height: 600,
-        child: AdaptiveGoogleMap(
-          initialCameraPosition: const CameraPosition(target: kalar, zoom: 14),
-          markers: {
-            Marker(
-              markerId: const MarkerId('a'),
-              position: kalar,
-              infoWindow: const InfoWindow(title: 'بەنزینخانە'),
-              onTap: () => markerTaps++,
-            ),
-          },
-          circles: {
-            const Circle(circleId: CircleId('c'), center: kalar, radius: 200)
-          },
-          onTap: (p) => tapped = p,
+      home: Center(
+        child: SizedBox(
+          width: 400,
+          height: 600,
+          child: AdaptiveGoogleMap(
+            initialCameraPosition:
+                const CameraPosition(target: kalar, zoom: 14),
+            markers: {
+              Marker(
+                markerId: const MarkerId('a'),
+                position: kalar,
+                infoWindow: const InfoWindow(title: 'بەنزینخانە'),
+                onTap: () => markerTaps++,
+              ),
+            },
+            circles: {
+              const Circle(circleId: CircleId('c'), center: kalar, radius: 200)
+            },
+            onTap: (p) => tapped = p,
+          ),
         ),
       ),
     ));
@@ -44,7 +47,8 @@ void main() {
     await t.tap(find.byIcon(Icons.location_on));
     expect(markerTaps, 1);
 
-    await t.tapAt(const Offset(60, 500));
+    await t.tapAt(
+        t.getTopLeft(find.byType(fm.FlutterMap)) + const Offset(40, 500));
     await t.pump(const Duration(milliseconds: 400));
     expect(tapped, isNotNull);
 
