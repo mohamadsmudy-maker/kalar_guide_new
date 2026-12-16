@@ -1,4 +1,5 @@
 // lib/screens/map_screen.dart
+import '../widgets/common/wide_screen_frame.dart';
 import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
@@ -32,7 +33,7 @@ part 'map_screen_helpers.dart';
 ///  • جوانکاری: ئەنیمەیشنی هەڵبژاردن، کەمکردنەوەی ڕەنگی گەڕەکەکانی تر،
 ///    مارکەری ناوی ڕوون (devicePixelRatio)، شێوازی شەوی باشتر
 ///  • خێرایی: دروستکردنی مارکەر بە batch، cache ی زیرەک، بێ setState ی زیادە
-class MapScreen extends StatefulWidget {
+class MapScreen extends StatefulWidget implements FullWidthPage {
   const MapScreen({super.key, this.onMenuTap});
 
   /// کاتێک وەک تابی ناڤیگەیشن دەکرێتەوە: دوگمەی مێنیو لەبری «گەڕانەوە»
@@ -883,13 +884,18 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
                   left: 0,
                   right: 0,
                   bottom: 0,
-                  child: NeighborhoodInfoSheet(
-                    neighborhood: _selected!,
-                    onClose: _clearSelection,
-                    distanceMeters: _distanceToSelected(),
-                    isFavorite: _isFav(_selected!),
-                    onToggleFavorite: () => _toggleFavorite(_selected!),
-                  ),
+                  // 🖥️ کۆمپیوتەر: کارتەکە بە هەموو پانی نەخشەکەدا ناکشێت
+                  child: Center(
+                      child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 640),
+                    child: NeighborhoodInfoSheet(
+                      neighborhood: _selected!,
+                      onClose: _clearSelection,
+                      distanceMeters: _distanceToSelected(),
+                      isFavorite: _isFav(_selected!),
+                      onToggleFavorite: () => _toggleFavorite(_selected!),
+                    ),
+                  )),
                 ),
               if (!_loading && (_all.isEmpty || _loadFailed))
                 _buildEmptyState(isDark),

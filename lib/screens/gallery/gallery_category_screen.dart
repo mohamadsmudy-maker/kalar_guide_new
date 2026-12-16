@@ -30,7 +30,8 @@ class _GalleryCategoryScreenState extends State<GalleryCategoryScreen> {
   }
 
   Future<void> _load() async {
-    setState(() => _loading = true);
+    // نوێکردنەوەی بێدەنگ: لیستەکە لە شوێنی خۆی دەمێنێت (نایەتەوە سەرەتا).
+    // شاشەی چاوەڕوانی تەنها یەکەم جار (_loading بە true دەست پێدەکات).
     final list = await _service.fetchAll(categoryId: widget.category.id);
     if (!mounted) return;
     setState(() {

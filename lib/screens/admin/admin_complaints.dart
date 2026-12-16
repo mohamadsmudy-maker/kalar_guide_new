@@ -184,8 +184,9 @@ class _AdminComplaintsProScreenState extends State<AdminComplaintsProScreen>
   Future<void> _fetchComplaints({bool showLoader = true}) async {
     if (!mounted) return;
     if (showLoader) {
+      // نوێکردنەوەی بێدەنگ: لیستەکە لە شوێنی خۆی دەمێنێت؛ چاوەڕوانی تەنها یەکەم جار یان دوای هەڵە
       setState(() {
-        _loading = true;
+        _loading = _loading || _loadFailed;
         _loadFailed = false;
       });
     }

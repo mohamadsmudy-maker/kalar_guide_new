@@ -57,7 +57,8 @@ class _EventsScreenState extends State<EventsScreen>
   }
 
   Future<void> _loadData() async {
-    setState(() => _loading = true);
+    // نوێکردنەوەی بێدەنگ: لیستەکە لە شوێنی خۆی دەمێنێت (نایەتەوە سەرەتا).
+    // شاشەی چاوەڕوانی تەنها یەکەم جار (_loading بە true دەست پێدەکات).
     final events = await EventService.getUpcoming(days: 90);
     if (mounted) {
       setState(() {

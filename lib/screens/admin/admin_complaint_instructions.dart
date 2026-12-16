@@ -180,8 +180,9 @@ class _AdminComplaintInstructionsListScreenState
 
   Future<void> _fetchInstructions({bool silent = false}) async {
     if (!silent && mounted) {
+      // نوێکردنەوەی بێدەنگ: لیستەکە لە شوێنی خۆی دەمێنێت؛ چاوەڕوانی تەنها یەکەم جار یان دوای هەڵە
       setState(() {
-        _loading = true;
+        _loading = _loading || _error != null;
         _error = null;
       });
     }

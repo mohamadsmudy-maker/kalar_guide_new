@@ -1,5 +1,7 @@
 import '../../config/app_links.dart';
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
+import '../../services/share_intent_service.dart' show SharedNewsDraft;
 import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../services/auth_service.dart';
@@ -924,15 +926,49 @@ class _NewsDetailsScreenState extends State<NewsDetailsScreen> {
                 : AppColors.border,
           ),
         ),
-        child: Text(
-          tr(description),
-          style: TextStyle(
-            fontSize: 15,
-            color: isDark ? Colors.white70 : AppColors.textPrimary,
-            height: 1.7,
-          ),
-        ),
+        child: Builder(builder: (context) {
+          // 🔗 لینکی سەرچاوە (پۆستی فەیسبووک...) → دوگمە، نەک دەقی درێژ
+          final url = _urlRe.firstMatch(description)?.group(0)?.replaceAll(RegExp(r'[).,،]+$'), '');
+          final text = url == null
+              ? description
+              : description
+                  .replaceAll(RegExp(r'🔗\s*سەرچاوە:[^\n]*\n?'), '')
+                  .replaceAll(url, '')
+                  .trim();
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (text.isNotEmpty)
+                Text(
+                  tr(text),
+                  style: TextStyle(
+                    fontSize: 15,
+                    color: isDark ? Colors.white70 : AppColors.textPrimary,
+                    height: 1.7,
+                  ),
+                ),
+              if (url != null) ...[
+                if (text.isNotEmpty) const SizedBox(height: 14),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: OutlinedButton.icon(
+                    onPressed: () => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication),
+                    icon: const Icon(Icons.open_in_new_rounded, size: 18),
+                    label: Text(trf('بینینی پۆستی ئەسڵی لە {0}', [SharedNewsDraft.sourceName(url)])),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: AppColors.primary,
+                      side: BorderSide(color: AppColors.primary.withValues(alpha: 0.4)),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          );
+        }),
       ),
     );
   }
+
+  static final RegExp _urlRe = RegExp(r'https?://\S+');
 }

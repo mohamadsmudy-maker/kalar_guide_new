@@ -19,9 +19,14 @@ pluginManagement {
 plugins {
     id("dev.flutter.flutter-plugin-loader") version "1.0.0"
 
-    // ⭐ نوێکرایەوە بۆ 8.11.1
-    id("com.android.application") version "8.11.1" apply false
+    // ⭐ نوێکرایەوە بۆ 9.0.1 بەپێی داواکاری Flutter
+    id("com.android.application") version "9.0.1" apply false
+
+    // ⚠️ تێبینی: AGP 9 خۆی Kotlin لەگەڵ خۆی دەهێنێت.
+    // ئەگەر لە کاتی build کردن هەڵەیەک دەربارەی Kotlin دەرکەوت،
+    // تەنها ئەم دێڕەی خوارەوە لابدە (یان بیکە بە کۆمێنت).
     id("org.jetbrains.kotlin.android") version "2.2.20" apply false
+
     id("com.google.gms.google-services") version "4.4.2" apply false
 }
 

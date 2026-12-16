@@ -35,7 +35,8 @@ class _AdminCurrencyStationsScreenState
   }
 
   Future<void> _loadStations() async {
-    setState(() => _loading = true);
+    // نوێکردنەوەی بێدەنگ: لیستەکە لە شوێنی خۆی دەمێنێت (نایەتەوە سەرەتا).
+    // شاشەی چاوەڕوانی تەنها یەکەم جار (_loading بە true دەست پێدەکات).
     try {
       final user = AuthSessionManager.currentUser;
       final role = AuthSessionManager.userRole;

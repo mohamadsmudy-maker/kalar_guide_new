@@ -246,7 +246,7 @@ class _AuthScreenState extends State<AuthScreen> {
       }
 
       _showSnackBar(
-        'داواکاریت بۆ ${_selectedStore!['name']} نێردرا ⏳\nچاوەڕێی پەسەندی ئەدمین بە',
+        trf('داواکاریت بۆ {0} نێردرا ⏳\nچاوەڕێی پەسەندی ئەدمین بە', [_selectedStore!['name']]),
         AppColors.green,
       );
 
@@ -559,7 +559,7 @@ class _AuthScreenState extends State<AuthScreen> {
       width: 64,
       height: 64,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(4),
         boxShadow: [
           BoxShadow(
             color: AppColors.primary.withValues(alpha: 0.22),
@@ -569,7 +569,7 @@ class _AuthScreenState extends State<AuthScreen> {
         ],
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(4),
         child: Image.asset(
           'assets/images/kalar.png',
           fit: BoxFit.cover,

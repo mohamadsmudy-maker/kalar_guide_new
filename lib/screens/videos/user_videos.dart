@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import '../../services/app_settings_service.dart';
 import '../../services/local_favorites.dart';
+import '../../services/youtube_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../config/app_colors.dart';
@@ -9,14 +11,7 @@ import '../../widgets/common/optimized_network_image.dart';
 
 /// 🎬 شاشەی ڤیدیۆ و ڕێنماییەکان
 /// وێنۆچکەی یوتیووب ئەگەر بەستەرەکە یوتیووب بێت
-String? youtubeThumb(String url) {
-  final m = RegExp(
-    r'(?:youtu\.be/|youtube\.com/(?:watch\?(?:.*&)?v=|shorts/|embed/|live/))([\w-]{11})',
-  ).firstMatch(url);
-  return m == null
-      ? null
-      : 'https://img.youtube.com/vi/${m.group(1)}/hqdefault.jpg';
-}
+String? youtubeThumb(String url) => YoutubeService.thumbnail(url);
 
 class UserVideosScreen extends StatefulWidget {
   const UserVideosScreen({super.key});
@@ -27,15 +22,31 @@ class UserVideosScreen extends StatefulWidget {
 
 class _UserVideosScreenState extends State<UserVideosScreen> {
   late Future<List<Map<String, dynamic>>> _future = _load();
+  String? _category; // null = هەموو
+  String _channelUrl = '';
 
+  @override
+  void initState() {
+    super.initState();
+    _loadChannel();
+  }
+
+  Future<void> _loadChannel({bool refresh = false}) async {
+    final v = await AppSettingsService.getString(AppSettingsService.youtubeChannel, refresh: refresh);
+    if (mounted && v != _channelUrl) setState(() => _channelUrl = v);
+  }
+
+  // ڤیدیۆی شاراوە (is_active = false) تەنها لە بەشی ئەدمین دەردەکەوێت
   Future<List<Map<String, dynamic>>> _load() => Supabase.instance.client
       .from('videos')
       .select()
+      .or('is_active.is.null,is_active.eq.true')
       .order('id', ascending: false);
 
   Future<void> _refresh() async {
     final f = _load();
     setState(() => _future = f);
+    _loadChannel(refresh: true);
     try {
       await f;
     } catch (_) {}
@@ -58,7 +69,9 @@ class _UserVideosScreenState extends State<UserVideosScreen> {
     return Directionality(
       textDirection: AppLang.direction,
       child: Scaffold(
-        backgroundColor: const Color(0xFFF7F5F8),
+        backgroundColor: Theme.of(context).brightness == Brightness.dark
+            ? AppColors.darkBackground
+            : const Color(0xFFF7F5F8),
         appBar: AppBar(
           title: Text(
             tr("ڤیدیۆ و ڕێنماییەکان 🎬"),
@@ -97,11 +110,20 @@ class _UserVideosScreenState extends State<UserVideosScreen> {
                   subtitle: tr('ڤیدیۆی ڕێنمایی بەم زووانە لێرە دادەنرێن'),
                 );
               }
-              return ListView.builder(
+              final cats = YoutubeService.categories.keys
+                  .where((k) => videos.any((v) => (v['category'] ?? 'general') == k))
+                  .toList();
+              final shown = _category == null
+                  ? videos
+                  : videos.where((v) => (v['category'] ?? 'general') == _category).toList();
+              return ListView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 padding: const EdgeInsets.all(16),
-                itemCount: videos.length,
-                itemBuilder: (context, i) => _card(videos[i]),
+                children: [
+                  if (_channelUrl.isNotEmpty) _channelCard(),
+                  if (cats.length > 1) _chips(cats),
+                  for (final v in shown) _card(v),
+                ],
               );
             },
           ),
@@ -159,9 +181,103 @@ class _UserVideosScreenState extends State<UserVideosScreen> {
     );
   }
 
+  Widget _channelCard() {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Material(
+        color: isDark ? AppColors.darkCard : Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => _open(_channelUrl),
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Row(
+              children: [
+                Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFF0033),
+                    borderRadius: BorderRadius.circular(13),
+                  ),
+                  child: const Icon(Icons.smart_display_rounded, color: Colors.white, size: 26),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(tr('کەناڵی یوتیووبی ڕێبەری کەلار'),
+                          style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
+                      const SizedBox(height: 2),
+                      Text(tr('سەبسکرایب بکە تا ڤیدیۆ نوێکان لەدەست نەدەیت'),
+                          style: TextStyle(fontSize: 11.5, color: isDark ? Colors.white54 : Colors.grey.shade600)),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                FilledButton(
+                  onPressed: () => _open(_channelUrl),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: const Color(0xFFFF0033),
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    visualDensity: VisualDensity.compact,
+                  ),
+                  child: Text(tr('سەبسکرایب'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 12.5)),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _chips(List<String> cats) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    Widget chip(String? key, String label) {
+      final sel = _category == key;
+      return Padding(
+        padding: const EdgeInsetsDirectional.only(end: 8),
+        child: ChoiceChip(
+          label: Text(label),
+          selected: sel,
+          showCheckmark: false,
+          onSelected: (_) => setState(() => _category = key),
+          selectedColor: AppColors.primary,
+          backgroundColor: isDark ? AppColors.darkCard : Colors.white,
+          labelStyle: TextStyle(
+            fontSize: 12.5,
+            fontWeight: FontWeight.w800,
+            color: sel ? Colors.white : (isDark ? Colors.white70 : const Color(0xFF4A5060)),
+          ),
+          side: BorderSide(color: sel ? AppColors.primary : (isDark ? AppColors.darkBorder : const Color(0xFFE3E6EE))),
+        ),
+      );
+    }
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: SizedBox(
+        height: 40,
+        child: ListView(
+          scrollDirection: Axis.horizontal,
+          children: [
+            chip(null, tr('هەموو')),
+            for (final k in cats) chip(k, tr(YoutubeService.categoryLabel(k))),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _card(Map<String, dynamic> vid) {
     final url = '${vid['video_url'] ?? ''}';
-    final thumb = youtubeThumb(url);
+    final stored = '${vid['thumbnail_url'] ?? ''}'.trim();
+    final thumb = stored.isNotEmpty ? stored : youtubeThumb(url);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final title = '${vid['title'] ?? ''}';
     final desc = '${vid['description'] ?? ''}';
     final placeholder = Container(
@@ -174,7 +290,7 @@ class _UserVideosScreenState extends State<UserVideosScreen> {
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child: Material(
-        color: Colors.white,
+        color: isDark ? AppColors.darkCard : Colors.white,
         borderRadius: BorderRadius.circular(18),
         clipBehavior: Clip.antiAlias,
         elevation: 0,
@@ -206,6 +322,20 @@ class _UserVideosScreenState extends State<UserVideosScreen> {
                         ),
                       ),
                     ),
+                    if (YoutubeService.isShort(url))
+                      PositionedDirectional(
+                        top: 10,
+                        start: 10,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFFF0033),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: const Text('Shorts',
+                              style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w800)),
+                        ),
+                      ),
                     // ❤️ دڵخواز
                     PositionedDirectional(
                       top: 8,

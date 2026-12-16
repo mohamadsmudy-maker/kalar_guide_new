@@ -1,3 +1,4 @@
+import '../../widgets/common/wide_screen_frame.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart' as gmaps;
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -7,7 +8,7 @@ import '../../l10n/tr.dart';
 import 'complaint_details_pro_sheet.dart';   // ✅ چاککرا
 
 /// 🗺️ نەخشەی گشتی سکاڵاکان (Pro Version)
-class AllComplaintsMapScreen extends StatefulWidget {
+class AllComplaintsMapScreen extends StatefulWidget implements FullWidthPage {
   const AllComplaintsMapScreen({super.key});
 
   @override

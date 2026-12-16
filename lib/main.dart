@@ -41,6 +41,8 @@ import 'services/translation_service.dart';
 import 'screens/about/about_screen.dart';
 import 'screens/admin/admin_dashboard.dart';
 import 'screens/admin/admin_news.dart';
+import 'screens/admin/admin_videos.dart' show VideoEditorSheet;
+import 'services/youtube_service.dart';
 import 'services/share_intent_service.dart';
 import 'services/deep_link_service.dart';
 import 'screens/news/news_details.dart';
@@ -607,7 +609,7 @@ class KalarGuideApp extends StatelessWidget {
             // ✅ ئاراستە بەپێی زمان: کوردی/عەرەبی ڕاست-بۆ-چەپ، ئینگلیزی چەپ-بۆ-ڕاست
             child: Directionality(
               textDirection: AppLang.direction,
-              child: OfflineBanner(child: AppGate(child: child ?? const SizedBox.shrink())),
+              child: OfflineBanner(child: AppGate(child: _KeyboardDismisser(child: child ?? const SizedBox.shrink()))),
             ),
           ),
         );
@@ -831,9 +833,27 @@ class _MainContainerScreenState extends State<MainContainerScreen> {
       ));
       return;
     }
+    // 🎬 لینکی یوتیووب → فۆرمی ڤیدیۆ (ناونیشان و وێنە خۆکار دێن)
+    final url = draft.sourceUrl;
+    if (YoutubeService.isVideoUrl(url)) {
+      _openSharedVideo(url!, draft.title);
+      return;
+    }
     Navigator.of(context).push(MaterialPageRoute(
       builder: (_) => AddNewsScreen(draft: draft),
     ));
+  }
+
+  Future<void> _openSharedVideo(String url, String title) async {
+    // ناونیشانی شێر هەندێک جار تەنها لینکەکە یان «Watch on YouTube»ـە؛ oEmbed باشترە
+    final clean = title.contains('http') || title.toLowerCase().contains('youtube') ? null : title;
+    final saved = await VideoEditorSheet.show(context, initialUrl: url, initialTitle: clean);
+    if (saved == true && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(tr('✅ ڤیدیۆکە بڵاوکرایەوە')),
+        backgroundColor: const Color(0xFF0F9D7A),
+      ));
+    }
   }
 
   Widget _pageAt(int i) {
@@ -972,6 +992,37 @@ class _MainContainerScreenState extends State<MainContainerScreen> {
 }
 
 // ═══════════════════════════════════════════════════════════
+// ⌨️ داخستنی کیبۆرد: کرتەکردن لە دەرەوەی خانە، یان ڕاکێشانی لیست
+//    (iPhone دوگمەی گەڕانەوەی نییە بۆ داخستنی کیبۆرد)
+// ═══════════════════════════════════════════════════════════
+class _KeyboardDismisser extends StatelessWidget {
+  const _KeyboardDismisser({required this.child});
+
+  final Widget child;
+
+  static void _hide() {
+    final f = FocusManager.instance.primaryFocus;
+    if (f != null && f.hasPrimaryFocus) f.unfocus();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      onTap: _hide,
+      child: NotificationListener<ScrollStartNotification>(
+        // تەنها کاتێک بەکارهێنەر بە پەنجە لیستەکە ڕادەکێشێت
+        onNotification: (n) {
+          if (n.dragDetails != null) _hide();
+          return false;
+        },
+        child: child,
+      ),
+    );
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
 // 🖥️ مێنیوی تەنیشت (شێوازی ماڵپەڕ)
 // ═══════════════════════════════════════════════════════════
 class _WideSideNav extends StatelessWidget {
@@ -1006,7 +1057,7 @@ class _WideSideNav extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(18, 22, 18, 18),
               child: Row(children: [
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(3),
                   child: Image.asset('assets/images/kalar.png', width: 42, height: 42, fit: BoxFit.cover,
                       errorBuilder: (_, __, ___) => const Icon(Icons.explore_rounded, color: active, size: 36)),
                 ),

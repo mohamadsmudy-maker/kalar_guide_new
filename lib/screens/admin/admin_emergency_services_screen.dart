@@ -36,7 +36,7 @@ class _AdminEmergencyServicesScreenState
   }
 
   Future<void> _loadData() async {
-    if (mounted) setState(() => _loading = true);
+    // نوێکردنەوەی بێدەنگ: لیستەکە لە شوێنی خۆی دەمێنێت؛ چاوەڕوانی تەنها یەکەم جار یان دوای هەڵە
     final data = await EmergencyServiceRepository.getAll();
     if (mounted) {
       setState(() {

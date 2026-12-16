@@ -12,6 +12,9 @@ class GalleryImage {
   final int views;
   final DateTime? createdAt;
 
+  /// ئەلبومەکەی (null = وێنەی سەربەخۆ)
+  final String? albumId;
+
   const GalleryImage({
     required this.id,
     required this.imageUrl,
@@ -20,6 +23,7 @@ class GalleryImage {
     required this.categoryId,
     this.views = 0,
     this.createdAt,
+    this.albumId,
   });
 
   GalleryCategory get category =>
@@ -37,12 +41,15 @@ class GalleryImage {
     createdAt: m['created_at'] != null
         ? DateTime.tryParse(m['created_at'].toString())
         : null,
+    albumId: m['album_id']?.toString(),
   );
 
   GalleryImage copyWith({
     String? title,
     int? views,
     String? categoryId,
+    String? albumId,
+    bool clearAlbum = false,
   }) =>
       GalleryImage(
         id: id,
@@ -52,5 +59,6 @@ class GalleryImage {
         categoryId: categoryId ?? this.categoryId,
         views: views ?? this.views,
         createdAt: createdAt,
+        albumId: clearAlbum ? null : (albumId ?? this.albumId),
       );
 }

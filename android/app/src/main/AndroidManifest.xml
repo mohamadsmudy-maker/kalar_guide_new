@@ -16,10 +16,10 @@
 
     <!-- 🎙️ تۆماری دەنگی سکاڵا -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
-    <!-- تەنها بۆ ئەندرۆید ٩ و کۆنتر (لە وەشانە نوێیەکان پێویست نییە و Play ڕەخنەی لێ دەگرێت) -->
+    <!-- تەنها بۆ ئەندرۆید ١٠ و کۆنتر: پاشەکەوتکردنی وێنەی گەلەری (gal) -->
     <uses-permission
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
-        android:maxSdkVersion="28" />
+        android:maxSdkVersion="29" />
     <!-- 🚫 ناسنامەی ڕیکلام بەکارنایەت (ئەپەکە ڕیکلامی نییە). Firebase Analytics
          خۆکار زیادی دەکات؛ لابردنی وەڵامی Play Console ـیش ئاسان دەکات. -->
     <uses-permission
@@ -29,6 +29,7 @@
         android:label="ڕێبەری کەلار"
         android:icon="@mipmap/ic_launcher"
         android:usesCleartextTraffic="false"
+        android:requestLegacyExternalStorage="true"
         android:allowBackup="false"
         android:fullBackupContent="false"
         android:dataExtractionRules="@xml/data_extraction_rules"

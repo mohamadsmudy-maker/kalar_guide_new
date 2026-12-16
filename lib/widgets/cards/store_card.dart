@@ -70,7 +70,10 @@ class StoreCard extends StatelessWidget {
     final rawName = store['name']?.toString().trim() ?? '';
     final name = rawName.isEmpty ? t('store') : rawName;
     final address = PlaceDisplay.address(store['address']);
-    final category = store['category']?.toString().trim() ?? '';
+    // ژێربەش (وەک «پەیمانگا») ڕوونترە لە بەشە گشتییەکە
+    final sub = store['sub_category']?.toString().trim() ?? '';
+    final category =
+        sub.isNotEmpty ? sub : (store['category']?.toString().trim() ?? '');
     final image = store['image']?.toString().trim() ?? '';
     final isVerified = store['is_verified'] == true;
 

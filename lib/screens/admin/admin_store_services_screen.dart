@@ -31,7 +31,8 @@ class _AdminStoreServicesScreenState
   }
 
   Future<void> _loadData() async {
-    setState(() => _loading = true);
+    // نوێکردنەوەی بێدەنگ: لیستەکە لە شوێنی خۆی دەمێنێت (نایەتەوە سەرەتا).
+    // شاشەی چاوەڕوانی تەنها یەکەم جار (_loading بە true دەست پێدەکات).
     final data = await StoreServiceService.getAllForAdmin(widget.storeId);
     if (mounted) {
       setState(() {

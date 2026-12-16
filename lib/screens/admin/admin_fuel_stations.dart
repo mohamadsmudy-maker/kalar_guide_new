@@ -41,7 +41,8 @@ class _AdminFuelStationsScreenState extends State<AdminFuelStationsScreen> {
   }
 
   Future<void> _loadAllData() async {
-    setState(() => _loading = true);
+    // نوێکردنەوەی بێدەنگ: لیستەکە لە شوێنی خۆی دەمێنێت (نایەتەوە سەرەتا).
+    // شاشەی چاوەڕوانی تەنها یەکەم جار (_loading بە true دەست پێدەکات).
     try {
       final user = AuthSessionManager.currentUser;
       final role = AuthSessionManager.userRole;

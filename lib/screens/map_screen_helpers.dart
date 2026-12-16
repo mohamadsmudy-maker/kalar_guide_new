@@ -4,7 +4,7 @@
 part of 'map_screen.dart';
 
 extension _MapScreenStateHelpers on _MapScreenState {
-  String _t(String ku, String en) => _en ? en : ku;
+  String _t(String ku, String en) => _en ? en : tr(ku);
 
   String? _mapStyle(bool mapDark) {
     if (_mapType != MapType.normal) return null;

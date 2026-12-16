@@ -48,6 +48,10 @@ dependencies:
   image_picker: ^1.1.2
   image: ^4.3.0
   path_provider: ^2.1.5
+  # 💾 پاشەکەوتکردنی وێنەی گەلەری لە Gallery ـی مۆبایل
+  gal: ^3.0.1
+  # 🌐 داگرتنی فایل لە وەشانی وێب (لینکی download)
+  web: ^1.1.2
   # ❌ لابران (بەکارنەهاتوو): file_picker, image_editor
 
   # 🎵 دەنگ

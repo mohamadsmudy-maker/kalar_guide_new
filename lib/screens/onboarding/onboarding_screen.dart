@@ -68,9 +68,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           icon: Icons.explore_rounded,
           logo: true,
           title: tr('بەخێربێیت بۆ ڕێبەری کەلار'),
-          description: tr('هەموو ئەو شتانەی ڕۆژانە پێویستتن لە شاری کەلار، لە یەک ئەپدا.'),
+          description: tr(
+              'هەموو ئەو شتانەی ڕۆژانە پێویستتن لە شاری کەلار، لە یەک ئەپدا.'),
           color: AppColors.primary,
-          badges: const [Icons.newspaper_rounded, Icons.mosque_rounded, Icons.currency_exchange_rounded],
+          badges: const [
+            Icons.newspaper_rounded,
+            Icons.mosque_rounded,
+            Icons.currency_exchange_rounded
+          ],
           chips: [
             (Icons.newspaper_rounded, tr('هەواڵ')),
             (Icons.place_rounded, tr('شوێن')),
@@ -80,9 +85,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         _OnboardingData(
           icon: Icons.location_city_rounded,
           title: tr('هەموو گەڕەکەکانی کەلار'),
-          description: tr('هەموو گەڕەکان بە ناو و سنوور و زانیاری تەواو. لەسەر نەخشە بیانبینە و بیانناسە.'),
+          description: tr(
+              'هەموو گەڕەکان بە ناو و سنوور و زانیاری تەواو. لەسەر نەخشە بیانبینە و بیانناسە.'),
           color: AppColors.green,
-          badges: const [Icons.map_rounded, Icons.notifications_active_rounded, Icons.local_shipping_rounded],
+          badges: const [
+            Icons.map_rounded,
+            Icons.notifications_active_rounded,
+            Icons.local_shipping_rounded
+          ],
           chips: [
             (Icons.map_rounded, tr('نەخشە')),
             (Icons.notifications_active_rounded, tr('ئاگاداریی گەڕەک')),
@@ -92,9 +102,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         _OnboardingData(
           icon: Icons.storefront_rounded,
           title: tr('زۆرترین شوێن لە شارەکەدا'),
-          description: tr('نەخۆشخانە، قوتابخانە، بەنزینخانە، بانک، مۆڵ، و هەموو شوێنەکانی تر بە دووری و شوێن.'),
+          description: tr(
+              'نەخۆشخانە، قوتابخانە، بەنزینخانە، بانک، مۆڵ، و هەموو شوێنەکانی تر بە دووری و شوێن.'),
           color: AppColors.orange,
-          badges: const [Icons.local_hospital_rounded, Icons.local_gas_station_rounded, Icons.school_rounded],
+          badges: const [
+            Icons.local_hospital_rounded,
+            Icons.local_gas_station_rounded,
+            Icons.school_rounded
+          ],
           chips: [
             (Icons.near_me_rounded, tr('نزیکترین')),
             (Icons.call_rounded, tr('پەیوەندی')),
@@ -104,9 +119,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         _OnboardingData(
           icon: Icons.campaign_rounded,
           title: tr('سکاڵا و خزمەتگوزاری'),
-          description: tr('سکاڵاکانت بنێرە، نرخی دراو و بەنزین ببینە، کاتەکانی نوێژ و قیبلە بدۆزەرەوە.'),
+          description: tr(
+              'سکاڵاکانت بنێرە، نرخی دراو و بەنزین ببینە، کاتەکانی نوێژ و قیبلە بدۆزەرەوە.'),
           color: AppColors.pink,
-          badges: const [Icons.photo_camera_rounded, Icons.local_gas_station_rounded, Icons.explore_rounded],
+          badges: const [
+            Icons.photo_camera_rounded,
+            Icons.local_gas_station_rounded,
+            Icons.explore_rounded
+          ],
           chips: [
             (Icons.photo_camera_rounded, tr('وێنە و دەنگ')),
             (Icons.price_change_rounded, tr('نرخەکان')),
@@ -208,16 +228,22 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         backgroundColor: bgColor,
         body: Stack(
           children: [
-            // 🎨 سەرپەڕەی شین بە لێواری چەماوە (هەمان ڕەنگی ئەپ لە هەموو پەڕەکاندا)
+            // 🎨 سەرپەڕەی شینی تاریک (هەمان ڕەنگی ئایکۆن و شاشەی سەرەتا) بە لێواری چەماوە
             Positioned(
               top: 0,
               left: 0,
               right: 0,
-              height: MediaQuery.sizeOf(context).height * 0.52,
+              height: _headerHeight(context),
               child: ClipPath(
                 clipper: _CurveClipper(),
                 child: DecoratedBox(
-                  decoration: const BoxDecoration(gradient: AppColors.heroGradient),
+                  decoration: const BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [_navyTop, _navyBottom],
+                    ),
+                  ),
                   child: CustomPaint(painter: _DotsPainter()),
                 ),
               ),
@@ -235,8 +261,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           : TextButton(
                               key: const ValueKey('onboarding-skip'),
                               onPressed: _isCompleting ? null : _complete,
-                              style: TextButton.styleFrom(foregroundColor: Colors.white),
-                              child: Text(tr('پەڕاندن'), style: const TextStyle(fontWeight: FontWeight.w800)),
+                              style: TextButton.styleFrom(
+                                  foregroundColor: Colors.white),
+                              child: Text(tr('پەڕاندن'),
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.w800)),
                             ),
                     ),
                   ),
@@ -248,7 +277,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         setState(() => _currentPage = i);
                       },
                       itemCount: pages.length,
-                      itemBuilder: (context, index) => _buildPage(pages[index], isDark, text, sub),
+                      itemBuilder: (context, index) =>
+                          _buildPage(pages[index], isDark, text, sub),
                     ),
                   ),
                   SmoothPageIndicator(
@@ -256,8 +286,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     count: pages.length,
                     textDirection: AppLang.direction,
                     effect: ExpandingDotsEffect(
-                      activeDotColor: AppColors.primary,
-                      dotColor: AppColors.primary.withValues(alpha: 0.2),
+                      activeDotColor: isDark ? _gold : _navyBottom,
+                      dotColor:
+                          (isDark ? _gold : _navyBottom).withValues(alpha: 0.2),
                       dotHeight: 8,
                       dotWidth: 8,
                       expansionFactor: 4,
@@ -273,24 +304,33 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           child: _currentPage == 0
                               ? const SizedBox.shrink()
                               : Padding(
-                                  padding: const EdgeInsetsDirectional.only(end: 10),
+                                  padding:
+                                      const EdgeInsetsDirectional.only(end: 10),
                                   child: SizedBox(
                                     height: 56,
                                     width: 56,
                                     child: OutlinedButton(
                                       key: const ValueKey('onboarding-back'),
                                       onPressed: () => _controller.previousPage(
-                                        duration: const Duration(milliseconds: 400),
+                                        duration:
+                                            const Duration(milliseconds: 400),
                                         curve: Curves.easeOut,
                                       ),
                                       style: OutlinedButton.styleFrom(
                                         padding: EdgeInsets.zero,
-                                        side: BorderSide(color: AppColors.primary.withValues(alpha: 0.3)),
-                                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                                        side: BorderSide(
+                                            color:
+                                                (isDark ? _gold : _navyBottom)
+                                                    .withValues(alpha: 0.35)),
+                                        shape: RoundedRectangleBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(16)),
                                       ),
                                       child: Icon(
-                                        AppLang.isRtl ? Icons.arrow_forward_rounded : Icons.arrow_back_rounded,
-                                        color: AppColors.primary,
+                                        AppLang.isRtl
+                                            ? Icons.arrow_forward_rounded
+                                            : Icons.arrow_back_rounded,
+                                        color: isDark ? _gold : _navyBottom,
                                       ),
                                     ),
                                   ),
@@ -303,28 +343,37 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                               key: const ValueKey('onboarding-next'),
                               onPressed: _isCompleting ? null : _next,
                               style: FilledButton.styleFrom(
-                                backgroundColor: AppColors.primary,
+                                backgroundColor: _navyBottom,
                                 foregroundColor: Colors.white,
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                                shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(16)),
                               ),
                               child: _isCompleting
                                   ? const SizedBox(
                                       width: 22,
                                       height: 22,
-                                      child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white),
+                                      child: CircularProgressIndicator(
+                                          strokeWidth: 2.5,
+                                          color: Colors.white),
                                     )
                                   : Row(
-                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
                                       children: [
                                         Text(
                                           tr(last ? 'دەستپێبکە' : 'داهاتوو'),
-                                          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900),
+                                          style: const TextStyle(
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.w900),
                                         ),
                                         const SizedBox(width: 8),
                                         Icon(
                                           last
                                               ? Icons.check_rounded
-                                              : (AppLang.isRtl ? Icons.arrow_back_rounded : Icons.arrow_forward_rounded),
+                                              : (AppLang.isRtl
+                                                  ? Icons.arrow_back_rounded
+                                                  : Icons
+                                                      .arrow_forward_rounded),
                                           size: 20,
                                         ),
                                       ],
@@ -343,12 +392,29 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               left: 0,
               right: 0,
               bottom: 0,
-              child: AnimatedContainer(duration: const Duration(milliseconds: 300), height: 3, color: accent),
+              child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 300),
+                  height: 3,
+                  color: accent),
             ),
           ],
         ),
       ),
     );
+  }
+
+  /// بەرزیی سەرپەڕە بە پێی وێنەکەی پەڕە (هەمان ژمێرکاریی _buildPage)، تاکو
+  /// ناونیشان هەمیشە لە ژێر چەمانەوەکە بێت، لە هەموو قەبارەیەکی شاشەدا.
+  double _headerHeight(BuildContext context) {
+    final mq = MediaQuery.of(context);
+    // پەڕاندن (48) + خاڵەکان (8) + دوگمەکان (96) + سەلامەتی سەرەوە/خوارەوە
+    final page =
+        mq.size.height - mq.padding.top - mq.padding.bottom - 48 - 8 - 96;
+    final art = (page * 0.48).clamp(170.0, 260.0);
+    final top = (page * 0.03).clamp(4.0, 24.0);
+    final gap = (page * 0.07).clamp(16.0, 48.0);
+    // ناوەڕاستی چەمانەوە 24px لە خوار بەرزییەکەوەیە؛ 6px بۆشایی لە سەر ناونیشان
+    return mq.padding.top + 48 + top + art + gap - 24 - 6;
   }
 
   // ═══════════════════════════════════════════════════════════
@@ -383,25 +449,38 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     width: art * 0.62,
                     height: art * 0.62,
                     decoration: BoxDecoration(
-                      color: card,
-                      borderRadius: BorderRadius.circular(art * 0.18),
+                      color: data.logo ? _navyTop : card,
+                      borderRadius: BorderRadius.circular(
+                          art * (data.logo ? 0.08 : 0.18)),
+                      border: data.logo
+                          ? Border.all(
+                              color: _gold.withValues(alpha: 0.55), width: 1.5)
+                          : null,
                       boxShadow: [
-                        BoxShadow(color: Colors.black.withValues(alpha: 0.18), blurRadius: 24, offset: const Offset(0, 12)),
+                        BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.18),
+                            blurRadius: 24,
+                            offset: const Offset(0, 12)),
                       ],
                     ),
-                    padding: EdgeInsets.all(data.logo ? art * 0.06 : 0),
                     child: data.logo
                         ? ClipRRect(
-                            borderRadius: BorderRadius.circular(art * 0.14),
+                            borderRadius:
+                                BorderRadius.circular(art * 0.08 - 1.5),
                             child: Image.asset('assets/images/kalar.png',
                                 fit: BoxFit.cover,
-                                errorBuilder: (_, __, ___) => Icon(data.icon, size: art * 0.3, color: data.color)),
+                                errorBuilder: (_, __, ___) => Icon(data.icon,
+                                    size: art * 0.3, color: data.color)),
                           )
                         : Icon(data.icon, size: art * 0.3, color: data.color),
                   ),
                   for (final (i, b) in data.badges.indexed)
                     Align(
-                      alignment: const [Alignment(-0.95, -0.55), Alignment(0.95, -0.2), Alignment(-0.55, 0.95)][i % 3],
+                      alignment: const [
+                        Alignment(-0.95, -0.55),
+                        Alignment(0.95, -0.2),
+                        Alignment(-0.55, 0.95)
+                      ][i % 3],
                       child: Container(
                         width: art * 0.22,
                         height: art * 0.22,
@@ -409,7 +488,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           color: card,
                           shape: BoxShape.circle,
                           boxShadow: [
-                            BoxShadow(color: Colors.black.withValues(alpha: 0.15), blurRadius: 12, offset: const Offset(0, 6)),
+                            BoxShadow(
+                                color: Colors.black.withValues(alpha: 0.15),
+                                blurRadius: 12,
+                                offset: const Offset(0, 6)),
                           ],
                         ),
                         child: Icon(b, size: art * 0.11, color: data.color),
@@ -422,7 +504,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             Text(
               data.title,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: text, height: 1.3),
+              style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.w900,
+                  color: text,
+                  height: 1.3),
             ),
             const SizedBox(height: 10),
             Text(
@@ -438,7 +524,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               children: [
                 for (final (icon, label) in data.chips)
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
                     decoration: BoxDecoration(
                       color: data.color.withValues(alpha: isDark ? 0.2 : 0.1),
                       borderRadius: BorderRadius.circular(20),
@@ -446,7 +533,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     child: Row(mainAxisSize: MainAxisSize.min, children: [
                       Icon(icon, size: 16, color: data.color),
                       const SizedBox(width: 6),
-                      Text(label, style: TextStyle(color: data.color, fontWeight: FontWeight.w800, fontSize: 12.5)),
+                      Text(label,
+                          style: TextStyle(
+                              color: data.color,
+                              fontWeight: FontWeight.w800,
+                              fontSize: 12.5)),
                     ]),
                   ),
               ],
@@ -459,12 +550,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 }
 
+// 🎨 هەمان ڕەنگەکانی ئایکۆن و شاشەی سەرەتا
+const _navyTop = Color(0xFF0E1B45);
+const _navyBottom = Color(0xFF1B2D6B);
+const _gold = Color(0xFFF2C48C);
+
 /// لێواری چەماوەی خوارەوەی سەرپەڕە
 class _CurveClipper extends CustomClipper<Path> {
   @override
   Path getClip(Size size) => Path()
     ..lineTo(0, size.height - 48)
-    ..quadraticBezierTo(size.width / 2, size.height + 24, size.width, size.height - 48)
+    ..quadraticBezierTo(
+        size.width / 2, size.height + 24, size.width, size.height - 48)
     ..lineTo(size.width, 0)
     ..close();
 

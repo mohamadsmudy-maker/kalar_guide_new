@@ -1,7 +1,8 @@
 ﻿# بەکارهێنان:  .\build_release.ps1          ← خێرا (clean ناکات)
 #              .\build_release.ps1 -Clean   ← پاککردنەوەی تەواو پێش build
 #              .\build_release.ps1 -NoObfuscate ← بێ شاردنەوەی ناوەکان (بۆ دۆزینەوەی کێشە)
-param([switch]$Clean, [switch]$NoObfuscate)
+#              .\build_release.ps1 -Store  ← فایلی AAB بۆ Play Store (ژمارەی وەشان خۆکار +1)
+param([switch]$Clean, [switch]$NoObfuscate, [switch]$Store)
 
 $ErrorActionPreference = "Stop"
 
@@ -22,6 +23,23 @@ if ($Clean) {
     }
     flutter clean
 }
+# 🏪 Play Store: دەبێت بە کلیلی خۆت واژۆ بکرێت (نەک debug)، و versionCode هەموو جارێک گەورەتر بێت
+if ($Store) {
+    if (-not (Test-Path (Join-Path $PSScriptRoot "android\key.properties"))) {
+        Write-Host "❌ android\key.properties نییە — بێ ئەو، AAB بە کلیلی debug واژۆ دەکرێت و Play ڕەتی دەکاتەوە." -ForegroundColor Red
+        exit 1
+    }
+    $pubspec = Join-Path $PSScriptRoot "pubspec.yaml"
+    $text = [IO.File]::ReadAllText($pubspec)
+    $m = [regex]::Match($text, '(?m)^version:\s*(\d+\.\d+\.\d+)\+(\d+)')
+    if (-not $m.Success) { Write-Host "❌ version لە pubspec.yaml نەدۆزرایەوە" -ForegroundColor Red; exit 1 }
+    $build = [int]$m.Groups[2].Value + 1
+    $newVersion = "$($m.Groups[1].Value)+$build"
+    $text = $text.Remove($m.Index, $m.Length).Insert($m.Index, "version: $newVersion")
+    [IO.File]::WriteAllText($pubspec, $text, (New-Object System.Text.UTF8Encoding($false)))
+    Write-Host "🔢 وەشان: $newVersion" -ForegroundColor Cyan
+}
+
 flutter pub get
 
 # 🔒 --obfuscate: ناوی کلاس و فەنکشنەکان دەگۆڕێت بۆ ناوی بێ مانا، بۆ ئەوەی ئەگەر
@@ -35,10 +53,20 @@ $SYMBOLS_DIR = "symbols/$stamp"
 $obf = @()
 if (-not $NoObfuscate) { $obf = @("--obfuscate", "--split-debug-info=$SYMBOLS_DIR") }
 
-flutter build apk --release --split-per-abi `
+$target = @("apk", "--split-per-abi")
+if ($Store) { $target = @("appbundle") }
+
+flutter build @target --release `
     @obf `
     --dart-define=SUPABASE_URL="$SUPABASE_URL" `
     --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY" `
     --dart-define=GOOGLE_WEB_CLIENT_ID="$GOOGLE_WEB_CLIENT_ID"
 
+if ($LASTEXITCODE -ne 0) { Write-Host "❌ build سەرکەوتوو نەبوو" -ForegroundColor Red; exit 1 }
+
 Write-Host "✅ تەواو بوو — symbols: $SYMBOLS_DIR (هەڵیبگرە)" -ForegroundColor Green
+if ($Store) {
+    Write-Host "📦 بۆ Play Console: build\app\outputs\bundle\release\app-release.aab" -ForegroundColor Green
+} else {
+    Write-Host "📱 APK: build\app\outputs\flutter-apk\app-arm64-v8a-release.apk" -ForegroundColor Green
+}

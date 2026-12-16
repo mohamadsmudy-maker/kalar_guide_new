@@ -1,3 +1,4 @@
+import '../../widgets/common/wide_screen_frame.dart';
 import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
@@ -119,7 +120,7 @@ class _StorePoint {
 }
 
 /// 🗺️ شاشەی نەخشەی تەواو — ULTRA PRO MAX V4
-class FullMapScreen extends StatefulWidget {
+class FullMapScreen extends StatefulWidget implements FullWidthPage {
   const FullMapScreen({super.key});
 
   @override

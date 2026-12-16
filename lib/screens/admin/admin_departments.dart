@@ -43,7 +43,8 @@ class _AdminDepartmentsScreenState extends State<AdminDepartmentsScreen> {
   // ═══════════════════════════════════════════════════════════
   Future<void> _fetchDepartments() async {
     if (!mounted) return;
-    setState(() => _isLoading = true);
+    // نوێکردنەوەی بێدەنگ: لیستەکە لە شوێنی خۆی دەمێنێت (نایەتەوە سەرەتا).
+    // شاشەی چاوەڕوانی تەنها یەکەم جار (_isLoading بە true دەست پێدەکات).
 
     try {
       final user = AuthSessionManager.currentUser;

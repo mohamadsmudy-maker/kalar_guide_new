@@ -108,14 +108,10 @@ class EventService {
   // ═══════════════════════════════════════════════════════════
   // ➕ زیادکردن
   // ═══════════════════════════════════════════════════════════
+  /// هەڵە فڕێدەدات (نەک بێدەنگ) بۆ ئەوەی شاشەکە پیشانی بدات
   static Future<bool> addEvent(Map<String, dynamic> data) async {
-    try {
-      await _client.from('events').insert(data);
-      return true;
-    } catch (e) {
-      debugPrint('❌ addEvent error: $e');
-      return false;
-    }
+    await _client.from('events').insert(data);
+    return true;
   }
 
   // ═══════════════════════════════════════════════════════════
@@ -123,16 +119,11 @@ class EventService {
   // ═══════════════════════════════════════════════════════════
   static Future<bool> updateEvent(
       String id, Map<String, dynamic> data) async {
-    try {
-      expectChanged(await _client
-          .from('events')
-          .update({...data, 'updated_at': DateTime.now().toIso8601String()})
-          .eq('id', id).select('id'));
-      return true;
-    } catch (e) {
-      debugPrint('❌ updateEvent error: $e');
-      return false;
-    }
+    expectChanged(await _client
+        .from('events')
+        .update({...data, 'updated_at': DateTime.now().toIso8601String()})
+        .eq('id', id).select('id'));
+    return true;
   }
 
   // ═══════════════════════════════════════════════════════════

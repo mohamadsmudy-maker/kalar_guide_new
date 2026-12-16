@@ -14,7 +14,7 @@ RABAR = str(ROOT / 'assets/fonts/Rabar.ttf')
 LATIN = str(ROOT / 'assets/fonts/Roboto-Regular.ttf')
 OUT = ROOT / 'docs/play-store'
 W, H = 1024, 500
-GOLD = (245, 200, 92)
+GOLD = (242, 196, 140)
 
 VERSIONS = {
     'ku': ('ڕێبەری کەلار', 'هەموو شتێکی کەلار لە یەک ئەپدا',
@@ -28,7 +28,7 @@ VERSIONS = {
 
 def gradient():
     img = Image.new('RGB', (W, H))
-    top, bottom = (11, 38, 68), (15, 70, 82)
+    top, bottom = (14, 27, 69), (8, 13, 44)
     px = img.load()
     for y in range(H):
         for x in range(W):
@@ -55,7 +55,7 @@ def make(lang, title, tagline, features):
     ix = 70 if rtl else W - 70 - size
     iy = (H - size) // 2
     ImageDraw.Draw(glow).rounded_rectangle((ix - 10, iy - 10, ix + size + 10, iy + size + 10),
-                                           radius=70, fill=(245, 200, 92, 110))
+                                           radius=70, fill=(242, 196, 140, 70))
     img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(28)))
     img.alpha_composite(icon, (ix, iy))
 

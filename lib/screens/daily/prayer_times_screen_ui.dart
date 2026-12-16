@@ -434,8 +434,9 @@ extension _PrayerTimesScreenStateUi on _PrayerTimesScreenState {
   String _left(Duration d) {
     final h = d.inHours;
     final m = d.inMinutes % 60;
-    final hs = h > 0 ? '${_digits('$h')} سەعات و ' : '';
-    return '$hs${_digits('$m')} خولەک';
+    return h > 0
+        ? trf('{0} سەعات و {1} خولەک', [_digits('$h'), _digits('$m')])
+        : trf('{0} خولەک', [_digits('$m')]);
   }
 
   // ═══════════════════════════════════════════════════════════

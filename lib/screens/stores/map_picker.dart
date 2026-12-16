@@ -1,4 +1,5 @@
 // lib/screens/stores/map_picker.dart
+import '../../widgets/common/wide_screen_frame.dart';
 import '../../widgets/common/light_only.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart' as gmaps;
@@ -12,7 +13,7 @@ import '../../l10n/tr.dart';
 ///
 /// ✅ Google Places API ئێستا بە Edge Function دەڕوات
 /// ✅ API Key لە client نابێت
-class MapPickerScreen extends StatefulWidget {
+class MapPickerScreen extends StatefulWidget implements FullWidthPage {
   final double? initialLat;
   final double? initialLng;
 

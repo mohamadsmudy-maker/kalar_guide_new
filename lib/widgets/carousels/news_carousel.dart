@@ -1,7 +1,7 @@
+import '../common/net_image.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../config/app_colors.dart';
 import '../../l10n/tr.dart';
@@ -25,7 +25,7 @@ class NewsCarousel extends StatefulWidget {
 
 class _NewsCarouselState extends State<NewsCarousel>
     with WidgetsBindingObserver {
-  static const Duration _autoScrollEvery = Duration(seconds: 5);
+  static const Duration _autoScrollEvery = Duration(milliseconds: 2500);
   static const int _maxStoreCache = 50;
   static const int _maxDots = 8;
 
@@ -128,7 +128,7 @@ class _NewsCarouselState extends State<NewsCarousel>
       _controller
           .animateToPage(
         next,
-        duration: const Duration(milliseconds: 500),
+        duration: const Duration(milliseconds: 400),
         curve: Curves.easeInOut,
       )
           .whenComplete(() {
@@ -357,7 +357,7 @@ class _NewsCarouselState extends State<NewsCarousel>
               fit: StackFit.expand,
               children: [
                 if (imageUrl.isNotEmpty)
-                  CachedNetworkImage(
+                  NetImage(
                     imageUrl: imageUrl,
                     fit: BoxFit.cover,
                     memCacheWidth: 800,
@@ -512,7 +512,7 @@ class _NewsCarouselState extends State<NewsCarousel>
           ),
           child: ClipOval(
             child: logo.isNotEmpty
-                ? CachedNetworkImage(
+                ? NetImage(
                     imageUrl: logo,
                     fit: BoxFit.cover,
                     memCacheWidth: 80,

@@ -39,7 +39,8 @@ class _AdminCategoriesManagementScreenState
   }
 
   Future<void> _fetchData() async {
-    setState(() => _isLoading = true);
+    // نوێکردنەوەی بێدەنگ: لیستەکە لە شوێنی خۆی دەمێنێت (نایەتەوە سەرەتا).
+    // شاشەی چاوەڕوانی تەنها یەکەم جار (_isLoading بە true دەست پێدەکات).
     try {
       final results = await Future.wait([
         Supabase.instance.client.from('main_categories').select().order('sort_order', ascending: true),
@@ -776,7 +777,8 @@ class _AdminSubCategoriesScreenState extends State<AdminSubCategoriesScreen> {
   }
 
   Future<void> _fetchSubCategories() async {
-    setState(() => _isLoading = true);
+    // نوێکردنەوەی بێدەنگ: لیستەکە لە شوێنی خۆی دەمێنێت (نایەتەوە سەرەتا).
+    // شاشەی چاوەڕوانی تەنها یەکەم جار (_isLoading بە true دەست پێدەکات).
     try {
       final res = await Supabase.instance.client
           .from('sub_categories')

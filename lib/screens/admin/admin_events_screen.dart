@@ -40,7 +40,7 @@ class _AdminEventsScreenState extends State<AdminEventsScreen>
   // 📡 هێنانی داتا — ✅ بێ Future.wait
   // ═══════════════════════════════════════════════════════════
   Future<void> _loadData() async {
-    if (mounted) setState(() => _loading = true);
+    // نوێکردنەوەی بێدەنگ: لیستەکە لە شوێنی خۆی دەمێنێت؛ چاوەڕوانی تەنها یەکەم جار یان دوای هەڵە
 
     try {
       // ⭐ ١. ڕووداوەکانی داهاتوو
@@ -96,7 +96,13 @@ class _AdminEventsScreenState extends State<AdminEventsScreen>
         // ✅ دەستکاریکردن
         await EventService.updateEvent(event.id!, result);
       }
-      if (mounted) _loadData();
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(tr(event == null ? '✅ ڕووداوەکە بڵاوکرایەوە' : '✅ دەستکاری کرا')),
+          backgroundColor: const Color(0xFF0F9D7A),
+        ));
+        _loadData();
+      }
     } catch (e) {
       debugPrint('❌ _openEditor error: $e');
       if (mounted) {

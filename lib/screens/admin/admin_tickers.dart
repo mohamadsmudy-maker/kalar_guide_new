@@ -30,7 +30,8 @@ class _AdminTickersScreenState extends State<AdminTickersScreen> {
 
   Future<void> _load() async {
     if (!mounted) return;
-    setState(() => _loading = true);
+    // نوێکردنەوەی بێدەنگ: لیستەکە لە شوێنی خۆی دەمێنێت (نایەتەوە سەرەتا).
+    // شاشەی چاوەڕوانی تەنها یەکەم جار (_loading بە true دەست پێدەکات).
     try {
       final list = await TickerService.fetchAll();
       if (mounted) setState(() { _tickers = list; _loading = false; });

@@ -47,7 +47,8 @@ class _AdminStoresScreenState extends State<AdminStoresScreen> {
   // 📡 هێنانی شوێنەکان
   // ═══════════════════════════════════════════════════════════
   Future<void> _fetchStores() async {
-    setState(() => _isLoading = true);
+    // نوێکردنەوەی بێدەنگ: لیستەکە لە شوێنی خۆی دەمێنێت (نایەتەوە سەرەتا).
+    // شاشەی چاوەڕوانی تەنها یەکەم جار (_isLoading بە true دەست پێدەکات).
     try {
       final res = await Supabase.instance.client
           .from('dukan')

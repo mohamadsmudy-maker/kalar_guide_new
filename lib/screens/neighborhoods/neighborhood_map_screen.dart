@@ -1,3 +1,4 @@
+import '../../widgets/common/wide_screen_frame.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart' as gmaps;
 
@@ -7,7 +8,7 @@ import '../../utils/place_display.dart';
 import '../stores/store_details_dialog.dart';
 
 /// 🗺️ نەخشەی تەواوی یەک گەڕەک: سنوور، ناوەند و شوێنەکانی تەنها ئەم گەڕەکە.
-class NeighborhoodMapScreen extends StatefulWidget {
+class NeighborhoodMapScreen extends StatefulWidget implements FullWidthPage {
   final Neighborhood neighborhood;
 
   /// شوێنەکانی ئەم گەڕەک (هەمان لیستی شاشەی وردەکاری)

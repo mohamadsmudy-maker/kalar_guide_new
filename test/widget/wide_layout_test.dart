@@ -15,7 +15,13 @@ class _Wide extends StatelessWidget implements WidePage {
   Widget build(BuildContext c) => Scaffold(body: Text('w=${MediaQuery.sizeOf(c).width.round()}'));
 }
 
-Future<double> _pageWidth(WidgetTester tester, Size size, {bool wide = false}) async {
+class _Full extends StatelessWidget implements FullWidthPage {
+  const _Full();
+  @override
+  Widget build(BuildContext c) => Scaffold(body: Text('w=${MediaQuery.sizeOf(c).width.round()}'));
+}
+
+Future<double> _pageWidth(WidgetTester tester, Size size, {bool wide = false, bool full = false}) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -26,7 +32,7 @@ Future<double> _pageWidth(WidgetTester tester, Size size, {bool wide = false}) a
     home: const Scaffold(body: Text('home')),
   ));
   key.currentState!.push(MaterialPageRoute(
-    builder: (c) => wide ? const _Wide() : Scaffold(body: Text('w=${MediaQuery.sizeOf(c).width.round()}')),
+    builder: (c) => full ? const _Full() : wide ? const _Wide() : Scaffold(body: Text('w=${MediaQuery.sizeOf(c).width.round()}')),
   ));
   await tester.pumpAndSettle();
   final t = tester.widget<Text>(find.textContaining('w='));
@@ -65,5 +71,9 @@ void main() {
     final b = tester.getTopLeft(find.text('t1'));
     expect(a.dy, b.dy); // هەمان ڕیز
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('کۆمپیوتەر: نەخشە (FullWidthPage) هەموو پانییەکە دەگرێت', (tester) async {
+    expect(await _pageWidth(tester, const Size(1600, 900), full: true), 1600);
   });
 }

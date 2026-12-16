@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 // lib/screens/home/home_screen.dart
+import '../../widgets/common/net_image.dart';
 import '../../services/sponsored_slides_service.dart';
 import '../../services/app_control.dart';
 import '../../widgets/announcement_banner.dart';
@@ -96,7 +98,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
       try {
         img = ((item as dynamic).primaryImage as String?)?.trim() ?? '';
         if (img.isEmpty || !_precached.add(img)) continue;
-        await precacheImage(CachedNetworkImageProvider(img), context);
+        if (!kIsWeb) await precacheImage(CachedNetworkImageProvider(img), context);
       } catch (_) {
         // ✅ چاککرا: پێشتر `item` لادەبرا نەک `img` — بۆیە هەرگیز دووبارە هەوڵی نەدەدایەوە
         _precached.remove(img);
@@ -831,7 +833,7 @@ class _NewsTile extends StatelessWidget {
                       ClipRRect(
                         borderRadius: BorderRadius.circular(16),
                         child: firstImg.isNotEmpty
-                            ? CachedNetworkImage(
+                            ? NetImage(
                                 imageUrl: firstImg,
                                 width: 112,
                                 height: 100,
@@ -1179,7 +1181,7 @@ class _PublisherLogo extends StatelessWidget {
       child: ClipOval(
         child: logo.isEmpty
             ? fallback
-            : CachedNetworkImage(
+            : NetImage(
                 imageUrl: logo,
                 fit: BoxFit.cover,
                 memCacheWidth: 100,

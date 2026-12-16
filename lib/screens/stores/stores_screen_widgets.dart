@@ -6,7 +6,8 @@ part of 'stores_screen.dart';
 extension _StoresScreenStateWidgets on _StoresScreenState {
   Widget _buildFilterButton(bool isDark) {
     final n = (_selectedType != 'هەموو' ? 1 : 0) +
-        (_selectedCategory != 'هەموو' ? 1 : 0);
+        (_selectedCategory != 'هەموو' ? 1 : 0) +
+        (_selectedSub != null ? 1 : 0);
     return Tooltip(
       message: tr('فلتەرکردن و ڕیزکردن'),
       child: GestureDetector(
@@ -48,7 +49,7 @@ extension _StoresScreenStateWidgets on _StoresScreenState {
                         color: isDark ? const Color(0xFF0F0F14) : Colors.white,
                         width: 2),
                   ),
-                  child: Text('$n',
+                  child: Text(PlaceDisplay.digits(n),
                       style: const TextStyle(
                           color: Colors.white,
                           fontSize: 9,

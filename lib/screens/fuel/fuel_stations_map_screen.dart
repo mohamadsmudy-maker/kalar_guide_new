@@ -1,3 +1,4 @@
+import '../../widgets/common/wide_screen_frame.dart';
 import '../../config/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart' as gmaps;
@@ -6,7 +7,7 @@ import '../../services/fuel_service.dart';
 import '../../l10n/tr.dart';
 
 /// 🗺️ نەخشەی وێستگەکانی سووتەمەنی
-class FuelStationsMapScreen extends StatefulWidget {
+class FuelStationsMapScreen extends StatefulWidget implements FullWidthPage {
   final String? fuelType;
 
   const FuelStationsMapScreen({super.key, this.fuelType});

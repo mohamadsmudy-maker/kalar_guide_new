@@ -26,7 +26,7 @@ class _AdminNeighborhoodsScreenState extends State<AdminNeighborhoodsScreen> {
   }
 
   Future<void> _loadData() async {
-    if (mounted) setState(() => _loading = true);
+    // نوێکردنەوەی بێدەنگ: لیستەکە لە شوێنی خۆی دەمێنێت؛ چاوەڕوانی تەنها یەکەم جار یان دوای هەڵە
     final data = await NeighborhoodService.getAll();
     if (mounted) {
       setState(() {

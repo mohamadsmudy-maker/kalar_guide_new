@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../models/gallery/gallery_album.dart';
 import '../../models/gallery/gallery_image.dart';
 import '../../models/gallery/gallery_category_registry.dart';
 
@@ -14,6 +15,7 @@ class GalleryService {
 
   final SupabaseClient _supabase;
   static const _table = 'gallery';
+  static const _albums = 'gallery_albums';
   static const _bucket = 'gallery_images';
   static const int maxImageBytes = 10 * 1024 * 1024;
 
@@ -42,11 +44,69 @@ class GalleryService {
     return map;
   }
 
+  /// ئەلبومەکان (نوێترین سەرەتا). ئەگەر خشتەکە هێشتا نەبێت → لیستی بەتاڵ.
+  Future<List<GalleryAlbum>> fetchAlbums() async {
+    try {
+      final res = await _supabase.from(_albums).select().order('created_at', ascending: false);
+      return (res as List)
+          .whereType<Map>()
+          .map((e) => GalleryAlbum.fromMap(Map<String, dynamic>.from(e)))
+          .toList();
+    } on PostgrestException catch (e) {
+      debugPrint('⚠️ gallery_albums: ${e.message}');
+      return const [];
+    }
+  }
+
+  // ── ALBUMS (ئەدمین) ─────────────────────────────────────
+  Future<GalleryAlbum> createAlbum({
+    required String title,
+    String description = '',
+    required String categoryId,
+  }) async {
+    final res = await _supabase
+        .from(_albums)
+        .insert({
+          'title': title,
+          'description': description.isEmpty ? null : description,
+          'category': categoryId,
+        })
+        .select()
+        .single();
+    return GalleryAlbum.fromMap(Map<String, dynamic>.from(res));
+  }
+
+  Future<void> updateAlbum(String id, {String? title, String? description, String? categoryId, String? coverUrl}) async {
+    final row = <String, dynamic>{
+      if (title != null) 'title': title,
+      if (description != null) 'description': description.isEmpty ? null : description,
+      if (categoryId != null) 'category': categoryId,
+      if (coverUrl != null) 'cover_url': coverUrl,
+    };
+    if (row.isEmpty) return;
+    expectChanged(await _supabase.from(_albums).update(row).eq('id', id).select('id'));
+  }
+
+  /// ئەلبوم دەسڕێتەوە؛ وێنەکانی دەمێننەوە (album_id → null)
+  Future<void> deleteAlbum(String id) async {
+    expectChanged(await _supabase.from(_albums).delete().eq('id', id).select('id'));
+  }
+
+  /// وێنەیەک بخە ناو ئەلبومێک (null = دەرکردن لە ئەلبوم)
+  Future<void> setAlbum(String imageId, String? albumId) async {
+    expectChanged(await _supabase
+        .from(_table)
+        .update({'album_id': albumId == null ? null : int.tryParse(albumId) ?? albumId})
+        .eq('id', imageId)
+        .select('id'));
+  }
+
   // ── WRITE ───────────────────────────────────────────────
   Future<GalleryImage> upload({
     required XFile file,
     required String title,
     required String categoryId,
+    String? albumId,
   }) async {
     // XFile + bytes: لە مۆبایل و وێبیشدا کار دەکات
     final bytes = await file.readAsBytes();
@@ -64,7 +124,7 @@ class GalleryService {
     final url = _supabase.storage.from(_bucket).getPublicUrl(fileName);
 
     try {
-      final res = await _insertRow(url, fileName, title, categoryId);
+      final res = await _insertRow(url, fileName, title, categoryId, albumId);
       return GalleryImage.fromMap(Map<String, dynamic>.from(res));
     } catch (e) {
       // ڕیزەکە تۆمار نەبوو → فایلی سەربار لە storage ناهێڵینەوە
@@ -76,13 +136,14 @@ class GalleryService {
   }
 
   Future<Map<String, dynamic>> _insertRow(
-      String url, String fileName, String title, String categoryId) async {
-    final row = {
+      String url, String fileName, String title, String categoryId, [String? albumId]) async {
+    final row = <String, dynamic>{
       'image_url': url,
       'image_path': fileName,
       'title': title,
       'category': categoryId,
       'views': 0,
+      if (albumId != null) 'album_id': int.tryParse(albumId) ?? albumId,
     };
     try {
       return await _supabase.from(_table).insert(row).select().single();

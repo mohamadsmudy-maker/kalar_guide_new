@@ -40,7 +40,8 @@ class _AdminVendorRequestsScreenState extends State<AdminVendorRequestsScreen>
   // 📡 هێنانی داتا لە Supabase
   // ═══════════════════════════════════════════════════════════
   Future<void> _fetchData() async {
-    setState(() => _isLoading = true);
+    // نوێکردنەوەی بێدەنگ: لیستەکە لە شوێنی خۆی دەمێنێت (نایەتەوە سەرەتا).
+    // شاشەی چاوەڕوانی تەنها یەکەم جار (_isLoading بە true دەست پێدەکات).
     try {
       // ١. هێنانی ئەو داواکاریانەی چاوەڕوانی پەسەندکردنن
       // ⭐ گۆڕدرا بۆ is_approved و role = 'vendor'
