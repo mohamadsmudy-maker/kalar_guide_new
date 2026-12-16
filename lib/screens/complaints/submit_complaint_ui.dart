@@ -402,7 +402,7 @@ extension _SubmitComplaintScreenStateUi on _SubmitComplaintScreenState {
             child: Stack(
               children: [
                 AbsorbPointer(
-                  child: gmaps.GoogleMap(
+                  child: AdaptiveGoogleMap(
                     initialCameraPosition: gmaps.CameraPosition(
                       target: _hasLocation
                           ? gmaps.LatLng(_lat!, _lng!)

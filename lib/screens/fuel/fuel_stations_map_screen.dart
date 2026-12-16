@@ -5,6 +5,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart' as gmaps;
 
 import '../../services/fuel_service.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/maps/adaptive_google_map.dart';
 
 /// 🗺️ نەخشەی وێستگەکانی سووتەمەنی
 class FuelStationsMapScreen extends StatefulWidget implements FullWidthPage {
@@ -95,7 +96,7 @@ class _FuelStationsMapScreenState extends State<FuelStationsMapScreen> {
         )
             : Stack(
           children: [
-            gmaps.GoogleMap(
+            AdaptiveGoogleMap(
               initialCameraPosition: const gmaps.CameraPosition(
                 target: gmaps.LatLng(34.6189, 45.3156),
                 zoom: 12,

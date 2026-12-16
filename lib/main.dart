@@ -28,6 +28,7 @@ import 'config/translations.dart';
 import 'l10n/tr.dart';
 import 'services/app_control.dart';
 import 'services/home_widget_service.dart';
+import 'services/store_prompts_service.dart';
 import 'widgets/common/wide_screen_frame.dart';
 import 'widgets/app_gate.dart';
 import 'services/prayer/prayer_scheduler.dart';
@@ -225,6 +226,7 @@ Future<void> _start() async {
     // تەنها مۆبایل: فایلی ناوخۆیی و ئاگادارکردنەوەی خۆجێیی
     ComplaintQueue.start(); // 📮 سکاڵا هەڵگیراوەکانی بێ ئینتەرنێت
     unawaited(WasteScheduleService.resync()); // 🗑️ ئاگادارکردنەوەی ئۆتۆمبێلی خۆڵ
+    unawaited(StorePromptsService.run(scaffoldMessengerKey)); // 🏪 نوێکردنەوە و هەڵسەنگاندن
   }
   _trackCrashContext();
   unawaited(LocalFavorites.ensureLoaded());

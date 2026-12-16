@@ -8,6 +8,7 @@ import '../../config/constants.dart';
 import '../../services/location_service.dart';
 import '../../services/places_service.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/maps/adaptive_google_map.dart';
 
 /// 🗺️ شاشەی هەڵبژاردنی شوێن لەسەر نەخشە (Secure Edition)
 ///
@@ -336,7 +337,7 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
   }
 
   Widget _buildMap() {
-    return gmaps.GoogleMap(
+    return AdaptiveGoogleMap(
       initialCameraPosition: gmaps.CameraPosition(
         target: _selectedLocation ??
             const gmaps.LatLng(

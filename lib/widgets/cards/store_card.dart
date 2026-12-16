@@ -1,6 +1,7 @@
 import '../../models/opening_hours.dart';
 import '../opening_hours_widgets.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
@@ -100,7 +101,7 @@ class StoreCard extends StatelessWidget {
       if (isVerified) t('verified'),
     ].join(', ');
 
-    return Padding(
+    final card = Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child: Semantics(
         button: onTap != null,
@@ -371,6 +372,9 @@ class StoreCard extends StatelessWidget {
         ),
       ),
     );
+    // ✨ کارتەکە بە نەرمی دەردەکەوێت (ئەگەر مۆبایلەکە جووڵەی کەم نەکردبێتەوە)
+    if (MediaQuery.of(context).disableAnimations) return card;
+    return card.animate().fadeIn(duration: 280.ms).slideY(begin: 0.06, end: 0, duration: 320.ms, curve: Curves.easeOutCubic);
   }
 }
 

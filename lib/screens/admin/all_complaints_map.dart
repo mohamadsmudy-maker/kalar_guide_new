@@ -6,6 +6,7 @@ import '../../config/app_colors.dart';
 import '../../widgets/common/optimized_network_image.dart';
 import '../../l10n/tr.dart';
 import 'complaint_details_pro_sheet.dart';   // ✅ چاککرا
+import '../../widgets/maps/adaptive_google_map.dart';
 
 /// 🗺️ نەخشەی گشتی سکاڵاکان (Pro Version)
 class AllComplaintsMapScreen extends StatefulWidget implements FullWidthPage {
@@ -246,7 +247,7 @@ class _AllComplaintsMapScreenState extends State<AllComplaintsMapScreen> {
                 child: CircularProgressIndicator(color: AppColors.primary),
               )
             else
-              gmaps.GoogleMap(
+              AdaptiveGoogleMap(
                 initialCameraPosition: const gmaps.CameraPosition(
                   target: gmaps.LatLng(34.6189, 45.3156),
                   zoom: 14,

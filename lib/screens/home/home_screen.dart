@@ -26,6 +26,8 @@ import 'package:kalar_guide_new/screens/news/news_details.dart';
 import 'package:kalar_guide_new/screens/news/all_news_screen.dart';
 import 'package:kalar_guide_new/widgets/ticker_banner.dart';
 import '../../l10n/tr.dart';
+import 'package:skeletonizer/skeletonizer.dart';
+import 'package:lottie/lottie.dart';
 
 const double _kBackToTopOffset = 600;
 const int _kCarouselCount = 5;
@@ -732,14 +734,26 @@ class _EmptyNews extends StatelessWidget {
         padding: const EdgeInsets.all(30),
         child: Column(
           children: [
-            Container(
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: isDark ? AppColors.darkCard : AppColors.backgroundGrey,
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(Icons.article_outlined,
-                  size: 40, color: AppColors.textTertiary),
+            // 🎞️ بازنەی جووڵاوی Lottie لە پشت ئایکۆنەکە (بێ جووڵە ئەگەر کەم کرابێتەوە)
+            SizedBox(
+              width: 140,
+              height: 140,
+              child: Stack(alignment: Alignment.center, children: [
+                Lottie.asset(
+                  'assets/animations/empty_pulse.json',
+                  animate: !MediaQuery.of(context).disableAnimations,
+                  errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                ),
+                Container(
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                    color: isDark ? AppColors.darkCard : AppColors.backgroundGrey,
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(Icons.article_outlined,
+                      size: 40, color: AppColors.textTertiary),
+                ),
+              ]),
             ),
             const SizedBox(height: 12),
             Text(
@@ -1055,37 +1069,34 @@ class _NewsSkeleton extends StatelessWidget {
   final bool isDark;
   const _NewsSkeleton({required this.isDark});
 
+  /// هەواڵی ساختە تەنها بۆ شێوەی بارکردن — Skeletonizer دەقەکان دەکاتە بلۆکی خۆڵەمێشی
+  static final _fake = <String, dynamic>{
+    'title': 'ناونیشانی هەواڵێک کە بار دەکرێت و شوێنی خۆی دەگرێت',
+    'created_at': DateTime(2026).toIso8601String(),
+    'views': 120,
+    'likes': 8,
+  };
+
   @override
   Widget build(BuildContext context) {
-    return _Pulse(
+    // Skeletonizer: هەمان شێوەی کارتی هەواڵی ڕاستەقینە بە خۆڵەمێشی و درەوشانەوە
+    return Skeletonizer(
+      enabled: true,
+      effect: ShimmerEffect(
+        baseColor: isDark ? AppColors.darkBorder : AppColors.border,
+        highlightColor: isDark ? AppColors.darkCard : AppColors.surface,
+      ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: Column(
           children: List.generate(
             3,
-            (_) => Container(
-              margin: const EdgeInsets.only(bottom: 12),
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: isDark ? AppColors.darkCard : AppColors.surface,
-                borderRadius: BorderRadius.circular(18),
-              ),
-              child: const Row(
-                children: [
-                  _Bone(width: 112, height: 100, radius: 14),
-                  SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _Bone(width: double.infinity, height: 14, radius: 4),
-                        SizedBox(height: 8),
-                        _Bone(width: 120, height: 12, radius: 4),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
+            (_) => _NewsTile(
+              news: _fake,
+              isDark: isDark,
+              lang: 'ku',
+              forwardIcon: Icons.chevron_left_rounded,
+              onTap: () {},
             ),
           ),
         ),

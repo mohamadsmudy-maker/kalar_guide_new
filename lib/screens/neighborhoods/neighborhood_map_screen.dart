@@ -6,6 +6,7 @@ import '../../l10n/tr.dart';
 import '../../models/neighborhood.dart';
 import '../../utils/place_display.dart';
 import '../stores/store_details_dialog.dart';
+import '../../widgets/maps/adaptive_google_map.dart';
 
 /// 🗺️ نەخشەی تەواوی یەک گەڕەک: سنوور، ناوەند و شوێنەکانی تەنها ئەم گەڕەکە.
 class NeighborhoodMapScreen extends StatefulWidget implements FullWidthPage {
@@ -125,7 +126,7 @@ class _NeighborhoodMapScreenState extends State<NeighborhoodMapScreen> {
       child: Scaffold(
         body: Stack(
           children: [
-            gmaps.GoogleMap(
+            AdaptiveGoogleMap(
               initialCameraPosition: gmaps.CameraPosition(target: center, zoom: 15),
               mapType: _type,
               markers: markers,

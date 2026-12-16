@@ -21,6 +21,7 @@ import '../widgets/neighborhood_info_sheet.dart';
 import '../widgets/neighborhoods_drawer.dart';
 import '../widgets/search_bar_widget.dart';
 import '../l10n/tr.dart';
+import '../widgets/maps/adaptive_google_map.dart';
 
 part 'map_screen_ui.dart';
 part 'map_screen_helpers.dart';
@@ -827,7 +828,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
               else
                 FadeTransition(
                   opacity: _fadeAnimation,
-                  child: GoogleMap(
+                  child: AdaptiveGoogleMap(
                     initialCameraPosition:
                         const CameraPosition(target: _kalarCenter, zoom: 13),
                     mapType: _mapType,

@@ -15,6 +15,7 @@ import '../../widgets/neighborhoods/waste_schedule_card.dart';
 import 'neighborhood_map_screen.dart';
 import '../../l10n/tr.dart';
 import '../../utils/place_display.dart';
+import '../../widgets/maps/adaptive_google_map.dart';
 
 /// 🏘️ شاشەی وردەکاری گەڕەک — ULTRA PRO MAX V2
 class NeighborhoodDetailsScreen extends StatefulWidget {
@@ -512,7 +513,7 @@ class _NeighborhoodDetailsScreenState extends State<NeighborhoodDetailsScreen> {
               ),
             ),
           ),
-          map: gmaps.GoogleMap(
+          map: AdaptiveGoogleMap(
             key: ValueKey('map-${mapped.length}'),
             initialCameraPosition: gmaps.CameraPosition(target: center, zoom: 15),
             markers: markers,

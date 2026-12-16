@@ -2405,4 +2405,6 @@ const Map<String, String> stringsEn = {
   'هەمیشە تاریک': 'Always dark',
   'وەک ڕێکخستنی مۆبایلەکەت': 'Follow phone settings',
   'هەواڵەکان بار دەکرێن...': 'Loading news...',
+  'وەشانی نوێی ئەپەکە ئامادەیە': 'A new version is ready',
+  'دەستپێکردنەوە': 'Restart',
 };

@@ -11,6 +11,7 @@ import '../../config/app_colors.dart';
 import '../../widgets/common/optimized_network_image.dart';
 import '../../services/whatsapp_complaint_service.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/maps/adaptive_google_map.dart';
 
 /// 🎯 Bottom Sheet ی وردەکاری سکاڵا — ULTRA PRO + WhatsApp
 class ComplaintDetailsProSheet extends StatefulWidget {
@@ -505,7 +506,7 @@ class _ComplaintDetailsProSheetState extends State<ComplaintDetailsProSheet> {
                         ),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(14),
-                          child: gmaps.GoogleMap(
+                          child: AdaptiveGoogleMap(
                             initialCameraPosition: gmaps.CameraPosition(
                               target: gmaps.LatLng(lat, lng),
                               zoom: 16,

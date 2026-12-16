@@ -25,6 +25,7 @@ import '../../services/neighborhood_service.dart';
 import '../../widgets/voice_recorder_widget.dart';
 import '../../l10n/tr.dart';
 
+import '../../widgets/maps/adaptive_google_map.dart';
 part 'submit_complaint_ui.dart';
 
 // ═══════════════════════════════════════════════════════════

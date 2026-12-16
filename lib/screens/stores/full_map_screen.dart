@@ -15,6 +15,7 @@ import '../../widgets/common/auto_translate.dart';
 import 'store_details_dialog.dart';
 import '../../l10n/tr.dart';
 import '../../utils/place_display.dart';
+import '../../widgets/maps/adaptive_google_map.dart';
 
 part 'full_map_screen_ui.dart';
 
@@ -618,7 +619,7 @@ class _FullMapScreenState extends State<FullMapScreen> {
           body: Stack(
             children: [
               // ═══ Map (always mounted — no more destroy/recreate) ═══
-              gmaps.GoogleMap(
+              AdaptiveGoogleMap(
                 initialCameraPosition: const gmaps.CameraPosition(
                   target: _kKalarCenter,
                   zoom: 12,
