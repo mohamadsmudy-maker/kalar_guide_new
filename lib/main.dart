@@ -626,10 +626,24 @@ class KalarGuideApp extends StatelessWidget {
     return MaterialPageRoute<T>(settings: settings, builder: builder);
   }
 
+  /// گواستنەوەی نەرم (fade) — لە شاشەی سەرەتاوە بۆ ناو ئەپ، بێ ڕاکێشانی لاتەنیشت
+  static PageRouteBuilder<T> _fade<T>(RouteSettings settings, WidgetBuilder builder) {
+    return PageRouteBuilder<T>(
+      settings: settings,
+      transitionDuration: const Duration(milliseconds: 450),
+      reverseTransitionDuration: const Duration(milliseconds: 250),
+      pageBuilder: (context, _, __) => builder(context),
+      transitionsBuilder: (_, animation, __, child) => FadeTransition(
+        opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut),
+        child: child,
+      ),
+    );
+  }
+
   Route<dynamic>? _onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
       case '/main':
-        return _page(settings, (_) => const MainContainerScreen());
+        return _fade(settings, (_) => const MainContainerScreen());
       case '/auth':
         return _page(settings, (_) => const AuthScreen());
       case '/settings':
@@ -686,7 +700,7 @@ class KalarGuideApp extends StatelessWidget {
         if (!AuthSessionManager.isAdmin) return _unauthorizedRoute();
         return _page(settings, (_) => const AdminGallery());
       case '/onboarding':
-        return _page(
+        return _fade(
           settings,
           (context) => OnboardingScreen(
             onComplete: () {
