@@ -227,7 +227,8 @@ class StoreCard extends StatelessWidget {
                               letterSpacing: 0.2,
                               height: 1.35,
                             ),
-                            maxLines: 2,
+                            // ناوی درێژ (وەک ناوی مەڵبەند و ڕێکخراوەکان) تەواو دەردەکەوێت
+                            maxLines: 3,
                           ),
                           const SizedBox(height: 6),
                           Row(

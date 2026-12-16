@@ -1018,7 +1018,8 @@ class _Bone extends StatelessWidget {
       width: width,
       height: height,
       decoration: BoxDecoration(
-        color: isDark ? AppColors.darkBorder : AppColors.backgroundGrey,
+        // پێشتر هەمان ڕەنگی پاشبنەمای پەڕەکە بوو، بۆیە بارکردن دیار نەبوو
+        color: isDark ? AppColors.darkBorder : AppColors.border,
         borderRadius: BorderRadius.circular(radius),
       ),
     );
@@ -1030,10 +1031,22 @@ class _CarouselSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16),
-      child:
-          _Pulse(child: _Bone(width: double.infinity, height: 180, radius: 22)),
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final fg = isDark ? AppColors.darkTextTertiary : AppColors.textTertiary;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: _Pulse(
+        child: Stack(alignment: Alignment.center, children: [
+          const _Bone(width: double.infinity, height: 180, radius: 22),
+          // نیشانەی ڕوون کە هەواڵەکان بار دەکرێن، نەک بلۆکێکی بەتاڵ
+          Column(mainAxisSize: MainAxisSize.min, children: [
+            Icon(Icons.newspaper_rounded, size: 34, color: fg),
+            const SizedBox(height: 8),
+            Text(tr('هەواڵەکان بار دەکرێن...'),
+                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: fg)),
+          ]),
+        ]),
+      ),
     );
   }
 }

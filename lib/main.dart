@@ -1650,10 +1650,10 @@ class _AppDrawer extends StatelessWidget {
             size: 20,
           ),
         ),
+        // ناونیشان جێگیرە («دۆخی تاریک») و سویچەکە دەڵێت کراوەیە یان نا —
+        // پێشتر ناوەکە لەگەڵ دۆخەکە دەگۆڕا و ڕوون نەبوو سویچ چی دەکات.
         title: Text(
-          tr(effectiveIsDark
-              ? _t('theme_dark', 'تاریک 🌙')
-              : _t('theme_light', 'ڕووناک ☀️')),
+          tr('دۆخی تاریک'),
           style: TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.w700,
@@ -1666,7 +1666,8 @@ class _AppDrawer extends StatelessWidget {
             HapticFeedback.selectionClick();
             themeProvider.toggleTheme(value);
           },
-          activeThumbColor: AppColors.primary,
+          activeThumbColor: Colors.white,
+          activeTrackColor: AppColors.primary,
         ),
       ),
     );

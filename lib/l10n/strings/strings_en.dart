@@ -2401,4 +2401,8 @@ const Map<String, String> stringsEn = {
   'گەشتیاری': 'Tourism',
   'گەڕان لە ڤیدیۆکان...': 'Search videos...',
   '✅ ڤیدیۆکە بڵاوکرایەوە': '✅ Video published',
+  'هەمیشە ڕووناک': 'Always light',
+  'هەمیشە تاریک': 'Always dark',
+  'وەک ڕێکخستنی مۆبایلەکەت': 'Follow phone settings',
+  'هەواڵەکان بار دەکرێن...': 'Loading news...',
 };
