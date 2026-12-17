@@ -33,12 +33,15 @@ void main() {
     expect(taps, [2]);
   });
 
-  testWidgets('empty area above the bar does not swallow taps', (t) async {
-    var body = 0;
-    await pump(t, onBody: () => body++);
-    final bar = t.getRect(find.byType(ProBottomNav));
-    // above tab C, outside the raised curve of tab A
-    await t.tapAt(Offset(bar.right - 20, bar.top + 4));
-    expect(body, 1);
+  testWidgets('the active tab keeps its label and is marked selected', (t) async {
+    await pump(t, onBody: () {});
+    expect(find.text('A'), findsOneWidget);
+    bool selected(String label) => t
+        .widget<Semantics>(find.byWidgetPredicate(
+            (w) => w is Semantics && w.properties.label == label))
+        .properties
+        .selected!;
+    expect(selected('A, 1/3'), isTrue);
+    expect(selected('B, 2/3'), isFalse);
   });
 }

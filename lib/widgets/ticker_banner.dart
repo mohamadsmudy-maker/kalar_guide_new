@@ -199,7 +199,8 @@ class _BreakingDialogState extends State<_BreakingDialog>
                 child: Container(
                   width: 68,
                   height: 68,
-                  decoration: const BoxDecoration(color: _red, shape: BoxShape.circle),
+                  decoration:
+                      const BoxDecoration(color: _red, shape: BoxShape.circle),
                 ),
               ),
             ),
@@ -215,7 +216,8 @@ class _BreakingDialogState extends State<_BreakingDialog>
                 ),
                 border: Border.all(color: Colors.white, width: 4),
               ),
-              child: const Icon(Icons.bolt_rounded, color: Color(0xFFFFD54F), size: 36),
+              child: const Icon(Icons.bolt_rounded,
+                  color: Color(0xFFFFD54F), size: 36),
             ),
           ],
         ),
@@ -333,19 +335,8 @@ class _TickerBannerWidgetState extends State<TickerBannerWidget>
         margin: const EdgeInsets.fromLTRB(12, 10, 12, 2),
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            colors: [_redDark, _red, Color(0xFFC62828)],
-            begin: Alignment.centerLeft,
-            end: Alignment.centerRight,
-          ),
+          color: _red,
           borderRadius: BorderRadius.circular(14),
-          boxShadow: [
-            BoxShadow(
-              color: _red.withValues(alpha: 0.35),
-              blurRadius: 12,
-              offset: const Offset(0, 4),
-            ),
-          ],
         ),
         child: Row(
           children: [
@@ -364,12 +355,14 @@ class _TickerBannerWidgetState extends State<TickerBannerWidget>
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.bolt_rounded, color: Color(0xFFFFD54F), size: 18),
+                  const Icon(Icons.bolt_rounded,
+                      color: Color(0xFFFFD54F), size: 18),
                   const SizedBox(width: 3),
                   Text(
                     tr('بەپەلە'),
                     textDirection: AppLang.direction,
-                    style: _style.copyWith(fontSize: 14, fontWeight: FontWeight.w900),
+                    style: _style.copyWith(
+                        fontSize: 14, fontWeight: FontWeight.w900),
                   ),
                 ],
               ),

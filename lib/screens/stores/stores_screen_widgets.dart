@@ -8,55 +8,64 @@ extension _StoresScreenStateWidgets on _StoresScreenState {
     final n = (_selectedType != 'هەموو' ? 1 : 0) +
         (_selectedCategory != 'هەموو' ? 1 : 0) +
         (_selectedSub != null ? 1 : 0);
-    return Tooltip(
-      message: tr('فلتەرکردن و ڕیزکردن'),
-      child: GestureDetector(
-        onTap: _showFilterSheet,
-        child: Stack(
-          clipBehavior: Clip.none,
-          children: [
-            Container(
-              width: 48,
-              height: 48,
-              decoration: BoxDecoration(
-                color: n > 0
-                    ? AppColors.primary
-                    : (isDark ? const Color(0xFF1A1A22) : Colors.white),
-                borderRadius: BorderRadius.circular(14),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.05),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
-              child: Icon(Icons.tune_rounded,
-                  size: 22, color: n > 0 ? Colors.white : AppColors.primary),
-            ),
-            if (n > 0)
-              PositionedDirectional(
-                top: -4,
-                end: -4,
-                child: Container(
-                  width: 18,
-                  height: 18,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFB44A6E),
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                        color: isDark ? const Color(0xFF0F0F14) : Colors.white,
-                        width: 2),
-                  ),
-                  child: Text(PlaceDisplay.digits(n),
-                      style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w900)),
+    return Semantics(
+      button: true,
+      label: n > 0
+          ? '${tr('فلتەرکردن و ڕیزکردن')}، ${PlaceDisplay.digits(n)}'
+          : tr('فلتەرکردن و ڕیزکردن'),
+      excludeSemantics: true,
+      child: Tooltip(
+        message: tr('فلتەرکردن و ڕیزکردن'),
+        child: GestureDetector(
+          onTap: _showFilterSheet,
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  color: n > 0
+                      ? AppColors.primary
+                      : (isDark ? const Color(0xFF1A1A22) : Colors.white),
+                  borderRadius: BorderRadius.circular(14),
+                  boxShadow: [
+                    BoxShadow(
+                      color:
+                          Colors.black.withValues(alpha: isDark ? 0.3 : 0.05),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
                 ),
+                child: Icon(Icons.tune_rounded,
+                    size: 22, color: n > 0 ? Colors.white : AppColors.primary),
               ),
-          ],
+              if (n > 0)
+                PositionedDirectional(
+                  top: -4,
+                  end: -4,
+                  child: Container(
+                    width: 18,
+                    height: 18,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFB44A6E),
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                          color:
+                              isDark ? const Color(0xFF0F0F14) : Colors.white,
+                          width: 2),
+                    ),
+                    child: Text(PlaceDisplay.digits(n),
+                        style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w900)),
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
     );
@@ -156,12 +165,24 @@ extension _StoresScreenStateWidgets on _StoresScreenState {
   // ═══════════════════════════════════════════════════════════
   Widget _buildStoresList(bool isDark, String lang) {
     if (_loadingStores) {
+      // شێوەی ڕاستەقینەی کارتەکان بە خۆڵەمێشی، تا داتاکە دێت
       return SliverPadding(
-        padding: const EdgeInsets.all(16),
-        sliver: SliverList(
-          delegate: SliverChildBuilderDelegate(
-            (context, i) => _buildSkeletonCard(isDark),
-            childCount: 5,
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
+        sliver: Skeletonizer.sliver(
+          effect: ShimmerEffect(
+            baseColor:
+                isDark ? const Color(0xFF2A2A34) : const Color(0xFFE3E6EB),
+            highlightColor:
+                isDark ? const Color(0xFF383844) : const Color(0xFFF4F5F7),
+          ),
+          child: SliverList(
+            delegate: SliverChildBuilderDelegate(
+              (context, i) => const Padding(
+                padding: EdgeInsets.only(bottom: 12),
+                child: StoreCard(store: _skeletonStore),
+              ),
+              childCount: 5,
+            ),
           ),
         ),
       );
@@ -180,7 +201,8 @@ extension _StoresScreenStateWidgets on _StoresScreenState {
         sliver: SliverGrid(
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             // 🖥️ کۆمپیوتەر: ستوونی زیاتر
-            crossAxisCount: (MediaQuery.sizeOf(context).width / 260).floor().clamp(2, 5),
+            crossAxisCount:
+                (MediaQuery.sizeOf(context).width / 260).floor().clamp(2, 5),
             crossAxisSpacing: 12,
             mainAxisSpacing: 12,
             childAspectRatio: 0.75,
@@ -347,58 +369,6 @@ extension _StoresScreenStateWidgets on _StoresScreenState {
   }
 
   // ═══════════════════════════════════════════════════════════
-  // 💀 Skeleton Card
-  // ═══════════════════════════════════════════════════════════
-  Widget _buildSkeletonCard(bool isDark) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 14),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1A1A22) : Colors.white,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 90,
-            height: 90,
-            decoration: BoxDecoration(
-              color: isDark ? const Color(0xFF2A2A35) : Colors.grey.shade200,
-              borderRadius: BorderRadius.circular(16),
-            ),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  height: 14,
-                  decoration: BoxDecoration(
-                    color:
-                        isDark ? const Color(0xFF2A2A35) : Colors.grey.shade200,
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Container(
-                  height: 10,
-                  width: 150,
-                  decoration: BoxDecoration(
-                    color:
-                        isDark ? const Color(0xFF2A2A35) : Colors.grey.shade200,
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  // ═══════════════════════════════════════════════════════════
   // 📭 Empty State
   // ═══════════════════════════════════════════════════════════
   Widget _buildEmptyState(bool isDark, String lang) {
@@ -557,3 +527,11 @@ extension _StoresScreenStateWidgets on _StoresScreenState {
     );
   }
 }
+
+/// داتای ساختە بۆ شێوەی کارت لە کاتی بارکردن
+const Map<String, dynamic> _skeletonStore = {
+  'name': '██████████ ██████',
+  'category': 'خواردن',
+  'address': '████████ ██████',
+  'image_url': '',
+};

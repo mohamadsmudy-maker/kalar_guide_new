@@ -91,7 +91,11 @@ class OptimizedNetworkImage extends StatelessWidget {
         memCacheWidth: _memWidth(context),
         maxWidthDiskCache: maxDiskWidth,
         fadeInDuration: fadeInDuration,
-        placeholder: (context, _) => Container(
+        // کاتی بارکردن: ئەگەر fallback هەیە (بۆ نموونە ئایکۆنی جۆری شوێن)
+        // ئەوە نیشان بدە نەک چوارگۆشەیەکی خۆڵەمێشی بەتاڵ
+        placeholder: (context, _) => fallback != null && !showSpinner
+            ? SizedBox(width: width, height: height, child: fallback)
+            : Container(
           width: width,
           height: height,
           color: bg,

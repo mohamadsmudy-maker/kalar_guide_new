@@ -1488,7 +1488,7 @@ class _AppDrawer extends StatelessWidget {
         child: Ink(
           padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
           decoration: const BoxDecoration(
-            gradient: AppColors.primaryGradient,
+            color: AppColors.primary,
             borderRadius: BorderRadius.only(
               bottomLeft: Radius.circular(30),
               bottomRight: Radius.circular(30),
@@ -1538,7 +1538,7 @@ class _AppDrawer extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           fontSize: 12,
-                          color: Colors.white70,
+                          color: Colors.white,
                         ),
                       ),
                     ],
@@ -1556,7 +1556,7 @@ class _AppDrawer extends StatelessWidget {
                         child: Text(
                           tr(roleLabel),
                           style: const TextStyle(
-                            fontSize: 10,
+                            fontSize: 12,
                             fontWeight: FontWeight.w900,
                             color: Colors.white,
                           ),

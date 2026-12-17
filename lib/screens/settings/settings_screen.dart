@@ -124,7 +124,7 @@ class _SettingsScreenState extends State<SettingsScreen>
 
     for (final section in sections) {
       children
-        ..add(reveal(_buildSectionTitle(section.title, pal)))
+        ..add(reveal(_buildSectionTitle(section.title, section.icon, pal)))
         ..add(const SizedBox(height: 12))
         ..addAll(section.items.map(reveal))
         ..add(const SizedBox(height: 20));
@@ -162,7 +162,8 @@ class _SettingsScreenState extends State<SettingsScreen>
 
   _SectionDef _languageSection(_Pal pal, SettingsProvider settings) {
     return _SectionDef(
-      title: tr('🌍 زمان'),
+      title: tr('زمان'),
+      icon: Icons.language_rounded,
       keywords: 'زمان language کوردی عەرەبی english',
       items: SettingsProvider.availableLanguages.map((lang) {
         final selected = settings.languageId == lang.id;
@@ -181,7 +182,8 @@ class _SettingsScreenState extends State<SettingsScreen>
 
   _SectionDef _fontSection(_Pal pal, SettingsProvider settings) {
     return _SectionDef(
-      title: tr('🔤 جۆری فۆنت'),
+      title: tr('جۆری فۆنت'),
+      icon: Icons.font_download_rounded,
       keywords: 'فۆنت font typeface',
       items: [
         Container(
@@ -238,7 +240,8 @@ class _SettingsScreenState extends State<SettingsScreen>
 
   _SectionDef _fontSizeSection(_Pal pal, SettingsProvider settings) {
     return _SectionDef(
-      title: tr('📏 قەبارەی فۆنت'),
+      title: tr('قەبارەی فۆنت'),
+      icon: Icons.format_size_rounded,
       keywords: 'قەبارە size scale گەورە بچووک',
       items: SettingsProvider.availableFontSizes.map((size) {
         final selected = settings.fontSizeId == size.id;
@@ -263,7 +266,8 @@ class _SettingsScreenState extends State<SettingsScreen>
 
   _SectionDef _previewSection(_Pal pal, SettingsProvider settings) {
     return _SectionDef(
-      title: tr('👁️ پێشبینین'),
+      title: tr('پێشبینین'),
+      icon: Icons.visibility_rounded,
       keywords: 'پێشبینین preview نموونە',
       items: [
         Container(
@@ -336,7 +340,8 @@ class _SettingsScreenState extends State<SettingsScreen>
     }
 
     return _SectionDef(
-      title: tr('🌙 ڕەنگی ئەپ'),
+      title: tr('ڕەنگی ئەپ'),
+      icon: Icons.palette_rounded,
       keywords: 'ڕەنگ theme تاریک ڕووناک سیستەم dark light system',
       items: [
         option(
@@ -389,7 +394,8 @@ class _SettingsScreenState extends State<SettingsScreen>
     }
 
     return _SectionDef(
-      title: tr('🔔 ئاگادارکردنەوە'),
+      title: tr('ئاگادارکردنەوە'),
+      icon: Icons.notifications_rounded,
       keywords: 'ئاگادارکردنەوە notification هەواڵ سکاڵا داواکاری ئۆردەر '
           'دەنگ لەرینەوە news complaint order sound vibration',
       items: [
@@ -456,9 +462,9 @@ class _SettingsScreenState extends State<SettingsScreen>
               colors: pal.isDark
                   ? const [Color(0xFF1A1A22), Color(0xFF252530)]
                   : [
-                Colors.white,
-                AppColors.primary.withValues(alpha: 0.05),
-              ],
+                      Colors.white,
+                      AppColors.primary.withValues(alpha: 0.05),
+                    ],
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
             ),
@@ -511,8 +517,8 @@ class _SettingsScreenState extends State<SettingsScreen>
                               borderRadius: BorderRadius.circular(16),
                               boxShadow: [
                                 BoxShadow(
-                                  color: AppColors.primary
-                                      .withValues(alpha: 0.4),
+                                  color:
+                                      AppColors.primary.withValues(alpha: 0.4),
                                   blurRadius: 16,
                                   offset: const Offset(0, 6),
                                 ),
@@ -579,7 +585,7 @@ class _SettingsScreenState extends State<SettingsScreen>
               scale: _savedVisible ? 1 : 0.8,
               child: Container(
                 padding:
-                const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                 decoration: BoxDecoration(
                   color: _Pal.success,
                   borderRadius: BorderRadius.circular(20),
@@ -593,7 +599,8 @@ class _SettingsScreenState extends State<SettingsScreen>
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.check_rounded, color: Colors.white, size: 14),
+                    const Icon(Icons.check_rounded,
+                        color: Colors.white, size: 14),
                     const SizedBox(width: 4),
                     Text(
                       tr('پاشەکەوت کرا'),
@@ -681,8 +688,8 @@ class _SettingsScreenState extends State<SettingsScreen>
           color: active
               ? AppColors.primary.withValues(alpha: 0.4)
               : (pal.isDark
-              ? Colors.white.withValues(alpha: 0.06)
-              : Colors.grey.shade200),
+                  ? Colors.white.withValues(alpha: 0.06)
+                  : Colors.grey.shade200),
           width: 2,
         ),
       ),
@@ -730,20 +737,33 @@ class _SettingsScreenState extends State<SettingsScreen>
     );
   }
 
-  Widget _buildSectionTitle(String title, _Pal pal) {
+  Widget _buildSectionTitle(String title, IconData icon, _Pal pal) {
     return Align(
       alignment: AlignmentDirectional.centerStart,
       child: Padding(
-        padding: const EdgeInsets.only(right: 4, bottom: 6),
+        padding: const EdgeInsetsDirectional.only(start: 4, bottom: 6),
         child: Semantics(
           header: true,
-          child: Text(
-            tr(title),
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.bold,
-              color: pal.isDark ? Colors.white : Colors.black87,
-            ),
+          label: tr(title),
+          excludeSemantics: true,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                icon,
+                size: 18,
+                color: pal.isDark ? const Color(0xFF90CAF9) : AppColors.primary,
+              ),
+              const SizedBox(width: 6),
+              Text(
+                tr(title),
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                  color: pal.isDark ? Colors.white : Colors.black87,
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -784,7 +804,8 @@ class _SettingsScreenState extends State<SettingsScreen>
       label: tr('گەڕاندنەوە بۆ دۆخی سەرەتا'),
       child: Container(
         decoration: BoxDecoration(
-          color: const Color(0xFFDC3545).withValues(alpha: pal.isDark ? 0.15 : 0.08),
+          color: const Color(0xFFDC3545)
+              .withValues(alpha: pal.isDark ? 0.15 : 0.08),
           borderRadius: radius,
           border: Border.all(
             color: const Color(0xFFDC3545).withValues(alpha: 0.3),
@@ -818,7 +839,8 @@ class _SettingsScreenState extends State<SettingsScreen>
                       ),
                     ),
                   ),
-                  const Icon(Icons.chevron_right_rounded, color: Color(0xFFDC3545)),
+                  const Icon(Icons.chevron_right_rounded,
+                      color: Color(0xFFDC3545)),
                 ],
               ),
             ),
@@ -915,8 +937,7 @@ class _Pal {
 
   Color get bg => isDark ? const Color(0xFF0F0F14) : const Color(0xFFF5F6FA);
   Color get surface => isDark ? const Color(0xFF1A1A22) : Colors.white;
-  Color get border =>
-      isDark ? const Color(0xFF2A2A35) : Colors.grey.shade200;
+  Color get border => isDark ? const Color(0xFF2A2A35) : Colors.grey.shade200;
   Color get text => isDark ? Colors.white : const Color(0xFF1A1A2E);
   Color get subText => isDark ? Colors.white54 : Colors.grey.shade600;
 }
@@ -1046,12 +1067,12 @@ class _SelectTile extends StatelessWidget {
           ),
           boxShadow: selected
               ? [
-            BoxShadow(
-              color: AppColors.primary.withValues(alpha: 0.2),
-              blurRadius: 12,
-              offset: const Offset(0, 4),
-            ),
-          ]
+                  BoxShadow(
+                    color: AppColors.primary.withValues(alpha: 0.2),
+                    blurRadius: 12,
+                    offset: const Offset(0, 4),
+                  ),
+                ]
               : null,
         ),
         child: Material(
@@ -1169,9 +1190,9 @@ class _SwitchTile extends StatelessWidget {
                 value: value,
                 onChanged: enabled
                     ? (v) {
-                  HapticFeedback.selectionClick();
-                  onChanged(v);
-                }
+                        HapticFeedback.selectionClick();
+                        onChanged(v);
+                      }
                     : null,
                 activeThumbColor: AppColors.primary,
               ),
@@ -1185,10 +1206,12 @@ class _SwitchTile extends StatelessWidget {
 
 class _SectionDef {
   final String title;
+  final IconData icon;
   final String keywords;
   final List<Widget> items;
   const _SectionDef({
     required this.title,
+    required this.icon,
     required this.keywords,
     required this.items,
   });
