@@ -12,6 +12,7 @@ import '../../config/settings_provider.dart';
 import '../../services/cache_service.dart';
 import '../../services/location_service.dart';
 import '../../widgets/cards/store_card.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import '../../widgets/common/auto_translate.dart';
 import 'full_map_screen.dart';
 import 'store_details_dialog.dart';
@@ -46,6 +47,7 @@ class _StoresScreenState extends State<StoresScreen>
   String _selectedCategory = 'هەموو';
   bool _openNowOnly = false;
   String _selectedType = 'هەموو';
+
   /// ژێربەشی هەڵبژێردراو لەناو بەشەکەدا (null = هەموو)
   String? _selectedSub;
   final ScrollController _catScroll = ScrollController();
@@ -57,8 +59,10 @@ class _StoresScreenState extends State<StoresScreen>
     final target = (16 + i * 102 + 46 - pos.viewportDimension / 2)
         .clamp(0.0, pos.maxScrollExtent);
     _catScroll.animateTo(target,
-        duration: const Duration(milliseconds: 350), curve: Curves.easeOutCubic);
+        duration: const Duration(milliseconds: 350),
+        curve: Curves.easeOutCubic);
   }
+
   String _sortBy = 'default';
   String _viewMode = 'list';
   bool _showOnlyVerified = false;
@@ -179,7 +183,8 @@ class _StoresScreenState extends State<StoresScreen>
     return true;
   }
 
-  Future<void> _fetchStores({bool forceRefresh = false, bool isRetry = false}) async {
+  Future<void> _fetchStores(
+      {bool forceRefresh = false, bool isRetry = false}) async {
     if (!isRetry) _retryAttempt = 0;
     if (mounted) {
       setState(() {
@@ -329,7 +334,8 @@ class _StoresScreenState extends State<StoresScreen>
       // «ئێستا کراوە»: تەنها ئەو شوێنانەی کاتی کارکردنیان دیارە و ئێستا کراوەن
       if (_openNowOnly) {
         final h = OpeningHours.fromJson(store['opening_hours']);
-        if (h == null || !(h.is24h || h.statusAt(DateTime.now()).open)) return false;
+        if (h == null || !(h.is24h || h.statusAt(DateTime.now()).open))
+          return false;
       }
 
       return matchesSearch && matchesCategory && matchesSub && matchesType;
@@ -436,6 +442,7 @@ class _StoresScreenState extends State<StoresScreen>
                 Icons.menu_rounded,
                 color: isDark ? Colors.white : AppColors.primary,
               ),
+              tooltip: tr('مێنیو'),
               onPressed: widget.onMenuTap,
             )
           : null,
@@ -631,6 +638,7 @@ class _StoresScreenState extends State<StoresScreen>
                       icon: Icon(Icons.close_rounded,
                           size: 16,
                           color: isDark ? Colors.white54 : Colors.grey),
+                      tooltip: tr('سڕینەوەی گەڕان'),
                       onPressed: () {
                         _searchCtrl.clear();
                         setState(() => _searchQuery = '');
@@ -645,55 +653,82 @@ class _StoresScreenState extends State<StoresScreen>
           const SizedBox(width: 8),
           _buildFilterButton(isDark),
           const SizedBox(width: 8),
-          Tooltip(
-            message: tr('ئێستا کراوە'),
-            child: GestureDetector(
-              onTap: () {
-                HapticFeedback.selectionClick();
-                setState(() => _openNowOnly = !_openNowOnly);
-                _applyFilters();
-              },
-              child: Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  color: _openNowOnly
-                      ? const Color(0xFF0C8466)
-                      : (isDark ? AppColors.darkCard : Colors.white),
-                  borderRadius: BorderRadius.circular(14),
+          // چیپی «کراوە» — بە نووسین، نەک تەنها ئایکۆنی کاتژمێر
+          Semantics(
+            button: true,
+            toggled: _openNowOnly,
+            label: tr('تەنها شوێنە کراوەکانی ئێستا'),
+            excludeSemantics: true,
+            child: Tooltip(
+              message: tr('تەنها شوێنە کراوەکانی ئێستا'),
+              child: GestureDetector(
+                onTap: () {
+                  HapticFeedback.selectionClick();
+                  setState(() => _openNowOnly = !_openNowOnly);
+                  _applyFilters();
+                },
+                child: Container(
+                  height: 48,
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  decoration: BoxDecoration(
+                    color: _openNowOnly
+                        ? const Color(0xFF0C8466)
+                        : (isDark ? AppColors.darkCard : Colors.white),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        _openNowOnly
+                            ? Icons.check_circle_rounded
+                            : Icons.schedule_rounded,
+                        size: 18,
+                        color: _openNowOnly ? Colors.white : AppColors.primary,
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        tr('کراوە'),
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                          color: _openNowOnly
+                              ? Colors.white
+                              : (isDark ? Colors.white : AppColors.primary),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-                child: Icon(Icons.schedule_rounded,
-                    color: _openNowOnly ? Colors.white : AppColors.primary),
               ),
             ),
           ),
           const SizedBox(width: 8),
-          GestureDetector(
-            onTap: () {
-              HapticFeedback.mediumImpact();
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const FullMapScreen()),
-              );
-            },
-            child: Container(
-              width: 48, // ✅ بچووکتر
-              height: 48,
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [Color(0xFF1976D2), Color(0xFF1976D2)],
-                ),
-                borderRadius: BorderRadius.circular(14),
-                boxShadow: [
-                  BoxShadow(
-                    color: const Color(0xFF1976D2).withValues(alpha: 0.3),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
+          Semantics(
+            button: true,
+            label: tr('نیشاندانی شوێنەکان لەسەر نەخشە'),
+            excludeSemantics: true,
+            child: Tooltip(
+              message: tr('نیشاندانی شوێنەکان لەسەر نەخشە'),
+              child: GestureDetector(
+                onTap: () {
+                  HapticFeedback.mediumImpact();
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const FullMapScreen()),
+                  );
+                },
+                child: Container(
+                  width: 48,
+                  height: 48,
+                  decoration: BoxDecoration(
+                    color: AppColors.primary,
+                    borderRadius: BorderRadius.circular(14),
                   ),
-                ],
+                  child: const Icon(Icons.map_rounded,
+                      color: Colors.white, size: 22),
+                ),
               ),
-              child:
-                  const Icon(Icons.map_rounded, color: Colors.white, size: 22),
             ),
           ),
         ],
@@ -811,7 +846,8 @@ class _StoresScreenState extends State<StoresScreen>
     final cat = _selectedCategory.toLowerCase();
     final counts = <String, int>{};
     for (final s in _allStores) {
-      if (!(s['category'] ?? '').toString().toLowerCase().contains(cat)) continue;
+      if (!(s['category'] ?? '').toString().toLowerCase().contains(cat))
+        continue;
       final sub = (s['sub_category'] ?? '').toString().trim();
       if (sub.isEmpty) continue;
       counts[sub] = (counts[sub] ?? 0) + 1;
@@ -1141,5 +1177,4 @@ class _StoresScreenState extends State<StoresScreen>
       ),
     );
   }
-
 }

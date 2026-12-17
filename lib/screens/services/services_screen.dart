@@ -161,42 +161,46 @@ class ServicesScreen extends StatelessWidget {
         body: ValueListenableBuilder<AppControlState>(
           valueListenable: AppControl.state,
           builder: (context, control, _) => ListView(
-          padding: EdgeInsets.fromLTRB(
-              16, 8, 16, 110 + MediaQuery.paddingOf(context).bottom),
-          children: [
-            for (final s in sections.map((x) => _Section(x.title, [
-                  for (final i in x.items)
-                    if (i.feature == null || control.feature(i.feature!)) i,
-                ])).where((x) => x.items.isNotEmpty)) ...[
-              Padding(
-                padding: const EdgeInsets.fromLTRB(6, 16, 6, 8),
-                child: Text(
-                  s.title,
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w900,
-                    color: isDark ? Colors.white60 : const Color(0xFF5B6270),
+            padding: EdgeInsets.fromLTRB(
+                16, 0, 16, 110 + MediaQuery.paddingOf(context).bottom),
+            children: [
+              for (final s in sections
+                  .map((x) => _Section(x.title, [
+                        for (final i in x.items)
+                          if (i.feature == null || control.feature(i.feature!))
+                            i,
+                      ]))
+                  .where((x) => x.items.isNotEmpty)) ...[
+                Padding(
+                  // هەمان بۆشایی لە سەرەوەی هەموو گرووپەکان (یەکەمیش)
+                  padding: const EdgeInsets.fromLTRB(6, 20, 6, 8),
+                  child: Text(
+                    s.title,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w900,
+                      color: isDark ? Colors.white60 : const Color(0xFF5B6270),
+                    ),
                   ),
                 ),
-              ),
-              LayoutBuilder(
-                builder: (context, box) => WideTileGrid.fits(box.maxWidth)
-                    // 🖥️ کۆمپیوتەر: تۆڕی کارت
-                    ? WideTileGrid(tiles: [
-                        for (final i in s.items)
-                          WideTile(
-                            icon: i.icon,
-                            color: i.color,
-                            title: i.title,
-                            subtitle: i.subtitle,
-                            onTap: () => i.onTap(context),
-                          ),
-                      ])
-                    : _SectionCard(items: s.items, isDark: isDark),
-              ),
+                LayoutBuilder(
+                  builder: (context, box) => WideTileGrid.fits(box.maxWidth)
+                      // 🖥️ کۆمپیوتەر: تۆڕی کارت
+                      ? WideTileGrid(tiles: [
+                          for (final i in s.items)
+                            WideTile(
+                              icon: i.icon,
+                              color: i.color,
+                              title: i.title,
+                              subtitle: i.subtitle,
+                              onTap: () => i.onTap(context),
+                            ),
+                        ])
+                      : _SectionCard(items: s.items, isDark: isDark),
+                ),
+              ],
             ],
-          ],
-        ),
+          ),
         ),
       ),
     );

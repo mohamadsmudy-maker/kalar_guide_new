@@ -6,7 +6,6 @@ import '../../services/app_control.dart';
 import '../../widgets/announcement_banner.dart';
 import '../search/global_search_screen.dart';
 import 'dart:async';
-import 'dart:ui' show PathMetric;
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -100,7 +99,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
       try {
         img = ((item as dynamic).primaryImage as String?)?.trim() ?? '';
         if (img.isEmpty || !_precached.add(img)) continue;
-        if (!kIsWeb) await precacheImage(CachedNetworkImageProvider(img), context);
+        if (!kIsWeb)
+          await precacheImage(CachedNetworkImageProvider(img), context);
       } catch (_) {
         // ✅ چاککرا: پێشتر `item` لادەبرا نەک `img` — بۆیە هەرگیز دووبارە هەوڵی نەدەدایەوە
         _precached.remove(img);
@@ -166,7 +166,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     final newsOn = AppControl.state.value.feature('news');
     // 📢 ڕیکلامەکان لە نێوان هەواڵەکاندا (دوای هەر ٢ هەواڵ یەک ڕیکلام، زۆرترین ٣)
     final carouselItems = SponsoredSlidesService.interleave(
-      newsOn ? news.take(_kCarouselCount).map((n) => n.toDisplayMap()).toList() : const [],
+      newsOn
+          ? news.take(_kCarouselCount).map((n) => n.toDisplayMap()).toList()
+          : const [],
       _ads,
     );
     final List<dynamic> otherNews = news.length > _kCarouselCount
@@ -191,27 +193,27 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
             _buildAppBar(isDark, surfaceColor, iconColor, t),
             const SliverToBoxAdapter(child: AnnouncementBanner()),
             if (newsOn || carouselItems.isNotEmpty)
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.only(top: 8, bottom: 4),
-                child: carouselItems.isNotEmpty
-                    ? NewsCarousel(
-                        newsList: carouselItems, onTap: _openNewsDetails)
-                    : isLoading
-                        ? const _CarouselSkeleton()
-                        : _NoNewsCard(
-                            isDark: isDark,
-                            title: newsError != null
-                                ? tr('بارکردن سەرکەوتوو نەبوو')
-                                : t('no_news', 'هیچ هەواڵێک نییە'),
-                            subtitle: newsError ??
-                                t('pull_to_refresh',
-                                    'بۆ نوێکردنەوە ڕایبکێشە خوارەوە'),
-                            retryLabel: t('retry', 'دووبارە'),
-                            onRetry: _onRefresh,
-                          ),
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 8, bottom: 4),
+                  child: carouselItems.isNotEmpty
+                      ? NewsCarousel(
+                          newsList: carouselItems, onTap: _openNewsDetails)
+                      : isLoading
+                          ? const _CarouselSkeleton()
+                          : _NoNewsCard(
+                              isDark: isDark,
+                              title: newsError != null
+                                  ? tr('بارکردن سەرکەوتوو نەبوو')
+                                  : t('no_news', 'هیچ هەواڵێک نییە'),
+                              subtitle: newsError ??
+                                  t('pull_to_refresh',
+                                      'بۆ نوێکردنەوە ڕایبکێشە خوارەوە'),
+                              retryLabel: t('retry', 'دووبارە'),
+                              onRetry: _onRefresh,
+                            ),
+                ),
               ),
-            ),
 
             // 📣 ناردنی سکاڵا — دوگمەی سەوزی بەرچاو (ئەدمین دەتوانێت بیشارێتەوە)
             SliverToBoxAdapter(
@@ -236,9 +238,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
             SliverToBoxAdapter(
               child: ValueListenableBuilder<AppControlState>(
                 valueListenable: AppControl.state,
-                builder: (context, control, _) => control.feature('breaking_news')
-                    ? const TickerBannerWidget()
-                    : const SizedBox.shrink(),
+                builder: (context, control, _) =>
+                    control.feature('breaking_news')
+                        ? const TickerBannerWidget()
+                        : const SizedBox.shrink(),
               ),
             ),
 
@@ -747,7 +750,8 @@ class _EmptyNews extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    color: isDark ? AppColors.darkCard : AppColors.backgroundGrey,
+                    color:
+                        isDark ? AppColors.darkCard : AppColors.backgroundGrey,
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(Icons.article_outlined,
@@ -1057,7 +1061,8 @@ class _CarouselSkeleton extends StatelessWidget {
             Icon(Icons.newspaper_rounded, size: 34, color: fg),
             const SizedBox(height: 8),
             Text(tr('هەواڵەکان بار دەکرێن...'),
-                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: fg)),
+                style: TextStyle(
+                    fontSize: 13, fontWeight: FontWeight.w600, color: fg)),
           ]),
         ]),
       ),
@@ -1216,120 +1221,82 @@ class _PublisherLogo extends StatelessWidget {
   }
 }
 
-/// 📣 دوگمەی ناردنی سکاڵا — سەوزی گرادیێنت، یەک ڕێز، لەگەڵ بیمێکی ڕووناک
-/// کە بە دەوری لێوارەکەدا دەخولێتەوە (Border Beam).
-class _ComplaintBanner extends StatefulWidget {
+/// 📣 دوگمەی ناردنی سکاڵا — سەوزی سادە، یەک ڕێز
+class _ComplaintBanner extends StatelessWidget {
   final String title;
   final VoidCallback onTap;
 
   const _ComplaintBanner({required this.title, required this.onTap});
 
-  @override
-  State<_ComplaintBanner> createState() => _ComplaintBannerState();
-}
-
-class _ComplaintBannerState extends State<_ComplaintBanner>
-    with SingleTickerProviderStateMixin {
   static const _radius = 22.0;
-  late final AnimationController _beam = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 7000),
-  );
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    // ♿ کەمکردنەوەی جووڵە → بیمەکە نەخولێتەوە
-    if (MediaQuery.disableAnimationsOf(context)) {
-      _beam.stop();
-    } else if (!_beam.isAnimating) {
-      _beam.repeat();
-    }
-  }
-
-  @override
-  void dispose() {
-    _beam.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      label: widget.title,
+      label: title,
       child: Material(
         borderRadius: BorderRadius.circular(_radius),
         clipBehavior: Clip.antiAlias,
         elevation: 2,
         shadowColor: const Color(0xFF0C8466).withValues(alpha: 0.35),
         child: Ink(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [Color(0xFF0B8C6C), Color(0xFF16C79A)],
-              begin: Alignment.topRight,
-              end: Alignment.bottomLeft,
-            ),
-          ),
+          decoration: const BoxDecoration(color: Color(0xFF0C8466)),
           child: InkWell(
             onTap: () {
               HapticFeedback.selectionClick();
-              widget.onTap();
+              onTap();
             },
             splashColor: Colors.white24,
-            child: CustomPaint(
-              foregroundPainter: _BeamPainter(_beam, _radius),
-              child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-                child: Row(
-                  children: [
-                    Container(
-                      width: 38,
-                      height: 38,
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.2),
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(
-                            color: Colors.white.withValues(alpha: 0.35)),
-                      ),
-                      child: const Icon(Icons.campaign_rounded,
-                          color: Colors.white, size: 22),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+              child: Row(
+                children: [
+                  Container(
+                    width: 38,
+                    height: 38,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.2),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                          color: Colors.white.withValues(alpha: 0.35)),
                     ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        widget.title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w900,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Container(
-                      width: 32,
-                      height: 32,
-                      decoration: BoxDecoration(
+                    child: const Icon(Icons.campaign_rounded,
+                        color: Colors.white, size: 22),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
                         color: Colors.white,
-                        borderRadius: BorderRadius.circular(11),
-                        boxShadow: const [
-                          BoxShadow(color: Colors.black26, blurRadius: 6),
-                        ],
-                      ),
-                      child: Icon(
-                        AppLang.isRtl
-                            ? Icons.arrow_back_rounded
-                            : Icons.arrow_forward_rounded,
-                        color: const Color(0xFF0B8C6C),
-                        size: 18,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w900,
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                  const SizedBox(width: 8),
+                  Container(
+                    width: 32,
+                    height: 32,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(11),
+                      boxShadow: const [
+                        BoxShadow(color: Colors.black26, blurRadius: 6),
+                      ],
+                    ),
+                    child: Icon(
+                      AppLang.isRtl
+                          ? Icons.arrow_back_rounded
+                          : Icons.arrow_forward_rounded,
+                      color: const Color(0xFF0B8C6C),
+                      size: 18,
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -1337,79 +1304,4 @@ class _ComplaintBannerState extends State<_ComplaintBanner>
       ),
     );
   }
-}
-
-/// بیمێکی ڕووناک (کلکەکەی ڕوون و سەرەکەی ڕووناک) کە بە دەوری لێوارەکەدا دەگەڕێت
-class _BeamPainter extends CustomPainter {
-  final Animation<double> progress;
-  final double radius;
-
-  _BeamPainter(this.progress, this.radius) : super(repaint: progress);
-
-  static const _slices = 40;
-  static const _beamFraction = 0.26; // درێژی بیمەکە لە کۆی دەوروبەر
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final rect = (Offset.zero & size).deflate(1.6);
-    final path = Path()
-      ..addRRect(RRect.fromRectAndRadius(rect, Radius.circular(radius)));
-    final metric = path.computeMetrics().first;
-    final total = metric.length;
-    final beamLen = total * _beamFraction;
-    final head = progress.value * total;
-
-    // 1) درەوشانەوەی نەرم لە ژێر بیمەکە (تەنها نیوەی سەرەوەی)
-    for (var i = _slices ~/ 2; i < _slices; i++) {
-      final t0 = i / _slices, t1 = (i + 1) / _slices;
-      final glow = Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 7
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4)
-        ..color = const Color(0xFFBFFFE8).withValues(alpha: 0.22 * t1);
-      _drawWrapped(canvas, metric, total, head - beamLen * (1 - t0),
-          head - beamLen * (1 - t1) + 0.5, glow);
-    }
-
-    // 2) خۆی بیمەکە: کلکەکەی ڕوون، سەرەکەی سپی
-    for (var i = 0; i < _slices; i++) {
-      final t0 = i / _slices, t1 = (i + 1) / _slices;
-      final paint = Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 3
-        ..color = Color.lerp(const Color(0xFFA8FFDD), Colors.white, t1)!
-            .withValues(alpha: (t1 * t1 * 1.1).clamp(0.0, 1.0));
-      // +0.5 بۆ ئەوەی پارچەکان یەک ببنەوە و خاڵ دروست نەبێت
-      _drawWrapped(canvas, metric, total, head - beamLen * (1 - t0),
-          head - beamLen * (1 - t1) + 0.5, paint);
-    }
-
-    // 3) پۆینتی درەوشاوەی سەری بیمەکە
-    final tangent = metric.getTangentForOffset(head % total);
-    if (tangent != null) {
-      canvas.drawCircle(
-        tangent.position,
-        6,
-        Paint()
-          ..color = Colors.white.withValues(alpha: 0.7)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5),
-      );
-    }
-  }
-
-  void _drawWrapped(Canvas canvas, PathMetric m, double total, double a,
-      double b, Paint paint) {
-    if (b <= a) return;
-    double norm(double v) => ((v % total) + total) % total;
-    final na = norm(a), nb = norm(b);
-    if (na <= nb) {
-      canvas.drawPath(m.extractPath(na, nb), paint);
-    } else {
-      canvas.drawPath(m.extractPath(na, total), paint);
-      canvas.drawPath(m.extractPath(0, nb), paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_BeamPainter old) => old.radius != radius;
 }
