@@ -1,3 +1,4 @@
+import '../../widgets/common/wide_screen_frame.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart' as gmaps;
 
@@ -5,9 +6,10 @@ import '../../l10n/tr.dart';
 import '../../models/neighborhood.dart';
 import '../../utils/place_display.dart';
 import '../stores/store_details_dialog.dart';
+import '../../widgets/maps/adaptive_google_map.dart';
 
 /// 🗺️ نەخشەی تەواوی یەک گەڕەک: سنوور، ناوەند و شوێنەکانی تەنها ئەم گەڕەکە.
-class NeighborhoodMapScreen extends StatefulWidget {
+class NeighborhoodMapScreen extends StatefulWidget implements FullWidthPage {
   final Neighborhood neighborhood;
 
   /// شوێنەکانی ئەم گەڕەک (هەمان لیستی شاشەی وردەکاری)
@@ -124,7 +126,7 @@ class _NeighborhoodMapScreenState extends State<NeighborhoodMapScreen> {
       child: Scaffold(
         body: Stack(
           children: [
-            gmaps.GoogleMap(
+            AdaptiveGoogleMap(
               initialCameraPosition: gmaps.CameraPosition(target: center, zoom: 15),
               mapType: _type,
               markers: markers,
@@ -179,7 +181,7 @@ class _NeighborhoodMapScreenState extends State<NeighborhoodMapScreen> {
                             Text(
                               trf('{0} شوێن', [PlaceDisplay.digits(mapped.length)]),
                               style: TextStyle(
-                                  fontSize: 11.5,
+                                  fontSize: 12,
                                   color: Theme.of(context)
                                       .colorScheme
                                       .onSurface

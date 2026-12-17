@@ -540,7 +540,7 @@ class _DailyScreenState extends State<DailyScreen>
               gradient: const LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: [Color(0xFF1E88E5), Color(0xFF1565C0)],
+                colors: [Color(0xFF1976D2), Color(0xFF1565C0)],
               ),
               borderRadius: BorderRadius.circular(14),
               boxShadow: [
@@ -702,7 +702,7 @@ class _DailyScreenState extends State<DailyScreen>
           Text(
             _t('footer'),
             style: TextStyle(
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: FontWeight.w600,
               color: isDark ? Colors.white60 : Colors.grey.shade600,
             ),
@@ -883,7 +883,7 @@ class _ServiceCard extends StatelessWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 12,
                         height: 1.35,
                         fontWeight: FontWeight.w600,
                         color: isDark ? Colors.white60 : Colors.grey.shade600,
@@ -998,7 +998,7 @@ class _WeatherPill extends StatelessWidget {
           color: color,
           label:
               '$emoji ${current.temp < 0 ? '\u200E' : ''}${_digits('${current.temp}')}°',
-          fontSize: 11,
+          fontSize: 12,
         );
       },
     );

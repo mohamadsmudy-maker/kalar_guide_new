@@ -44,8 +44,9 @@ class _VendorPanelScreenState extends State<VendorPanelScreen> {
   }
 
   Future<void> _load() async {
+    // نوێکردنەوەی بێدەنگ: لیستەکە لە شوێنی خۆی دەمێنێت؛ چاوەڕوانی تەنها یەکەم جار یان دوای هەڵە
     setState(() {
-      _loading = true;
+      _loading = _loading || _error != null;
       _error = null;
     });
     try {

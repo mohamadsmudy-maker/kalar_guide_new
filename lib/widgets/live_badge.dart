@@ -44,7 +44,7 @@ class LiveBadge extends StatelessWidget {
         const SizedBox(width: 6),
         Text(tr(fresh ? 'ڕاستەوخۆ' : 'نرخی کۆن'),
             style: TextStyle(
-                color: fresh ? Colors.white : Colors.white70, fontSize: 11, fontWeight: FontWeight.w800)),
+                color: fresh ? Colors.white : Colors.white70, fontSize: 12, fontWeight: FontWeight.w800)),
       ]),
     );
   }

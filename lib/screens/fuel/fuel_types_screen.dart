@@ -43,7 +43,7 @@ class _FuelTypesScreenState extends State<FuelTypesScreen> {
   bool _liveFlash = false;
 
   static const Color _dark = Color(0xFF0F172A);
-  static const Color _amber = Color(0xFFD9822B);
+  static const Color _amber = Color(0xFFAD5F1C);
 
   @override
   void initState() {
@@ -108,7 +108,7 @@ class _FuelTypesScreenState extends State<FuelTypesScreen> {
   Future<void> _generatePdf(String lang) async {
     if (_snapshot?.history.isEmpty ?? true) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(tr(FuelStrings.of(lang, 'no_history'))), backgroundColor: const Color(0xFFD9822B)),
+        SnackBar(content: Text(tr(FuelStrings.of(lang, 'no_history'))), backgroundColor: const Color(0xFFAD5F1C)),
       );
       return;
     }
@@ -122,7 +122,7 @@ class _FuelTypesScreenState extends State<FuelTypesScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('${FuelStrings.of(lang, 'error')}: $e'), backgroundColor: const Color(0xFFDC3545)),
+          SnackBar(content: Text(FuelStrings.of(lang, 'error')), backgroundColor: const Color(0xFFDC3545)),
         );
       }
     } finally {
@@ -275,7 +275,7 @@ class _FuelTypesScreenState extends State<FuelTypesScreen> {
                     '${m?.cheapest != null ? ' • ${m!.cheapest!['station_name'] ?? ''}' : ''}',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(color: Colors.white60, fontSize: 11, fontWeight: FontWeight.w600),
+                    style: const TextStyle(color: Colors.white60, fontSize: 12, fontWeight: FontWeight.w600),
                   ),
                   // کاتێک هەموو نرخەکان یەکن، گرانترین و تێکڕا دووبارەی هەمان ژمارەن،
                   // بۆیە تەنها ژمارەی بەنزینخانەکان بە دێڕێکی بچووک پیشان دەدرێت
@@ -304,7 +304,7 @@ class _FuelTypesScreenState extends State<FuelTypesScreen> {
                         const Icon(Icons.schedule_rounded, size: 13, color: Colors.white54),
                         const SizedBox(width: 4),
                         Text('${t('updated')} ${CurrencyStrings.timeAgo(updated, lang)}',
-                            style: const TextStyle(color: Colors.white54, fontSize: 11)),
+                            style: const TextStyle(color: Colors.white54, fontSize: 12)),
                       ],
                     ),
                   ],
@@ -330,7 +330,7 @@ class _FuelTypesScreenState extends State<FuelTypesScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(tr(label), style: const TextStyle(color: Colors.white54, fontSize: 10, fontWeight: FontWeight.bold)),
+            Text(tr(label), style: const TextStyle(color: Colors.white54, fontSize: 12, fontWeight: FontWeight.bold)),
             const SizedBox(height: 2),
             FittedBox(
               fit: BoxFit.scaleDown,
@@ -374,7 +374,7 @@ class _FuelTypesScreenState extends State<FuelTypesScreen> {
                   const SizedBox(height: 6),
                   Text(tr(label),
                       style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 12,
                           fontWeight: FontWeight.w800,
                           color: isDark ? Colors.white : const Color(0xFF1E293B))),
                 ],
@@ -387,13 +387,13 @@ class _FuelTypesScreenState extends State<FuelTypesScreen> {
 
     return Row(
       children: [
-        action(Icons.map_rounded, t('map'), const Color(0xFF0F9D7A),
+        action(Icons.map_rounded, t('map'), const Color(0xFF0C8466),
             () => _open(const FuelStationsMapScreen(fuelType: 'normal'))),
         const SizedBox(width: 8),
         action(Icons.compare_arrows_rounded, t('compare'), const Color(0xFF4F5BD5),
             () => _open(FuelComparisonScreen(fuelTypes: FuelService.getFuelTypesForLang(lang)))),
         const SizedBox(width: 8),
-        action(Icons.insights_rounded, t('chart'), const Color(0xFF1E88E5), () => _open(const GlobalFuelChartScreen())),
+        action(Icons.insights_rounded, t('chart'), const Color(0xFF1976D2), () => _open(const GlobalFuelChartScreen())),
       ],
     );
   }
@@ -421,7 +421,7 @@ class _FuelTypesScreenState extends State<FuelTypesScreen> {
             ),
             child: Text(tr(label),
                 style: TextStyle(
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: FontWeight.w800,
                   color: active ? Colors.white : (isDark ? Colors.white70 : Colors.grey.shade700),
                 )),
@@ -582,8 +582,8 @@ class _FuelCard extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                  fontSize: 11,
-                                  color: stale ? const Color(0xFFD9822B) : sub,
+                                  fontSize: 12,
+                                  color: stale ? const Color(0xFFAD5F1C) : sub,
                                   fontWeight: FontWeight.w600),
                             ),
                           ],
@@ -611,7 +611,7 @@ class _FuelCard extends StatelessWidget {
                     Row(
                       children: [
                         Text('${t('iqd')} / ${type['unit']}',
-                            style: TextStyle(fontSize: 10, color: sub, fontWeight: FontWeight.w600)),
+                            style: TextStyle(fontSize: 12, color: sub, fontWeight: FontWeight.w600)),
                       ],
                     ),
                   ] else if (hasData) ...[
@@ -623,7 +623,7 @@ class _FuelCard extends StatelessWidget {
                             label: t('cheapest'),
                             value: fmt(m!.minPrice),
                             station: m.cheapest?['station_name']?.toString(),
-                            color: const Color(0xFF0F9D7A),
+                            color: const Color(0xFF0C8466),
                             isDark: isDark,
                           ),
                         ),
@@ -643,12 +643,12 @@ class _FuelCard extends StatelessWidget {
                     Row(
                       children: [
                         Text('${t('iqd')} / ${type['unit']} • ${t('avg')} ${fmt(m.avg)}',
-                            style: TextStyle(fontSize: 10, color: sub, fontWeight: FontWeight.w600)),
+                            style: TextStyle(fontSize: 12, color: sub, fontWeight: FontWeight.w600)),
                         const Spacer(),
                         if (m.saving != null)
                           Text('💰 ${t('saving')} ${fmt(m.saving)}',
                               style:
-                                  const TextStyle(fontSize: 10, color: Color(0xFF0F9D7A), fontWeight: FontWeight.w800)),
+                                  const TextStyle(fontSize: 12, color: Color(0xFF0C8466), fontWeight: FontWeight.w800)),
                       ],
                     ),
                   ],
@@ -681,7 +681,7 @@ class _PriceBox extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(tr(label), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: color)),
+          Text(tr(label), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: color)),
           const SizedBox(height: 2),
           FittedBox(
             fit: BoxFit.scaleDown,
@@ -691,7 +691,7 @@ class _PriceBox extends StatelessWidget {
             Text(tr(station!),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 10, color: isDark ? Colors.white54 : Colors.grey.shade600)),
+                style: TextStyle(fontSize: 12, color: isDark ? Colors.white54 : Colors.grey.shade600)),
         ],
       ),
     );
@@ -709,7 +709,7 @@ class _ChangeChip extends StatelessWidget {
   Widget build(BuildContext context) {
     if (change == 0) return const SizedBox.shrink();
     final up = change > 0;
-    final color = up ? const Color(0xFFDC3545) : const Color(0xFF0F9D7A);
+    final color = up ? const Color(0xFFDC3545) : const Color(0xFF0C8466);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration:
@@ -721,7 +721,7 @@ class _ChangeChip extends StatelessWidget {
               size: 12, color: onDark ? Colors.white : color),
           const SizedBox(width: 2),
           Text(tr(CurrencyService.formatPrice(change.abs(), lang)),
-              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w900, color: onDark ? Colors.white : color)),
+              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: onDark ? Colors.white : color)),
         ],
       ),
     );

@@ -241,7 +241,7 @@ class FuelChartWidget extends StatelessWidget {
                 Text(
                   trf('دوایین نوێکردنەوە: {0}', [updated]),
                   style: TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     color: isDark ? Colors.white54 : Colors.grey.shade600,
                   ),
                   maxLines: 1,
@@ -265,7 +265,7 @@ class FuelChartWidget extends StatelessWidget {
               Text(
                 tr('د.ع'),
                 style: TextStyle(
-                  fontSize: 9,
+                  fontSize: 11,
                   fontWeight: FontWeight.bold,
                   color: color.withValues(alpha: 0.7),
                 ),
@@ -314,7 +314,7 @@ class FuelChartWidget extends StatelessWidget {
             Text(
               tr(text),
               style: TextStyle(
-                fontSize: 11,
+                fontSize: 12,
                 fontWeight: FontWeight.w900,
                 color: color,
               ),
@@ -406,7 +406,7 @@ class FuelChartWidget extends StatelessWidget {
           ),
           divider,
           Expanded(
-            child: _buildMiniStatItem('تێکڕا', avg, const Color(0xFF1E88E5)),
+            child: _buildMiniStatItem('تێکڕا', avg, const Color(0xFF1976D2)),
           ),
           divider,
           Expanded(
@@ -437,7 +437,7 @@ class FuelChartWidget extends StatelessWidget {
         Text(
           tr(_fmt(value)),
           style: TextStyle(
-            fontSize: 11,
+            fontSize: 12,
             fontWeight: FontWeight.w900,
             color: color,
           ),

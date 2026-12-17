@@ -157,7 +157,7 @@ extension _EmergencyScreenStateUi on _EmergencyScreenState {
             tr(label),
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -282,12 +282,12 @@ extension _EmergencyScreenStateUi on _EmergencyScreenState {
                   const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                   decoration: BoxDecoration(
                     color: selected
-                        ? const Color(0xFF1E88E5).withValues(alpha: 0.15)
+                        ? const Color(0xFF1976D2).withValues(alpha: 0.15)
                         : (isDark ? const Color(0xFF1A1A22) : Colors.white),
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(
                       color: selected
-                          ? const Color(0xFF1E88E5)
+                          ? const Color(0xFF1976D2)
                           : Colors.transparent,
                     ),
                   ),
@@ -298,17 +298,17 @@ extension _EmergencyScreenStateUi on _EmergencyScreenState {
                         sort.icon,
                         size: 12,
                         color: selected
-                            ? const Color(0xFF1E88E5)
+                            ? const Color(0xFF1976D2)
                             : (isDark ? Colors.white54 : Colors.grey),
                       ),
                       const SizedBox(width: 4),
                       Text(
                         tr(sort.label),
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 12,
                           fontWeight: FontWeight.w900,
                           color: selected
-                              ? const Color(0xFF1E88E5)
+                              ? const Color(0xFF1976D2)
                               : (isDark ? Colors.white54 : Colors.grey.shade600),
                         ),
                       ),
@@ -384,7 +384,7 @@ extension _EmergencyScreenStateUi on _EmergencyScreenState {
                     Text(
                       tr('ڕیزکراوە بەپێی دووری لە شوێنەکەت'),
                       style: TextStyle(
-                        fontSize: 10,
+                        fontSize: 12,
                         color: isDark ? Colors.white54 : Colors.grey.shade600,
                       ),
                     ),
@@ -396,21 +396,21 @@ extension _EmergencyScreenStateUi on _EmergencyScreenState {
                 padding:
                 const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF0F9D7A).withValues(alpha: 0.15),
+                  color: const Color(0xFF0C8466).withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const Icon(Icons.my_location_rounded,
-                        color: Color(0xFF0F9D7A), size: 11),
+                        color: Color(0xFF0C8466), size: 11),
                     const SizedBox(width: 3),
                     Text(
                       tr('نزیک'),
                       style: const TextStyle(
-                        fontSize: 9,
+                        fontSize: 11,
                         fontWeight: FontWeight.w900,
-                        color: Color(0xFF0F9D7A),
+                        color: Color(0xFF0C8466),
                       ),
                     ),
                   ],
@@ -511,7 +511,7 @@ extension _EmergencyScreenStateUi on _EmergencyScreenState {
               error.toString(),
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 11,
+                fontSize: 12,
                 color: isDark ? Colors.white54 : Colors.grey.shade600,
               ),
             ),

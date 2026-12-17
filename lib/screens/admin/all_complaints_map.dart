@@ -1,3 +1,4 @@
+import '../../widgets/common/wide_screen_frame.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart' as gmaps;
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -5,9 +6,10 @@ import '../../config/app_colors.dart';
 import '../../widgets/common/optimized_network_image.dart';
 import '../../l10n/tr.dart';
 import 'complaint_details_pro_sheet.dart';   // ✅ چاککرا
+import '../../widgets/maps/adaptive_google_map.dart';
 
 /// 🗺️ نەخشەی گشتی سکاڵاکان (Pro Version)
-class AllComplaintsMapScreen extends StatefulWidget {
+class AllComplaintsMapScreen extends StatefulWidget implements FullWidthPage {
   const AllComplaintsMapScreen({super.key});
 
   @override
@@ -199,14 +201,14 @@ class _AllComplaintsMapScreenState extends State<AllComplaintsMapScreen> {
   Color _getStatusColor(String? status) {
     switch (status) {
       case 'pending':
-        return const Color(0xFFD9822B);
+        return const Color(0xFFAD5F1C);
       case 'approved':
       case 'in_progress':
-        return const Color(0xFF0F9D7A);
+        return const Color(0xFF0C8466);
       case 'rejected':
         return const Color(0xFFDC3545);
       case 'completed':
-        return const Color(0xFF1E88E5);
+        return const Color(0xFF1976D2);
       default:
         return Colors.grey;
     }
@@ -245,7 +247,7 @@ class _AllComplaintsMapScreenState extends State<AllComplaintsMapScreen> {
                 child: CircularProgressIndicator(color: AppColors.primary),
               )
             else
-              gmaps.GoogleMap(
+              AdaptiveGoogleMap(
                 initialCameraPosition: const gmaps.CameraPosition(
                   target: gmaps.LatLng(34.6189, 45.3156),
                   zoom: 14,
@@ -369,19 +371,19 @@ class _AllComplaintsMapScreenState extends State<AllComplaintsMapScreen> {
                       'چاوەڕوان',
                       'pending',
                       Icons.hourglass_top_rounded,
-                      const Color(0xFFD9822B),
+                      const Color(0xFFAD5F1C),
                     ),
                     _buildFilterChip(
                       'پەسەندکراو',
                       'approved',
                       Icons.verified_rounded,
-                      const Color(0xFF0F9D7A),
+                      const Color(0xFF0C8466),
                     ),
                     _buildFilterChip(
                       'جێبەجێکرا',
                       'completed',
                       Icons.check_circle_rounded,
-                      const Color(0xFF1E88E5),
+                      const Color(0xFF1976D2),
                     ),
                     _buildFilterChip(
                       'ڕەتکراو',
@@ -479,7 +481,7 @@ class _AllComplaintsMapScreenState extends State<AllComplaintsMapScreen> {
                             tr('سکاڵاکان لەسەر نەخشە'),
                             style: const TextStyle(
                               color: Colors.white70,
-                              fontSize: 10,
+                              fontSize: 12,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
@@ -531,7 +533,7 @@ class _AllComplaintsMapScreenState extends State<AllComplaintsMapScreen> {
                                 tr('هەموو'),
                                 style: const TextStyle(
                                   color: Colors.white,
-                                  fontSize: 10,
+                                  fontSize: 12,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -603,7 +605,7 @@ class _AllComplaintsMapScreenState extends State<AllComplaintsMapScreen> {
                         tr(statusLabel),
                         style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 10,
+                          fontSize: 12,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -657,7 +659,7 @@ class _AllComplaintsMapScreenState extends State<AllComplaintsMapScreen> {
                       Text(
                         trf('📍 {0}', [tr(complaint['responsible_authority'] ?? 'کەلار')]),
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 12,
                           color: Colors.grey.shade700,
                           fontWeight: FontWeight.bold,
                         ),
@@ -724,7 +726,7 @@ class _AllComplaintsMapScreenState extends State<AllComplaintsMapScreen> {
                 style: TextStyle(
                   color: isSelected ? Colors.white : Colors.black87,
                   fontWeight: FontWeight.w900,
-                  fontSize: 11,
+                  fontSize: 12,
                 ),
               ),
             ],

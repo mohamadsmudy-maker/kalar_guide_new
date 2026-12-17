@@ -215,7 +215,7 @@ class PrayerNotificationService {
       sound: sound,
       audioAttributesUsage: AudioAttributesUsage.alarm,
       icon: '@mipmap/ic_launcher',
-      color: const Color(0xFFD9822B),
+      color: const Color(0xFFAD5F1C),
       enableVibration: channel != _chSilent,
       category: AndroidNotificationCategory.alarm,
       autoCancel: true,
@@ -323,7 +323,7 @@ class PrayerNotificationService {
               importance: Importance.high,
               priority: Priority.high,
               icon: '@mipmap/ic_launcher',
-              color: Color(0xFFD9822B),
+              color: Color(0xFFAD5F1C),
             ),
             iOS: DarwinNotificationDetails(
               presentAlert: true,
@@ -366,7 +366,7 @@ class PrayerNotificationService {
             sound: _adhanSound,
             audioAttributesUsage: AudioAttributesUsage.alarm,
             icon: '@mipmap/ic_launcher',
-            color: Color(0xFFD9822B),
+            color: Color(0xFFAD5F1C),
           ),
           iOS: DarwinNotificationDetails(
             presentAlert: true,

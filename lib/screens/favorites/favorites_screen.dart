@@ -19,8 +19,8 @@ import 'local_favorites_tab.dart';
 
 part 'favorites_screen_ui.dart';
 
-const Color _kPink = Color(0xFFC2557A);
-const Color _kPurple = Color(0xFFC2557A);
+const Color _kPink = Color(0xFFB44A6E);
+const Color _kPurple = Color(0xFFB44A6E);
 
 enum _Kind { stores, news }
 
@@ -335,7 +335,7 @@ class _FavoritesScreenState extends State<FavoritesScreen>
           duration: const Duration(seconds: 4),
           action: SnackBarAction(
             label: tr('گەڕاندنەوە'),
-            textColor: const Color(0xFFD9822B),
+            textColor: const Color(0xFFAD5F1C),
             onPressed: () => _undoRemove(kind, item),
           ),
         ),
@@ -404,7 +404,7 @@ class _FavoritesScreenState extends State<FavoritesScreen>
         _batchMode = false;
       });
       await _load(kind, silent: true);
-      _showSnack(trf('{0} دڵخواز سڕایەوە', [_ku(ids.length)]), const Color(0xFF0F9D7A));
+      _showSnack(trf('{0} دڵخواز سڕایەوە', [_ku(ids.length)]), const Color(0xFF0C8466));
     } catch (e) {
       debugPrint('❌ Batch delete error: $e');
       _showSnack(tr('سڕینەوە سەرنەکەوت، دووبارە هەوڵبدەوە'), const Color(0xFFDC3545));
@@ -571,7 +571,7 @@ class _FavoritesScreenState extends State<FavoritesScreen>
           icon: Icons.favorite_rounded,
           title: tr('پێویستە بچیتە ژوورەوە'),
           subtitle: tr('بۆ بینینی دڵخوازەکانت سەرەتا بچۆ ژوورەوە'),
-          color: const Color(0xFFC2557A),
+          color: const Color(0xFFB44A6E),
           isDark: isDark,
           actionLabel: tr('چوونەژوورەوە'),
           actionIcon: Icons.login_rounded,
@@ -611,7 +611,7 @@ class _FavoritesScreenState extends State<FavoritesScreen>
           onPressed: () async {
             HapticFeedback.lightImpact();
             await _loadAll(silent: true);
-            _showSnack(tr('داتاکان نوێکرانەوە ✅'), const Color(0xFF0F9D7A));
+            _showSnack(tr('داتاکان نوێکرانەوە ✅'), const Color(0xFF0C8466));
           },
         ),
         if (!_onLocalTab)
@@ -727,7 +727,7 @@ class _FavoritesScreenState extends State<FavoritesScreen>
                                     trf('{0} دڵخواز', [_ku(total)]),
                                     style: const TextStyle(
                                         color: _kPink,
-                                        fontSize: 11,
+                                        fontSize: 12,
                                         fontWeight: FontWeight.w900),
                                   ),
                                 ],
@@ -986,7 +986,7 @@ class _FavoritesScreenState extends State<FavoritesScreen>
                       Text(
                         tr(opt.$2),
                         style: TextStyle(
-                          fontSize: 10,
+                          fontSize: 12,
                           fontWeight: FontWeight.w900,
                           color: current == opt.$1
                               ? color
@@ -1001,7 +1001,7 @@ class _FavoritesScreenState extends State<FavoritesScreen>
           const Spacer(),
           Text(trf('{0} ئەنجام', [_ku(shown)]),
               style: TextStyle(
-                  fontSize: 10, color: isDark ? Colors.white60 : Colors.grey.shade600)),
+                  fontSize: 12, color: isDark ? Colors.white60 : Colors.grey.shade600)),
         ],
       ),
     );

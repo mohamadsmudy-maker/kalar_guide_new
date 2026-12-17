@@ -47,7 +47,7 @@ extension _AdminDashboardScreenStateUi on _AdminDashboardScreenState {
             gradient: LinearGradient(
               colors: dark
                   ? const [Color(0xFF1A1B2E), Color(0xFF232334)]
-                  : const [Color(0xFF1565C0), Color(0xFF1E88E5)],
+                  : const [Color(0xFF1565C0), Color(0xFF1976D2)],
               begin: Alignment.topRight,
               end: Alignment.bottomLeft,
             ),
@@ -138,8 +138,8 @@ extension _AdminDashboardScreenStateUi on _AdminDashboardScreenState {
                                     height: 6,
                                     decoration: BoxDecoration(
                                       color: hasError
-                                          ? const Color(0xFFD9822B)
-                                          : const Color(0xFF0F9D7A),
+                                          ? const Color(0xFFAD5F1C)
+                                          : const Color(0xFF0C8466),
                                       shape: BoxShape.circle,
                                     ),
                                   ),
@@ -160,7 +160,7 @@ extension _AdminDashboardScreenStateUi on _AdminDashboardScreenState {
                                                   [_lastUpdatedText]))),
                                       overflow: TextOverflow.ellipsis,
                                       style: const TextStyle(
-                                        fontSize: 11,
+                                        fontSize: 12,
                                         color: Colors.white70,
                                         fontWeight: FontWeight.w600,
                                       ),
@@ -192,21 +192,21 @@ extension _AdminDashboardScreenStateUi on _AdminDashboardScreenState {
       child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: const Color(0xFFD9822B).withValues(alpha: 0.12),
+          color: const Color(0xFFAD5F1C).withValues(alpha: 0.12),
           borderRadius: BorderRadius.circular(14),
           border:
-              Border.all(color: const Color(0xFFD9822B).withValues(alpha: 0.4)),
+              Border.all(color: const Color(0xFFAD5F1C).withValues(alpha: 0.4)),
         ),
         child: Row(
           children: [
             const Icon(Icons.cloud_off_rounded,
-                color: Color(0xFFD9822B), size: 20),
+                color: Color(0xFFAD5F1C), size: 20),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
                 tr(_loadError ?? ''),
                 style: TextStyle(
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: FontWeight.w700,
                   color: p.text,
                 ),
@@ -259,7 +259,7 @@ extension _AdminDashboardScreenStateUi on _AdminDashboardScreenState {
                   tr(label),
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.w900,
                   ),
                 ),
@@ -478,7 +478,7 @@ extension _AdminDashboardScreenStateUi on _AdminDashboardScreenState {
   Widget _buildLiveUsersCard({required int itemIndex}) {
     return _heroCard(
       itemIndex: itemIndex,
-      colors: const [Color(0xFF0F9D7A), Color(0xFF0F9D7A)],
+      colors: const [Color(0xFF0C8466), Color(0xFF0C8466)],
       icon: Icons.people_rounded,
       title: tr('بەکارهێنەرانی چالاک'),
       semanticsLabel:
@@ -552,7 +552,7 @@ extension _AdminDashboardScreenStateUi on _AdminDashboardScreenState {
                     label,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 11, color: p.textSub),
+                    style: TextStyle(fontSize: 12, color: p.textSub),
                   ),
                 ],
               ),
@@ -639,7 +639,7 @@ extension _AdminDashboardScreenStateUi on _AdminDashboardScreenState {
                       item.subtitle,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 11.5, color: p.textSub),
+                      style: TextStyle(fontSize: 12, color: p.textSub),
                     ),
                   ],
                 ),
@@ -658,7 +658,7 @@ extension _AdminDashboardScreenStateUi on _AdminDashboardScreenState {
                           _ku(badge),
                           style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 11,
+                            fontSize: 12,
                             fontWeight: FontWeight.w900,
                           ),
                         ),

@@ -3,15 +3,19 @@ import '../../config/app_colors.dart';
 import '../../models/gallery/gallery_image.dart';
 import '../../l10n/tr.dart';
 
-enum AdminAction { editTitle, editCategory, delete }
+enum AdminAction { editTitle, editCategory, moveToAlbum, setCover, delete }
 
 class GalleryAdminOptionsSheet extends StatelessWidget {
   final GalleryImage image;
   final bool isDark;
+
+  /// وێنەکە لە ناو ئەلبومێکدایە → «کردن بە بەرگ» پیشان دەدرێت
+  final bool inAlbum;
   const GalleryAdminOptionsSheet({
     super.key,
     required this.image,
     required this.isDark,
+    this.inAlbum = false,
   });
 
   @override
@@ -48,6 +52,21 @@ class GalleryAdminOptionsSheet extends StatelessWidget {
               onTap: () =>
                   Navigator.pop(context, AdminAction.editCategory),
             ),
+            ListTile(
+              leading: const Icon(Icons.drive_file_move_rounded,
+                  color: AppColors.primary),
+              title: Text(tr(image.albumId == null ? 'خستنە ناو ئەلبوم' : 'گۆڕینی ئەلبوم'),
+                  style: const TextStyle(fontWeight: FontWeight.w800)),
+              onTap: () => Navigator.pop(context, AdminAction.moveToAlbum),
+            ),
+            if (inAlbum)
+              ListTile(
+                leading: const Icon(Icons.wallpaper_rounded,
+                    color: AppColors.primary),
+                title: Text(tr('کردن بە بەرگی ئەلبوم'),
+                    style: const TextStyle(fontWeight: FontWeight.w800)),
+                onTap: () => Navigator.pop(context, AdminAction.setCover),
+              ),
             ListTile(
               leading: const Icon(Icons.delete_rounded,
                   color: AppColors.red),

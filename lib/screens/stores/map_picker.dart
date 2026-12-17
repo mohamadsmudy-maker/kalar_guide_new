@@ -1,4 +1,5 @@
 // lib/screens/stores/map_picker.dart
+import '../../widgets/common/wide_screen_frame.dart';
 import '../../widgets/common/light_only.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart' as gmaps;
@@ -7,12 +8,13 @@ import '../../config/constants.dart';
 import '../../services/location_service.dart';
 import '../../services/places_service.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/maps/adaptive_google_map.dart';
 
 /// 🗺️ شاشەی هەڵبژاردنی شوێن لەسەر نەخشە (Secure Edition)
 ///
 /// ✅ Google Places API ئێستا بە Edge Function دەڕوات
 /// ✅ API Key لە client نابێت
-class MapPickerScreen extends StatefulWidget {
+class MapPickerScreen extends StatefulWidget implements FullWidthPage {
   final double? initialLat;
   final double? initialLng;
 
@@ -335,7 +337,7 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
   }
 
   Widget _buildMap() {
-    return gmaps.GoogleMap(
+    return AdaptiveGoogleMap(
       initialCameraPosition: gmaps.CameraPosition(
         target: _selectedLocation ??
             const gmaps.LatLng(
@@ -526,7 +528,7 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
             ),
             subtitle: Text(
               tr(result['address']?.toString() ?? ''),
-              style: const TextStyle(fontSize: 11, color: Color(0xFF757575)),
+              style: const TextStyle(fontSize: 12, color: Color(0xFF757575)),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
@@ -709,7 +711,7 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
                         Text(
                           "📍 ${_selectedPOI!['address']}",
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 12,
                             color: Colors.grey.shade600,
                           ),
                           maxLines: 2,
@@ -722,8 +724,8 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
                         Text(
                           "📞 ${_selectedPOI!['phone']}",
                           style: const TextStyle(
-                            fontSize: 11,
-                            color: Color(0xFF0F9D7A),
+                            fontSize: 12,
+                            color: Color(0xFF0C8466),
                             fontWeight: FontWeight.bold,
                           ),
                         ),

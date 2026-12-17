@@ -126,7 +126,7 @@ class _StationDetailsScreenState extends State<StationDetailsScreen> {
           ],
         ),
         body: _loading
-            ? const Center(child: CircularProgressIndicator(color: Color(0xFFD9822B)))
+            ? const Center(child: CircularProgressIndicator(color: Color(0xFFAD5F1C)))
             : _station == null
                 ? Center(child: Text(t('not_found'), style: const TextStyle(color: Color(0xFF757575))))
                 : RefreshIndicator(
@@ -188,12 +188,12 @@ class _StationDetailsScreenState extends State<StationDetailsScreen> {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xFF0D47A1), Color(0xFF1E88E5)],
+          colors: [Color(0xFF0D47A1), Color(0xFF1976D2)],
           begin: AlignmentDirectional.topStart,
           end: AlignmentDirectional.bottomEnd,
         ),
         borderRadius: BorderRadius.circular(24),
-        boxShadow: [BoxShadow(color: const Color(0xFF1E88E5).withValues(alpha: 0.25), blurRadius: 20, offset: const Offset(0, 8))],
+        boxShadow: [BoxShadow(color: const Color(0xFF1976D2).withValues(alpha: 0.25), blurRadius: 20, offset: const Offset(0, 8))],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -288,7 +288,7 @@ class _StationDetailsScreenState extends State<StationDetailsScreen> {
   Widget _sectionTitle(String title, bool isDark, {Widget? trailing}) {
     return Row(
       children: [
-        Container(width: 4, height: 18, decoration: BoxDecoration(color: const Color(0xFFD9822B), borderRadius: BorderRadius.circular(4))),
+        Container(width: 4, height: 18, decoration: BoxDecoration(color: const Color(0xFFAD5F1C), borderRadius: BorderRadius.circular(4))),
         const SizedBox(width: 8),
         Expanded(
           child: Text(tr(title),
@@ -332,7 +332,7 @@ class _StationDetailsScreenState extends State<StationDetailsScreen> {
                     style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900, color: isDark ? Colors.white : const Color(0xFF1E293B))),
                 if (updated != null)
                   Text(tr(CurrencyStrings.timeAgo(updated, lang)),
-                      style: TextStyle(fontSize: 10, color: stale ? const Color(0xFFD9822B) : sub, fontWeight: FontWeight.w600)),
+                      style: TextStyle(fontSize: 12, color: stale ? const Color(0xFFAD5F1C) : sub, fontWeight: FontWeight.w600)),
               ],
             ),
           ),
@@ -355,7 +355,7 @@ class _StationDetailsScreenState extends State<StationDetailsScreen> {
             children: [
               Text(tr(CurrencyService.formatPrice(price, lang)), style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: color)),
               Text('${FuelStrings.of(lang, 'iqd')} / ${FuelService.getUnitName(type, lang)}',
-                  style: TextStyle(fontSize: 9, color: sub, fontWeight: FontWeight.bold)),
+                  style: TextStyle(fontSize: 11, color: sub, fontWeight: FontWeight.bold)),
             ],
           ),
         ],
@@ -383,7 +383,7 @@ class _StationDetailsScreenState extends State<StationDetailsScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
             decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(8)),
             child: Text(tr(FuelService.getNameByLang(type, lang)),
-                style: TextStyle(fontSize: 11, fontWeight: FontWeight.w900, color: color)),
+                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: color)),
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -403,7 +403,7 @@ class _StationDetailsScreenState extends State<StationDetailsScreen> {
                       CurrencyService.localizeDigits('${at.year}/${two(at.month)}/${two(at.day)}  ${two(at.hour)}:${two(at.minute)}', lang),
                     if (by.isNotEmpty) by,
                   ].join(' • ')),
-                  style: TextStyle(fontSize: 10, color: Colors.grey.shade600),
+                  style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
                 ),
               ],
             ),
@@ -413,9 +413,9 @@ class _StationDetailsScreenState extends State<StationDetailsScreen> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(change > 0 ? Icons.arrow_upward_rounded : Icons.arrow_downward_rounded,
-                    size: 14, color: change > 0 ? const Color(0xFFDC3545) : const Color(0xFF0F9D7A)),
+                    size: 14, color: change > 0 ? const Color(0xFFDC3545) : const Color(0xFF0C8466)),
                 Text(tr(CurrencyService.formatPrice(change.abs(), lang)),
-                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: change > 0 ? const Color(0xFFDC3545) : const Color(0xFF0F9D7A))),
+                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: change > 0 ? const Color(0xFFDC3545) : const Color(0xFF0C8466))),
               ],
             ),
         ],

@@ -57,7 +57,8 @@ class _EventsScreenState extends State<EventsScreen>
   }
 
   Future<void> _loadData() async {
-    setState(() => _loading = true);
+    // نوێکردنەوەی بێدەنگ: لیستەکە لە شوێنی خۆی دەمێنێت (نایەتەوە سەرەتا).
+    // شاشەی چاوەڕوانی تەنها یەکەم جار (_loading بە true دەست پێدەکات).
     final events = await EventService.getUpcoming(days: 90);
     if (mounted) {
       setState(() {
@@ -178,7 +179,7 @@ class _EventsScreenState extends State<EventsScreen>
         background: Container(
           decoration: const BoxDecoration(
             gradient: LinearGradient(
-              colors: [Color(0xFF0D47A1), Color(0xFF1E88E5)],
+              colors: [Color(0xFF0D47A1), Color(0xFF1976D2)],
               begin: Alignment.topRight,
               end: Alignment.bottomLeft,
             ),
@@ -267,7 +268,7 @@ class _EventsScreenState extends State<EventsScreen>
                 decoration: BoxDecoration(
                   gradient: isSelected
                       ? const LinearGradient(
-                    colors: [Color(0xFF4F5BD5), Color(0xFFC2557A)],
+                    colors: [Color(0xFF4F5BD5), Color(0xFFB44A6E)],
                   )
                       : null,
                   color: isSelected

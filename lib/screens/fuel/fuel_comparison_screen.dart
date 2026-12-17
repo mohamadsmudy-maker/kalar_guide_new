@@ -118,7 +118,7 @@ class _FuelComparisonScreenState extends State<FuelComparisonScreen>
                   child: Padding(
                     padding: EdgeInsets.all(40),
                     child: CircularProgressIndicator(
-                      color: Color(0xFFD9822B),
+                      color: Color(0xFFAD5F1C),
                     ),
                   ),
                 )
@@ -153,7 +153,7 @@ class _FuelComparisonScreenState extends State<FuelComparisonScreen>
         background: Container(
           decoration: const BoxDecoration(
             gradient: LinearGradient(
-              colors: [Color(0xFF0D47A1), Color(0xFF1E88E5)],
+              colors: [Color(0xFF0D47A1), Color(0xFF1976D2)],
               begin: Alignment.topRight,
               end: Alignment.bottomLeft,
             ),
@@ -166,12 +166,12 @@ class _FuelComparisonScreenState extends State<FuelComparisonScreen>
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFD9822B).withValues(alpha: 0.2),
+                      color: const Color(0xFFAD5F1C).withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(14),
                     ),
                     child: const Icon(
                       Icons.compare_arrows_rounded,
-                      color: Color(0xFFD9822B),
+                      color: Color(0xFFAD5F1C),
                       size: 24,
                     ),
                   ),
@@ -195,7 +195,7 @@ class _FuelComparisonScreenState extends State<FuelComparisonScreen>
                           tr('دوو جۆری سووتەمەنی بەراورد بکە'),
                           style: const TextStyle(
                             fontSize: 12,
-                            color: Color(0xFFD9822B),
+                            color: Color(0xFFAD5F1C),
                           ),
                         ),
                       ],
@@ -218,7 +218,7 @@ class _FuelComparisonScreenState extends State<FuelComparisonScreen>
             isDark: isDark,
             label: tr('جۆری یەکەم'),
             value: _selectedType1,
-            color: const Color(0xFF1E88E5),
+            color: const Color(0xFF1976D2),
             onChanged: (v) {
               setState(() => _selectedType1 = v);
               _entryController.forward(from: 0);
@@ -229,12 +229,12 @@ class _FuelComparisonScreenState extends State<FuelComparisonScreen>
         Container(
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
-            color: const Color(0xFFD9822B).withValues(alpha: 0.15),
+            color: const Color(0xFFAD5F1C).withValues(alpha: 0.15),
             shape: BoxShape.circle,
           ),
           child: const Icon(
             Icons.compare_arrows_rounded,
-            color: Color(0xFFD9822B),
+            color: Color(0xFFAD5F1C),
             size: 20,
           ),
         ),
@@ -280,7 +280,7 @@ class _FuelComparisonScreenState extends State<FuelComparisonScreen>
             child: Text(
               tr(label),
               style: TextStyle(
-                fontSize: 10,
+                fontSize: 12,
                 fontWeight: FontWeight.bold,
                 color: color,
               ),
@@ -396,8 +396,8 @@ class _FuelComparisonScreenState extends State<FuelComparisonScreen>
                 ]
                     : diff < 0
                     ? [
-                  const Color(0xFF0F9D7A).withValues(alpha: 0.2),
-                  const Color(0xFF0F9D7A).withValues(alpha: 0.05),
+                  const Color(0xFF0C8466).withValues(alpha: 0.2),
+                  const Color(0xFF0C8466).withValues(alpha: 0.05),
                 ]
                     : [
                   Colors.grey.withValues(alpha: 0.2),
@@ -409,7 +409,7 @@ class _FuelComparisonScreenState extends State<FuelComparisonScreen>
                 color: diff > 0
                     ? const Color(0xFFDC3545).withValues(alpha: 0.3)
                     : diff < 0
-                    ? const Color(0xFF0F9D7A).withValues(alpha: 0.3)
+                    ? const Color(0xFF0C8466).withValues(alpha: 0.3)
                     : Colors.grey.withValues(alpha: 0.3),
               ),
             ),
@@ -424,7 +424,7 @@ class _FuelComparisonScreenState extends State<FuelComparisonScreen>
                   color: diff > 0
                       ? const Color(0xFFDC3545)
                       : diff < 0
-                      ? const Color(0xFF0F9D7A)
+                      ? const Color(0xFF0C8466)
                       : Colors.grey,
                   size: 40,
                 ),
@@ -441,7 +441,7 @@ class _FuelComparisonScreenState extends State<FuelComparisonScreen>
                     color: diff > 0
                         ? const Color(0xFFDC3545)
                         : diff < 0
-                        ? const Color(0xFF0F9D7A)
+                        ? const Color(0xFF0C8466)
                         : Colors.grey.shade600,
                   ),
                 ),
@@ -499,7 +499,7 @@ class _FuelComparisonScreenState extends State<FuelComparisonScreen>
                 vertical: 3,
               ),
               decoration: BoxDecoration(
-                color: const Color(0xFF0F9D7A),
+                color: const Color(0xFF0C8466),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Row(
@@ -515,7 +515,7 @@ class _FuelComparisonScreenState extends State<FuelComparisonScreen>
                     tr('هەرزانتر'),
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 9,
+                      fontSize: 11,
                       fontWeight: FontWeight.w900,
                     ),
                   ),
@@ -560,7 +560,7 @@ class _FuelComparisonScreenState extends State<FuelComparisonScreen>
           Text(
             tr('د.ع / لیتر'),
             style: TextStyle(
-              fontSize: 9,
+              fontSize: 11,
               color: color.withValues(alpha: 0.7),
               fontWeight: FontWeight.bold,
             ),
@@ -577,7 +577,7 @@ class _FuelComparisonScreenState extends State<FuelComparisonScreen>
             Text(
               tr(station),
               style: TextStyle(
-                fontSize: 10,
+                fontSize: 12,
                 fontWeight: FontWeight.w700,
                 color: isDark ? Colors.white70 : Colors.grey.shade700,
               ),
@@ -589,7 +589,7 @@ class _FuelComparisonScreenState extends State<FuelComparisonScreen>
               Text(
                 tr(address),
                 style: TextStyle(
-                  fontSize: 9,
+                  fontSize: 11,
                   color: isDark ? Colors.white60 : Colors.grey.shade600,
                 ),
                 maxLines: 1,
@@ -631,7 +631,7 @@ class _FuelComparisonScreenState extends State<FuelComparisonScreen>
         color: isDark ? const Color(0xFF1A1B2E) : Colors.white,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
-          color: const Color(0xFFD9822B).withValues(alpha: 0.2),
+          color: const Color(0xFFAD5F1C).withValues(alpha: 0.2),
         ),
       ),
       child: Column(
@@ -641,7 +641,7 @@ class _FuelComparisonScreenState extends State<FuelComparisonScreen>
             children: [
               const Icon(
                 Icons.bar_chart_rounded,
-                color: Color(0xFFD9822B),
+                color: Color(0xFFAD5F1C),
                 size: 18,
               ),
               const SizedBox(width: 8),
@@ -650,7 +650,7 @@ class _FuelComparisonScreenState extends State<FuelComparisonScreen>
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w900,
-                  color: Color(0xFFD9822B),
+                  color: Color(0xFFAD5F1C),
                 ),
               ),
             ],
@@ -699,7 +699,7 @@ class _FuelComparisonScreenState extends State<FuelComparisonScreen>
                           child: Text(
                             tr(value == 0 ? name1 : name2),
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 12,
                               fontWeight: FontWeight.w900,
                               color: value == 0 ? color1 : color2,
                             ),
@@ -770,7 +770,7 @@ class _FuelComparisonScreenState extends State<FuelComparisonScreen>
       if (hex.length == 6) hex = 'FF$hex';
       return Color(int.parse(hex, radix: 16));
     } catch (_) {
-      return const Color(0xFFD9822B);
+      return const Color(0xFFAD5F1C);
     }
   }
 }

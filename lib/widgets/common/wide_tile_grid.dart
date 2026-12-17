@@ -70,7 +70,7 @@ class _TileCardState extends State<_TileCard> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final t = widget.tile;
     final fg = isDark ? Colors.white : const Color(0xFF1A1A2E);
-    final sub = isDark ? Colors.white60 : const Color(0xFF6B7280);
+    final sub = isDark ? Colors.white60 : const Color(0xFF5B6270);
     // 🖱️ ماوس: کارتەکە کەمێک بەرز دەبێتەوە
     return MouseRegion(
       cursor: SystemMouseCursors.click,

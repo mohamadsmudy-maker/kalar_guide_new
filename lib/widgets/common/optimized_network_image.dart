@@ -1,4 +1,4 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import 'net_image.dart';
 import 'package:flutter/material.dart';
 
 import '../../config/app_colors.dart';
@@ -83,7 +83,7 @@ class OptimizedNetworkImage extends StatelessWidget {
       // spinner تەنها بۆ وێنە گەورەکان
       final showSpinner = (width ?? 0) >= 100 && (height ?? 0) >= 100;
 
-      image = CachedNetworkImage(
+      image = NetImage(
         imageUrl: url,
         width: width,
         height: height,

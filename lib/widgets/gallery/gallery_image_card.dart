@@ -1,5 +1,5 @@
+import '../common/net_image.dart';
 import 'package:flutter/material.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 
 import '../../config/app_colors.dart';
 import '../../models/gallery/gallery_image.dart';
@@ -50,7 +50,7 @@ class GalleryImageCard extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                CachedNetworkImage(
+                NetImage(
                   imageUrl: image.imageUrl,
                   fit: BoxFit.cover,
                   memCacheWidth: 600,
@@ -93,7 +93,7 @@ class GalleryImageCard extends StatelessWidget {
                           tr(cat.label),
                           style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 10,
+                            fontSize: 12,
                             fontWeight: FontWeight.w900,
                           ),
                         ),
@@ -128,7 +128,7 @@ class GalleryImageCard extends StatelessWidget {
                           toLocalDigits(image.views.toString()),
                           style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 11,
+                            fontSize: 12,
                             fontWeight: FontWeight.w800,
                           ),
                         ),

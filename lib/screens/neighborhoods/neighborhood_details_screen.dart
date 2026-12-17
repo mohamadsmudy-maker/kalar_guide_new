@@ -15,6 +15,7 @@ import '../../widgets/neighborhoods/waste_schedule_card.dart';
 import 'neighborhood_map_screen.dart';
 import '../../l10n/tr.dart';
 import '../../utils/place_display.dart';
+import '../../widgets/maps/adaptive_google_map.dart';
 
 /// 🏘️ شاشەی وردەکاری گەڕەک — ULTRA PRO MAX V2
 class NeighborhoodDetailsScreen extends StatefulWidget {
@@ -512,7 +513,7 @@ class _NeighborhoodDetailsScreenState extends State<NeighborhoodDetailsScreen> {
               ),
             ),
           ),
-          map: gmaps.GoogleMap(
+          map: AdaptiveGoogleMap(
             key: ValueKey('map-${mapped.length}'),
             initialCameraPosition: gmaps.CameraPosition(target: center, zoom: 15),
             markers: markers,
@@ -643,7 +644,7 @@ class _NeighborhoodDetailsScreenState extends State<NeighborhoodDetailsScreen> {
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
-                                        fontSize: 10.5, fontWeight: FontWeight.w800, color: color),
+                                        fontSize: 12, fontWeight: FontWeight.w800, color: color),
                                   ),
                                 ),
                               ),
@@ -660,7 +661,7 @@ class _NeighborhoodDetailsScreenState extends State<NeighborhoodDetailsScreen> {
                                 child: Text(
                                   tr(address),
                                   style: TextStyle(
-                                    fontSize: 11,
+                                    fontSize: 12,
                                     color: isDark ? Colors.white54 : AppColors.textSecondary,
                                   ),
                                   maxLines: 1,
@@ -723,7 +724,7 @@ class _NeighborhoodDetailsScreenState extends State<NeighborhoodDetailsScreen> {
             Text(
               trf('گەڕەک: {0}', [name]),
               style: TextStyle(
-                fontSize: 11,
+                fontSize: 12,
                 color: isDark ? Colors.white60 : AppColors.textTertiary,
               ),
             ),
@@ -758,7 +759,7 @@ class _NeighborhoodDetailsScreenState extends State<NeighborhoodDetailsScreen> {
               tr(error.length > 100 ? '${error.substring(0, 100)}...' : error),
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 11,
+                fontSize: 12,
                 color: isDark ? Colors.white60 : AppColors.textTertiary,
               ),
             ),
@@ -817,7 +818,7 @@ class _NeighborhoodDetailsScreenState extends State<NeighborhoodDetailsScreen> {
           Text(
             tr(label),
             style: TextStyle(
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: FontWeight.w700,
               color: isDark ? Colors.white54 : AppColors.textSecondary,
             ),

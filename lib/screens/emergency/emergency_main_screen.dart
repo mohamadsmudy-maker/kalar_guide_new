@@ -616,7 +616,7 @@ class _EmergencyCard extends ConsumerWidget {
                               ),
                               if (service.is24h) ...[
                                 const SizedBox(width: 8),
-                                _badge('٢٤/٧', const Color(0xFF0F9D7A)),
+                                _badge('٢٤/٧', const Color(0xFF0C8466)),
                               ],
                             ],
                           ),
@@ -634,7 +634,7 @@ class _EmergencyCard extends ConsumerWidget {
                                   child: Text(
                                     tr(service.authorityName!),
                                     style: TextStyle(
-                                      fontSize: 10,
+                                      fontSize: 12,
                                       color: isDark
                                           ? Colors.white54
                                           : Colors.grey.shade600,
@@ -648,13 +648,13 @@ class _EmergencyCard extends ConsumerWidget {
                                 if ((service.authorityName ?? '').isNotEmpty)
                                   const SizedBox(width: 8),
                                 const Icon(Icons.near_me_rounded,
-                                    size: 10, color: Color(0xFF0F9D7A)),
+                                    size: 10, color: Color(0xFF0C8466)),
                                 const SizedBox(width: 3),
                                 Text(
                                   trf('{0} کم', [distance!.toStringAsFixed(1)]),
                                   style: const TextStyle(
-                                    fontSize: 10,
-                                    color: Color(0xFF0F9D7A),
+                                    fontSize: 12,
+                                    color: Color(0xFF0C8466),
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
@@ -706,7 +706,7 @@ class _EmergencyCard extends ConsumerWidget {
                           ? Icons.favorite_rounded
                           : Icons.favorite_border_rounded,
                       label: isFavorite ? tr('دڵخواز') : tr('زیادکردن'),
-                      color: isFavorite ? const Color(0xFFC2557A) : Colors.grey,
+                      color: isFavorite ? const Color(0xFFB44A6E) : Colors.grey,
                       onTap: () {
                         if (service.id == null) {
                           onCopied('ژمارە کۆپی کرا');
@@ -721,14 +721,14 @@ class _EmergencyCard extends ConsumerWidget {
                     _actionBtn(
                       icon: Icons.share_rounded,
                       label: tr('هاوبەشکردن'),
-                      color: const Color(0xFF1E88E5),
+                      color: const Color(0xFF1976D2),
                       onTap: onShare,
                     ),
                     if (service.hasLocation)
                       _actionBtn(
                         icon: Icons.directions_rounded,
                         label: tr('ئاراستە'),
-                        color: const Color(0xFF0F9D7A),
+                        color: const Color(0xFF0C8466),
                         onTap: onDirections,
                       ),
                   ],
@@ -810,7 +810,7 @@ class _EmergencyCard extends ConsumerWidget {
               Text(
                 tr(label),
                 style: TextStyle(
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: FontWeight.w900,
                   color: color,
                 ),

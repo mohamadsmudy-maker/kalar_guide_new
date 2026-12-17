@@ -9,6 +9,7 @@ import '../../config/app_colors.dart';
 import '../../providers/news_providers.dart' show refreshNewsFeed;
 import '../../services/auth_service.dart';
 import '../../services/image_service.dart';
+import '../../services/link_preview_service.dart';
 import '../../services/share_intent_service.dart';
 import '../../services/storage_service.dart';
 import '../../widgets/common/optimized_network_image.dart';
@@ -43,7 +44,8 @@ class _AdminNewsScreenState extends State<AdminNewsScreen> {
 
   Future<void> _fetchNews() async {
     if (!mounted) return;
-    setState(() => _isLoading = true);
+    // نوێکردنەوەی بێدەنگ: لیستەکە لە شوێنی خۆی دەمێنێت (نایەتەوە سەرەتا).
+    // شاشەی چاوەڕوانی تەنها یەکەم جار (_isLoading بە true دەست پێدەکات).
 
     try {
       final role = AuthSessionManager.userRole;
@@ -116,7 +118,7 @@ class _AdminNewsScreenState extends State<AdminNewsScreen> {
       if (mounted) refreshNewsFeed(context);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(tr("✅ هەواڵەکە سڕایەوە")), backgroundColor: const Color(0xFF0F9D7A)),
+          SnackBar(content: Text(tr("✅ هەواڵەکە سڕایەوە")), backgroundColor: const Color(0xFF0C8466)),
         );
       }
     } catch (e) {
@@ -247,7 +249,7 @@ class _AdminNewsScreenState extends State<AdminNewsScreen> {
         ),
         subtitle: Text(
           tr(news['description'] ?? ''),
-          style: TextStyle(fontSize: 11, color: isDark ? Colors.white54 : Colors.grey.shade600),
+          style: TextStyle(fontSize: 12, color: isDark ? Colors.white54 : Colors.grey.shade600),
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
         ),
@@ -255,7 +257,7 @@ class _AdminNewsScreenState extends State<AdminNewsScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             IconButton(
-              icon: const Icon(Icons.edit, color: Color(0xFF1E88E5), size: 20),
+              icon: const Icon(Icons.edit, color: Color(0xFF1976D2), size: 20),
               onPressed: () => _openAddNewsDialog(newsToEdit: news),
             ),
             IconButton(
@@ -315,6 +317,11 @@ class _AddNewsScreenState extends State<AddNewsScreen> {
   bool _loading = false;
   bool _triedSave = false;
 
+  /// 🔗 زانیاری لە لینکی شێرکراوەوە (Facebook...) وەردەگیرێت
+  bool _fetchingPreview = false;
+  final List<String> _previewImages = []; // ئەگەر هەواڵەکە بڵاونەکرایەوە، دەسڕێنەوە
+  bool _published = false;
+
   static const int _maxImages = 4;
   int get _imageCount => _existingUrls.length + _newsImages.length;
 
@@ -353,13 +360,101 @@ class _AddNewsScreenState extends State<AddNewsScreen> {
         _titleCtrl.text = d.title;
         _descCtrl.text = d.description;
         _newsImages.addAll(d.imagePaths.take(_maxImages).map(XFile.new));
+        // فەیسبووک تەنها لینک دەنێرێت → ناونیشان، دەق و وێنە لە پۆستەکەوە
+        if (d.sourceUrl != null && d.title.isEmpty) _fetchPreview(d.sourceUrl!);
       }
     }
     _fetchStores();
   }
 
+  /// ناونیشانی کورت لە یەکەم دێڕ/ڕستەی دەقەکە
+  static String _titleFrom(String text) {
+    var t = text.trim().split('\n').first.trim();
+    if (t.length > 120) {
+      final cut = t.lastIndexOf(' ', 117);
+      t = '${t.substring(0, cut > 60 ? cut : 117)}…';
+    }
+    return t;
+  }
+
+  Future<void> _fetchPreview(String url) async {
+    setState(() => _fetchingPreview = true);
+    var desc = '', ogTitle = '', image = '';
+    var serverImages = <String>[];
+    final deviceImages = <XFile>[];
+    try {
+      // ١) لە مۆبایلەوە ڕاستەوخۆ (فەیسبووک زۆرجار سێرڤەرەکان دەگرێت)
+      final p = await LinkPreviewService.fromDevice(url);
+      if (p != null) {
+        desc = p.description;
+        ogTitle = p.title;
+        // تا ٤ وێنە (ئەگەر فەیسبووک هەمووی پیشان دابوو)
+        final urls = p.images.isNotEmpty ? p.images : [if (p.image.startsWith('http')) p.image];
+        final room = _maxImages - _imageCount;
+        if (room > 0) {
+          final paths = await LinkPreviewService.downloadImagesToFiles(urls, max: room);
+          deviceImages.addAll(paths.map(XFile.new));
+        }
+      }
+      // ٢) سێرڤەر (link-preview) وەک یەدەگ: بۆ وێب، ئەگەر مۆبایل شکستی هێنا،
+      //    یان دەقی هێنا بەڵام وێنەی نەهێنا (پۆستی ناو پەڕە)
+      if (p == null || (deviceImages.isEmpty && _maxImages - _imageCount > 0)) {
+        final res = await Supabase.instance.client.functions
+            .invoke('link-preview', body: {'url': url})
+            .timeout(const Duration(seconds: 20));
+        final data = res.data;
+        if (data is Map) {
+          final sDesc = (data['description'] ?? '').toString().trim();
+          final sTitle = (data['title'] ?? '').toString().trim();
+          if (desc.isEmpty) desc = sDesc;
+          if (ogTitle.isEmpty) ogTitle = sTitle;
+          image = (data['image'] ?? '').toString();
+          final list = data['images'];
+          if (list is List) serverImages = list.map((e) => '$e').where((u) => u.startsWith('http')).toList();
+          if (serverImages.isEmpty && image.startsWith('http')) serverImages = [image];
+        }
+      }
+    } catch (e) {
+      debugPrint('⚠️ link-preview: $e');
+    }
+    if (!mounted) return;
+    setState(() {
+      _fetchingPreview = false;
+      if (_titleCtrl.text.trim().isEmpty && (desc.isNotEmpty || ogTitle.isNotEmpty)) {
+        _titleCtrl.text = desc.isNotEmpty ? _titleFrom(desc) : _titleFrom(ogTitle);
+      }
+      if (desc.isNotEmpty && !_descCtrl.text.contains(desc)) {
+        // دەقی پۆست + هێڵی سەرچاوە (کە پێشتر لە draft ـدا هەیە)
+        _descCtrl.text = _descCtrl.text.trim().isEmpty ? desc : '$desc\n\n${_descCtrl.text.trim()}';
+      }
+      if (deviceImages.isNotEmpty) {
+        _newsImages.insertAll(0, deviceImages.take(_maxImages - _imageCount));
+      } else if (serverImages.isNotEmpty) {
+        final take = serverImages.take(_maxImages - _imageCount).toList();
+        _existingUrls.insertAll(0, take);
+        _previewImages.addAll(take);
+      }
+    });
+    if (RegExp(r'(\.\.\.|…)$').hasMatch(desc.trim())) {
+      // فەیسبووک تەنها بەشێکی دەقەکەی دا
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        duration: const Duration(seconds: 6),
+        content: Text(tr('فەیسبووک تەنها بەشێکی دەقەکەی دا. بۆ دەقی تەواو: لە فەیسبووک دەقەکە کۆپی بکە و لێرە دایبنێ')),
+      ));
+    }
+    if (desc.isEmpty && ogTitle.isEmpty && deviceImages.isEmpty && serverImages.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(tr('نەتوانرا زانیاری پۆستەکە وەربگیرێت، تکایە خۆت پڕی بکەرەوە')),
+      ));
+    }
+  }
+
   @override
   void dispose() {
+    // وێنەی پۆست وەرگیرا بەڵام هەواڵەکە بڵاونەکرایەوە → لە Storage بسڕەوە
+    if (!_published && _previewImages.isNotEmpty) {
+      unawaited(ImageCompressionService.discard(_previewImages));
+    }
     _titleCtrl.dispose();
     _descCtrl.dispose();
     super.dispose();
@@ -430,7 +525,7 @@ class _AddNewsScreenState extends State<AddNewsScreen> {
         _selectedStoreId == null ||
         _selectedNewsType == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(tr("تکایە هەموو خانەکان پڕ بکەرەوە ⚠")), backgroundColor: const Color(0xFFD9822B)),
+        SnackBar(content: Text(tr("تکایە هەموو خانەکان پڕ بکەرەوە ⚠")), backgroundColor: const Color(0xFFAD5F1C)),
       );
       return;
     }
@@ -469,13 +564,14 @@ class _AddNewsScreenState extends State<AddNewsScreen> {
         });
       }
 
+      _published = true;
       if (mounted) {
         refreshNewsFeed(context);
         Navigator.pop(context);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
               content: Text(tr(isEditing ? "✅ دەستکاری کرا" : "✅ بڵاوکرایەوە")),
-              backgroundColor: const Color(0xFF0F9D7A)),
+              backgroundColor: const Color(0xFF0C8466)),
         );
       }
     } catch (e) {
@@ -581,6 +677,27 @@ class _AddNewsScreenState extends State<AddNewsScreen> {
         body: ListView(
           padding: const EdgeInsets.fromLTRB(18, 18, 18, 24),
           children: [
+            if (_fetchingPreview)
+              Container(
+                margin: const EdgeInsets.only(bottom: 14),
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: AppColors.primary.withValues(alpha: 0.08),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Row(children: [
+                  const SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2.2),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(tr('ناونیشان، دەق و وێنە لە پۆستەکەوە وەردەگیرێت...'),
+                        style: const TextStyle(fontWeight: FontWeight.w700)),
+                  ),
+                ]),
+              ),
             // ─── وێنەکان ───
             label(
               Icons.photo_library_rounded,
@@ -616,7 +733,7 @@ class _AddNewsScreenState extends State<AddNewsScreen> {
                       Text(tr('وێنە زیاد بکە'),
                           style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w900, fontSize: 15)),
                       const SizedBox(height: 2),
-                      Text(tr('یەکەم وێنە دەبێتە وێنەی سەرەکی هەواڵەکە'), style: TextStyle(color: sub, fontSize: 11.5)),
+                      Text(tr('یەکەم وێنە دەبێتە وێنەی سەرەکی هەواڵەکە'), style: TextStyle(color: sub, fontSize: 12)),
                     ],
                   ),
                 ),
@@ -649,7 +766,7 @@ class _AddNewsScreenState extends State<AddNewsScreen> {
                               const SizedBox(height: 4),
                               Text(tr('زیادکردن'),
                                   style: const TextStyle(
-                                      color: AppColors.primary, fontSize: 11.5, fontWeight: FontWeight.w800)),
+                                      color: AppColors.primary, fontSize: 12, fontWeight: FontWeight.w800)),
                             ],
                           ),
                         ),
@@ -750,7 +867,7 @@ class _AddNewsScreenState extends State<AddNewsScreen> {
               maxLength: 120,
               buildCounter: (_, {required currentLength, required isFocused, maxLength}) => Text(
                 PlaceDisplay.digits('$currentLength / $maxLength'),
-                style: TextStyle(fontSize: 11, color: sub),
+                style: TextStyle(fontSize: 12, color: sub),
               ),
               textInputAction: TextInputAction.next,
               onChanged: (_) => setState(() {}),
@@ -769,7 +886,7 @@ class _AddNewsScreenState extends State<AddNewsScreen> {
               maxLength: 2000,
               buildCounter: (_, {required currentLength, required isFocused, maxLength}) => Text(
                 PlaceDisplay.digits('$currentLength / $maxLength'),
-                style: TextStyle(fontSize: 11, color: sub),
+                style: TextStyle(fontSize: 12, color: sub),
               ),
               onChanged: (_) => setState(() {}),
               style: TextStyle(color: text, height: 1.6),

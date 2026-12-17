@@ -184,8 +184,9 @@ class _AdminComplaintsProScreenState extends State<AdminComplaintsProScreen>
   Future<void> _fetchComplaints({bool showLoader = true}) async {
     if (!mounted) return;
     if (showLoader) {
+      // نوێکردنەوەی بێدەنگ: لیستەکە لە شوێنی خۆی دەمێنێت؛ چاوەڕوانی تەنها یەکەم جار یان دوای هەڵە
       setState(() {
-        _loading = true;
+        _loading = _loading || _loadFailed;
         _loadFailed = false;
       });
     }
@@ -222,7 +223,7 @@ class _AdminComplaintsProScreenState extends State<AdminComplaintsProScreen>
       });
       if (_complaints.isNotEmpty) {
         _snack(tr('نوێکردنەوە سەرنەکەوت — ئینتەرنێت بپشکنە'),
-            const Color(0xFFD9822B));
+            const Color(0xFFAD5F1C));
       }
     }
   }
@@ -377,7 +378,7 @@ class _AdminComplaintsProScreenState extends State<AdminComplaintsProScreen>
             gradient: LinearGradient(
               colors: isDark
                   ? const [Color(0xFF1A1B2E), Color(0xFF232334)]
-                  : const [Color(0xFF1565C0), Color(0xFF1E88E5)],
+                  : const [Color(0xFF1565C0), Color(0xFF1976D2)],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
@@ -419,7 +420,7 @@ class _AdminComplaintsProScreenState extends State<AdminComplaintsProScreen>
                                 width: 8,
                                 height: 8,
                                 decoration: const BoxDecoration(
-                                    color: Color(0xFF0F9D7A),
+                                    color: Color(0xFF0C8466),
                                     shape: BoxShape.circle),
                               ),
                             ),
@@ -427,7 +428,7 @@ class _AdminComplaintsProScreenState extends State<AdminComplaintsProScreen>
                           const SizedBox(width: 6),
                           Text(trf('{0} سکاڵای چاوەڕوان', [_ku(_pendingCount)]),
                               style: const TextStyle(
-                                  fontSize: 11,
+                                  fontSize: 12,
                                   color: Colors.white70,
                                   fontWeight: FontWeight.w700)),
                         ]),
@@ -512,7 +513,7 @@ class _AdminComplaintsProScreenState extends State<AdminComplaintsProScreen>
                 const SizedBox(width: 4),
                 Text(trf('{0} ئەنجام', [_ku(_currentList.length)]),
                     style: const TextStyle(
-                        fontSize: 11,
+                        fontSize: 12,
                         fontWeight: FontWeight.w900,
                         color: AppColors.primary)),
               ]),
@@ -534,7 +535,7 @@ class _AdminComplaintsProScreenState extends State<AdminComplaintsProScreen>
                     const SizedBox(width: 4),
                     Text(tr('سڕینەوەی فلتەر'),
                         style: const TextStyle(
-                            fontSize: 11,
+                            fontSize: 12,
                             fontWeight: FontWeight.w900,
                             color: Color(0xFFDC3545))),
                   ]),
@@ -693,7 +694,7 @@ class _AdminComplaintsProScreenState extends State<AdminComplaintsProScreen>
               const Spacer(),
               Text(tr(_timeAgo(c['created_at']?.toString())),
                   style: TextStyle(
-                      fontSize: 10,
+                      fontSize: 12,
                       fontWeight: FontWeight.w600,
                       color: isDark ? Colors.white54 : Colors.grey.shade600)),
             ]),
@@ -727,7 +728,7 @@ class _AdminComplaintsProScreenState extends State<AdminComplaintsProScreen>
                             child: Text('+${_ku(images.length - 1)}',
                                 style: const TextStyle(
                                     color: Colors.white,
-                                    fontSize: 9,
+                                    fontSize: 11,
                                     fontWeight: FontWeight.bold)),
                           ),
                         ),
@@ -797,7 +798,7 @@ class _AdminComplaintsProScreenState extends State<AdminComplaintsProScreen>
                     child: _buildAction(
                       icon: Icons.check_circle_rounded,
                       label: tr('پەسەند'),
-                      color: const Color(0xFF0F9D7A),
+                      color: const Color(0xFF0C8466),
                       onTap: () => _quickUpdate(c, 'in_progress'),
                     ),
                   ),
@@ -816,7 +817,7 @@ class _AdminComplaintsProScreenState extends State<AdminComplaintsProScreen>
                     child: _buildAction(
                       icon: Icons.check_circle_rounded,
                       label: tr('تەواوکردن'),
-                      color: const Color(0xFF1E88E5),
+                      color: const Color(0xFF1976D2),
                       onTap: () => _quickUpdate(c, 'completed'),
                     ),
                   ),
@@ -979,7 +980,7 @@ class _AdminComplaintsProScreenState extends State<AdminComplaintsProScreen>
         _recompute();
       });
       HapticFeedback.mediumImpact();
-      _snack(tr('✅ سکاڵا سڕایەوە'), const Color(0xFF0F9D7A));
+      _snack(tr('✅ سکاڵا سڕایەوە'), const Color(0xFF0C8466));
     } catch (e) {
       debugPrint('❌ delete error: $e');
       _snack(
@@ -1025,7 +1026,7 @@ class _AdminComplaintsProScreenState extends State<AdminComplaintsProScreen>
       });
       HapticFeedback.heavyImpact();
       _snack(trf('✅ {0} سکاڵا سڕانەوە', [_ku(ids.length)]),
-          const Color(0xFF0F9D7A));
+          const Color(0xFF0C8466));
     } catch (e) {
       debugPrint('❌ bulk delete error: $e');
       _snack(
@@ -1042,7 +1043,7 @@ class _AdminComplaintsProScreenState extends State<AdminComplaintsProScreen>
     if (_generatingPdf) return;
     final list = _currentList;
     if (list.isEmpty) {
-      _snack(tr('هیچ سکاڵایەک نییە'), const Color(0xFFD9822B));
+      _snack(tr('هیچ سکاڵایەک نییە'), const Color(0xFFAD5F1C));
       return;
     }
 

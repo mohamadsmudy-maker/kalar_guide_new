@@ -178,3 +178,9 @@ Free to use.
 
 Note: this is an independent app. It is not an official app of the government or of Kalar municipality.
 ```
+
+## وێنەکانی ستۆر
+- وێنەی سەرەوە (1024×500): `feature_graphic_ku.png` / `_ar` / `_en` — دروستکردنەوە: `python3 tool/make_feature_graphic.py`
+- سکرینی مۆبایل (1080×1920): `screenshots/` — دروستکردنەوە لە سکرینی ئەپەکە:
+  `python3 tool/make_store_screenshots.py <فۆڵدەری سکرینەکان>`
+  (ناوی فایلەکان: prayer_ku.png, places_ku.png, fueltypes_ku.png, daily_ku.png, services_ku.png, gallery_ku.png)

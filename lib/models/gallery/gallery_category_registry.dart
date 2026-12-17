@@ -10,7 +10,7 @@ class GalleryCategoryRegistry {
       id: 'nature',
       label: 'سروشت', // tr() لە شوێنی پیشاندان
       icon: Icons.forest_rounded,
-      color: Color(0xFF0F9D7A),
+      color: Color(0xFF0C8466),
     ),
     const GalleryCategory(
       id: 'history',
@@ -22,19 +22,19 @@ class GalleryCategoryRegistry {
       id: 'city',
       label: 'شار', // tr() لە شوێنی پیشاندان
       icon: Icons.location_city_rounded,
-      color: Color(0xFF1E88E5),
+      color: Color(0xFF1976D2),
     ),
     const GalleryCategory(
       id: 'events',
       label: 'بۆنەکان', // tr() لە شوێنی پیشاندان
       icon: Icons.celebration_rounded,
-      color: Color(0xFFD9822B),
+      color: Color(0xFFAD5F1C),
     ),
     const GalleryCategory(
       id: 'sports',
       label: 'وەرزش', // tr() لە شوێنی پیشاندان
       icon: Icons.sports_soccer_rounded,
-      color: Color(0xFF1E88E5),
+      color: Color(0xFF1976D2),
     ),
     const GalleryCategory(
       id: 'culture',
@@ -46,7 +46,7 @@ class GalleryCategoryRegistry {
       id: 'food',
       label: 'خواردن', // tr() لە شوێنی پیشاندان
       icon: Icons.restaurant_rounded,
-      color: Color(0xFFD9822B),
+      color: Color(0xFFAD5F1C),
     ),
     const GalleryCategory(
       id: 'general',

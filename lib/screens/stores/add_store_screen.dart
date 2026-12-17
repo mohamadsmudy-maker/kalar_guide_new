@@ -259,7 +259,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
     try {
       final serviceEnabled = await Geolocator.isLocationServiceEnabled();
       if (!serviceEnabled) {
-        _showSnackBar(tr('تکایە GPS هەڵبکە ⚠'), const Color(0xFFD9822B));
+        _showSnackBar(tr('تکایە GPS هەڵبکە ⚠'), const Color(0xFFAD5F1C));
         if (mounted) setState(() => _gettingLocation = false);
         return;
       }
@@ -286,7 +286,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
         await _detectNeighborhood(position.latitude, position.longitude);
       }
 
-      _showSnackBar(tr('GPS وەرگیرا ✅'), const Color(0xFF0F9D7A));
+      _showSnackBar(tr('GPS وەرگیرا ✅'), const Color(0xFF0C8466));
     } catch (e) {
       _showSnackBar(friendlyDbError(e), const Color(0xFFDC3545));
     } finally {
@@ -335,14 +335,14 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
         await _detectNeighborhood(location.latitude, location.longitude);
       }
 
-      _showSnackBar(tr('زانیاری شوێنەکە هێنرا ✅'), const Color(0xFF0F9D7A));
+      _showSnackBar(tr('زانیاری شوێنەکە هێنرا ✅'), const Color(0xFF0C8466));
     } else if (result is gmaps.LatLng) {
       setState(() {
         _latitude = result.latitude;
         _longitude = result.longitude;
       });
       await _detectNeighborhood(result.latitude, result.longitude);
-      _showSnackBar(tr('شوێن هەڵبژێردرا ✅'), const Color(0xFF0F9D7A));
+      _showSnackBar(tr('شوێن هەڵبژێردرا ✅'), const Color(0xFF0C8466));
     }
   }
 
@@ -365,19 +365,19 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
     // وێنە تازە بارکراوەکان — ئەگەر پاشەکەوت شکستی هێنا دەسڕێنەوە
     final newImageUrls = <String>[];
     if (_nameController.text.trim().isEmpty) {
-      _showSnackBar(tr('ناوی شوێن بنووسە ⚠'), const Color(0xFFD9822B));
+      _showSnackBar(tr('ناوی شوێن بنووسە ⚠'), const Color(0xFFAD5F1C));
       return;
     }
     if (_selectedMainCategory == null) {
-      _showSnackBar(tr('کەرت هەڵبژێرە ⚠'), const Color(0xFFD9822B));
+      _showSnackBar(tr('کەرت هەڵبژێرە ⚠'), const Color(0xFFAD5F1C));
       return;
     }
     if (_addressController.text.trim().isEmpty) {
-      _showSnackBar(tr('ناونیشان بنووسە ⚠'), const Color(0xFFD9822B));
+      _showSnackBar(tr('ناونیشان بنووسە ⚠'), const Color(0xFFAD5F1C));
       return;
     }
     if (_latitude == null || _longitude == null) {
-      _showSnackBar(tr('تکایە شوێنەکە دیاری بکە (GPS یان نەخشە) ⚠'), const Color(0xFFD9822B));
+      _showSnackBar(tr('تکایە شوێنەکە دیاری بکە (GPS یان نەخشە) ⚠'), const Color(0xFFAD5F1C));
       return;
     }
     // مۆبایل ئارەزوومەندانەیە (زۆر شوێنی حکومی یان OSM ژمارەیان نییە)؛
@@ -477,7 +477,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
             .insert(storeData)
             .select('id')
             .single();
-        _showSnackBar(tr('زیادکرا ✅'), const Color(0xFF0F9D7A));
+        _showSnackBar(tr('زیادکرا ✅'), const Color(0xFF0C8466));
         if (mounted && p != null) {
           Navigator.pop(context, (created['id'] as num?)?.toInt());
           return;
@@ -488,7 +488,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
             .update(storeData)
             .eq('id', editingId)
             .select('id'));
-        _showSnackBar(tr('نوێکرایەوە ✅'), const Color(0xFF0F9D7A));
+        _showSnackBar(tr('نوێکرایەوە ✅'), const Color(0xFF0C8466));
       }
 
       if (mounted) Navigator.pop(context, true);
@@ -720,7 +720,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
                           Text(
                             tr('زیادکردن'),
                             style: const TextStyle(
-                              fontSize: 11,
+                              fontSize: 12,
                               color: AppColors.primary,
                               fontWeight: FontWeight.bold,
                             ),
@@ -750,7 +750,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
         Text(
           tr('لۆگۆ'),
           style: TextStyle(
-            fontSize: 10,
+            fontSize: 12,
             color: Colors.purple.shade700,
             fontWeight: FontWeight.bold,
           ),
@@ -838,7 +838,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
               fontSize: 15,
               fontWeight: FontWeight.bold,
               letterSpacing: 2,
-              color: isDark ? const Color(0xFFD9822B) : Colors.blue.shade800,
+              color: isDark ? const Color(0xFFAD5F1C) : Colors.blue.shade800,
             ),
             decoration: InputDecoration(
               labelText: tr('کۆدی نهێنی (Vendor Code)'),
@@ -847,12 +847,12 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
                 fontWeight: FontWeight.bold,
               ),
               prefixIcon: Icon(Icons.vpn_key_rounded,
-                  color: isDark ? const Color(0xFFD9822B) : Colors.blue.shade800),
+                  color: isDark ? const Color(0xFFAD5F1C) : Colors.blue.shade800),
               suffixIcon: IconButton(
                 icon: const Icon(Icons.copy_rounded, size: 20),
                 onPressed: () {
                   Clipboard.setData(ClipboardData(text: _vendorCodeController.text));
-                  _showSnackBar(tr('کۆدەکە کۆپی کرا ✅'), const Color(0xFF0F9D7A));
+                  _showSnackBar(tr('کۆدەکە کۆپی کرا ✅'), const Color(0xFF0C8466));
                 },
                 tooltip: tr('کۆپیکردن'),
               ),
@@ -861,7 +861,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
               ),
               filled: true,
               fillColor: isDark
-                  ? const Color(0xFFD9822B).withValues(alpha: 0.1)
+                  ? const Color(0xFFAD5F1C).withValues(alpha: 0.1)
                   : Colors.blue.shade50,
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: 12,
@@ -909,7 +909,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
                   label:
                   _latitude != null ? tr('GPS وەرگیرا ✓') : tr('وەرگرتنی GPS'),
                   color:
-                  _latitude != null ? const Color(0xFF0F9D7A) : AppColors.primary,
+                  _latitude != null ? const Color(0xFF0C8466) : AppColors.primary,
                   isLoading: _gettingLocation,
                   onTap: _gettingLocation ? null : _getCurrentLocation,
                 ),
@@ -919,7 +919,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
                 child: _buildLocationButton(
                   icon: Icons.map_rounded,
                   label: tr('نەخشە'),
-                  color: const Color(0xFF1E88E5),
+                  color: const Color(0xFF1976D2),
                   onTap: _openMapPicker,
                 ),
               ),
@@ -938,7 +938,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
                 children: [
                   const Icon(
                     Icons.check_circle_rounded,
-                    color: Color(0xFF0F9D7A),
+                    color: Color(0xFF0C8466),
                     size: 16,
                   ),
                   const SizedBox(width: 6),
@@ -946,9 +946,9 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
                     child: Text(
                       '${_latitude!.toStringAsFixed(5)}, ${_longitude!.toStringAsFixed(5)}',
                       style: const TextStyle(
-                        fontSize: 11,
+                        fontSize: 12,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF0F9D7A),
+                        color: Color(0xFF0C8466),
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -985,7 +985,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
                         Text(
                           tr('گەڕەک'),
                           style: TextStyle(
-                            fontSize: 10,
+                            fontSize: 12,
                             color: isDark ? Colors.grey.shade600 : Colors.grey.shade600,
                           ),
                         ),
@@ -1130,7 +1130,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
       hint: Text(
         tr('هەڵبژێرە'),
         style: TextStyle(
-          fontSize: 11,
+          fontSize: 12,
           color: isDark ? Colors.white54 : Colors.grey.shade600,
         ),
       ),

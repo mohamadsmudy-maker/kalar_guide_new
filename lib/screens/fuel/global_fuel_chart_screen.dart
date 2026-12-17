@@ -221,7 +221,7 @@ class _GlobalFuelChartScreenState extends State<GlobalFuelChartScreen> {
                 child: Text(
                   trf('{0} گۆڕانکاری', [count]),
                   style: TextStyle(
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.bold,
                     color: color,
                   ),

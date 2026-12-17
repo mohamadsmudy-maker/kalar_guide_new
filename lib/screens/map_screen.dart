@@ -1,4 +1,5 @@
 // lib/screens/map_screen.dart
+import '../widgets/common/wide_screen_frame.dart';
 import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
@@ -20,6 +21,7 @@ import '../widgets/neighborhood_info_sheet.dart';
 import '../widgets/neighborhoods_drawer.dart';
 import '../widgets/search_bar_widget.dart';
 import '../l10n/tr.dart';
+import '../widgets/maps/adaptive_google_map.dart';
 
 part 'map_screen_ui.dart';
 part 'map_screen_helpers.dart';
@@ -32,7 +34,7 @@ part 'map_screen_helpers.dart';
 ///  • جوانکاری: ئەنیمەیشنی هەڵبژاردن، کەمکردنەوەی ڕەنگی گەڕەکەکانی تر،
 ///    مارکەری ناوی ڕوون (devicePixelRatio)، شێوازی شەوی باشتر
 ///  • خێرایی: دروستکردنی مارکەر بە batch، cache ی زیرەک، بێ setState ی زیادە
-class MapScreen extends StatefulWidget {
+class MapScreen extends StatefulWidget implements FullWidthPage {
   const MapScreen({super.key, this.onMenuTap});
 
   /// کاتێک وەک تابی ناڤیگەیشن دەکرێتەوە: دوگمەی مێنیو لەبری «گەڕانەوە»
@@ -47,7 +49,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
   // 📊 دۆخ
   // ═══════════════════════════════════════════════════════════
   static const _kalarCenter = LatLng(34.628, 45.318);
-  static const _blue = Color(0xFF1E88E5);
+  static const _blue = Color(0xFF1976D2);
   static const double _sheetHeight = 340;
   static const double _labelsMinZoom = 11;
 
@@ -129,30 +131,30 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
   // ═══════════════════════════════════════════════════════════
   static const List<Color> _vibrantPalette = [
     Color(0xFFDC3545),
-    Color(0xFFC2557A),
+    Color(0xFFB44A6E),
     Color(0xFF4F5BD5),
     Color(0xFF4F5BD5),
     Color(0xFF4F5BD5),
-    Color(0xFF1E88E5),
-    Color(0xFF1E88E5),
-    Color(0xFF1E88E5),
-    Color(0xFF0F9D7A),
-    Color(0xFF0F9D7A),
-    Color(0xFF0F9D7A),
-    Color(0xFF0F9D7A),
-    Color(0xFFD9822B),
-    Color(0xFFD9822B),
-    Color(0xFFD9822B),
-    Color(0xFFD9822B),
+    Color(0xFF1976D2),
+    Color(0xFF1976D2),
+    Color(0xFF1976D2),
+    Color(0xFF0C8466),
+    Color(0xFF0C8466),
+    Color(0xFF0C8466),
+    Color(0xFF0C8466),
+    Color(0xFFAD5F1C),
+    Color(0xFFAD5F1C),
+    Color(0xFFAD5F1C),
+    Color(0xFFAD5F1C),
     Color(0xFF6D4C41),
     Color(0xFF546E7A),
-    Color(0xFF0F9D7A),
-    Color(0xFF0F9D7A),
+    Color(0xFF0C8466),
+    Color(0xFF0C8466),
     Color(0xFF4F5BD5),
-    Color(0xFFC2557A),
-    Color(0xFF1E88E5),
-    Color(0xFFD9822B),
-    Color(0xFF0F9D7A),
+    Color(0xFFB44A6E),
+    Color(0xFF1976D2),
+    Color(0xFFAD5F1C),
+    Color(0xFF0C8466),
   ];
 
   /// ستایلی نەخشە: لە دۆخی ئاساییدا، شوێنەکانی گوگڵ دەشاردرێنەوە
@@ -782,7 +784,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
                       ? Icons.storefront_rounded
                       : Icons.storefront_outlined,
                   color: _showPlaces
-                      ? const Color(0xFFD9822B)
+                      ? const Color(0xFFAD5F1C)
                       : (isDark ? Colors.white54 : Colors.grey),
                 ),
                 onPressed: _togglePlaces,
@@ -794,7 +796,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
                 icon: Icon(
                   _showLabels ? Icons.label_rounded : Icons.label_off_rounded,
                   color: _showLabels
-                      ? const Color(0xFF0F9D7A)
+                      ? const Color(0xFF0C8466)
                       : (isDark ? Colors.white54 : Colors.grey),
                 ),
                 onPressed: () {
@@ -826,7 +828,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
               else
                 FadeTransition(
                   opacity: _fadeAnimation,
-                  child: GoogleMap(
+                  child: AdaptiveGoogleMap(
                     initialCameraPosition:
                         const CameraPosition(target: _kalarCenter, zoom: 13),
                     mapType: _mapType,
@@ -883,13 +885,18 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
                   left: 0,
                   right: 0,
                   bottom: 0,
-                  child: NeighborhoodInfoSheet(
-                    neighborhood: _selected!,
-                    onClose: _clearSelection,
-                    distanceMeters: _distanceToSelected(),
-                    isFavorite: _isFav(_selected!),
-                    onToggleFavorite: () => _toggleFavorite(_selected!),
-                  ),
+                  // 🖥️ کۆمپیوتەر: کارتەکە بە هەموو پانی نەخشەکەدا ناکشێت
+                  child: Center(
+                      child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 640),
+                    child: NeighborhoodInfoSheet(
+                      neighborhood: _selected!,
+                      onClose: _clearSelection,
+                      distanceMeters: _distanceToSelected(),
+                      isFavorite: _isFav(_selected!),
+                      onToggleFavorite: () => _toggleFavorite(_selected!),
+                    ),
+                  )),
                 ),
               if (!_loading && (_all.isEmpty || _loadFailed))
                 _buildEmptyState(isDark),
@@ -918,14 +925,14 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
         label: _tracking
             ? _t('وەستاندنی شوێنی زیندوو', 'Stop live location')
             : _t('شوێنی زیندوو', 'Live location'),
-        color: const Color(0xFF0F9D7A),
+        color: const Color(0xFF0C8466),
         active: _tracking,
         onTap: _toggleTracking,
       ),
       _MenuAction(
         icon: Icons.layers_rounded,
         label: '${_t('جۆری نەخشە', 'Map type')}: ${_mapTypeLabel(_mapType)}',
-        color: const Color(0xFFD9822B),
+        color: const Color(0xFFAD5F1C),
         onTap: _cycleMapType,
       ),
       _MenuAction(
@@ -959,7 +966,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
         label: is3d
             ? _t('دوو ڕەهەند', '2D view')
             : _t('سێ ڕەهەند (3D)', '3D view'),
-        color: const Color(0xFF1E88E5),
+        color: const Color(0xFF1976D2),
         active: is3d,
         onTap: _toggleTilt,
       ),
@@ -969,7 +976,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
           label: _showRoute
               ? _t('شاردنەوەی هێڵی دووری', 'Hide distance line')
               : _t('پیشاندانی هێڵی دووری', 'Show distance line'),
-          color: const Color(0xFF1E88E5),
+          color: const Color(0xFF1976D2),
           active: _showRoute,
           onTap: () => setState(() => _showRoute = !_showRoute),
         ),
@@ -981,7 +988,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
           label: _isFav(sel)
               ? _t('لابردن لە دڵخواز', 'Remove favorite')
               : _t('زیادکردن بۆ دڵخواز', 'Add to favorites'),
-          color: const Color(0xFFC2557A),
+          color: const Color(0xFFB44A6E),
           active: _isFav(sel),
           onTap: () => _toggleFavorite(sel),
         ),
@@ -991,7 +998,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
           label: _favoritesOnly
               ? _t('هەموو گەڕەکەکان', 'Show all')
               : _t('تەنها دڵخوازەکان', 'Favorites only'),
-          color: const Color(0xFFD9822B),
+          color: const Color(0xFFAD5F1C),
           active: _favoritesOnly,
           onTap: () {
             setState(() => _favoritesOnly = !_favoritesOnly);
@@ -1002,7 +1009,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
       _MenuAction(
         icon: Icons.zoom_out_map_rounded,
         label: _t('هەموو گەڕەکەکان', 'Fit all'),
-        color: const Color(0xFFC2557A),
+        color: const Color(0xFFB44A6E),
         onTap: () {
           _clearSelection();
           _fitAll();
@@ -1274,7 +1281,7 @@ class _PlaceChip extends StatelessWidget {
                   child: Text(
                     PlaceDisplay.digits(count),
                     style: TextStyle(
-                      fontSize: 10.5,
+                      fontSize: 12,
                       fontWeight: FontWeight.w900,
                       color: selected ? Colors.white : color,
                     ),

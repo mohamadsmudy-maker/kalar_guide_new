@@ -16,7 +16,7 @@ class ServiceDetailsScreen extends StatelessWidget {
   // ═══════════════════════════════════════════════════════════
   Color get _color => ServiceDetailWidgets.hexToColor(
     service.color,
-    fallback: const Color(0xFF1E88E5),
+    fallback: const Color(0xFF1976D2),
   );
 
   @override
@@ -184,7 +184,7 @@ class ServiceDetailsScreen extends StatelessWidget {
                       ServiceDetailWidgets.buildSectionTitle(
                         title: tr('💰 تێچووەکان'),
                         isDark: isDark,
-                        color: const Color(0xFF0F9D7A),
+                        color: const Color(0xFF0C8466),
                         badge: '${service.fees.length}',
                       ),
                       const SizedBox(height: 10),
@@ -193,15 +193,15 @@ class ServiceDetailsScreen extends StatelessWidget {
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
                             colors: [
-                              const Color(0xFF0F9D7A)
+                              const Color(0xFF0C8466)
                                   .withValues(alpha: 0.1),
-                              const Color(0xFF0F9D7A)
+                              const Color(0xFF0C8466)
                                   .withValues(alpha: 0.03),
                             ],
                           ),
                           borderRadius: BorderRadius.circular(14),
                           border: Border.all(
-                            color: const Color(0xFF0F9D7A)
+                            color: const Color(0xFF0C8466)
                                 .withValues(alpha: 0.3),
                           ),
                         ),
@@ -223,7 +223,7 @@ class ServiceDetailsScreen extends StatelessWidget {
                       ServiceDetailWidgets.buildSectionTitle(
                         title: tr('ℹ️ زانیاری زیاتر'),
                         isDark: isDark,
-                        color: const Color(0xFFD9822B),
+                        color: const Color(0xFFAD5F1C),
                       ),
                       const SizedBox(height: 10),
                       if (_hasDuration)
@@ -231,7 +231,7 @@ class ServiceDetailsScreen extends StatelessWidget {
                           icon: Icons.schedule_rounded,
                           label: tr('ماوەی مامەڵە'),
                           value: service.duration!,
-                          color: const Color(0xFFD9822B),
+                          color: const Color(0xFFAD5F1C),
                           isDark: isDark,
                         ),
                       if (_hasDuration && _hasLocation)
@@ -296,10 +296,10 @@ class ServiceDetailsScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0xFFD9822B).withValues(alpha: 0.1),
+        color: const Color(0xFFAD5F1C).withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: const Color(0xFFD9822B).withValues(alpha: 0.3),
+          color: const Color(0xFFAD5F1C).withValues(alpha: 0.3),
         ),
       ),
       child: Row(
@@ -307,7 +307,7 @@ class ServiceDetailsScreen extends StatelessWidget {
         children: [
           const Icon(
             Icons.info_outline_rounded,
-            color: Color(0xFFD9822B),
+            color: Color(0xFFAD5F1C),
             size: 20,
           ),
           const SizedBox(width: 10),
@@ -316,7 +316,7 @@ class ServiceDetailsScreen extends StatelessWidget {
               tr(service.notes!),
               style: const TextStyle(
                 fontSize: 12,
-                color: Color(0xFFD9822B),
+                color: Color(0xFFAD5F1C),
                 fontWeight: FontWeight.w600,
                 height: 1.5,
               ),

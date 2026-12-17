@@ -25,7 +25,7 @@ class NeighborhoodCard extends StatelessWidget {
       if (hex.length == 6) hex = 'FF$hex';
       return Color(int.parse(hex, radix: 16));
     } catch (_) {
-      return const Color(0xFF1E88E5);
+      return const Color(0xFF1976D2);
     }
   }
 
@@ -165,7 +165,7 @@ class NeighborhoodCard extends StatelessWidget {
                           child: _buildMiniStat(
                             icon: Icons.landscape_rounded,
                             value: trf('{0} کم²', [areaStr]), // ✅ ئێستا 2 ژمارەی دەییە
-                            color: const Color(0xFFD9822B),
+                            color: const Color(0xFFAD5F1C),
                             isDark: isDark,
                           ),
                         ),
@@ -178,7 +178,7 @@ class NeighborhoodCard extends StatelessWidget {
                           child: _buildMiniStat(
                             icon: Icons.people_rounded,
                             value: '${neighborhood.population}',
-                            color: const Color(0xFF0F9D7A),
+                            color: const Color(0xFF0C8466),
                             isDark: isDark,
                           ),
                         ),
@@ -233,7 +233,7 @@ class NeighborhoodCard extends StatelessWidget {
             tr(value),
             style: TextStyle(
               fontFamily: 'Rabar',
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: FontWeight.w700,
               color: isDark ? Colors.white70 : Colors.grey.shade700,
             ),

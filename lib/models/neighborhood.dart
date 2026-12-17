@@ -174,7 +174,7 @@ class Neighborhood {
       if (hex.length == 6) hex = 'FF$hex';
       return Color(int.parse(hex, radix: 16));
     } catch (_) {
-      return const Color(0xFF1E88E5);
+      return const Color(0xFF1976D2);
     }
   }
 

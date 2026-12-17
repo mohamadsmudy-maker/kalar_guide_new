@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 // lib/screens/home/home_screen.dart
+import '../../widgets/common/net_image.dart';
 import '../../services/sponsored_slides_service.dart';
 import '../../services/app_control.dart';
 import '../../widgets/announcement_banner.dart';
@@ -24,6 +26,8 @@ import 'package:kalar_guide_new/screens/news/news_details.dart';
 import 'package:kalar_guide_new/screens/news/all_news_screen.dart';
 import 'package:kalar_guide_new/widgets/ticker_banner.dart';
 import '../../l10n/tr.dart';
+import 'package:skeletonizer/skeletonizer.dart';
+import 'package:lottie/lottie.dart';
 
 const double _kBackToTopOffset = 600;
 const int _kCarouselCount = 5;
@@ -96,7 +100,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
       try {
         img = ((item as dynamic).primaryImage as String?)?.trim() ?? '';
         if (img.isEmpty || !_precached.add(img)) continue;
-        await precacheImage(CachedNetworkImageProvider(img), context);
+        if (!kIsWeb) await precacheImage(CachedNetworkImageProvider(img), context);
       } catch (_) {
         // ✅ چاککرا: پێشتر `item` لادەبرا نەک `img` — بۆیە هەرگیز دووبارە هەوڵی نەدەدایەوە
         _precached.remove(img);
@@ -621,7 +625,7 @@ class _SectionHeader extends StatelessWidget {
                   children: [
                     Text(tr(moreLabel),
                         style: TextStyle(
-                            fontSize: 11.5,
+                            fontSize: 12,
                             fontWeight: FontWeight.w800,
                             color: color)),
                     const SizedBox(width: 6),
@@ -730,14 +734,26 @@ class _EmptyNews extends StatelessWidget {
         padding: const EdgeInsets.all(30),
         child: Column(
           children: [
-            Container(
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: isDark ? AppColors.darkCard : AppColors.backgroundGrey,
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(Icons.article_outlined,
-                  size: 40, color: AppColors.textTertiary),
+            // 🎞️ بازنەی جووڵاوی Lottie لە پشت ئایکۆنەکە (بێ جووڵە ئەگەر کەم کرابێتەوە)
+            SizedBox(
+              width: 140,
+              height: 140,
+              child: Stack(alignment: Alignment.center, children: [
+                Lottie.asset(
+                  'assets/animations/empty_pulse.json',
+                  animate: !MediaQuery.of(context).disableAnimations,
+                  errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                ),
+                Container(
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                    color: isDark ? AppColors.darkCard : AppColors.backgroundGrey,
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(Icons.article_outlined,
+                      size: 40, color: AppColors.textTertiary),
+                ),
+              ]),
             ),
             const SizedBox(height: 12),
             Text(
@@ -831,7 +847,7 @@ class _NewsTile extends StatelessWidget {
                       ClipRRect(
                         borderRadius: BorderRadius.circular(16),
                         child: firstImg.isNotEmpty
-                            ? CachedNetworkImage(
+                            ? NetImage(
                                 imageUrl: firstImg,
                                 width: 112,
                                 height: 100,
@@ -912,7 +928,7 @@ class _NewsTile extends StatelessWidget {
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
-                                      fontSize: 10.5,
+                                      fontSize: 12,
                                       color: subColor,
                                       fontWeight: FontWeight.w700),
                                 ),
@@ -967,7 +983,7 @@ class _Stat extends StatelessWidget {
           const SizedBox(width: 4),
           Text(tr(value),
               style: TextStyle(
-                  fontSize: 10.5, color: color, fontWeight: FontWeight.w800)),
+                  fontSize: 12, color: color, fontWeight: FontWeight.w800)),
         ],
       ),
     );
@@ -1016,7 +1032,8 @@ class _Bone extends StatelessWidget {
       width: width,
       height: height,
       decoration: BoxDecoration(
-        color: isDark ? AppColors.darkBorder : AppColors.backgroundGrey,
+        // پێشتر هەمان ڕەنگی پاشبنەمای پەڕەکە بوو، بۆیە بارکردن دیار نەبوو
+        color: isDark ? AppColors.darkBorder : AppColors.border,
         borderRadius: BorderRadius.circular(radius),
       ),
     );
@@ -1028,10 +1045,22 @@ class _CarouselSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16),
-      child:
-          _Pulse(child: _Bone(width: double.infinity, height: 180, radius: 22)),
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final fg = isDark ? AppColors.darkTextTertiary : AppColors.textTertiary;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: _Pulse(
+        child: Stack(alignment: Alignment.center, children: [
+          const _Bone(width: double.infinity, height: 180, radius: 22),
+          // نیشانەی ڕوون کە هەواڵەکان بار دەکرێن، نەک بلۆکێکی بەتاڵ
+          Column(mainAxisSize: MainAxisSize.min, children: [
+            Icon(Icons.newspaper_rounded, size: 34, color: fg),
+            const SizedBox(height: 8),
+            Text(tr('هەواڵەکان بار دەکرێن...'),
+                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: fg)),
+          ]),
+        ]),
+      ),
     );
   }
 }
@@ -1040,37 +1069,34 @@ class _NewsSkeleton extends StatelessWidget {
   final bool isDark;
   const _NewsSkeleton({required this.isDark});
 
+  /// هەواڵی ساختە تەنها بۆ شێوەی بارکردن — Skeletonizer دەقەکان دەکاتە بلۆکی خۆڵەمێشی
+  static final _fake = <String, dynamic>{
+    'title': 'ناونیشانی هەواڵێک کە بار دەکرێت و شوێنی خۆی دەگرێت',
+    'created_at': DateTime(2026).toIso8601String(),
+    'views': 120,
+    'likes': 8,
+  };
+
   @override
   Widget build(BuildContext context) {
-    return _Pulse(
+    // Skeletonizer: هەمان شێوەی کارتی هەواڵی ڕاستەقینە بە خۆڵەمێشی و درەوشانەوە
+    return Skeletonizer(
+      enabled: true,
+      effect: ShimmerEffect(
+        baseColor: isDark ? AppColors.darkBorder : AppColors.border,
+        highlightColor: isDark ? AppColors.darkCard : AppColors.surface,
+      ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: Column(
           children: List.generate(
             3,
-            (_) => Container(
-              margin: const EdgeInsets.only(bottom: 12),
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: isDark ? AppColors.darkCard : AppColors.surface,
-                borderRadius: BorderRadius.circular(18),
-              ),
-              child: const Row(
-                children: [
-                  _Bone(width: 112, height: 100, radius: 14),
-                  SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _Bone(width: double.infinity, height: 14, radius: 4),
-                        SizedBox(height: 8),
-                        _Bone(width: 120, height: 12, radius: 4),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
+            (_) => _NewsTile(
+              news: _fake,
+              isDark: isDark,
+              lang: 'ku',
+              forwardIcon: Icons.chevron_left_rounded,
+              onTap: () {},
             ),
           ),
         ),
@@ -1127,7 +1153,7 @@ class _NoNewsCard extends StatelessWidget {
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-                fontSize: 11,
+                fontSize: 12,
                 color: isDark ? Colors.white54 : AppColors.textSecondary),
           ),
           const SizedBox(height: 10),
@@ -1179,7 +1205,7 @@ class _PublisherLogo extends StatelessWidget {
       child: ClipOval(
         child: logo.isEmpty
             ? fallback
-            : CachedNetworkImage(
+            : NetImage(
                 imageUrl: logo,
                 fit: BoxFit.cover,
                 memCacheWidth: 100,
@@ -1236,7 +1262,7 @@ class _ComplaintBannerState extends State<_ComplaintBanner>
         borderRadius: BorderRadius.circular(_radius),
         clipBehavior: Clip.antiAlias,
         elevation: 2,
-        shadowColor: const Color(0xFF0F9D7A).withValues(alpha: 0.35),
+        shadowColor: const Color(0xFF0C8466).withValues(alpha: 0.35),
         child: Ink(
           decoration: const BoxDecoration(
             gradient: LinearGradient(

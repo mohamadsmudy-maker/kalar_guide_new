@@ -40,7 +40,8 @@ class _AdminVendorRequestsScreenState extends State<AdminVendorRequestsScreen>
   // 📡 هێنانی داتا لە Supabase
   // ═══════════════════════════════════════════════════════════
   Future<void> _fetchData() async {
-    setState(() => _isLoading = true);
+    // نوێکردنەوەی بێدەنگ: لیستەکە لە شوێنی خۆی دەمێنێت (نایەتەوە سەرەتا).
+    // شاشەی چاوەڕوانی تەنها یەکەم جار (_isLoading بە true دەست پێدەکات).
     try {
       // ١. هێنانی ئەو داواکاریانەی چاوەڕوانی پەسەندکردنن
       // ⭐ گۆڕدرا بۆ is_approved و role = 'vendor'
@@ -88,7 +89,7 @@ class _AdminVendorRequestsScreenState extends State<AdminVendorRequestsScreen>
       }).eq('id', userId).select('id'));
 
       if (mounted) {
-        _showSnackBar(trf('بەڕێوبەرایەتی {0} پەسەند کرا ✅', [name]), const Color(0xFF0F9D7A));
+        _showSnackBar(trf('بەڕێوبەرایەتی {0} پەسەند کرا ✅', [name]), const Color(0xFF0C8466));
         _fetchData(); // نوێکردنەوەی لیستەکە بۆ ئەوەی بچێتە تابی دووەم
       }
     } catch (e) {
@@ -120,7 +121,7 @@ class _AdminVendorRequestsScreenState extends State<AdminVendorRequestsScreen>
       if (!mounted) return;
       _showSnackBar(
         active ? trf('«{0}» چالاک کرایەوە ✅', [name]) : trf('«{0}» ڕاگیرا ⏸️', [name]),
-        active ? const Color(0xFF0F9D7A) : const Color(0xFFD9822B),
+        active ? const Color(0xFF0C8466) : const Color(0xFFAD5F1C),
       );
       _fetchData();
     } catch (e) {
@@ -267,7 +268,7 @@ class _AdminVendorRequestsScreenState extends State<AdminVendorRequestsScreen>
             Icon(
               isPending ? Icons.check_circle_outline : Icons.inbox_rounded,
               size: 80,
-              color: isPending ? const Color(0xFF0F9D7A) : Colors.grey,
+              color: isPending ? const Color(0xFF0C8466) : Colors.grey,
             ),
             const SizedBox(height: 16),
             Text(
@@ -354,7 +355,7 @@ class _AdminVendorRequestsScreenState extends State<AdminVendorRequestsScreen>
                       child: Text(
                         tr(isPending ? 'چاوەڕوان' : req['role'] == vendorSuspended ? 'ڕاگیراو' : 'پەسەندکراو'),
                         style: TextStyle(
-                          fontSize: 10,
+                          fontSize: 12,
                           fontWeight: FontWeight.bold,
                           color: isPending ? Colors.amber.shade800 : Colors.green.shade800,
                         ),
@@ -421,13 +422,13 @@ class _AdminVendorRequestsScreenState extends State<AdminVendorRequestsScreen>
             key: ValueKey('vendor-active-${req['id']}'),
             padding: const EdgeInsetsDirectional.only(start: 12, end: 4),
             decoration: BoxDecoration(
-              color: (active ? const Color(0xFF0F9D7A) : const Color(0xFFD9822B)).withValues(alpha: 0.1),
+              color: (active ? const Color(0xFF0C8466) : const Color(0xFFAD5F1C)).withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Row(
               children: [
                 Icon(active ? Icons.verified_user_rounded : Icons.pause_circle_rounded,
-                    size: 18, color: active ? const Color(0xFF0F9D7A) : const Color(0xFFD9822B)),
+                    size: 18, color: active ? const Color(0xFF0C8466) : const Color(0xFFAD5F1C)),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -435,13 +436,13 @@ class _AdminVendorRequestsScreenState extends State<AdminVendorRequestsScreen>
                     style: TextStyle(
                       fontWeight: FontWeight.w800,
                       fontSize: 13,
-                      color: active ? const Color(0xFF0F9D7A) : const Color(0xFFB45309),
+                      color: active ? const Color(0xFF0C8466) : const Color(0xFFB45309),
                     ),
                   ),
                 ),
                 Switch(
                   value: active,
-                  activeThumbColor: const Color(0xFF0F9D7A),
+                  activeThumbColor: const Color(0xFF0C8466),
                   onChanged: (v) => _setActive(req, v),
                 ),
               ],

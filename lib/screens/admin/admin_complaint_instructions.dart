@@ -28,7 +28,7 @@ void _toast(ScaffoldMessengerState messenger, String msg, {bool isError = false}
     ..showSnackBar(
       SnackBar(
         content: Text(tr(msg), style: const TextStyle(fontWeight: FontWeight.bold)),
-        backgroundColor: isError ? const Color(0xFFDC3545) : const Color(0xFF0F9D7A),
+        backgroundColor: isError ? const Color(0xFFDC3545) : const Color(0xFF0C8466),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
@@ -180,8 +180,9 @@ class _AdminComplaintInstructionsListScreenState
 
   Future<void> _fetchInstructions({bool silent = false}) async {
     if (!silent && mounted) {
+      // نوێکردنەوەی بێدەنگ: لیستەکە لە شوێنی خۆی دەمێنێت؛ چاوەڕوانی تەنها یەکەم جار یان دوای هەڵە
       setState(() {
-        _loading = true;
+        _loading = _loading || _error != null;
         _error = null;
       });
     }
@@ -383,7 +384,7 @@ class _AdminComplaintInstructionsListScreenState
             children: [
               _statChip(isDark, Icons.layers_rounded, "$total / $_kMaxInstructions", "کۆی گشتی", AppColors.primary),
               const SizedBox(width: 8),
-              _statChip(isDark, Icons.visibility_rounded, "$active", "چالاک", const Color(0xFF0F9D7A)),
+              _statChip(isDark, Icons.visibility_rounded, "$active", "چالاک", const Color(0xFF0C8466)),
               const SizedBox(width: 8),
               _statChip(isDark, Icons.visibility_off_rounded, "${total - active}", "ناچالاک", Colors.grey),
             ],
@@ -393,18 +394,18 @@ class _AdminComplaintInstructionsListScreenState
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: const Color(0xFFD9822B).withValues(alpha: 0.12),
+                color: const Color(0xFFAD5F1C).withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: const Color(0xFFD9822B).withValues(alpha: 0.4)),
+                border: Border.all(color: const Color(0xFFAD5F1C).withValues(alpha: 0.4)),
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.info_outline_rounded, color: Color(0xFFD9822B), size: 18),
+                  const Icon(Icons.info_outline_rounded, color: Color(0xFFAD5F1C), size: 18),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       trf("گەیشتیتە زۆرترین ژمارەی سلاید ({0}). بۆ زیادکردنی نوێ، یەکێک بسڕەوە.", [_kMaxInstructions]),
-                      style: TextStyle(fontSize: 11, color: isDark ? Colors.white70 : Colors.black87),
+                      style: TextStyle(fontSize: 12, color: isDark ? Colors.white70 : Colors.black87),
                     ),
                   ),
                 ],
@@ -481,7 +482,7 @@ class _AdminComplaintInstructionsListScreenState
             ),
             Text(
               tr(label),
-              style: TextStyle(fontSize: 10, color: isDark ? Colors.white54 : Colors.grey.shade600),
+              style: TextStyle(fontSize: 12, color: isDark ? Colors.white54 : Colors.grey.shade600),
             ),
           ],
         ),
@@ -533,7 +534,7 @@ class _AdminComplaintInstructionsListScreenState
         ],
         border: Border.all(
           color: isActive
-              ? const Color(0xFF0F9D7A).withValues(alpha: 0.3)
+              ? const Color(0xFF0C8466).withValues(alpha: 0.3)
               : (isDark ? Colors.white12 : Colors.grey.shade200),
           width: 1.5,
         ),
@@ -588,7 +589,7 @@ class _AdminComplaintInstructionsListScreenState
                   left: 12,
                   child: _badge(
                     isActive ? "چالاک" : "ناچالاک",
-                    isActive ? const Color(0xFF0F9D7A) : Colors.grey,
+                    isActive ? const Color(0xFF0C8466) : Colors.grey,
                     icon: isActive ? Icons.visibility_rounded : Icons.visibility_off_rounded,
                   ),
                 ),
@@ -631,7 +632,7 @@ class _AdminComplaintInstructionsListScreenState
                     )
                         : Switch(
                       value: isActive,
-                      activeThumbColor: const Color(0xFF0F9D7A),
+                      activeThumbColor: const Color(0xFF0C8466),
                       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       onChanged: (v) => _toggleActive(item, v),
                     ),
@@ -802,7 +803,7 @@ class _AdminComplaintInstructionsListScreenState
             textAlign: TextAlign.center,
             maxLines: 3,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(fontSize: 11, color: isDark ? Colors.white54 : Colors.grey.shade600),
+            style: TextStyle(fontSize: 12, color: isDark ? Colors.white54 : Colors.grey.shade600),
           ),
           const SizedBox(height: 18),
           ElevatedButton.icon(
@@ -992,7 +993,7 @@ class _AdminEditComplaintInstructionScreenState extends State<AdminEditComplaint
       focusedErrorBorder: border(const Color(0xFFDC3545), 1.5),
       filled: true,
       fillColor: isDark ? AppColors.darkBackground : Colors.grey.shade50,
-      counterStyle: TextStyle(fontSize: 10, color: isDark ? Colors.white54 : Colors.grey.shade600),
+      counterStyle: TextStyle(fontSize: 12, color: isDark ? Colors.white54 : Colors.grey.shade600),
       contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: multiline ? 16 : 16),
     );
   }
@@ -1015,7 +1016,7 @@ class _AdminEditComplaintInstructionScreenState extends State<AdminEditComplaint
             confirmLabel: tr("دەرچوون"),
             cancelLabel: tr("مانەوە"),
             icon: Icons.edit_off_rounded,
-            color: const Color(0xFFD9822B),
+            color: const Color(0xFFAD5F1C),
           );
           if (leave) navigator.pop(false);
         },
@@ -1149,7 +1150,7 @@ class _AdminEditComplaintInstructionScreenState extends State<AdminEditComplaint
           if (_imageError)
             Padding(
               padding: const EdgeInsets.only(top: 8, right: 4),
-              child: Text(tr("تکایا وێنەیەک هەڵبژێرە"), style: const TextStyle(color: Color(0xFFDC3545), fontSize: 11)),
+              child: Text(tr("تکایا وێنەیەک هەڵبژێرە"), style: const TextStyle(color: Color(0xFFDC3545), fontSize: 12)),
             ),
         ],
       ),
@@ -1208,7 +1209,7 @@ class _AdminEditComplaintInstructionScreenState extends State<AdminEditComplaint
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
         color: _isActive
-            ? (isDark ? const Color(0xFF0F9D7A).withValues(alpha: 0.15) : Colors.green.shade50)
+            ? (isDark ? const Color(0xFF0C8466).withValues(alpha: 0.15) : Colors.green.shade50)
             : (isDark ? AppColors.darkBackground : Colors.grey.shade100),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
@@ -1219,7 +1220,7 @@ class _AdminEditComplaintInstructionScreenState extends State<AdminEditComplaint
         children: [
           Icon(
             _isActive ? Icons.visibility_rounded : Icons.visibility_off_rounded,
-            color: _isActive ? const Color(0xFF0F9D7A) : Colors.grey,
+            color: _isActive ? const Color(0xFF0C8466) : Colors.grey,
             size: 22,
           ),
           const SizedBox(width: 12),
@@ -1238,7 +1239,7 @@ class _AdminEditComplaintInstructionScreenState extends State<AdminEditComplaint
                 Text(
                   tr(_isActive ? "بەکارهێنەران دەتوانن بیبینن" : "بەکارهێنەران ناتوانن بیبینن"),
                   style: TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     color: _isActive ? Colors.green.shade600 : (isDark ? Colors.white54 : Colors.grey.shade600),
                   ),
                 ),
@@ -1247,7 +1248,7 @@ class _AdminEditComplaintInstructionScreenState extends State<AdminEditComplaint
           ),
           Switch(
             value: _isActive,
-            activeThumbColor: const Color(0xFF0F9D7A),
+            activeThumbColor: const Color(0xFF0C8466),
             onChanged: _loading ? null : (val) => setState(() => _isActive = val),
           ),
         ],

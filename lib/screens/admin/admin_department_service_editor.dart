@@ -42,7 +42,7 @@ class ServiceEditorSheet extends StatefulWidget {
     super.key,
     required this.departmentId,
     this.service,
-    this.color = const Color(0xFF0F9D7A),
+    this.color = const Color(0xFF0C8466),
   });
 
   /// پێداویستییە باوەکان — بە یەک کلیک زیاد دەکرێن
@@ -143,7 +143,7 @@ class _ServiceEditorSheetState extends State<ServiceEditorSheet> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(tr('ناوی مامەڵە پێویستە')),
-          backgroundColor: const Color(0xFFD9822B),
+          backgroundColor: const Color(0xFFAD5F1C),
         ),
       );
       return;
@@ -297,7 +297,7 @@ class _ServiceEditorSheetState extends State<ServiceEditorSheet> {
                                 label: Text(
                                   tr(s),
                                   style: const TextStyle(
-                                    fontSize: 11.5,
+                                    fontSize: 12,
                                     fontWeight: FontWeight.w700,
                                   ),
                                 ),
@@ -454,7 +454,7 @@ class _ServiceEditorSheetState extends State<ServiceEditorSheet> {
               child: Text(
                 '$count',
                 style: TextStyle(
-                    fontSize: 11, fontWeight: FontWeight.w900, color: color),
+                    fontSize: 12, fontWeight: FontWeight.w900, color: color),
               ),
             ),
           ],

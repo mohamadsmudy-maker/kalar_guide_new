@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -45,6 +46,19 @@ class _StoresScreenState extends State<StoresScreen>
   String _selectedCategory = 'هەموو';
   bool _openNowOnly = false;
   String _selectedType = 'هەموو';
+  /// ژێربەشی هەڵبژێردراو لەناو بەشەکەدا (null = هەموو)
+  String? _selectedSub;
+  final ScrollController _catScroll = ScrollController();
+
+  /// بەشی ژمارە [i] بهێنە ناوەڕاستی ڕیزەکە (پانی کارت ٩٢ + بۆشایی ١٠ + پەڕاوێز ١٦)
+  void _centerCategory(int i) {
+    if (!_catScroll.hasClients) return;
+    final pos = _catScroll.position;
+    final target = (16 + i * 102 + 46 - pos.viewportDimension / 2)
+        .clamp(0.0, pos.maxScrollExtent);
+    _catScroll.animateTo(target,
+        duration: const Duration(milliseconds: 350), curve: Curves.easeOutCubic);
+  }
   String _sortBy = 'default';
   String _viewMode = 'list';
   bool _showOnlyVerified = false;
@@ -107,8 +121,10 @@ class _StoresScreenState extends State<StoresScreen>
 
   @override
   void dispose() {
+    _retryTimer?.cancel();
     _searchCtrl.dispose();
     _scrollController.dispose();
+    _catScroll.dispose();
     _entryController.dispose();
     _pulseController.dispose();
     super.dispose();
@@ -147,7 +163,24 @@ class _StoresScreenState extends State<StoresScreen>
   /// هۆکاری شکستی بارکردن (بۆ ئەوەی «داتابەیس بەتاڵە» ی هەڵە پیشان نەدرێت)
   String? _loadError;
 
-  Future<void> _fetchStores({bool forceRefresh = false}) async {
+  /// هەوڵدانەوەی خۆکار: دوای ٢، ٥ و ١٠ چرکە (تۆڕی لاواز لە کاتی کردنەوەی ئەپ)
+  static const List<int> _retryDelays = [2, 5, 10];
+  int _retryAttempt = 0;
+  Timer? _retryTimer;
+
+  /// ئەگەر شکستی هێنا یان بەتاڵ بوو → خۆی دووبارە هەوڵ دەداتەوە
+  bool _scheduleRetry() {
+    if (!mounted || _retryAttempt >= _retryDelays.length) return false;
+    final wait = Duration(seconds: _retryDelays[_retryAttempt++]);
+    _retryTimer?.cancel();
+    _retryTimer = Timer(wait, () {
+      if (mounted) _fetchStores(forceRefresh: true, isRetry: true);
+    });
+    return true;
+  }
+
+  Future<void> _fetchStores({bool forceRefresh = false, bool isRetry = false}) async {
+    if (!isRetry) _retryAttempt = 0;
     if (mounted) {
       setState(() {
         _loadingStores = true;
@@ -179,6 +212,9 @@ class _StoresScreenState extends State<StoresScreen>
         keepFor: _cacheDuration,
       );
 
+      // لیستی بەتاڵ (session ی ئامادە نەبوو / تۆڕ) → هەوڵدانەوە، نەک «هیچ شوێنێک نییە»
+      if (stores.isEmpty && _scheduleRetry()) return;
+
       if (mounted) {
         setState(() {
           _allStores = stores;
@@ -189,6 +225,8 @@ class _StoresScreenState extends State<StoresScreen>
       }
     } catch (e) {
       debugPrint('❌ StoresScreen error: $e');
+      // تا کۆتا هەوڵ، چاوەڕوانی پیشان بدە نەک هەڵە
+      if (_scheduleRetry()) return;
       if (mounted) {
         final msg = e.toString().replaceAll('\n', ' ');
         setState(() {
@@ -273,6 +311,8 @@ class _StoresScreenState extends State<StoresScreen>
 
       final matchesCategory = _selectedCategory == 'هەموو' ||
           storeCategory.contains(_selectedCategory.toLowerCase());
+      final matchesSub = _selectedSub == null ||
+          (store['sub_category'] ?? '').toString().trim() == _selectedSub;
 
       bool matchesType = true;
       if (_selectedType == 'حکومی') {
@@ -292,7 +332,7 @@ class _StoresScreenState extends State<StoresScreen>
         if (h == null || !(h.is24h || h.statusAt(DateTime.now()).open)) return false;
       }
 
-      return matchesSearch && matchesCategory && matchesType;
+      return matchesSearch && matchesCategory && matchesSub && matchesType;
     }).toList();
 
     // بێ GPS «نزیکترین» مانای نییە → بەپێی ناو
@@ -370,6 +410,7 @@ class _StoresScreenState extends State<StoresScreen>
               _buildPremiumAppBar(isDark, lang),
               SliverToBoxAdapter(child: _buildSearchBar(isDark, lang)),
               SliverToBoxAdapter(child: _buildQuickCategories(isDark)),
+              SliverToBoxAdapter(child: _buildSubCategories(isDark)),
               SliverToBoxAdapter(child: _buildResultBar(isDark)),
               _buildStoresList(isDark, lang),
             ],
@@ -504,7 +545,7 @@ class _StoresScreenState extends State<StoresScreen>
                                     ]),
                           lang: lang,
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 12,
                             fontWeight: FontWeight.w600,
                             color:
                                 isDark ? Colors.white54 : Colors.grey.shade600,
@@ -617,7 +658,7 @@ class _StoresScreenState extends State<StoresScreen>
                 height: 48,
                 decoration: BoxDecoration(
                   color: _openNowOnly
-                      ? const Color(0xFF0F9D7A)
+                      ? const Color(0xFF0C8466)
                       : (isDark ? AppColors.darkCard : Colors.white),
                   borderRadius: BorderRadius.circular(14),
                 ),
@@ -640,12 +681,12 @@ class _StoresScreenState extends State<StoresScreen>
               height: 48,
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [Color(0xFF1E88E5), Color(0xFF1E88E5)],
+                  colors: [Color(0xFF1976D2), Color(0xFF1976D2)],
                 ),
                 borderRadius: BorderRadius.circular(14),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFF1E88E5).withValues(alpha: 0.3),
+                    color: const Color(0xFF1976D2).withValues(alpha: 0.3),
                     blurRadius: 10,
                     offset: const Offset(0, 4),
                   ),
@@ -665,6 +706,7 @@ class _StoresScreenState extends State<StoresScreen>
   // ═══════════════════════════════════════════════════════════
   int get _activeFilterCount =>
       (_selectedCategory != 'هەموو' ? 1 : 0) +
+      (_selectedSub != null ? 1 : 0) +
       (_selectedType != 'هەموو' ? 1 : 0) +
       (_openNowOnly ? 1 : 0) +
       (_searchQuery.isNotEmpty ? 1 : 0);
@@ -675,6 +717,7 @@ class _StoresScreenState extends State<StoresScreen>
     setState(() {
       _searchQuery = '';
       _selectedCategory = 'هەموو';
+      _selectedSub = null;
       _selectedType = 'هەموو';
       _openNowOnly = false;
     });
@@ -706,6 +749,7 @@ class _StoresScreenState extends State<StoresScreen>
     return SizedBox(
       height: 128,
       child: ListView.separated(
+        controller: _catScroll,
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
         itemCount: names.length + 1,
@@ -745,11 +789,108 @@ class _StoresScreenState extends State<StoresScreen>
             dim: count == 0 && name != 'هەموو',
             onTap: () {
               HapticFeedback.selectionClick();
-              setState(() => _selectedCategory =
-                  selected && name != 'هەموو' ? 'هەموو' : name);
+              setState(() {
+                _selectedCategory =
+                    selected && name != 'هەموو' ? 'هەموو' : name;
+                _selectedSub = null;
+              });
               _applyFilters();
+              _centerCategory(i);
             },
           );
+        },
+      ),
+    );
+  }
+
+  // ═══════════════════════════════════════════════════════════
+  // 🏷️ ژێربەشەکان — تەنها کاتێک بەشێک هەڵبژێردراوە
+  // ═══════════════════════════════════════════════════════════
+  Widget _buildSubCategories(bool isDark) {
+    if (_selectedCategory == 'هەموو') return const SizedBox.shrink();
+    final cat = _selectedCategory.toLowerCase();
+    final counts = <String, int>{};
+    for (final s in _allStores) {
+      if (!(s['category'] ?? '').toString().toLowerCase().contains(cat)) continue;
+      final sub = (s['sub_category'] ?? '').toString().trim();
+      if (sub.isEmpty) continue;
+      counts[sub] = (counts[sub] ?? 0) + 1;
+    }
+    if (counts.length < 2) return const SizedBox.shrink();
+    final subs = counts.entries.toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
+    final accent = PlaceDisplay.color(_selectedCategory);
+    final total = _countFor(_selectedCategory);
+
+    Widget pill(String label, int count, bool selected, VoidCallback onTap) {
+      return Material(
+        color: selected
+            ? accent
+            : (isDark ? Colors.white.withValues(alpha: 0.06) : Colors.white),
+        shape: StadiumBorder(
+          side: BorderSide(
+            color: selected
+                ? accent
+                : (isDark ? Colors.white12 : const Color(0xFFE2E8F0)),
+          ),
+        ),
+        child: InkWell(
+          customBorder: const StadiumBorder(),
+          onTap: () {
+            HapticFeedback.selectionClick();
+            onTap();
+          },
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  tr(label),
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w800,
+                    color: selected
+                        ? Colors.white
+                        : (isDark ? Colors.white70 : const Color(0xFF334155)),
+                  ),
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  PlaceDisplay.digits(count),
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w900,
+                    color: selected ? Colors.white70 : accent,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    return SizedBox(
+      height: 46,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.fromLTRB(16, 2, 16, 6),
+        itemCount: subs.length + 1,
+        separatorBuilder: (_, __) => const SizedBox(width: 8),
+        itemBuilder: (context, i) {
+          if (i == 0) {
+            return pill('هەموو', total, _selectedSub == null, () {
+              setState(() => _selectedSub = null);
+              _applyFilters();
+            });
+          }
+          final e = subs[i - 1];
+          final selected = _selectedSub == e.key;
+          return pill(e.key, e.value, selected, () {
+            setState(() => _selectedSub = selected ? null : e.key);
+            _applyFilters();
+          });
         },
       ),
     );
@@ -776,13 +917,13 @@ class _StoresScreenState extends State<StoresScreen>
               onPressed: _clearFilters,
               style: TextButton.styleFrom(
                 visualDensity: VisualDensity.compact,
-                foregroundColor: const Color(0xFFC2557A),
+                foregroundColor: const Color(0xFFB44A6E),
                 padding: const EdgeInsets.symmetric(horizontal: 8),
               ),
               icon: const Icon(Icons.close_rounded, size: 14),
               label: Text(tr('سڕینەوەی فلتەرەکان'),
                   style: const TextStyle(
-                      fontSize: 11, fontWeight: FontWeight.w800)),
+                      fontSize: 12, fontWeight: FontWeight.w800)),
             ),
           ],
           const Spacer(),
@@ -804,7 +945,7 @@ class _StoresScreenState extends State<StoresScreen>
               label: Text(
                 byName ? tr('بەپێی ناو') : tr('نزیکترین'),
                 style:
-                    const TextStyle(fontSize: 11, fontWeight: FontWeight.w800),
+                    const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
               ),
             ),
         ],
@@ -902,6 +1043,7 @@ class _StoresScreenState extends State<StoresScreen>
                           onPressed: () => update(() {
                             _selectedType = 'هەموو';
                             _selectedCategory = 'هەموو';
+                            _selectedSub = null;
                           }),
                           child: Text(tr('پاککردنەوە')),
                         ),
@@ -947,7 +1089,10 @@ class _StoresScreenState extends State<StoresScreen>
                           _buildFilterChip(
                               'هەموو',
                               _selectedCategory == 'هەموو',
-                              () => update(() => _selectedCategory = 'هەموو'),
+                              () => update(() {
+                                    _selectedCategory = 'هەموو';
+                                    _selectedSub = null;
+                                  }),
                               icon: Icons.apps_rounded,
                               count: _allStores.length),
                           for (final cat in _allCategories)
@@ -958,8 +1103,10 @@ class _StoresScreenState extends State<StoresScreen>
                               _buildFilterChip(
                                 cat['name'].toString(),
                                 _selectedCategory == cat['name'].toString(),
-                                () => update(() =>
-                                    _selectedCategory = cat['name'].toString()),
+                                () => update(() {
+                                  _selectedCategory = cat['name'].toString();
+                                  _selectedSub = null;
+                                }),
                                 icon: PlaceDisplay.icon(cat['name'].toString()),
                                 count: _countFor(cat['name'].toString()),
                               ),

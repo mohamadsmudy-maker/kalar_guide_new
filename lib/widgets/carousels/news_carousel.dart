@@ -1,7 +1,7 @@
+import '../common/net_image.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../config/app_colors.dart';
 import '../../l10n/tr.dart';
@@ -25,7 +25,7 @@ class NewsCarousel extends StatefulWidget {
 
 class _NewsCarouselState extends State<NewsCarousel>
     with WidgetsBindingObserver {
-  static const Duration _autoScrollEvery = Duration(seconds: 5);
+  static const Duration _autoScrollEvery = Duration(milliseconds: 2500);
   static const int _maxStoreCache = 50;
   static const int _maxDots = 8;
 
@@ -128,7 +128,7 @@ class _NewsCarouselState extends State<NewsCarousel>
       _controller
           .animateToPage(
         next,
-        duration: const Duration(milliseconds: 500),
+        duration: const Duration(milliseconds: 400),
         curve: Curves.easeInOut,
       )
           .whenComplete(() {
@@ -223,16 +223,16 @@ class _NewsCarouselState extends State<NewsCarousel>
   Color _getTypeColor(String type) {
     switch (type) {
       case 'ئاگاداری':
-        return const Color(0xFFD9822B);
+        return const Color(0xFFAD5F1C);
       case 'هۆشداری':
         return const Color(0xFFDC3545);
       case 'ڕووداو':
         return const Color(0xFF4F5BD5);
       case 'خزمەتگوزاری':
-        return const Color(0xFF1E88E5);
+        return const Color(0xFF1976D2);
       case 'هەواڵ':
       default:
-        return const Color(0xFF0F9D7A);
+        return const Color(0xFF0C8466);
     }
   }
 
@@ -357,7 +357,7 @@ class _NewsCarouselState extends State<NewsCarousel>
               fit: StackFit.expand,
               children: [
                 if (imageUrl.isNotEmpty)
-                  CachedNetworkImage(
+                  NetImage(
                     imageUrl: imageUrl,
                     fit: BoxFit.cover,
                     memCacheWidth: 800,
@@ -468,7 +468,7 @@ class _NewsCarouselState extends State<NewsCarousel>
             tr(newsType),
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: FontWeight.bold,
               fontFamily: 'Rabar',
             ),
@@ -488,7 +488,7 @@ class _NewsCarouselState extends State<NewsCarousel>
       overflow: TextOverflow.ellipsis,
       style: TextStyle(
         color: Colors.white.withValues(alpha: 0.72),
-        fontSize: 10.5,
+        fontSize: 12,
         fontWeight: FontWeight.w600,
       ),
     );
@@ -512,7 +512,7 @@ class _NewsCarouselState extends State<NewsCarousel>
           ),
           child: ClipOval(
             child: logo.isNotEmpty
-                ? CachedNetworkImage(
+                ? NetImage(
                     imageUrl: logo,
                     fit: BoxFit.cover,
                     memCacheWidth: 80,
@@ -530,7 +530,7 @@ class _NewsCarouselState extends State<NewsCarousel>
                   text: tr(name),
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
@@ -539,7 +539,7 @@ class _NewsCarouselState extends State<NewsCarousel>
                     text: '  •  $ago',
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.72),
-                      fontSize: 10,
+                      fontSize: 12,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -641,7 +641,7 @@ class _NewsCarouselState extends State<NewsCarousel>
           '${_ku(_currentIndex + 1)} / ${_ku(total)}',
           textDirection: TextDirection.ltr,
           style: const TextStyle(
-            fontSize: 11,
+            fontSize: 12,
             fontWeight: FontWeight.w900,
             color: AppColors.primary,
           ),

@@ -137,7 +137,7 @@ class _ComplaintsChartWidgetState extends State<ComplaintsChartWidget> {
               Text(
                 trf('کۆی {0}', [_ku(total)]),
                 style: TextStyle(
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: FontWeight.bold,
                   color: subColor,
                 ),
@@ -200,7 +200,7 @@ class _ComplaintsChartWidgetState extends State<ComplaintsChartWidget> {
                               ? (_labels[entries[_touched].key] ?? '')
                               : 'سکاڵا'),
                           style: TextStyle(
-                            fontSize: 10,
+                            fontSize: 12,
                             fontWeight: FontWeight.bold,
                             color: subColor,
                           ),
@@ -240,7 +240,7 @@ class _ComplaintsChartWidgetState extends State<ComplaintsChartWidget> {
       title: trf('{0}٪', [_ku(percent.round())]),
       titleStyle: const TextStyle(
         color: Colors.white,
-        fontSize: 11,
+        fontSize: 12,
         fontWeight: FontWeight.w900,
       ),
     );
@@ -263,7 +263,7 @@ class _ComplaintsChartWidgetState extends State<ComplaintsChartWidget> {
         Text(
           trf('{0} ({1} • {2}٪)', [_labels[entry.key], _ku(entry.value), _ku(percent.round())]),
           style: TextStyle(
-            fontSize: 10,
+            fontSize: 12,
             fontWeight: active ? FontWeight.w900 : FontWeight.bold,
             color: active
                 ? color

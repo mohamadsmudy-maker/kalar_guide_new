@@ -36,7 +36,7 @@ class _AdminEmergencyServicesScreenState
   }
 
   Future<void> _loadData() async {
-    if (mounted) setState(() => _loading = true);
+    // نوێکردنەوەی بێدەنگ: لیستەکە لە شوێنی خۆی دەمێنێت؛ چاوەڕوانی تەنها یەکەم جار یان دوای هەڵە
     final data = await EmergencyServiceRepository.getAll();
     if (mounted) {
       setState(() {
@@ -78,7 +78,7 @@ class _AdminEmergencyServicesScreenState
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(tr(service == null ? '✅ زیادکرا' : '✅ نوێکرایەوە')),
-            backgroundColor: const Color(0xFF0F9D7A),
+            backgroundColor: const Color(0xFF0C8466),
           ),
         );
       }
@@ -143,7 +143,7 @@ class _AdminEmergencyServicesScreenState
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(tr('✅ سڕایەوە')),
-            backgroundColor: const Color(0xFF0F9D7A),
+            backgroundColor: const Color(0xFF0C8466),
           ),
         );
       }
@@ -229,7 +229,7 @@ class _AdminEmergencyServicesScreenState
                           tr('کۆی ژمارەکان'),
                           style: const TextStyle(
                             color: Colors.white70,
-                            fontSize: 11,
+                            fontSize: 12,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -404,7 +404,7 @@ class _AdminEmergencyServicesScreenState
                 child: Text(
                   tr(service.category),
                   style: TextStyle(
-                    fontSize: 9,
+                    fontSize: 11,
                     fontWeight: FontWeight.bold,
                     color: color,
                   ),
@@ -419,7 +419,7 @@ class _AdminEmergencyServicesScreenState
             IconButton(
               icon: const Icon(
                 Icons.edit_rounded,
-                color: Color(0xFF1E88E5),
+                color: Color(0xFF1976D2),
                 size: 20,
               ),
               onPressed: () => _openEditor(service: service),
@@ -609,7 +609,7 @@ class _EmergencyEditorSheetState extends State<_EmergencyEditorSheet> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(tr('ناو و ژمارە پێویستن')),
-          backgroundColor: const Color(0xFFD9822B),
+          backgroundColor: const Color(0xFFAD5F1C),
         ),
       );
       return;
@@ -944,7 +944,7 @@ class _EmergencyEditorSheetState extends State<_EmergencyEditorSheet> {
                       'ژمارەی گرنگ',
                       'لە سەرەوەی لیست پیشان بدرێت',
                       Icons.star_rounded,
-                      const Color(0xFFD9822B),
+                      const Color(0xFFAD5F1C),
                       _isImportant,
                           (v) => setState(() => _isImportant = v),
                       isDark,
@@ -953,7 +953,7 @@ class _EmergencyEditorSheetState extends State<_EmergencyEditorSheet> {
                       '٢٤ سەعات کاردەکات',
                       null,
                       Icons.access_time_filled_rounded,
-                      const Color(0xFF0F9D7A),
+                      const Color(0xFF0C8466),
                       _is24h,
                           (v) => setState(() => _is24h = v),
                       isDark,
@@ -1147,7 +1147,7 @@ class _EmergencyEditorSheetState extends State<_EmergencyEditorSheet> {
                   Text(
                     tr(subtitle),
                     style: TextStyle(
-                      fontSize: 10,
+                      fontSize: 12,
                       color: isDark ? Colors.white54 : Colors.grey.shade600,
                     ),
                   ),

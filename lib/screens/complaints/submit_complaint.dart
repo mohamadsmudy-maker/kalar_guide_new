@@ -25,6 +25,7 @@ import '../../services/neighborhood_service.dart';
 import '../../widgets/voice_recorder_widget.dart';
 import '../../l10n/tr.dart';
 
+import '../../widgets/maps/adaptive_google_map.dart';
 part 'submit_complaint_ui.dart';
 
 // ═══════════════════════════════════════════════════════════
@@ -52,17 +53,17 @@ class _ComplaintType {
 
 /// 🗑️ جۆرە وردەکانی خۆڵ و خاشاک (کاتێک ئەدمین «تەنها خۆڵ و خاشاک»ی چالاک کردبێت)
 List<_ComplaintType> _wasteTypes(String authority) => [
-      _ComplaintType('خۆڵ کۆنەکراوەتەوە', authority, Icons.delete_rounded, const Color(0xFF0F9D7A),
+      _ComplaintType('خۆڵ کۆنەکراوەتەوە', authority, Icons.delete_rounded, const Color(0xFF0C8466),
           cameraOnly: true),
-      _ComplaintType('تەنەکەی خۆڵ پڕ بووە', authority, Icons.delete_sweep_rounded, const Color(0xFF0F9D7A),
+      _ComplaintType('تەنەکەی خۆڵ پڕ بووە', authority, Icons.delete_sweep_rounded, const Color(0xFF0C8466),
           cameraOnly: true),
       _ComplaintType('فڕێدانی خۆڵ لە شوێنی نایاسایی', authority, Icons.do_not_disturb_on_rounded,
-          const Color(0xFFD9822B),
+          const Color(0xFFAD5F1C),
           cameraOnly: true),
       _ComplaintType('گیانلەبەری مردوو', authority, Icons.pets_rounded, const Color(0xFFDC3545),
           cameraOnly: true),
       _ComplaintType('پاککردنەوەی شەقام و کۆڵان', authority, Icons.cleaning_services_rounded,
-          const Color(0xFF1E88E5),
+          const Color(0xFF1976D2),
           cameraOnly: true),
       _ComplaintType('کێشەی تری خۆڵ و خاشاک', authority, Icons.report_problem_rounded, const Color(0xFF546E7A),
           cameraOnly: true, needsDescription: true),
@@ -76,19 +77,19 @@ List<_ComplaintType> get _kTypes {
 
 const List<_ComplaintType> _kAllTypes = [
   _ComplaintType('خۆڵ و خاشاک و ژینگە', 'شارەوانی کەلار',
-      Icons.delete_rounded, Color(0xFF0F9D7A),
+      Icons.delete_rounded, Color(0xFF0C8466),
       cameraOnly: true),
   _ComplaintType('ناڕێکی شار و سیفەتی گشتی', 'قایمقامیەتی قەزای کەلار',
       Icons.location_city_rounded, Color(0xFF4F5BD5)),
   _ComplaintType('کێشەی پچڕانی کارەبا', 'بەڕێوەبەرایەتی کارەبای گەرمیان',
-      Icons.bolt_rounded, Color(0xFFD9822B)),
+      Icons.bolt_rounded, Color(0xFFAD5F1C)),
   _ComplaintType('کێشەی پچڕان یان لێچوونی ئاو', 'فەرمەنگەی ئاوی کەلار',
-      Icons.water_drop_rounded, Color(0xFF1E88E5)),
+      Icons.water_drop_rounded, Color(0xFF1976D2)),
   _ComplaintType(
       'کێشەی ڕێگاوبان و چاڵ و چۆڵی',
       'سەرۆکایەتی شارەوانی کەلار (بەشی ڕێگاوبان)',
       Icons.construction_rounded,
-      Color(0xFFD9822B)),
+      Color(0xFFAD5F1C)),
   _ComplaintType('تەندروستی و خاوێنی مۆڵ و ڕێستۆرانت',
       'بەڕێوەبەرایەتی تەندروستی گەرمیان', Icons.local_hospital_rounded,
       Color(0xFFDC3545)),
@@ -494,7 +495,7 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
                                     const SizedBox(height: 2),
                                     Text(tr(t.authority),
                                         style: TextStyle(
-                                            fontSize: 11,
+                                            fontSize: 12,
                                             color: Colors.grey.shade600)),
                                   ],
                                 ),
@@ -523,7 +524,7 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
   Future<void> _handleImagePicking() async {
     if (_images.length >= _maxImages) {
       _showSnackBar(trf('تەنها دەتوانیت تا {0} وێنە زیاد بکەیت ⚠', [_ku(_maxImages)]),
-          const Color(0xFFD9822B));
+          const Color(0xFFAD5F1C));
       return;
     }
     if (_type?.cameraOnly ?? false) {
@@ -663,7 +664,7 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
   }
 
   void _fail(String msg, {GlobalKey? scrollTo}) {
-    _showSnackBar(msg, const Color(0xFFD9822B));
+    _showSnackBar(msg, const Color(0xFFAD5F1C));
     HapticFeedback.vibrate();
     if (scrollTo != null) _scrollTo(scrollTo);
   }
@@ -823,7 +824,7 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
       HapticFeedback.heavyImpact();
       if (voiceFailed) {
         _showSnackBar(
-            tr('سکاڵا نێردرا، بەڵام دەنگەکە نەنێردرا ⚠'), const Color(0xFFD9822B));
+            tr('سکاڵا نێردرا، بەڵام دەنگەکە نەنێردرا ⚠'), const Color(0xFFAD5F1C));
       }
       _showSuccessDialog();
     } on PostgrestException catch (e) {
@@ -892,7 +893,7 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
         textDirection: AppLang.direction,
         child: AlertDialog(
           key: const ValueKey('complaint-queued'),
-          icon: const Icon(Icons.cloud_upload_rounded, color: Color(0xFF0F9D7A), size: 40),
+          icon: const Icon(Icons.cloud_upload_rounded, color: Color(0xFF0C8466), size: 40),
           title: Text(tr('سکاڵاکەت هەڵگیرا')),
           content: Text(tr('ئێستا ئینتەرنێت نییە. سکاڵاکەت لەسەر مۆبایلەکەت هەڵگیرا و کاتێک ئینتەرنێت گەڕایەوە خۆکار دەنێردرێت.')),
           actions: [
@@ -1248,7 +1249,7 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
             onPressed: _resetForm,
             child: Text(tr('دەستپێکی نوێ'),
                 style: TextStyle(
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.bold,
                     color: Colors.red.shade700)),
           ),
@@ -1262,7 +1263,7 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
   }
 
   Widget _buildImageSection(bool garbage) {
-    const blue = Color(0xFF1E88E5);
+    const blue = Color(0xFF1976D2);
 
     return GestureDetector(
       onTap: _images.isEmpty ? _handleImagePicking : null,
@@ -1315,7 +1316,7 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
               tr(garbage
                   ? 'مەرجە وێنەی ڕاستەوخۆ بێت'
                   : trf('تا {0} وێنە', [_ku(_maxImages)])),
-              style: const TextStyle(fontSize: 11, color: Color(0xFF757575)),
+              style: const TextStyle(fontSize: 12, color: Color(0xFF757575)),
             ),
           ],
         )

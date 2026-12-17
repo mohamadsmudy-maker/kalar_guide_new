@@ -40,7 +40,7 @@ class _AdminEventsScreenState extends State<AdminEventsScreen>
   // 📡 هێنانی داتا — ✅ بێ Future.wait
   // ═══════════════════════════════════════════════════════════
   Future<void> _loadData() async {
-    if (mounted) setState(() => _loading = true);
+    // نوێکردنەوەی بێدەنگ: لیستەکە لە شوێنی خۆی دەمێنێت؛ چاوەڕوانی تەنها یەکەم جار یان دوای هەڵە
 
     try {
       // ⭐ ١. ڕووداوەکانی داهاتوو
@@ -96,7 +96,13 @@ class _AdminEventsScreenState extends State<AdminEventsScreen>
         // ✅ دەستکاریکردن
         await EventService.updateEvent(event.id!, result);
       }
-      if (mounted) _loadData();
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(tr(event == null ? '✅ ڕووداوەکە بڵاوکرایەوە' : '✅ دەستکاری کرا')),
+          backgroundColor: const Color(0xFF0C8466),
+        ));
+        _loadData();
+      }
     } catch (e) {
       debugPrint('❌ _openEditor error: $e');
       if (mounted) {
@@ -336,7 +342,7 @@ class _AdminEventsScreenState extends State<AdminEventsScreen>
                       child: Text(
                         tr(_getCategoryLabel(event.category)),
                         style: TextStyle(
-                          fontSize: 10,
+                          fontSize: 12,
                           fontWeight: FontWeight.w900,
                           color: color,
                         ),
@@ -350,7 +356,7 @@ class _AdminEventsScreenState extends State<AdminEventsScreen>
                           vertical: 3,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFD9822B),
+                          color: const Color(0xFFAD5F1C),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Row(
@@ -365,7 +371,7 @@ class _AdminEventsScreenState extends State<AdminEventsScreen>
                             Text(
                               tr('تایبەت'),
                               style: const TextStyle(
-                                fontSize: 9,
+                                fontSize: 11,
                                 color: Colors.white,
                                 fontWeight: FontWeight.w900,
                               ),
@@ -380,7 +386,7 @@ class _AdminEventsScreenState extends State<AdminEventsScreen>
                         IconButton(
                           icon: const Icon(
                             Icons.edit_rounded,
-                            color: Color(0xFF1E88E5),
+                            color: Color(0xFF1976D2),
                             size: 20,
                           ),
                           onPressed: () => _openEditor(event: event),
@@ -419,7 +425,7 @@ class _AdminEventsScreenState extends State<AdminEventsScreen>
                     Text(
                       tr(event.getFormattedDate()),
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 12,
                         color: isDark ? Colors.white54 : Colors.grey.shade600,
                         fontWeight: FontWeight.w600,
                       ),
@@ -441,7 +447,7 @@ class _AdminEventsScreenState extends State<AdminEventsScreen>
                         child: Text(
                           tr(event.locationName!),
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 12,
                             color: isDark ? Colors.white54 : Colors.grey.shade600,
                           ),
                           maxLines: 1,
@@ -591,7 +597,7 @@ class _EventEditorDialogState extends State<_EventEditorDialog> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(tr('ناونیشان پێویستە')),
-          backgroundColor: const Color(0xFFD9822B),
+          backgroundColor: const Color(0xFFAD5F1C),
         ),
       );
       return;
@@ -964,7 +970,7 @@ class _EventEditorDialogState extends State<_EventEditorDialog> {
                   ),
                   secondary: const Icon(
                     Icons.star_rounded,
-                    color: Color(0xFFD9822B),
+                    color: Color(0xFFAD5F1C),
                   ),
                   contentPadding: EdgeInsets.zero,
                 ),

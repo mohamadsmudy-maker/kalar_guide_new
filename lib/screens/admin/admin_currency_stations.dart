@@ -35,7 +35,8 @@ class _AdminCurrencyStationsScreenState
   }
 
   Future<void> _loadStations() async {
-    setState(() => _loading = true);
+    // نوێکردنەوەی بێدەنگ: لیستەکە لە شوێنی خۆی دەمێنێت (نایەتەوە سەرەتا).
+    // شاشەی چاوەڕوانی تەنها یەکەم جار (_loading بە true دەست پێدەکات).
     try {
       final user = AuthSessionManager.currentUser;
       final role = AuthSessionManager.userRole;
@@ -127,7 +128,7 @@ class _AdminCurrencyStationsScreenState
         ),
         body: _loading
             ? const Center(
-          child: CircularProgressIndicator(color: Color(0xFF0F9D7A)),
+          child: CircularProgressIndicator(color: Color(0xFF0C8466)),
         )
             : Column(
           children: [
@@ -170,7 +171,7 @@ class _AdminCurrencyStationsScreenState
                       ),
                       prefixIcon: const Icon(
                         Icons.search_rounded,
-                        color: Color(0xFF0F9D7A),
+                        color: Color(0xFF0C8466),
                       ),
                       border: InputBorder.none,
                       contentPadding: const EdgeInsets.symmetric(
@@ -185,7 +186,7 @@ class _AdminCurrencyStationsScreenState
               child: _filteredStations.isEmpty
                   ? _buildEmptyState(isDark)
                   : RefreshIndicator(
-                color: const Color(0xFF0F9D7A),
+                color: const Color(0xFF0C8466),
                 onRefresh: _loadStations,
                 child: ListView.builder(
                   padding: const EdgeInsets.all(16),
@@ -235,7 +236,7 @@ class _AdminCurrencyStationsScreenState
           color: isDark ? const Color(0xFF1A1B2E) : Colors.white,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: const Color(0xFF0F9D7A).withValues(alpha: 0.2),
+            color: const Color(0xFF0C8466).withValues(alpha: 0.2),
             width: 1,
           ),
           boxShadow: [
@@ -282,7 +283,7 @@ class _AdminCurrencyStationsScreenState
                     Text(
                       tr('ناچالاک — نرخەکانی پیشان نادرێن'),
                       style: const TextStyle(
-                        fontSize: 11,
+                        fontSize: 12,
                         fontWeight: FontWeight.bold,
                         color: Color(0xFFDC3545),
                       ),
@@ -302,7 +303,7 @@ class _AdminCurrencyStationsScreenState
                           child: Text(
                             tr(address),
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 12,
                               color: isDark
                                   ? Colors.white54
                                   : Colors.grey.shade600,
@@ -319,8 +320,8 @@ class _AdminCurrencyStationsScreenState
                     Text(
                       trf('دۆلار: {0} د.ع', [usdSell.toStringAsFixed(0)]),
                       style: const TextStyle(
-                        fontSize: 11,
-                        color: Color(0xFF0F9D7A),
+                        fontSize: 12,
+                        color: Color(0xFF0C8466),
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -336,17 +337,17 @@ class _AdminCurrencyStationsScreenState
                       child: SizedBox(
                         width: 20,
                         height: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF0F9D7A)),
+                        child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF0C8466)),
                       ),
                     )
                   : Switch(
                       value: active,
-                      activeThumbColor: const Color(0xFF0F9D7A),
+                      activeThumbColor: const Color(0xFF0C8466),
                       onChanged: (v) => _setActive(station, v),
                     ),
             const Icon(
               Icons.chevron_right_rounded,
-              color: Color(0xFF0F9D7A),
+              color: Color(0xFF0C8466),
               size: 22,
             ),
           ],
@@ -361,12 +362,12 @@ class _AdminCurrencyStationsScreenState
       height: 56,
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xFF0F9D7A), Color(0xFF0F9D7A)],
+          colors: [Color(0xFF0C8466), Color(0xFF0C8466)],
         ),
         borderRadius: BorderRadius.circular(14),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF0F9D7A).withValues(alpha: 0.3),
+            color: const Color(0xFF0C8466).withValues(alpha: 0.3),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),

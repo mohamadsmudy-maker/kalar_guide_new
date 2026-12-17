@@ -22,8 +22,8 @@ import '../videos/user_videos.dart';
 /// (تەنها فریاکەوتن سوورە چونکە مانای تایبەتی هەیە).
 /// ڕەنگی هێمن بەپێی بەش (ئایکۆنەکان تەنها ڕەنگ دەگرن، نەک خشتی گەورە)
 const Color _kCity = AppColors.primary; // شین
-const Color _kMedia = Color(0xFFD9822B); // پرتەقاڵی
-const Color _kHelp = Color(0xFF0F9D7A); // سەوز
+const Color _kMedia = Color(0xFFAD5F1C); // پرتەقاڵی
+const Color _kHelp = Color(0xFF0C8466); // سەوز
 
 class ServicesScreen extends StatelessWidget {
   final VoidCallback? onMenuTap;
@@ -175,7 +175,7 @@ class ServicesScreen extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w900,
-                    color: isDark ? Colors.white60 : const Color(0xFF6B7280),
+                    color: isDark ? Colors.white60 : const Color(0xFF5B6270),
                   ),
                 ),
               ),
@@ -321,7 +321,7 @@ class _ServiceRow extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: 11.5,
+                        fontSize: 12,
                         fontWeight: FontWeight.w500,
                         color:
                             isDark ? Colors.white54 : const Color(0xFF8A90A0),

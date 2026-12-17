@@ -28,6 +28,7 @@ import 'config/translations.dart';
 import 'l10n/tr.dart';
 import 'services/app_control.dart';
 import 'services/home_widget_service.dart';
+import 'services/store_prompts_service.dart';
 import 'widgets/common/wide_screen_frame.dart';
 import 'widgets/app_gate.dart';
 import 'services/prayer/prayer_scheduler.dart';
@@ -41,6 +42,8 @@ import 'services/translation_service.dart';
 import 'screens/about/about_screen.dart';
 import 'screens/admin/admin_dashboard.dart';
 import 'screens/admin/admin_news.dart';
+import 'screens/admin/admin_videos.dart' show VideoEditorSheet;
+import 'services/youtube_service.dart';
 import 'services/share_intent_service.dart';
 import 'services/deep_link_service.dart';
 import 'screens/news/news_details.dart';
@@ -223,6 +226,7 @@ Future<void> _start() async {
     // تەنها مۆبایل: فایلی ناوخۆیی و ئاگادارکردنەوەی خۆجێیی
     ComplaintQueue.start(); // 📮 سکاڵا هەڵگیراوەکانی بێ ئینتەرنێت
     unawaited(WasteScheduleService.resync()); // 🗑️ ئاگادارکردنەوەی ئۆتۆمبێلی خۆڵ
+    unawaited(StorePromptsService.run(scaffoldMessengerKey)); // 🏪 نوێکردنەوە و هەڵسەنگاندن
   }
   _trackCrashContext();
   unawaited(LocalFavorites.ensureLoaded());
@@ -494,7 +498,7 @@ class _BootErrorAppState extends State<_BootErrorApp> {
                         maxLines: 4,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          color: Color(0xFFD9822B),
+                          color: Color(0xFFAD5F1C),
                           fontSize: 10,
                         ),
                       ),
@@ -607,7 +611,7 @@ class KalarGuideApp extends StatelessWidget {
             // ✅ ئاراستە بەپێی زمان: کوردی/عەرەبی ڕاست-بۆ-چەپ، ئینگلیزی چەپ-بۆ-ڕاست
             child: Directionality(
               textDirection: AppLang.direction,
-              child: OfflineBanner(child: AppGate(child: child ?? const SizedBox.shrink())),
+              child: OfflineBanner(child: AppGate(child: _KeyboardDismisser(child: child ?? const SizedBox.shrink()))),
             ),
           ),
         );
@@ -624,10 +628,24 @@ class KalarGuideApp extends StatelessWidget {
     return MaterialPageRoute<T>(settings: settings, builder: builder);
   }
 
+  /// گواستنەوەی نەرم (fade) — لە شاشەی سەرەتاوە بۆ ناو ئەپ، بێ ڕاکێشانی لاتەنیشت
+  static PageRouteBuilder<T> _fade<T>(RouteSettings settings, WidgetBuilder builder) {
+    return PageRouteBuilder<T>(
+      settings: settings,
+      transitionDuration: const Duration(milliseconds: 450),
+      reverseTransitionDuration: const Duration(milliseconds: 250),
+      pageBuilder: (context, _, __) => builder(context),
+      transitionsBuilder: (_, animation, __, child) => FadeTransition(
+        opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut),
+        child: child,
+      ),
+    );
+  }
+
   Route<dynamic>? _onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
       case '/main':
-        return _page(settings, (_) => const MainContainerScreen());
+        return _fade(settings, (_) => const MainContainerScreen());
       case '/auth':
         return _page(settings, (_) => const AuthScreen());
       case '/settings':
@@ -684,7 +702,7 @@ class KalarGuideApp extends StatelessWidget {
         if (!AuthSessionManager.isAdmin) return _unauthorizedRoute();
         return _page(settings, (_) => const AdminGallery());
       case '/onboarding':
-        return _page(
+        return _fade(
           settings,
           (context) => OnboardingScreen(
             onComplete: () {
@@ -831,9 +849,27 @@ class _MainContainerScreenState extends State<MainContainerScreen> {
       ));
       return;
     }
+    // 🎬 لینکی یوتیووب → فۆرمی ڤیدیۆ (ناونیشان و وێنە خۆکار دێن)
+    final url = draft.sourceUrl;
+    if (YoutubeService.isVideoUrl(url)) {
+      _openSharedVideo(url!, draft.title);
+      return;
+    }
     Navigator.of(context).push(MaterialPageRoute(
       builder: (_) => AddNewsScreen(draft: draft),
     ));
+  }
+
+  Future<void> _openSharedVideo(String url, String title) async {
+    // ناونیشانی شێر هەندێک جار تەنها لینکەکە یان «Watch on YouTube»ـە؛ oEmbed باشترە
+    final clean = title.contains('http') || title.toLowerCase().contains('youtube') ? null : title;
+    final saved = await VideoEditorSheet.show(context, initialUrl: url, initialTitle: clean);
+    if (saved == true && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(tr('✅ ڤیدیۆکە بڵاوکرایەوە')),
+        backgroundColor: const Color(0xFF0C8466),
+      ));
+    }
   }
 
   Widget _pageAt(int i) {
@@ -972,6 +1008,37 @@ class _MainContainerScreenState extends State<MainContainerScreen> {
 }
 
 // ═══════════════════════════════════════════════════════════
+// ⌨️ داخستنی کیبۆرد: کرتەکردن لە دەرەوەی خانە، یان ڕاکێشانی لیست
+//    (iPhone دوگمەی گەڕانەوەی نییە بۆ داخستنی کیبۆرد)
+// ═══════════════════════════════════════════════════════════
+class _KeyboardDismisser extends StatelessWidget {
+  const _KeyboardDismisser({required this.child});
+
+  final Widget child;
+
+  static void _hide() {
+    final f = FocusManager.instance.primaryFocus;
+    if (f != null && f.hasPrimaryFocus) f.unfocus();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      onTap: _hide,
+      child: NotificationListener<ScrollStartNotification>(
+        // تەنها کاتێک بەکارهێنەر بە پەنجە لیستەکە ڕادەکێشێت
+        onNotification: (n) {
+          if (n.dragDetails != null) _hide();
+          return false;
+        },
+        child: child,
+      ),
+    );
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
 // 🖥️ مێنیوی تەنیشت (شێوازی ماڵپەڕ)
 // ═══════════════════════════════════════════════════════════
 class _WideSideNav extends StatelessWidget {
@@ -1006,7 +1073,7 @@ class _WideSideNav extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(18, 22, 18, 18),
               child: Row(children: [
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(3),
                   child: Image.asset('assets/images/kalar.png', width: 42, height: 42, fit: BoxFit.cover,
                       errorBuilder: (_, __, ___) => const Icon(Icons.explore_rounded, color: active, size: 36)),
                 ),
@@ -1585,10 +1652,10 @@ class _AppDrawer extends StatelessWidget {
             size: 20,
           ),
         ),
+        // ناونیشان جێگیرە («دۆخی تاریک») و سویچەکە دەڵێت کراوەیە یان نا —
+        // پێشتر ناوەکە لەگەڵ دۆخەکە دەگۆڕا و ڕوون نەبوو سویچ چی دەکات.
         title: Text(
-          tr(effectiveIsDark
-              ? _t('theme_dark', 'تاریک 🌙')
-              : _t('theme_light', 'ڕووناک ☀️')),
+          tr('دۆخی تاریک'),
           style: TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.w700,
@@ -1601,7 +1668,8 @@ class _AppDrawer extends StatelessWidget {
             HapticFeedback.selectionClick();
             themeProvider.toggleTheme(value);
           },
-          activeThumbColor: AppColors.primary,
+          activeThumbColor: Colors.white,
+          activeTrackColor: AppColors.primary,
         ),
       ),
     );

@@ -16,10 +16,10 @@ class LanguageFlag extends StatelessWidget {
 
   static const _labels = {'ku': 'کو', 'ar': 'ع', 'fa': 'ف', 'en': 'En'};
   static const _colors = {
-    'ku': Color(0xFF1E88E5),
-    'ar': Color(0xFF0F9D7A),
+    'ku': Color(0xFF1976D2),
+    'ar': Color(0xFF0C8466),
     'fa': Color(0xFF7C3AED),
-    'en': Color(0xFFD9822B),
+    'en': Color(0xFFAD5F1C),
   };
 
   @override

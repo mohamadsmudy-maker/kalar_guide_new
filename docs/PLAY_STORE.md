@@ -14,19 +14,16 @@
 
 ## ١) دروستکردنی فایلی AAB
 
-Play تەنها **`.aab`** وەردەگرێت (نەک APK). لە PowerShell:
+Play تەنها **`.aab`** وەردەگرێت (نەک APK). لە PowerShell، لە ناو فۆڵدەری پرۆژەکە:
 
 ```powershell
-flutter pub get
-flutter build appbundle --release `
-  --obfuscate --split-debug-info=symbols\v1.0.0+1 `
-  --dart-define=SUPABASE_URL=... `
-  --dart-define=SUPABASE_ANON_KEY=... `
-  --dart-define=GOOGLE_WEB_CLIENT_ID=...
+.\build_release.ps1 -Store -Clean
 ```
 
-فایلەکە لێرە دروست دەبێت: `build\app\outputs\bundle\release\app-release.aab`.
-**پۆشەی `symbols\v1.0.0+1` هەڵبگرە** — بۆ خوێندنەوەی Crash ـەکان پێویستە (`flutter symbolize`).
+- پێویستی بە `android\key.properties` و فایلی keystore ـەکەیە؛ ئەگەر نەبن، دەوەستێت (بۆ ئەوەی بە کلیلی debug واژۆ نەکرێت).
+- ژمارەی build لە `pubspec.yaml` خۆکار +1 دەکات (`1.0.0+1` ← `1.0.0+2`). بۆ وەشانی گەورە، ژمارەی پێش `+` خۆت بگۆڕە.
+- فایلەکە: `build\app\outputs\bundle\release\app-release.aab`.
+- **پۆشەی `symbols\<بەروار>` هەڵبگرە** — بۆ خوێندنەوەی Crash ـەکان پێویستە.
 
 ### Crashlytics (ڕاپۆرتی تێکچوون)
 
@@ -64,10 +61,10 @@ firebase crashlytics:symbols:upload --app=<FIREBASE_ANDROID_APP_ID> symbols\v1.0
 
 ## ٤) URL ەکان (Play دەیانخوازێت)
 
-1. **سیاسەتی تایبەتمەندی:** GitHub ← Settings ← **Pages** ← Source `main` / `/docs`. دوای چەند خولەک:
-   `https://mohamadsmudy-maker.github.io/kalar_guide_new/privacy-policy.html`
-2. **سڕینەوەی ئەکاونت:** هەمان شێوە:
-   `https://mohamadsmudy-maker.github.io/kalar_guide_new/delete-account.html`
+دوای `.\deploy_web.ps1` ئەم دوو لاپەڕەیە لەسەر ماڵپەڕەکەن:
+
+1. **سیاسەتی تایبەتمەندی:** `https://kalar-guide.web.app/privacy-policy.html`
+2. **سڕینەوەی ئەکاونت:** `https://kalar-guide.web.app/delete-account.html`
    (لە Play Console ← App content ← Data safety ← «Data deletion» دایبنێ.)
 
 ## ٥) App content
@@ -104,7 +101,7 @@ firebase crashlytics:symbols:upload --app=<FIREBASE_ANDROID_APP_ID> symbols\v1.0
 | `RECORD_AUDIO` | تۆماری دەنگی سکاڵا | لە Data safety بنووسە |
 | `POST_NOTIFICATIONS` | ئاگاداری | |
 | `SCHEDULE_EXACT_ALARM` | بانگ/کاتی نوێژ | Play بۆ ئەم مۆڵەتە ڕوونکردنەوە دەخوازێت؛ بنووسە «ئاگاداری کاتی نوێژ» |
-| `WRITE_EXTERNAL_STORAGE` | — | **لابراوە بۆ ئەندرۆید ١٠+** (`maxSdkVersion=28`) |
+| `WRITE_EXTERNAL_STORAGE` | پاشەکەوتکردنی وێنەی گەلەری | تەنها ئەندرۆید ١٠ و کۆنتر (`maxSdkVersion=29`) |
 
 ## ٨) یەکەم بڵاوکردنەوە
 

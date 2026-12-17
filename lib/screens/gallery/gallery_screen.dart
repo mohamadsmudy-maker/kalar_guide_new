@@ -1,9 +1,12 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import '../../widgets/common/net_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../config/app_colors.dart';
+import '../../models/gallery/gallery_album.dart';
 import '../../models/gallery/gallery_image.dart';
+import 'gallery_album_screen.dart';
+import '../../widgets/gallery/gallery_album_card.dart';
 import '../../services/gallery/gallery_service.dart';
 import '../../services/gallery/gallery_view_tracker.dart';
 import '../../widgets/gallery/gallery_category_chips.dart';
@@ -29,6 +32,7 @@ class _GalleryScreenState extends State<GalleryScreen> {
   final _tracker = GalleryViewTracker();
 
   List<GalleryImage> _images = [];
+  List<GalleryAlbum> _albums = [];
   Map<String, int> _counts = {};
   String? _selectedCategory;
   bool _isLoading = true;
@@ -46,12 +50,16 @@ class _GalleryScreenState extends State<GalleryScreen> {
       _error = null;
     });
     try {
-      final images = await _service.fetchAll();
-      final counts = await _service.countByCategory();
+      final res = await Future.wait([
+        _service.fetchAll(),
+        _service.countByCategory(),
+        _service.fetchAlbums(),
+      ]);
       if (!mounted) return;
       setState(() {
-        _images = images;
-        _counts = counts;
+        _images = res[0] as List<GalleryImage>;
+        _counts = res[1] as Map<String, int>;
+        _albums = res[2] as List<GalleryAlbum>;
         _isLoading = false;
       });
     } catch (e) {
@@ -68,6 +76,47 @@ class _GalleryScreenState extends State<GalleryScreen> {
     return _images.where((i) => i.categoryId == _selectedCategory).toList();
   }
 
+  /// ئەلبومەکان بەپێی فلتەر، تەنها ئەوانەی وێنەیان تێدایە
+  List<GalleryAlbum> get _visibleAlbums => _albums
+      .where((a) => _selectedCategory == null || a.categoryId == _selectedCategory)
+      .where((a) => _albumImages(a.id).isNotEmpty)
+      .toList();
+
+  List<GalleryImage> _albumImages(String albumId) => _images.where((i) => i.albumId == albumId).toList();
+
+  /// وێنە سەربەخۆکان (لە ناو هیچ ئەلبومێکدا نین، یان ئەلبومەکەیان نەماوە)
+  List<GalleryImage> get _standalone {
+    final ids = _albums.map((a) => a.id).toSet();
+    return _visible.where((i) => i.albumId == null || !ids.contains(i.albumId)).toList();
+  }
+
+  void _bumpView(GalleryImage img) {
+    _tracker.increment(img.id);
+    final i = _images.indexWhere((e) => e.id == img.id);
+    if (i != -1 && mounted) {
+      setState(() => _images[i] = _images[i].copyWith(views: _images[i].views + 1));
+    }
+  }
+
+  Future<void> _openAlbum(GalleryAlbum a) async {
+    HapticFeedback.selectionClick();
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => GalleryAlbumScreen(
+          album: a,
+          images: _albumImages(a.id),
+          onViewed: (img) {
+            final i = _images.indexWhere((e) => e.id == img.id);
+            if (i != -1 && mounted) {
+              setState(() => _images[i] = _images[i].copyWith(views: _images[i].views + 1));
+            }
+          },
+        ),
+      ),
+    );
+  }
+
   /// بەرچاوترین وێنە: زۆرترین بینین لەناو فلتەری ئێستادا
   GalleryImage? get _featured {
     final v = _visible;
@@ -77,26 +126,19 @@ class _GalleryScreenState extends State<GalleryScreen> {
 
   int get _totalViews => _images.fold(0, (a, i) => a + i.views);
 
-  Future<void> _onTap(GalleryImage img) async {
+  /// کردنەوەی وێنە لە بینەر؛ [list] = ئەو وێنانەی بە ڕاکێشان دەگۆڕدرێن
+  Future<void> _onTap(GalleryImage img, List<GalleryImage> list) async {
     HapticFeedback.selectionClick();
-    // ئەپدەیتی لۆکاڵی + DB
-    final updated = img.copyWith(views: img.views + 1);
-    setState(() {
-      final i = _images.indexWhere((e) => e.id == img.id);
-      if (i != -1) _images[i] = updated;
-    });
-    _tracker.increment(img.id);
-
+    final snapshot = List.of(list);
+    final index = snapshot.indexWhere((e) => e.id == img.id);
+    _bumpView(img);
     await Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => FullScreenImageViewer(
-          imageUrl: img.imageUrl,
-          imageTitle: img.title,
-          category: GalleryCategoryRegistry.byId(img.categoryId).label,
-          categoryIcon: GalleryCategoryRegistry.byId(img.categoryId).icon,
-          views: updated.views,
-          date: img.createdAt,
+        builder: (_) => FullScreenImageViewer.gallery(
+          snapshot,
+          index < 0 ? 0 : index,
+          onImageShown: _bumpView,
         ),
       ),
     );
@@ -163,7 +205,7 @@ class _GalleryScreenState extends State<GalleryScreen> {
               end: Alignment.bottomCenter,
               colors: isDark
                   ? const [Color(0xFF1A1A22), Color(0xFF232334)]
-                  : const [Color(0xFF1E88E5), Color(0xFF42A5F5)],
+                  : const [Color(0xFF1976D2), Color(0xFF42A5F5)],
             ),
           ),
           child: SafeArea(
@@ -237,7 +279,8 @@ class _GalleryScreenState extends State<GalleryScreen> {
       ];
     }
     final visible = _visible;
-    if (visible.isEmpty) {
+    final albums = _visibleAlbums;
+    if (visible.isEmpty && albums.isEmpty) {
       return [
         SliverFillRemaining(
           hasScrollBody: false,
@@ -247,13 +290,49 @@ class _GalleryScreenState extends State<GalleryScreen> {
     }
 
     final featured = _featured;
+    final standalone = _standalone;
     final rest = featured == null
-        ? visible
-        : visible.where((i) => i.id != featured.id).toList();
+        ? standalone
+        : standalone.where((i) => i.id != featured.id).toList();
 
     return [
       if (featured != null)
         SliverToBoxAdapter(child: _buildFeatured(featured, isDark)),
+      if (albums.isNotEmpty) ...[
+        SliverToBoxAdapter(
+          child: _sectionTitle(Icons.folder_copy_rounded, tr('ئەلبومەکان'), albums.length, isDark),
+        ),
+        SliverToBoxAdapter(
+          child: SizedBox(
+            height: 214,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              physics: const BouncingScrollPhysics(),
+              itemCount: albums.length,
+              separatorBuilder: (_, __) => const SizedBox(width: 12),
+              itemBuilder: (_, i) {
+                final a = albums[i];
+                final imgs = _albumImages(a.id);
+                return SizedBox(
+                  width: 160,
+                  child: GalleryAlbumCard(
+                    album: a,
+                    coverUrl: a.coverUrl ?? imgs.first.imageUrl,
+                    count: imgs.length,
+                    isDark: isDark,
+                    onTap: () => _openAlbum(a),
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
+        if (rest.isNotEmpty)
+          SliverToBoxAdapter(
+            child: _sectionTitle(Icons.photo_rounded, tr('وێنەکان'), rest.length, isDark),
+          ),
+      ],
       SliverPadding(
         padding: const EdgeInsets.fromLTRB(12, 4, 12, 24),
         sliver: SliverGrid(
@@ -267,7 +346,7 @@ class _GalleryScreenState extends State<GalleryScreen> {
             (_, i) => GalleryImageCard(
               image: rest[i],
               isDark: isDark,
-              onTap: () => _onTap(rest[i]),
+              onTap: () => _onTap(rest[i], rest),
             ),
             childCount: rest.length,
           ),
@@ -275,6 +354,36 @@ class _GalleryScreenState extends State<GalleryScreen> {
       ),
     ];
   }
+
+  Widget _sectionTitle(IconData icon, String text, int count, bool isDark) => Padding(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
+        child: Row(
+          children: [
+            Icon(icon, size: 18, color: AppColors.primary),
+            const SizedBox(width: 8),
+            Text(
+              text,
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w900,
+                color: isDark ? Colors.white : AppColors.textPrimary,
+              ),
+            ),
+            const SizedBox(width: 8),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+              decoration: BoxDecoration(
+                color: AppColors.primary.withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Text(
+                toLocalDigits('$count'),
+                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: AppColors.primary),
+              ),
+            ),
+          ],
+        ),
+      );
 
   /// ⭐ وێنەی بەرچاو — زۆرترین بینین، بە پانی تەواو
   Widget _buildFeatured(GalleryImage img, bool isDark) {
@@ -285,7 +394,7 @@ class _GalleryScreenState extends State<GalleryScreen> {
         button: true,
         label: img.title,
         child: GestureDetector(
-          onTap: () => _onTap(img),
+          onTap: () => _onTap(img, _visible),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(22),
             child: AspectRatio(
@@ -293,7 +402,7 @@ class _GalleryScreenState extends State<GalleryScreen> {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  CachedNetworkImage(
+                  NetImage(
                     imageUrl: img.imageUrl,
                     fit: BoxFit.cover,
                     memCacheWidth: 1000,
@@ -331,7 +440,7 @@ class _GalleryScreenState extends State<GalleryScreen> {
                           horizontal: 10, vertical: 5),
                       decoration: BoxDecoration(
                         gradient: const LinearGradient(
-                          colors: [Color(0xFFD9822B), Color(0xFFF2A65A)],
+                          colors: [Color(0xFFAD5F1C), Color(0xFFF2A65A)],
                         ),
                         borderRadius: BorderRadius.circular(20),
                         boxShadow: const [
@@ -348,7 +457,7 @@ class _GalleryScreenState extends State<GalleryScreen> {
                             tr('بەرچاوترین'),
                             style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 10.5,
+                              fontSize: 12,
                               fontWeight: FontWeight.w900,
                             ),
                           ),
@@ -387,7 +496,7 @@ class _GalleryScreenState extends State<GalleryScreen> {
                               tr(cat.label),
                               style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.9),
-                                fontSize: 11,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
@@ -399,7 +508,7 @@ class _GalleryScreenState extends State<GalleryScreen> {
                               toLocalDigits('${img.views}'),
                               style: const TextStyle(
                                 color: Colors.white,
-                                fontSize: 11,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w800,
                               ),
                             ),

@@ -96,7 +96,7 @@ class _NeighborhoodAlertsCardState extends State<NeighborhoodAlertsCard> {
                     Text(tr('ئاگاداریی ئەم گەڕەکەم بۆ بنێرە'),
                         style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: fg)),
                     Text(tr('بڕینی ئاو، کارەبا و ئاگادارییە گرنگەکان'),
-                        style: TextStyle(fontSize: 11.5, color: sub)),
+                        style: TextStyle(fontSize: 12, color: sub)),
                   ],
                 ),
               ),
@@ -137,7 +137,7 @@ class _NeighborhoodAlertsCardState extends State<NeighborhoodAlertsCard> {
                     if (a.createdAt != null)
                       Text(
                         AppLang.localDigits('${a.createdAt!.day}/${a.createdAt!.month}', AppLang.code),
-                        style: TextStyle(fontSize: 11.5, color: sub),
+                        style: TextStyle(fontSize: 12, color: sub),
                       ),
                   ],
                 ),

@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/tr.dart';
 import '../../services/neighborhood_alert_service.dart';
 
-const _blue = Color(0xFF1E88E5);
+const _blue = Color(0xFF1976D2);
 
 class AdminNeighborhoodAlertsScreen extends StatefulWidget {
   const AdminNeighborhoodAlertsScreen({super.key});
@@ -78,7 +78,7 @@ class _AdminNeighborhoodAlertsScreenState extends State<AdminNeighborhoodAlertsS
     if (sent == true && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: const Color(0xFF0F9D7A),
+        backgroundColor: const Color(0xFF0C8466),
         content: Text(tr('ئاگادارییەکە نێردرا')),
       ));
       _load();

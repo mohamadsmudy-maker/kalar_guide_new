@@ -195,7 +195,7 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
                 ),
                 prefixIcon: const Icon(
                   Icons.search_rounded,
-                  color: Color(0xFF1E88E5),
+                  color: Color(0xFF1976D2),
                 ),
                 suffixIcon: _controller.text.isNotEmpty
                     ? IconButton(
@@ -277,7 +277,7 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
                       subtitle: Text(
                         '${_digits('${n.totalStores}', lang)} ${t('places')}',
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 12,
                           color: isDark
                               ? Colors.white54
                               : Colors.grey.shade600,

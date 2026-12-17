@@ -415,7 +415,7 @@ class _MultiCurrencyChartWidgetState extends State<MultiCurrencyChartWidget> {
                   const SizedBox(width: 3),
                   Text(
                     tr('Zoom بە دوو پەنجە'),
-                    style: const TextStyle(fontSize: 9, color: Color(0xFF757575)),
+                    style: const TextStyle(fontSize: 11, color: Color(0xFF757575)),
                   ),
                 ],
               ),
@@ -431,7 +431,7 @@ class _MultiCurrencyChartWidgetState extends State<MultiCurrencyChartWidget> {
           child: Text(
             '${_selectedCodes.length}/5',
             style: const TextStyle(
-              fontSize: 10,
+              fontSize: 12,
               fontWeight: FontWeight.bold,
               color: Color(0xFF059669),
             ),
@@ -488,7 +488,7 @@ class _MultiCurrencyChartWidgetState extends State<MultiCurrencyChartWidget> {
                 child: Text(
                   tr(range['label']!),
                   style: TextStyle(
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.w900,
                     color: isSelected
                         ? Colors.white
@@ -524,7 +524,7 @@ class _MultiCurrencyChartWidgetState extends State<MultiCurrencyChartWidget> {
               label: tr('کڕین'),
               icon: Icons.shopping_cart_rounded,
               value: 'buy',
-              color: const Color(0xFF1E88E5),
+              color: const Color(0xFF1976D2),
             ),
           ),
           Expanded(
@@ -641,7 +641,7 @@ class _MultiCurrencyChartWidgetState extends State<MultiCurrencyChartWidget> {
                 Text(
                   tr(code.toUpperCase()),
                   style: TextStyle(
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.w900,
                     color: isSelected
                         ? Colors.white
@@ -688,7 +688,7 @@ class _MultiCurrencyChartWidgetState extends State<MultiCurrencyChartWidget> {
           Text(
             tr(_isZoomed ? 'Zoom کراوە' : 'دۆخی ئاسایی'),
             style: TextStyle(
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: FontWeight.bold,
               color: _isZoomed
                   ? const Color(0xFF10B981)
@@ -809,7 +809,7 @@ class _MultiCurrencyChartWidgetState extends State<MultiCurrencyChartWidget> {
                     return Text(
                       value.toStringAsFixed(0),
                       style: TextStyle(
-                        fontSize: 9,
+                        fontSize: 11,
                         color:
                         widget.isDark ? Colors.white54 : Colors.grey.shade600,
                         fontWeight: FontWeight.bold,
@@ -835,7 +835,7 @@ class _MultiCurrencyChartWidgetState extends State<MultiCurrencyChartWidget> {
                       child: Text(
                         '${date.day}/${date.month}',
                         style: TextStyle(
-                          fontSize: 9,
+                          fontSize: 11,
                           color: widget.isDark
                               ? Colors.white54
                               : Colors.grey.shade600,
@@ -873,7 +873,7 @@ class _MultiCurrencyChartWidgetState extends State<MultiCurrencyChartWidget> {
                       TextStyle(
                         color: color,
                         fontWeight: FontWeight.w900,
-                        fontSize: 11,
+                        fontSize: 12,
                       ),
                       children: [
                         TextSpan(
@@ -989,7 +989,7 @@ class _MultiCurrencyChartWidgetState extends State<MultiCurrencyChartWidget> {
                     tr(code.toUpperCase()),
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 10,
+                      fontSize: 12,
                       fontWeight: FontWeight.w900,
                     ),
                   ),
@@ -1019,7 +1019,7 @@ class _MultiCurrencyChartWidgetState extends State<MultiCurrencyChartWidget> {
                     Text(
                       tr(_priceType == 'buy' ? 'نرخی کڕین' : 'نرخی فرۆشتن'),
                       style: TextStyle(
-                        fontSize: 9,
+                        fontSize: 11,
                         color: widget.isDark
                             ? Colors.white54
                             : Colors.grey.shade600,
@@ -1062,7 +1062,7 @@ class _MultiCurrencyChartWidgetState extends State<MultiCurrencyChartWidget> {
                         Text(
                           '${isUp ? "+" : ""}${percent.toStringAsFixed(1)}%',
                           style: TextStyle(
-                            fontSize: 10,
+                            fontSize: 12,
                             fontWeight: FontWeight.w900,
                             color: isUp
                                 ? const Color(0xFFEF4444)
@@ -1075,7 +1075,7 @@ class _MultiCurrencyChartWidgetState extends State<MultiCurrencyChartWidget> {
                     Text(
                       tr('بێ گۆڕانکاری'),
                       style: TextStyle(
-                        fontSize: 9,
+                        fontSize: 11,
                         color:
                         widget.isDark ? Colors.white54 : Colors.grey.shade600,
                       ),
@@ -1124,7 +1124,7 @@ class _MultiCurrencyChartWidgetState extends State<MultiCurrencyChartWidget> {
           Text(
             tr('ماوەیەکی تر هەڵبژێرە'),
             style: TextStyle(
-              fontSize: 11,
+              fontSize: 12,
               color: widget.isDark ? Colors.white60 : Colors.grey.shade600,
             ),
           ),

@@ -305,7 +305,7 @@ class _CategoriesScreenState extends State<CategoriesScreen>
                               decoration: BoxDecoration(
                                 gradient: const LinearGradient(
                                   colors: [
-                                    Color(0xFF1E88E5),
+                                    Color(0xFF1976D2),
                                     Color(0xFF6C5CE7),
                                   ],
                                   begin: Alignment.topLeft,
@@ -314,7 +314,7 @@ class _CategoriesScreenState extends State<CategoriesScreen>
                                 borderRadius: BorderRadius.circular(20),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: const Color(0xFF1E88E5)
+                                    color: const Color(0xFF1976D2)
                                         .withValues(alpha: 0.5),
                                     blurRadius: 24,
                                     offset: const Offset(0, 10),
@@ -609,7 +609,7 @@ class _CategoriesScreenState extends State<CategoriesScreen>
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
-                                      fontSize: 11,
+                                      fontSize: 12,
                                       fontWeight: FontWeight.w800,
                                       color: empty ? sub : (isDark ? Colors.white : color),
                                     ),

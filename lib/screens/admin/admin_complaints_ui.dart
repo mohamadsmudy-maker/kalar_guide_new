@@ -39,7 +39,7 @@ extension _AdminComplaintsProScreenStateUi on _AdminComplaintsProScreenState {
   // 📈 Stats
   // ═══════════════════════════════════════════════════════════
   Widget _buildSliverStats(bool isDark) {
-    const green = Color(0xFF0F9D7A);
+    const green = Color(0xFF0C8466);
     return SliverToBoxAdapter(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -54,7 +54,7 @@ extension _AdminComplaintsProScreenStateUi on _AdminComplaintsProScreenState {
                     tr('چاوەڕوان'),
                     _pendingCount,
                     Icons.hourglass_top_rounded,
-                    const Color(0xFFD9822B),
+                    const Color(0xFFAD5F1C),
                     isDark),
                 const SizedBox(width: 8),
                 _buildMiniStat(
@@ -68,7 +68,7 @@ extension _AdminComplaintsProScreenStateUi on _AdminComplaintsProScreenState {
                     tr('تەواو'),
                     _completedCount,
                     Icons.check_circle_rounded,
-                    const Color(0xFF1E88E5),
+                    const Color(0xFF1976D2),
                     isDark),
               ],
             ),
@@ -89,7 +89,7 @@ extension _AdminComplaintsProScreenStateUi on _AdminComplaintsProScreenState {
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(
-                          colors: [Color(0xFF0F9D7A), Color(0xFF0F9D7A)]),
+                          colors: [Color(0xFF0C8466), Color(0xFF0C8466)]),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: const Icon(Icons.trending_up_rounded,
@@ -102,7 +102,7 @@ extension _AdminComplaintsProScreenStateUi on _AdminComplaintsProScreenState {
                       children: [
                         Text(tr('ڕێژەی جێبەجێکردن'),
                             style: const TextStyle(
-                                fontSize: 11,
+                                fontSize: 12,
                                 fontWeight: FontWeight.bold,
                                 color: green)),
                         const SizedBox(height: 4),
@@ -117,7 +117,7 @@ extension _AdminComplaintsProScreenStateUi on _AdminComplaintsProScreenState {
                               trf('{0} لە {1}',
                                   [_ku(_completedCount), _ku(_allCount)]),
                               style: TextStyle(
-                                  fontSize: 11,
+                                  fontSize: 12,
                                   color: Colors.grey.shade600,
                                   fontWeight: FontWeight.bold)),
                         ]),
@@ -178,7 +178,7 @@ extension _AdminComplaintsProScreenStateUi on _AdminComplaintsProScreenState {
           const SizedBox(height: 2),
           Text(tr(label),
               style: TextStyle(
-                  fontSize: 10,
+                  fontSize: 12,
                   color: isDark ? Colors.white54 : Colors.grey.shade600,
                   fontWeight: FontWeight.bold),
               maxLines: 1,
@@ -246,7 +246,7 @@ extension _AdminComplaintsProScreenStateUi on _AdminComplaintsProScreenState {
                 ),
                 child: Text(tr(_ku(count)),
                     style: TextStyle(
-                        fontSize: 10,
+                        fontSize: 12,
                         fontWeight: FontWeight.w900,
                         color: selected ? Colors.white : color)),
               ),
@@ -345,7 +345,7 @@ extension _AdminComplaintsProScreenStateUi on _AdminComplaintsProScreenState {
   Widget _chip(String label, IconData icon, Color color, {double? maxWidth}) {
     final text = Text(tr(label),
         style:
-            TextStyle(fontSize: 10, fontWeight: FontWeight.w900, color: color),
+            TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: color),
         maxLines: 1,
         overflow: TextOverflow.ellipsis);
     return Container(
@@ -383,7 +383,7 @@ extension _AdminComplaintsProScreenStateUi on _AdminComplaintsProScreenState {
           constraints: const BoxConstraints(maxWidth: 120),
           child: Text(tr(label),
               style: TextStyle(
-                  fontSize: 10, fontWeight: FontWeight.bold, color: color),
+                  fontSize: 12, fontWeight: FontWeight.bold, color: color),
               maxLines: 1,
               overflow: TextOverflow.ellipsis),
         ),
@@ -421,7 +421,7 @@ extension _AdminComplaintsProScreenStateUi on _AdminComplaintsProScreenState {
           const SizedBox(width: 4),
           Text(tr(label),
               style: const TextStyle(
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: FontWeight.w900,
                   color: Colors.white)),
         ]),

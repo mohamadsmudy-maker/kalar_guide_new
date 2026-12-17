@@ -20,6 +20,7 @@ create table departments(id bigserial primary key, name_ku text, user_phone text
 create table department_services(id bigserial primary key, department_id bigint, name text);
 create table complaints(id bigserial primary key, user_id text, status text default 'pending', admin_notes text);
 create table events(id bigserial primary key, title text, views int default 0);
+create table gallery(id bigserial primary key, image_url text, title text, views int default 0, created_at timestamptz default now());
 create table banners(id bigserial primary key, title text);
 create table weather(id bigserial primary key, temp int);
 create table main_categories(id bigserial primary key, name text);

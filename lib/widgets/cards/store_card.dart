@@ -1,6 +1,7 @@
 import '../../models/opening_hours.dart';
 import '../opening_hours_widgets.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
@@ -70,7 +71,10 @@ class StoreCard extends StatelessWidget {
     final rawName = store['name']?.toString().trim() ?? '';
     final name = rawName.isEmpty ? t('store') : rawName;
     final address = PlaceDisplay.address(store['address']);
-    final category = store['category']?.toString().trim() ?? '';
+    // ژێربەش (وەک «پەیمانگا») ڕوونترە لە بەشە گشتییەکە
+    final sub = store['sub_category']?.toString().trim() ?? '';
+    final category =
+        sub.isNotEmpty ? sub : (store['category']?.toString().trim() ?? '');
     final image = store['image']?.toString().trim() ?? '';
     final isVerified = store['is_verified'] == true;
 
@@ -97,7 +101,7 @@ class StoreCard extends StatelessWidget {
       if (isVerified) t('verified'),
     ].join(', ');
 
-    return Padding(
+    final card = Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child: Semantics(
         button: onTap != null,
@@ -224,7 +228,8 @@ class StoreCard extends StatelessWidget {
                               letterSpacing: 0.2,
                               height: 1.35,
                             ),
-                            maxLines: 2,
+                            // ناوی درێژ (وەک ناوی مەڵبەند و ڕێکخراوەکان) تەواو دەردەکەوێت
+                            maxLines: 3,
                           ),
                           const SizedBox(height: 6),
                           Row(
@@ -240,7 +245,7 @@ class StoreCard extends StatelessWidget {
                                   text: address,
                                   lang: lang,
                                   style: TextStyle(
-                                    fontSize: 11,
+                                    fontSize: 12,
                                     fontWeight: FontWeight.w600,
                                     color: isDark
                                         ? Colors.white60
@@ -266,7 +271,7 @@ class StoreCard extends StatelessWidget {
                                       text: category,
                                       lang: lang,
                                       style: TextStyle(
-                                        fontSize: 9,
+                                        fontSize: 11,
                                         fontWeight: FontWeight.w900,
                                         color: accent,
                                       ),
@@ -284,7 +289,7 @@ class StoreCard extends StatelessWidget {
                                         Text(
                                           tr(distanceText),
                                           style: const TextStyle(
-                                            fontSize: 9,
+                                            fontSize: 11,
                                             color: AppColors.toneSlate,
                                             fontWeight: FontWeight.w900,
                                           ),
@@ -367,6 +372,9 @@ class StoreCard extends StatelessWidget {
         ),
       ),
     );
+    // ✨ کارتەکە بە نەرمی دەردەکەوێت (ئەگەر مۆبایلەکە جووڵەی کەم نەکردبێتەوە)
+    if (MediaQuery.of(context).disableAnimations) return card;
+    return card.animate().fadeIn(duration: 280.ms).slideY(begin: 0.06, end: 0, duration: 320.ms, curve: Curves.easeOutCubic);
   }
 }
 

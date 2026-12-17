@@ -67,7 +67,7 @@ class _CurrencyHistoryScreenState extends State<CurrencyHistoryScreen> {
       languageId: lang,
       initialFrom: _fromDate,
       initialTo: _toDate,
-      primaryColor: const Color(0xFF0F9D7A),
+      primaryColor: const Color(0xFF0C8466),
     );
 
     if (picked != null) {
@@ -90,7 +90,7 @@ class _CurrencyHistoryScreenState extends State<CurrencyHistoryScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(tr('هیچ داتایەک نییە بۆ ڕاپۆرت')),
-            backgroundColor: const Color(0xFFD9822B),
+            backgroundColor: const Color(0xFFAD5F1C),
           ),
         );
         return;
@@ -158,7 +158,7 @@ class _CurrencyHistoryScreenState extends State<CurrencyHistoryScreen> {
                 tr(widget.currencyType != null
                     ? '${widget.stationName} • ${CurrencyService.getNameKu(widget.currencyType!)}'
                     : widget.stationName),
-                style: const TextStyle(fontSize: 11, color: Colors.white70),
+                style: const TextStyle(fontSize: 12, color: Colors.white70),
               ),
             ],
           ),
@@ -174,7 +174,7 @@ class _CurrencyHistoryScreenState extends State<CurrencyHistoryScreen> {
                 height: 18,
                 child: CircularProgressIndicator(
                   strokeWidth: 2,
-                  color: Color(0xFF0F9D7A),
+                  color: Color(0xFF0C8466),
                 ),
               )
                   : const Icon(Icons.picture_as_pdf_rounded),
@@ -190,12 +190,12 @@ class _CurrencyHistoryScreenState extends State<CurrencyHistoryScreen> {
         ),
         body: _loading
             ? const Center(
-          child: CircularProgressIndicator(color: Color(0xFF0F9D7A)),
+          child: CircularProgressIndicator(color: Color(0xFF0C8466)),
         )
             : _history.isEmpty
             ? _buildEmptyState(isDark)
             : RefreshIndicator(
-          color: const Color(0xFF0F9D7A),
+          color: const Color(0xFF0C8466),
           onRefresh: _loadHistory,
           child: ListView(
             padding: const EdgeInsets.all(16),
@@ -242,12 +242,12 @@ class _CurrencyHistoryScreenState extends State<CurrencyHistoryScreen> {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           gradient: const LinearGradient(
-            colors: [Color(0xFF0D47A1), Color(0xFF1E88E5)],
+            colors: [Color(0xFF0D47A1), Color(0xFF1976D2)],
           ),
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
-              color: const Color(0xFF0F9D7A).withValues(alpha: 0.3),
+              color: const Color(0xFF0C8466).withValues(alpha: 0.3),
               blurRadius: 12,
               offset: const Offset(0, 4),
             ),
@@ -381,15 +381,15 @@ class _CurrencyHistoryScreenState extends State<CurrencyHistoryScreen> {
                                 vertical: 2,
                               ),
                               decoration: BoxDecoration(
-                                color: const Color(0xFF0F9D7A)
+                                color: const Color(0xFF0C8466)
                                     .withValues(alpha: 0.15),
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: Text(
                                 tr('نوێترین'),
                                 style: const TextStyle(
-                                  fontSize: 9,
-                                  color: Color(0xFF0F9D7A),
+                                  fontSize: 11,
+                                  color: Color(0xFF0C8466),
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -402,7 +402,7 @@ class _CurrencyHistoryScreenState extends State<CurrencyHistoryScreen> {
                         Text(
                           tr(_formatFullDate(createdAt)),
                           style: TextStyle(
-                            fontSize: 10,
+                            fontSize: 12,
                             color: isDark ? Colors.white54 : Colors.grey.shade600,
                           ),
                         ),
@@ -459,7 +459,7 @@ class _CurrencyHistoryScreenState extends State<CurrencyHistoryScreen> {
                   Text(
                     tr(updatedBy),
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: 12,
                       color: isDark ? Colors.white54 : Colors.grey.shade600,
                     ),
                   ),
@@ -469,7 +469,7 @@ class _CurrencyHistoryScreenState extends State<CurrencyHistoryScreen> {
                       child: Text(
                         '• $notes',
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 12,
                           color:
                           isDark ? Colors.white70 : Colors.grey.shade700,
                           fontStyle: FontStyle.italic,
@@ -498,7 +498,7 @@ class _CurrencyHistoryScreenState extends State<CurrencyHistoryScreen> {
     final color = isIncrease
         ? const Color(0xFFDC3545)
         : isDecrease
-        ? const Color(0xFF0F9D7A)
+        ? const Color(0xFF0C8466)
         : Colors.grey;
 
     return Column(
@@ -507,7 +507,7 @@ class _CurrencyHistoryScreenState extends State<CurrencyHistoryScreen> {
         Text(
           tr(label),
           style: TextStyle(
-            fontSize: 10,
+            fontSize: 12,
             color: isDark ? Colors.white54 : Colors.grey.shade600,
             fontWeight: FontWeight.bold,
           ),
@@ -536,7 +536,7 @@ class _CurrencyHistoryScreenState extends State<CurrencyHistoryScreen> {
               Text(
                 '${isIncrease ? "+" : ""}${(newPrice - oldPrice).toStringAsFixed(0)}',
                 style: TextStyle(
-                  fontSize: 10,
+                  fontSize: 12,
                   color: color,
                   fontWeight: FontWeight.bold,
                 ),
@@ -556,7 +556,7 @@ class _CurrencyHistoryScreenState extends State<CurrencyHistoryScreen> {
           height: 20,
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-              colors: [Color(0xFF0D47A1), Color(0xFF1E88E5)],
+              colors: [Color(0xFF0D47A1), Color(0xFF1976D2)],
             ),
             borderRadius: BorderRadius.circular(4),
           ),
@@ -641,7 +641,7 @@ class _CurrencyHistoryScreenState extends State<CurrencyHistoryScreen> {
       if (hex.length == 6) hex = 'FF$hex';
       return Color(int.parse(hex, radix: 16));
     } catch (_) {
-      return const Color(0xFF0F9D7A);
+      return const Color(0xFF0C8466);
     }
   }
 }

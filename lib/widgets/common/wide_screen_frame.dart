@@ -32,6 +32,10 @@ class WideLayout {
 /// دەکرێنەوە (وەک داشبۆرد)، نەک پانی فۆرم.
 abstract interface class WidePage {}
 
+/// ئەو شاشانەی ئەمە implement دەکەن لە کۆمپیوتەر بە هەموو پانی شاشەکە
+/// دەکرێنەوە (نەخشەکان).
+abstract interface class FullWidthPage {}
+
 /// ناوەڕۆکێک لە ناوەڕاست بە پانی دیاریکراو؛ شاشەکان پانی ڕاستەقینەی خۆیان دەبینن
 class CenteredPane extends StatelessWidget {
   const CenteredPane({super.key, required this.width, required this.child, this.shadow = true});
@@ -87,11 +91,13 @@ class WidePageTransitionsBuilder extends PageTransitionsBuilder {
   ) {
     var page = child;
     if (WideLayout.isWide(context) && route.settings.name != '/main') {
-      final wide = route is MaterialPageRoute<T> && route.builder(context) is WidePage;
-      page = CenteredPane(
-        width: wide ? WideLayout.widePageWidth : WideLayout.pageWidth,
-        child: child,
-      );
+      final built = route is MaterialPageRoute<T> ? route.builder(context) : null;
+      if (built is! FullWidthPage) {
+        page = CenteredPane(
+          width: built is WidePage ? WideLayout.widePageWidth : WideLayout.pageWidth,
+          child: child,
+        );
+      }
     }
     return _base.buildTransitions(route, context, animation, secondaryAnimation, page);
   }

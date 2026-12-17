@@ -1,4 +1,5 @@
 // lib/screens/neighborhoods/neighborhoods_map_screen.dart
+import '../../widgets/common/wide_screen_frame.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:provider/provider.dart';
@@ -7,8 +8,9 @@ import 'package:supabase_flutter/supabase_flutter.dart' hide MapType;
 import '../../config/app_colors.dart';
 import '../../config/settings_provider.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/maps/adaptive_google_map.dart';
 
-class NeighborhoodsMapScreen extends StatefulWidget {
+class NeighborhoodsMapScreen extends StatefulWidget implements FullWidthPage {
   const NeighborhoodsMapScreen({super.key});
 
   @override
@@ -161,7 +163,7 @@ class _NeighborhoodsMapScreenState extends State<NeighborhoodsMapScreen> {
             ? _buildErrorState()
             : Stack(
           children: [
-            GoogleMap(
+            AdaptiveGoogleMap(
               initialCameraPosition: _kalarCenter,
               onMapCreated: (controller) {
                 _mapController = controller;

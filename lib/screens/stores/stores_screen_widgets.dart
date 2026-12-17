@@ -6,7 +6,8 @@ part of 'stores_screen.dart';
 extension _StoresScreenStateWidgets on _StoresScreenState {
   Widget _buildFilterButton(bool isDark) {
     final n = (_selectedType != 'هەموو' ? 1 : 0) +
-        (_selectedCategory != 'هەموو' ? 1 : 0);
+        (_selectedCategory != 'هەموو' ? 1 : 0) +
+        (_selectedSub != null ? 1 : 0);
     return Tooltip(
       message: tr('فلتەرکردن و ڕیزکردن'),
       child: GestureDetector(
@@ -42,16 +43,16 @@ extension _StoresScreenStateWidgets on _StoresScreenState {
                   height: 18,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFC2557A),
+                    color: const Color(0xFFB44A6E),
                     shape: BoxShape.circle,
                     border: Border.all(
                         color: isDark ? const Color(0xFF0F0F14) : Colors.white,
                         width: 2),
                   ),
-                  child: Text('$n',
+                  child: Text(PlaceDisplay.digits(n),
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 9,
+                          fontSize: 11,
                           fontWeight: FontWeight.w900)),
                 ),
               ),
@@ -125,7 +126,7 @@ extension _StoresScreenStateWidgets on _StoresScreenState {
                   maxLines: 2,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 10.5,
+                    fontSize: 12,
                     height: 1.25,
                     fontWeight: FontWeight.w800,
                     color: selected
@@ -138,7 +139,7 @@ extension _StoresScreenStateWidgets on _StoresScreenState {
                 Text(
                   PlaceDisplay.digits(count),
                   style: TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w900,
                     color: selected ? Colors.white : color,
                   ),
@@ -249,7 +250,7 @@ extension _StoresScreenStateWidgets on _StoresScreenState {
     final distance = _calculateDistance(lat, lng);
 
     final accentColor =
-        isGov ? const Color(0xFF0F9D7A) : const Color(0xFFC2557A);
+        isGov ? const Color(0xFF0C8466) : const Color(0xFFB44A6E);
 
     return GestureDetector(
       onTap: () {
@@ -321,15 +322,15 @@ extension _StoresScreenStateWidgets on _StoresScreenState {
                       Row(
                         children: [
                           const Icon(Icons.near_me_rounded,
-                              size: 10, color: Color(0xFF0F9D7A)),
+                              size: 10, color: Color(0xFF0C8466)),
                           const SizedBox(width: 3),
                           Text(
                             trf('{0} کم', [
                               PlaceDisplay.digits(distance.toStringAsFixed(1))
                             ]),
                             style: const TextStyle(
-                              fontSize: 10,
-                              color: Color(0xFF0F9D7A),
+                              fontSize: 12,
+                              color: Color(0xFF0C8466),
                               fontWeight: FontWeight.w900,
                             ),
                           ),
@@ -470,7 +471,7 @@ extension _StoresScreenStateWidgets on _StoresScreenState {
                   textDirection: TextDirection.ltr,
                   maxLines: 4,
                   style: TextStyle(
-                    fontSize: 10.5,
+                    fontSize: 12,
                     height: 1.4,
                     color: isDark ? Colors.white60 : Colors.grey.shade600,
                   ),
@@ -545,7 +546,7 @@ extension _StoresScreenStateWidgets on _StoresScreenState {
               Text(
                 PlaceDisplay.digits(count),
                 style: TextStyle(
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.w900,
                     color: fg.withValues(alpha: 0.7)),
               ),

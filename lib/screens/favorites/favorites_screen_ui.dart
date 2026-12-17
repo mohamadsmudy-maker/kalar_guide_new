@@ -25,7 +25,7 @@ extension _FavoritesScreenStateUi on _FavoritesScreenState {
               child: Text(
                 tr(_ku(count)),
                 style: const TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w900,
                     color: Colors.white),
               ),
@@ -119,7 +119,7 @@ extension _FavoritesScreenStateUi on _FavoritesScreenState {
         Text(tr('لابردن'),
             style: const TextStyle(
                 color: Colors.white,
-                fontSize: 11,
+                fontSize: 12,
                 fontWeight: FontWeight.w900)),
       ],
     ),
@@ -179,7 +179,7 @@ extension _FavoritesScreenStateUi on _FavoritesScreenState {
                     ? 'هەڵوەشاندنەوە'
                     : 'هەموو'),
                 style: TextStyle(
-                    fontSize: 11, fontWeight: FontWeight.w900, color: color),
+                    fontSize: 12, fontWeight: FontWeight.w900, color: color),
               ),
             ),
           ),
@@ -206,7 +206,7 @@ extension _FavoritesScreenStateUi on _FavoritesScreenState {
                     const SizedBox(width: 4),
                     Text(tr('سڕینەوە'),
                         style: const TextStyle(
-                            fontSize: 11,
+                            fontSize: 12,
                             fontWeight: FontWeight.w900,
                             color: Colors.white)),
                   ],
@@ -329,7 +329,7 @@ extension _FavoritesScreenStateUi on _FavoritesScreenState {
                           child: Text(
                             tr(PlaceDisplay.address(store['address'])),
                             style: TextStyle(
-                                fontSize: 11,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w600,
                                 color: _sub(isDark)),
                             maxLines: 1,
@@ -353,7 +353,7 @@ extension _FavoritesScreenStateUi on _FavoritesScreenState {
                           Flexible(
                             child: Text(tr(ago),
                                 style: TextStyle(
-                                    fontSize: 10,
+                                    fontSize: 12,
                                     color: isDark
                                         ? Colors.white60
                                         : Colors.grey.shade600),
@@ -442,12 +442,12 @@ extension _FavoritesScreenStateUi on _FavoritesScreenState {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             const Icon(Icons.favorite_rounded,
-                                color: Color(0xFFC2557A), size: 12),
+                                color: Color(0xFFB44A6E), size: 12),
                             const SizedBox(width: 4),
                             Text(tr('دڵخواز'),
                                 style: const TextStyle(
                                     color: Colors.white,
-                                    fontSize: 10,
+                                    fontSize: 12,
                                     fontWeight: FontWeight.w900)),
                           ],
                         ),
@@ -496,7 +496,7 @@ extension _FavoritesScreenStateUi on _FavoritesScreenState {
                               const SizedBox(width: 4),
                               Text(tr(ago),
                                   style: TextStyle(
-                                      fontSize: 10,
+                                      fontSize: 12,
                                       color: isDark
                                           ? Colors.white60
                                           : Colors.grey.shade600)),

@@ -64,7 +64,7 @@ class _DepartmentServicesScreenState extends State<DepartmentServicesScreen> {
       if (hex.length == 6) hex = 'FF$hex';
       return Color(int.parse(hex, radix: 16));
     } catch (_) {
-      return const Color(0xFF0F9D7A);
+      return const Color(0xFF0C8466);
     }
   }
 
@@ -156,7 +156,7 @@ class _DepartmentServicesScreenState extends State<DepartmentServicesScreen> {
                 ? const SliverFillRemaining(
               child: Center(
                 child: CircularProgressIndicator(
-                  color: Color(0xFF0F9D7A),
+                  color: Color(0xFF0C8466),
                 ),
               ),
             )
@@ -334,14 +334,14 @@ class _DepartmentServicesScreenState extends State<DepartmentServicesScreen> {
                       _buildInfoBadge(
                         Icons.attach_money_rounded,
                         trf('{0} تێچوو', [feeCount]),
-                        const Color(0xFF0F9D7A),
+                        const Color(0xFF0C8466),
                         lang,
                       ),
                     if (duration.isNotEmpty)
                       _buildInfoBadge(
                         Icons.access_time_rounded,
                         duration,
-                        const Color(0xFFD9822B),
+                        const Color(0xFFAD5F1C),
                         lang,
                       ),
                   ],
@@ -376,7 +376,7 @@ class _DepartmentServicesScreenState extends State<DepartmentServicesScreen> {
             text: label,
             lang: lang,
             style: TextStyle(
-              fontSize: 10,
+              fontSize: 12,
               fontWeight: FontWeight.w900,
               color: color,
             ),

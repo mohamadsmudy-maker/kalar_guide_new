@@ -1,19 +1,35 @@
 import 'package:flutter/material.dart';
 import '../../config/app_colors.dart';
+import '../../models/gallery/gallery_album.dart';
 import '../../models/gallery/gallery_category.dart';
 import '../../models/gallery/gallery_category_registry.dart';
 import '../../l10n/tr.dart';
+import '../../utils/gallery_helpers.dart';
 
 class GalleryUploadResult {
   final String title;
   final String categoryId;
-  const GalleryUploadResult({required this.title, required this.categoryId});
+
+  /// null = بێ ئەلبوم
+  final String? albumId;
+  const GalleryUploadResult({required this.title, required this.categoryId, this.albumId});
 }
 
 /// 📤 شیت بۆ هەڵبژاردنی ناونیشان + جۆر
 class GalleryUploadSheet extends StatefulWidget {
   final bool isDark;
-  const GalleryUploadSheet({super.key, required this.isDark});
+  final List<GalleryAlbum> albums;
+  final String? initialAlbumId;
+
+  /// ژمارەی وێنە هەڵبژێردراوەکان (زیاتر لە ١ = هەمان ناونیشان بۆ هەمووان)
+  final int count;
+  const GalleryUploadSheet({
+    super.key,
+    required this.isDark,
+    this.albums = const [],
+    this.initialAlbumId,
+    this.count = 1,
+  });
 
   @override
   State<GalleryUploadSheet> createState() => _GalleryUploadSheetState();
@@ -22,11 +38,46 @@ class GalleryUploadSheet extends StatefulWidget {
 class _GalleryUploadSheetState extends State<GalleryUploadSheet> {
   final _controller = TextEditingController();
   late GalleryCategory _selected;
+  String? _albumId;
 
   @override
   void initState() {
     super.initState();
     _selected = GalleryCategoryRegistry.all.last; // general
+    _albumId = widget.initialAlbumId;
+    final a = _album;
+    if (a != null) {
+      _selected = GalleryCategoryRegistry.byId(a.categoryId);
+      _controller.text = a.title;
+    }
+  }
+
+  GalleryAlbum? get _album {
+    for (final a in widget.albums) {
+      if (a.id == _albumId) return a;
+    }
+    return null;
+  }
+
+  Widget _albumChip(String? id, String label) {
+    final selected = _albumId == id;
+    return ChoiceChip(
+      selected: selected,
+      label: Text(label, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 12)),
+      avatar: Icon(id == null ? Icons.photo_rounded : Icons.folder_rounded,
+          size: 16, color: selected ? Colors.white : AppColors.primary),
+      selectedColor: AppColors.primary,
+      labelStyle: TextStyle(color: selected ? Colors.white : null),
+      showCheckmark: false,
+      onSelected: (_) => setState(() {
+        _albumId = id;
+        final a = _album;
+        if (a != null) {
+          _selected = GalleryCategoryRegistry.byId(a.categoryId);
+          if (_controller.text.trim().isEmpty) _controller.text = a.title;
+        }
+      }),
+    );
   }
 
   @override
@@ -49,10 +100,31 @@ class _GalleryUploadSheetState extends State<GalleryUploadSheet> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(tr('زانیارییەکانی وێنە'),
+              Text(
+                  widget.count > 1
+                      ? trf('{0} وێنە هەڵبژێردران', [toLocalDigits('${widget.count}')])
+                      : tr('زانیارییەکانی وێنە'),
                   style: const TextStyle(
                       fontSize: 16, fontWeight: FontWeight.w900)),
               const SizedBox(height: 16),
+              if (widget.albums.isNotEmpty) ...[
+                Text(tr('ئەلبوم'), style: const TextStyle(fontWeight: FontWeight.w800)),
+                const SizedBox(height: 8),
+                SizedBox(
+                  height: 40,
+                  child: ListView(
+                    scrollDirection: Axis.horizontal,
+                    children: [
+                      _albumChip(null, tr('بێ ئەلبوم')),
+                      for (final a in widget.albums) ...[
+                        const SizedBox(width: 8),
+                        _albumChip(a.id, a.title),
+                      ],
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 14),
+              ],
 
               // ناونیشان
               TextField(
@@ -142,6 +214,7 @@ class _GalleryUploadSheetState extends State<GalleryUploadSheet> {
                       GalleryUploadResult(
                         title: title,
                         categoryId: _selected.id,
+                        albumId: _albumId,
                       ),
                     );
                   },

@@ -486,7 +486,7 @@ class _AllNewsScreenState extends ConsumerState<AllNewsScreen> {
                                   Text(
                                     tr(newsType),
                                     style: TextStyle(
-                                      fontSize: 9,
+                                      fontSize: 11,
                                       color: typeColor,
                                       fontWeight: FontWeight.w900,
                                     ),
@@ -499,7 +499,7 @@ class _AllNewsScreenState extends ConsumerState<AllNewsScreen> {
                               child: Text(
                                 tr(news.getTimeAgo()),
                                 style: TextStyle(
-                                  fontSize: 10,
+                                  fontSize: 12,
                                   color: isDark
                                       ? Colors.white54
                                       : AppColors.textTertiary,

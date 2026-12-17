@@ -121,7 +121,7 @@ class _AppDrawerState extends State<AppDrawer> with TickerProviderStateMixin {
                           _buildItem(
                             context,
                             icon: Icons.map_rounded,
-                            color: const Color(0xFF0F9D7A),
+                            color: const Color(0xFF0C8466),
                             title: tr('نەخشەی گەڕەکان'),
                             subtitle: tr('بینینی نەخشەی تەواوی کەلار'),
                             isDark: isDark,
@@ -171,7 +171,7 @@ class _AppDrawerState extends State<AppDrawer> with TickerProviderStateMixin {
       padding: const EdgeInsets.only(top: 50, bottom: 25, left: 20, right: 20),
       decoration: const BoxDecoration(
         gradient: LinearGradient(
-          colors: [Color(0xFF1E88E5), Color(0xFF4F5BD5)],
+          colors: [Color(0xFF1976D2), Color(0xFF4F5BD5)],
           begin: Alignment.topRight,
           end: Alignment.bottomLeft,
         ),
@@ -192,11 +192,11 @@ class _AppDrawerState extends State<AppDrawer> with TickerProviderStateMixin {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     gradient: const LinearGradient(
-                      colors: [Color(0xFFD9822B), Color(0xFFD9822B)],
+                      colors: [Color(0xFFAD5F1C), Color(0xFFAD5F1C)],
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFFD9822B).withValues(alpha: 0.4),
+                        color: const Color(0xFFAD5F1C).withValues(alpha: 0.4),
                         blurRadius: 15,
                         spreadRadius: 2,
                       ),
@@ -208,7 +208,7 @@ class _AppDrawerState extends State<AppDrawer> with TickerProviderStateMixin {
                     child: Icon(
                       isLogged ? Icons.person_rounded : Icons.person_outline_rounded,
                       size: 42,
-                      color: const Color(0xFF1E88E5),
+                      color: const Color(0xFF1976D2),
                     ),
                   ),
                 ),
@@ -359,7 +359,7 @@ class _AppDrawerState extends State<AppDrawer> with TickerProviderStateMixin {
                         Text(
                           tr(subtitle),
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 12,
                             color: isDark ? Colors.white54 : Colors.grey.shade600,
                           ),
                           maxLines: 1,
@@ -416,12 +416,12 @@ class _AppDrawerState extends State<AppDrawer> with TickerProviderStateMixin {
                 width: 42,
                 height: 42,
                 decoration: BoxDecoration(
-                  color: (effectiveIsDark ? const Color(0xFFD9822B) : const Color(0xFF4F5BD5)).withValues(alpha: 0.15),
+                  color: (effectiveIsDark ? const Color(0xFFAD5F1C) : const Color(0xFF4F5BD5)).withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Icon(
                   effectiveIsDark ? Icons.dark_mode_rounded : Icons.light_mode_rounded,
-                  color: effectiveIsDark ? const Color(0xFFD9822B) : const Color(0xFF4F5BD5),
+                  color: effectiveIsDark ? const Color(0xFFAD5F1C) : const Color(0xFF4F5BD5),
                   size: 20,
                 ),
               ),
@@ -443,7 +443,7 @@ class _AppDrawerState extends State<AppDrawer> with TickerProviderStateMixin {
                     Text(
                       tr(effectiveIsDark ? 'شێوازی تاریک' : 'شێوازی ڕووناک'),
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 12,
                         color: isDark ? Colors.white54 : Colors.grey.shade600,
                       ),
                     ),
@@ -504,10 +504,10 @@ class _AppDrawerState extends State<AppDrawer> with TickerProviderStateMixin {
                 width: 42,
                 height: 42,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF1E88E5).withValues(alpha: 0.15),
+                  color: const Color(0xFF1976D2).withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Icon(Icons.language_rounded, color: Color(0xFF1E88E5), size: 20),
+                child: const Icon(Icons.language_rounded, color: Color(0xFF1976D2), size: 20),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -527,7 +527,7 @@ class _AppDrawerState extends State<AppDrawer> with TickerProviderStateMixin {
                     Text(
                       tr(languages.firstWhere((l) => l['id'] == settings.languageId, orElse: () => languages[0])['name']!),
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 12,
                         color: isDark ? Colors.white54 : Colors.grey.shade600,
                       ),
                     ),
@@ -548,10 +548,10 @@ class _AppDrawerState extends State<AppDrawer> with TickerProviderStateMixin {
                         duration: const Duration(milliseconds: 200),
                         padding: const EdgeInsets.all(6),
                         decoration: BoxDecoration(
-                          color: isSelected ? const Color(0xFF1E88E5).withValues(alpha: 0.15) : Colors.transparent,
+                          color: isSelected ? const Color(0xFF1976D2).withValues(alpha: 0.15) : Colors.transparent,
                           borderRadius: BorderRadius.circular(8),
                           border: Border.all(
-                            color: isSelected ? const Color(0xFF1E88E5) : Colors.transparent,
+                            color: isSelected ? const Color(0xFF1976D2) : Colors.transparent,
                             width: 1.5,
                           ),
                         ),
@@ -576,12 +576,12 @@ class _AppDrawerState extends State<AppDrawer> with TickerProviderStateMixin {
         decoration: BoxDecoration(
           gradient: LinearGradient(
             colors: [
-              const Color(0xFF0F9D7A).withValues(alpha: 0.1),
-              const Color(0xFF0F9D7A).withValues(alpha: 0.05),
+              const Color(0xFF0C8466).withValues(alpha: 0.1),
+              const Color(0xFF0C8466).withValues(alpha: 0.05),
             ],
           ),
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: const Color(0xFF0F9D7A).withValues(alpha: 0.2)),
+          border: Border.all(color: const Color(0xFF0C8466).withValues(alpha: 0.2)),
         ),
         child: Row(
           children: [
@@ -594,7 +594,7 @@ class _AppDrawerState extends State<AppDrawer> with TickerProviderStateMixin {
                     width: 8,
                     height: 8,
                     decoration: const BoxDecoration(
-                      color: Color(0xFF0F9D7A),
+                      color: Color(0xFF0C8466),
                       shape: BoxShape.circle,
                     ),
                   ),
@@ -605,12 +605,12 @@ class _AppDrawerState extends State<AppDrawer> with TickerProviderStateMixin {
             Expanded(
               child: Text(
                 tr('ئێستا بەکارهێنەر ئۆنلاینە'),
-                style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w900, color: Color(0xFF0F9D7A)),
+                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: Color(0xFF0C8466)),
               ),
             ),
             Text(
               '$_onlineUsers',
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Color(0xFF0F9D7A)),
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Color(0xFF0C8466)),
             ),
           ],
         ),
@@ -632,12 +632,12 @@ class _AppDrawerState extends State<AppDrawer> with TickerProviderStateMixin {
           padding: const EdgeInsets.symmetric(vertical: 14),
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-              colors: [Color(0xFF0F9D7A), Color(0xFF0F9D7A)],
+              colors: [Color(0xFF0C8466), Color(0xFF0C8466)],
             ),
             borderRadius: BorderRadius.circular(16),
             boxShadow: [
               BoxShadow(
-                color: const Color(0xFF0F9D7A).withValues(alpha: 0.3),
+                color: const Color(0xFF0C8466).withValues(alpha: 0.3),
                 blurRadius: 12,
                 offset: const Offset(0, 4),
               ),
@@ -694,12 +694,12 @@ class _AppDrawerState extends State<AppDrawer> with TickerProviderStateMixin {
                 const SizedBox(width: 4),
                 Text(
                   tr('ڕێبەری کەلار'),
-                  style: TextStyle(fontSize: 10, color: isDark ? Colors.white60 : Colors.grey.shade600, fontWeight: FontWeight.w600),
+                  style: TextStyle(fontSize: 12, color: isDark ? Colors.white60 : Colors.grey.shade600, fontWeight: FontWeight.w600),
                 ),
               ],
             ),
             const SizedBox(height: 4),
-            Text(tr('وەشان ١.٠.٠'), style: TextStyle(fontSize: 9, color: isDark ? Colors.white24 : Colors.grey.shade600)),
+            Text(tr('وەشان ١.٠.٠'), style: TextStyle(fontSize: 11, color: isDark ? Colors.white24 : Colors.grey.shade600)),
           ],
         ),
       ),
@@ -746,7 +746,7 @@ class _AppDrawerState extends State<AppDrawer> with TickerProviderStateMixin {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(tr('✅ بە سەرکەوتوویی چوویتە دەرەوە'), style: const TextStyle(fontWeight: FontWeight.w900)),
-        backgroundColor: const Color(0xFF0F9D7A),
+        backgroundColor: const Color(0xFF0C8466),
         behavior: SnackBarBehavior.floating,
       ),
     );

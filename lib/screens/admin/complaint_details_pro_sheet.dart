@@ -11,6 +11,7 @@ import '../../config/app_colors.dart';
 import '../../widgets/common/optimized_network_image.dart';
 import '../../services/whatsapp_complaint_service.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/maps/adaptive_google_map.dart';
 
 /// 🎯 Bottom Sheet ی وردەکاری سکاڵا — ULTRA PRO + WhatsApp
 class ComplaintDetailsProSheet extends StatefulWidget {
@@ -147,7 +148,7 @@ class _ComplaintDetailsProSheetState extends State<ComplaintDetailsProSheet> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(tr('✅ تێبینی پاشەکەوتکرا')),
-            backgroundColor: const Color(0xFF0F9D7A),
+            backgroundColor: const Color(0xFF0C8466),
             duration: const Duration(seconds: 2),
           ),
         );
@@ -349,7 +350,7 @@ class _ComplaintDetailsProSheetState extends State<ComplaintDetailsProSheet> {
                         Text(
                           tr(_formatFullDate(c['created_at'])),
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 12,
                             color:
                                 isDark ? Colors.white54 : Colors.grey.shade600,
                           ),
@@ -505,7 +506,7 @@ class _ComplaintDetailsProSheetState extends State<ComplaintDetailsProSheet> {
                         ),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(14),
-                          child: gmaps.GoogleMap(
+                          child: AdaptiveGoogleMap(
                             initialCameraPosition: gmaps.CameraPosition(
                               target: gmaps.LatLng(lat, lng),
                               zoom: 16,
@@ -665,12 +666,12 @@ class _ComplaintDetailsProSheetState extends State<ComplaintDetailsProSheet> {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xFF1E88E5), Color(0xFF1E88E5)],
+          colors: [Color(0xFF1976D2), Color(0xFF1976D2)],
         ),
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF1E88E5).withValues(alpha: 0.3),
+            color: const Color(0xFF1976D2).withValues(alpha: 0.3),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
@@ -735,7 +736,7 @@ class _ComplaintDetailsProSheetState extends State<ComplaintDetailsProSheet> {
                       tr('کرتە بکە بۆ لێدان'),
                       style: const TextStyle(
                         color: Colors.white70,
-                        fontSize: 10,
+                        fontSize: 12,
                       ),
                     ),
                   ],
@@ -751,7 +752,7 @@ class _ComplaintDetailsProSheetState extends State<ComplaintDetailsProSheet> {
                   tr(_formatDuration(_voicePosition)),
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -773,7 +774,7 @@ class _ComplaintDetailsProSheetState extends State<ComplaintDetailsProSheet> {
                   tr(_formatDuration(_voiceDuration)),
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -826,7 +827,7 @@ class _ComplaintDetailsProSheetState extends State<ComplaintDetailsProSheet> {
                 Text(
                   tr('ژمارەی پەیوەندی'),
                   style: TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     color: isDark ? Colors.white54 : Colors.grey.shade600,
                     fontWeight: FontWeight.bold,
                   ),
@@ -917,7 +918,7 @@ class _ComplaintDetailsProSheetState extends State<ComplaintDetailsProSheet> {
                 Text(
                   tr(label),
                   style: TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     color: isDark ? Colors.white54 : Colors.grey.shade600,
                     fontWeight: FontWeight.bold,
                   ),
@@ -974,7 +975,7 @@ class _ComplaintDetailsProSheetState extends State<ComplaintDetailsProSheet> {
             child: _buildActionBtn(
               'پەسەندکردن',
               Icons.check_circle_rounded,
-              const Color(0xFF0F9D7A),
+              const Color(0xFF0C8466),
               () => _updateStatus('in_progress'),
             ),
           ),
@@ -1001,7 +1002,7 @@ class _ComplaintDetailsProSheetState extends State<ComplaintDetailsProSheet> {
             style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14),
           ),
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFF1E88E5),
+            backgroundColor: const Color(0xFF1976D2),
             foregroundColor: Colors.white,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(14),
@@ -1013,7 +1014,7 @@ class _ComplaintDetailsProSheetState extends State<ComplaintDetailsProSheet> {
       return _statusBanner(
         'ئەم سکاڵایە جێبەجێکراوە',
         Icons.check_circle_rounded,
-        const Color(0xFF1E88E5),
+        const Color(0xFF1976D2),
       );
     } else {
       return _statusBanner(
@@ -1082,14 +1083,14 @@ class _ComplaintDetailsProSheetState extends State<ComplaintDetailsProSheet> {
   Color _color(String? s) {
     switch (s) {
       case 'pending':
-        return const Color(0xFFD9822B);
+        return const Color(0xFFAD5F1C);
       case 'approved':
       case 'in_progress':
-        return const Color(0xFF0F9D7A);
+        return const Color(0xFF0C8466);
       case 'rejected':
         return const Color(0xFFDC3545);
       case 'completed':
-        return const Color(0xFF1E88E5);
+        return const Color(0xFF1976D2);
       default:
         return Colors.grey;
     }
@@ -1236,7 +1237,7 @@ class _ComplaintDetailsProSheetState extends State<ComplaintDetailsProSheet> {
                       '${_digits(_imgIndex + 1)} / ${_digits(images.length)}',
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 11.5,
+                        fontSize: 12,
                         fontWeight: FontWeight.w800,
                       ),
                     ),

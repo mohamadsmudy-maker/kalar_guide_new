@@ -64,7 +64,8 @@ class _VendorPlaceDashboardState extends State<VendorPlaceDashboard> {
   }
 
   Future<void> _loadNews() async {
-    setState(() => _loading = true);
+    // نوێکردنەوەی بێدەنگ: لیستەکە لە شوێنی خۆی دەمێنێت (نایەتەوە سەرەتا).
+    // شاشەی چاوەڕوانی تەنها یەکەم جار (_loading بە true دەست پێدەکات).
     try {
       final res = await _db
           .from('news')
@@ -387,7 +388,7 @@ class _VendorPlaceDashboardState extends State<VendorPlaceDashboard> {
             Icon(icon, color: c, size: 20),
             const SizedBox(height: 4),
             Text(value, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: text)),
-            Text(label, style: TextStyle(fontSize: 11, color: sub, fontWeight: FontWeight.w600)),
+            Text(label, style: TextStyle(fontSize: 12, color: sub, fontWeight: FontWeight.w600)),
           ],
         ),
       );
@@ -446,7 +447,7 @@ class _VendorPlaceDashboardState extends State<VendorPlaceDashboard> {
     Widget meta(IconData i, String v) => Row(mainAxisSize: MainAxisSize.min, children: [
           Icon(i, size: 14, color: sub),
           const SizedBox(width: 3),
-          Text(v, style: TextStyle(fontSize: 11.5, color: sub, fontWeight: FontWeight.w600)),
+          Text(v, style: TextStyle(fontSize: 12, color: sub, fontWeight: FontWeight.w600)),
         ]);
 
     return Padding(
@@ -488,7 +489,7 @@ class _VendorPlaceDashboardState extends State<VendorPlaceDashboard> {
                         child: Row(mainAxisSize: MainAxisSize.min, children: [
                           Icon(icon, size: 12, color: color),
                           const SizedBox(width: 4),
-                          Text(tr(type), style: TextStyle(color: color, fontSize: 11, fontWeight: FontWeight.w800)),
+                          Text(tr(type), style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w800)),
                         ]),
                       ),
                       const SizedBox(height: 5),

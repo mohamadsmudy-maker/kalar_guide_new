@@ -77,7 +77,7 @@ class _StoreNewsScreenState extends State<StoreNewsScreen> {
       final res = await Supabase.instance.client.from('news').delete().eq('id', n['id']).select('id');
       final ok = (res as List).isNotEmpty;
       messenger.showSnackBar(SnackBar(
-        backgroundColor: ok ? const Color(0xFF0F9D7A) : const Color(0xFFDC3545),
+        backgroundColor: ok ? const Color(0xFF0C8466) : const Color(0xFFDC3545),
         content: Text(tr(ok ? '✅ هەواڵەکە سڕایەوە' : 'مۆڵەتی سڕینەوەی ئەم هەواڵەت نییە')),
       ));
       if (ok && mounted) _fetchStoreNews();
@@ -119,7 +119,8 @@ class _StoreNewsScreenState extends State<StoreNewsScreen> {
   }
 
   Future<void> _fetchStoreNews() async {
-    setState(() => _isLoading = true);
+    // نوێکردنەوەی بێدەنگ: لیستەکە لە شوێنی خۆی دەمێنێت (نایەتەوە سەرەتا).
+    // شاشەی چاوەڕوانی تەنها یەکەم جار (_isLoading بە true دەست پێدەکات).
     try {
       final res = await Supabase.instance.client
           .from('news')
@@ -482,7 +483,7 @@ class _StoreNewsScreenState extends State<StoreNewsScreen> {
           children: [
             Icon(icon, size: 12, color: Colors.white70),
             const SizedBox(width: 4),
-            Text(label, style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700)),
+            Text(label, style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w700)),
           ],
         ),
       );
@@ -501,7 +502,7 @@ class _StoreNewsScreenState extends State<StoreNewsScreen> {
           Icon(icon, size: 12, color: onImage ? Colors.white : color),
           const SizedBox(width: 4),
           Text(tr(t),
-              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: onImage ? Colors.white : color)),
+              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: onImage ? Colors.white : color)),
         ],
       ),
     );
@@ -513,16 +514,16 @@ class _StoreNewsScreenState extends State<StoreNewsScreen> {
           const SizedBox(width: 3),
           Flexible(
             child: Text(_ago(n),
-                maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11, color: sub)),
+                maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: sub)),
           ),
           const SizedBox(width: 10),
           Icon(Icons.visibility_rounded, size: 13, color: sub),
           const SizedBox(width: 3),
-          Text(PlaceDisplay.digits(_num(n['views'])), style: TextStyle(fontSize: 11, color: sub)),
+          Text(PlaceDisplay.digits(_num(n['views'])), style: TextStyle(fontSize: 12, color: sub)),
           const SizedBox(width: 10),
           Icon(Icons.thumb_up_rounded, size: 13, color: sub),
           const SizedBox(width: 3),
-          Text(PlaceDisplay.digits(_num(n['likes'])), style: TextStyle(fontSize: 11, color: sub)),
+          Text(PlaceDisplay.digits(_num(n['likes'])), style: TextStyle(fontSize: 12, color: sub)),
         ],
       );
 
@@ -572,7 +573,7 @@ class _StoreNewsScreenState extends State<StoreNewsScreen> {
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Text(tr('نوێترین'),
-                            style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w800)),
+                            style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w800)),
                       ),
                     ),
                     if (_canManage)

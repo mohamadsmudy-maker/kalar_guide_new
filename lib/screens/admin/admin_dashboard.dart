@@ -647,7 +647,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen>
         _DashItem(
           id: 'waste_schedule',
           icon: Icons.local_shipping_rounded,
-          color: const Color(0xFF0F9D7A),
+          color: const Color(0xFF0C8466),
           title: tr('کاتی ئۆتۆمبێلی خۆڵ'),
           subtitle: tr('ڕۆژەکانی کۆکردنەوەی خۆڵ بۆ هەر گەڕەکێک'),
           screen: () => const AdminWasteScheduleScreen(),
@@ -715,7 +715,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen>
         _DashItem(
           id: 'place_claims',
           icon: Icons.verified_user_rounded,
-          color: const Color(0xFF1E88E5),
+          color: const Color(0xFF1976D2),
           title: tr('داوای خاوەنداریەتی'),
           subtitle: tr('«ئەم شوێنە هی منە» لە خاوەن شوێنەکانەوە'),
           adminOnly: true,

@@ -1,12 +1,14 @@
+import '../../widgets/common/wide_screen_frame.dart';
 import '../../config/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart' as gmaps;
 
 import '../../services/fuel_service.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/maps/adaptive_google_map.dart';
 
 /// 🗺️ نەخشەی وێستگەکانی سووتەمەنی
-class FuelStationsMapScreen extends StatefulWidget {
+class FuelStationsMapScreen extends StatefulWidget implements FullWidthPage {
   final String? fuelType;
 
   const FuelStationsMapScreen({super.key, this.fuelType});
@@ -90,11 +92,11 @@ class _FuelStationsMapScreenState extends State<FuelStationsMapScreen> {
         ),
         body: _loading
             ? const Center(
-          child: CircularProgressIndicator(color: Color(0xFFD9822B)),
+          child: CircularProgressIndicator(color: Color(0xFFAD5F1C)),
         )
             : Stack(
           children: [
-            gmaps.GoogleMap(
+            AdaptiveGoogleMap(
               initialCameraPosition: const gmaps.CameraPosition(
                 target: gmaps.LatLng(34.6189, 45.3156),
                 zoom: 12,
@@ -130,8 +132,8 @@ class _FuelStationsMapScreenState extends State<FuelStationsMapScreen> {
                       decoration: BoxDecoration(
                         gradient: const LinearGradient(
                           colors: [
-                            Color(0xFFD9822B),
-                            Color(0xFFD9822B),
+                            Color(0xFFAD5F1C),
+                            Color(0xFFAD5F1C),
                           ],
                         ),
                         borderRadius: BorderRadius.circular(12),
@@ -161,7 +163,7 @@ class _FuelStationsMapScreenState extends State<FuelStationsMapScreen> {
                             tr('لەسەر نەخشە نیشان دراون'),
                             style: const TextStyle(
                               color: Colors.white54,
-                              fontSize: 11,
+                              fontSize: 12,
                             ),
                           ),
                         ],
@@ -170,7 +172,7 @@ class _FuelStationsMapScreenState extends State<FuelStationsMapScreen> {
                     IconButton(
                       icon: const Icon(
                         Icons.my_location_rounded,
-                        color: Color(0xFFD9822B),
+                        color: Color(0xFFAD5F1C),
                       ),
                       onPressed: () {
                         _mapController?.animateCamera(

@@ -119,7 +119,7 @@ class _AdminLatinNamesScreenState extends State<AdminLatinNamesScreen> {
       r.ctrl.dispose();
     }
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      backgroundColor: const Color(0xFF0F9D7A),
+      backgroundColor: const Color(0xFF0C8466),
       content: Text(trf('✅ {0} ناو گۆڕدرا', [AppLang.localDigits('${done.length}')])),
     ));
   }

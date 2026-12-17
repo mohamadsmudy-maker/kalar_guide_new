@@ -213,7 +213,7 @@ class _PrayerSettingsScreenState extends State<PrayerSettingsScreen>
             const SizedBox(height: 6),
             Text(
               tr('تا ڕێگە نەدەیت، هیچ بانگێک نایەت. ڕێگە بدە، یان لە ڕێکخستنی ئەندرۆید ← ئەپەکان ← ڕێبەری کەلار ← ئاگادارکردنەوەکان بیکەرەوە.'),
-              style: const TextStyle(color: Colors.white70, fontSize: 11.5, height: 1.6),
+              style: const TextStyle(color: Colors.white70, fontSize: 12, height: 1.6),
             ),
             const SizedBox(height: 10),
             SizedBox(
@@ -264,7 +264,7 @@ class _PrayerSettingsScreenState extends State<PrayerSettingsScreen>
             const SizedBox(height: 6),
             Text(
               tr('مۆڵەتی «Alarms and reminders» بدە بە ئەپەکە بۆ ئەوەی بانگ ڕێک لە کاتی خۆیدا بێت.'),
-              style: const TextStyle(color: Colors.white70, fontSize: 11.5, height: 1.6),
+              style: const TextStyle(color: Colors.white70, fontSize: 12, height: 1.6),
             ),
             const SizedBox(height: 10),
             SizedBox(
@@ -326,7 +326,7 @@ class _PrayerSettingsScreenState extends State<PrayerSettingsScreen>
             Text(tr(title),
                 style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w900)),
             const SizedBox(height: 2),
-            Text(tr(subtitle), style: const TextStyle(color: Colors.white54, fontSize: 11)),
+            Text(tr(subtitle), style: const TextStyle(color: Colors.white54, fontSize: 12)),
           ],
         ),
       );

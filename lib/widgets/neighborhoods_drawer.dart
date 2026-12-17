@@ -153,7 +153,7 @@ class _NeighborhoodsDrawerState extends State<NeighborhoodsDrawer> {
                 width: double.infinity,
                 decoration: const BoxDecoration(
                   gradient: LinearGradient(
-                    colors: [Color(0xFF1E88E5), Color(0xFF1E88E5)],
+                    colors: [Color(0xFF1976D2), Color(0xFF1976D2)],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
@@ -281,14 +281,14 @@ class _NeighborhoodsDrawerState extends State<NeighborhoodsDrawer> {
                             const SizedBox(width: 6),
                             const Icon(Icons.favorite_rounded,
                                 size: 14,
-                                color: Color(0xFFC2557A)),
+                                color: Color(0xFFB44A6E)),
                           ],
                         ],
                       ),
                       subtitle: Text(
                         '${_digits('${n.totalStores}', lang)} ${t('places')}',
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 12,
                           color: isDark
                               ? Colors.white54
                               : Colors.grey.shade600,

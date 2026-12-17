@@ -345,7 +345,7 @@ class _NeighborhoodsScreenState extends State<NeighborhoodsScreen> {
         Text(
           tr(label),
           style: TextStyle(
-            fontSize: 11,
+            fontSize: 12,
             color: isDark ? Colors.white54 : AppColors.textSecondary,
           ),
         ),

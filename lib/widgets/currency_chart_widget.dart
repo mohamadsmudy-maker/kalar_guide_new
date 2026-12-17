@@ -213,7 +213,7 @@ class _CurrencyChartWidgetState extends State<CurrencyChartWidget> {
                       getTitlesWidget: (value, meta) => Text(
                         tr(_fmt(value)),
                         style: TextStyle(
-                          fontSize: 10,
+                          fontSize: 12,
                           color: isDark ? Colors.white54 : Colors.grey.shade600,
                           fontWeight: FontWeight.bold,
                         ),
@@ -230,7 +230,7 @@ class _CurrencyChartWidgetState extends State<CurrencyChartWidget> {
                         child: Text(
                           tr(dateText(value)),
                           style: TextStyle(
-                            fontSize: 9,
+                            fontSize: 11,
                             color: isDark ? Colors.white54 : Colors.grey.shade600,
                             fontWeight: FontWeight.bold,
                           ),
@@ -264,7 +264,7 @@ class _CurrencyChartWidgetState extends State<CurrencyChartWidget> {
                           TextStyle(
                             color: isBuy ? color : _sellColor,
                             fontWeight: FontWeight.bold,
-                            fontSize: 11,
+                            fontSize: 12,
                           ),
                         );
                       }).toList();
@@ -415,7 +415,7 @@ class _CurrencyChartWidgetState extends State<CurrencyChartWidget> {
             child: Text(
               tr(label),
               style: TextStyle(
-                fontSize: 11,
+                fontSize: 12,
                 fontWeight: FontWeight.w900,
                 color: selected
                     ? color
@@ -451,7 +451,7 @@ class _CurrencyChartWidgetState extends State<CurrencyChartWidget> {
         Text(
           tr(label),
           style: TextStyle(
-            fontSize: 10,
+            fontSize: 12,
             color: isDark ? Colors.white54 : Colors.grey.shade600,
             fontWeight: FontWeight.bold,
           ),
@@ -511,7 +511,7 @@ class _CurrencyChartWidgetState extends State<CurrencyChartWidget> {
         Text(
           tr(label),
           style: TextStyle(
-            fontSize: 10,
+            fontSize: 12,
             color: isDark ? Colors.white54 : Colors.grey.shade600,
             fontWeight: FontWeight.bold,
           ),
@@ -529,7 +529,7 @@ class _CurrencyChartWidgetState extends State<CurrencyChartWidget> {
           Text(
             tr(sub),
             style: TextStyle(
-              fontSize: 10,
+              fontSize: 12,
               fontWeight: FontWeight.w800,
               color: color,
             ),

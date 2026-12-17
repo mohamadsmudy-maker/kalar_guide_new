@@ -51,7 +51,7 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(tr('تکایە سەرەتا بچۆ ژوورەوە ⚠')),
-          backgroundColor: const Color(0xFFD9822B),
+          backgroundColor: const Color(0xFFAD5F1C),
         ),
       );
       return;
@@ -144,7 +144,7 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                             tr(_getCategoryLabel(e.category)),
                             style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 11,
+                              fontSize: 12,
                               fontWeight: FontWeight.w900,
                             ),
                           ),
@@ -157,7 +157,7 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                               vertical: 4,
                             ),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFD9822B),
+                              color: const Color(0xFFAD5F1C),
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Row(
@@ -173,7 +173,7 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                                   tr('تایبەت'),
                                   style: const TextStyle(
                                     color: Colors.white,
-                                    fontSize: 10,
+                                    fontSize: 12,
                                     fontWeight: FontWeight.w900,
                                   ),
                                 ),
@@ -470,7 +470,7 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
               Text(
                 tr(label),
                 style: TextStyle(
-                  fontSize: 10,
+                  fontSize: 12,
                   color: isDark ? Colors.white54 : Colors.grey.shade600,
                   fontWeight: FontWeight.bold,
                 ),

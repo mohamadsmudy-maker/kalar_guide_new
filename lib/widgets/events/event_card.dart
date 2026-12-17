@@ -1,5 +1,5 @@
+import '../common/net_image.dart';
 import 'package:flutter/material.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import '../../models/event.dart';
 import '../../l10n/tr.dart';
 
@@ -53,7 +53,7 @@ class EventCard extends StatelessWidget {
                 child: Stack(
                   children: [
                     // ✅ Image.network → CachedNetworkImage
-                    CachedNetworkImage(
+                    NetImage(
                       imageUrl: event.imageUrl!,
                       height: 160,
                       width: double.infinity,
@@ -114,7 +114,7 @@ class EventCard extends StatelessWidget {
                                 tr('تایبەت'),
                                 style: const TextStyle(
                                   color: Colors.white,
-                                  fontSize: 10,
+                                  fontSize: 12,
                                   fontWeight: FontWeight.w900,
                                 ),
                               ),
@@ -146,7 +146,7 @@ class EventCard extends StatelessWidget {
                         child: Text(
                           tr(_getCategoryLabel(event.category)),
                           style: TextStyle(
-                            fontSize: 10,
+                            fontSize: 12,
                             fontWeight: FontWeight.w900,
                             color: color,
                           ),
@@ -166,7 +166,7 @@ class EventCard extends StatelessWidget {
                           child: Text(
                             tr('🔥 ئەمڕۆ'),
                             style: const TextStyle(
-                              fontSize: 10,
+                              fontSize: 12,
                               color: Colors.white,
                               fontWeight: FontWeight.w900,
                             ),
@@ -176,7 +176,7 @@ class EventCard extends StatelessWidget {
                         Text(
                           tr(_getDaysLabel(event.daysUntil)),
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 12,
                             fontWeight: FontWeight.w900,
                             color: color,
                           ),
@@ -208,7 +208,7 @@ class EventCard extends StatelessWidget {
                         child: Text(
                           '${event.getFormattedDate()} • ${event.getFormattedTime()}',
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 12,
                             fontWeight: FontWeight.w700,
                             color:
                             isDark ? Colors.white54 : Colors.grey.shade600,
@@ -234,7 +234,7 @@ class EventCard extends StatelessWidget {
                           child: Text(
                             tr(event.locationName!),
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 12,
                               fontWeight: FontWeight.w700,
                               color: isDark
                                   ? Colors.white70

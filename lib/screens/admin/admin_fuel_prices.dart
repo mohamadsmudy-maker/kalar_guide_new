@@ -75,12 +75,12 @@ class _AdminFuelPricesScreenState extends State<AdminFuelPricesScreen> {
               Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFD9822B).withValues(alpha: 0.15),
+                  color: const Color(0xFFAD5F1C).withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: const Icon(
                   Icons.edit_rounded,
-                  color: Color(0xFFD9822B),
+                  color: Color(0xFFAD5F1C),
                   size: 22,
                 ),
               ),
@@ -146,7 +146,7 @@ class _AdminFuelPricesScreenState extends State<AdminFuelPricesScreen> {
                     labelText: tr('نرخی نوێ (د.ع)'),
                     prefixIcon: const Icon(
                       Icons.attach_money_rounded,
-                      color: Color(0xFFD9822B),
+                      color: Color(0xFFAD5F1C),
                     ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -154,7 +154,7 @@ class _AdminFuelPricesScreenState extends State<AdminFuelPricesScreen> {
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
                       borderSide: const BorderSide(
-                        color: Color(0xFFD9822B),
+                        color: Color(0xFFAD5F1C),
                         width: 2,
                       ),
                     ),
@@ -169,7 +169,7 @@ class _AdminFuelPricesScreenState extends State<AdminFuelPricesScreen> {
                     hintText: tr('بۆ نموونە: بەهۆی گۆڕانی نرخی نەوت'),
                     prefixIcon: const Icon(
                       Icons.note_rounded,
-                      color: Color(0xFFD9822B),
+                      color: Color(0xFFAD5F1C),
                     ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -177,7 +177,7 @@ class _AdminFuelPricesScreenState extends State<AdminFuelPricesScreen> {
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
                       borderSide: const BorderSide(
-                        color: Color(0xFFD9822B),
+                        color: Color(0xFFAD5F1C),
                         width: 2,
                       ),
                     ),
@@ -193,7 +193,7 @@ class _AdminFuelPricesScreenState extends State<AdminFuelPricesScreen> {
             ),
             ElevatedButton.icon(
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFD9822B),
+                backgroundColor: const Color(0xFFAD5F1C),
                 foregroundColor: const Color(0xFF0F1421),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
@@ -205,7 +205,7 @@ class _AdminFuelPricesScreenState extends State<AdminFuelPricesScreen> {
                   ScaffoldMessenger.of(ctx).showSnackBar(
                     SnackBar(
                       content: Text(tr('تکایە نرخێکی دروست بنووسە')),
-                      backgroundColor: const Color(0xFFD9822B),
+                      backgroundColor: const Color(0xFFAD5F1C),
                     ),
                   );
                   return;
@@ -263,7 +263,7 @@ class _AdminFuelPricesScreenState extends State<AdminFuelPricesScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(tr('✅ نرخ نوێکرایەوە')),
-            backgroundColor: const Color(0xFF0F9D7A),
+            backgroundColor: const Color(0xFF0C8466),
           ),
         );
       }
@@ -307,7 +307,7 @@ class _AdminFuelPricesScreenState extends State<AdminFuelPricesScreen> {
         ),
         body: _loading
             ? const Center(
-          child: CircularProgressIndicator(color: Color(0xFFD9822B)),
+          child: CircularProgressIndicator(color: Color(0xFFAD5F1C)),
         )
             : ListView(
           padding: const EdgeInsets.all(16),
@@ -344,12 +344,12 @@ class _AdminFuelPricesScreenState extends State<AdminFuelPricesScreen> {
         ),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: const Color(0xFFD9822B).withValues(alpha: 0.3),
+          color: const Color(0xFFAD5F1C).withValues(alpha: 0.3),
           width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFFD9822B).withValues(alpha: 0.15),
+            color: const Color(0xFFAD5F1C).withValues(alpha: 0.15),
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),
@@ -361,12 +361,12 @@ class _AdminFuelPricesScreenState extends State<AdminFuelPricesScreen> {
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [Color(0xFFD9822B), Color(0xFFD9822B)],
+                colors: [Color(0xFFAD5F1C), Color(0xFFAD5F1C)],
               ),
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFFD9822B).withValues(alpha: 0.4),
+                  color: const Color(0xFFAD5F1C).withValues(alpha: 0.4),
                   blurRadius: 15,
                 ),
               ],
@@ -399,7 +399,7 @@ class _AdminFuelPricesScreenState extends State<AdminFuelPricesScreen> {
                     children: [
                       const Icon(
                         Icons.location_on_rounded,
-                        color: Color(0xFFD9822B),
+                        color: Color(0xFFAD5F1C),
                         size: 12,
                       ),
                       const SizedBox(width: 4),
@@ -408,7 +408,7 @@ class _AdminFuelPricesScreenState extends State<AdminFuelPricesScreen> {
                           tr(address),
                           style: const TextStyle(
                             color: Colors.white70,
-                            fontSize: 11,
+                            fontSize: 12,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -436,7 +436,7 @@ class _AdminFuelPricesScreenState extends State<AdminFuelPricesScreen> {
           height: 20,
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-              colors: [Color(0xFFD9822B), Color(0xFFD9822B)],
+              colors: [Color(0xFFAD5F1C), Color(0xFFAD5F1C)],
             ),
             borderRadius: BorderRadius.circular(4),
           ),
@@ -544,7 +544,7 @@ class _AdminFuelPricesScreenState extends State<AdminFuelPricesScreen> {
                           Text(
                             tr('کلیک بکە بۆ دەستکاری'),
                             style: const TextStyle(
-                              fontSize: 10,
+                              fontSize: 12,
                               color: Color(0xFF757575),
                             ),
                           ),
@@ -585,7 +585,7 @@ class _AdminFuelPricesScreenState extends State<AdminFuelPricesScreen> {
                     Text(
                       tr('د.ع / لیتر'),
                       style: TextStyle(
-                        fontSize: 10,
+                        fontSize: 12,
                         fontWeight: FontWeight.bold,
                         color: color.withValues(alpha: 0.7),
                       ),
@@ -625,7 +625,7 @@ class _AdminFuelPricesScreenState extends State<AdminFuelPricesScreen> {
                     Text(
                       tr('بینینی مێژووی گۆڕانکاری'),
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 12,
                         color: color,
                         fontWeight: FontWeight.bold,
                       ),
@@ -652,7 +652,7 @@ class _AdminFuelPricesScreenState extends State<AdminFuelPricesScreen> {
       if (hex.length == 6) hex = 'FF$hex';
       return Color(int.parse(hex, radix: 16));
     } catch (_) {
-      return const Color(0xFFD9822B);
+      return const Color(0xFFAD5F1C);
     }
   }
 }

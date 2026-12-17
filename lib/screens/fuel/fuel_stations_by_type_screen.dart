@@ -254,7 +254,7 @@ class _FuelStationsByTypeScreenState extends State<FuelStationsByTypeScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(tr(label), style: const TextStyle(color: Colors.white54, fontSize: 10, fontWeight: FontWeight.bold)),
+                Text(tr(label), style: const TextStyle(color: Colors.white54, fontSize: 12, fontWeight: FontWeight.bold)),
                 const SizedBox(height: 2),
                 FittedBox(
                   fit: BoxFit.scaleDown,
@@ -275,7 +275,7 @@ class _FuelStationsByTypeScreenState extends State<FuelStationsByTypeScreen> {
         children: [
           Row(
             children: [
-              tile(t('cheapest'), fmt(_min), const Color(0xFF0F9D7A)),
+              tile(t('cheapest'), fmt(_min), const Color(0xFF0C8466)),
               tile(t('expensive'), fmt(_max), const Color(0xFFDC3545)),
               tile(t('avg'), fmt(_avg), Colors.white),
               tile(t('stations'), CurrencyService.localizeDigits('${_stations.length}', lang), Colors.white),
@@ -335,7 +335,7 @@ class _FuelStationsByTypeScreenState extends State<FuelStationsByTypeScreen> {
 
     final textColor = isDark ? Colors.white : const Color(0xFF1E293B);
     final sub = isDark ? Colors.white54 : Colors.grey.shade600;
-    const best = Color(0xFF0F9D7A);
+    const best = Color(0xFF0C8466);
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
@@ -399,7 +399,7 @@ class _FuelStationsByTypeScreenState extends State<FuelStationsByTypeScreen> {
                                       const Icon(Icons.emoji_events_rounded, color: Colors.white, size: 11),
                                       const SizedBox(width: 2),
                                       Text(t('cheapest'),
-                                          style: const TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.bold)),
+                                          style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold)),
                                     ],
                                   ),
                                 ),
@@ -414,7 +414,7 @@ class _FuelStationsByTypeScreenState extends State<FuelStationsByTypeScreen> {
                                 const SizedBox(width: 3),
                                 Expanded(
                                   child: Text(tr(address),
-                                      maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11, color: sub)),
+                                      maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: sub)),
                                 ),
                               ],
                             ),
@@ -424,10 +424,10 @@ class _FuelStationsByTypeScreenState extends State<FuelStationsByTypeScreen> {
                             Row(
                               children: [
                                 Icon(stale ? Icons.warning_amber_rounded : Icons.schedule_rounded,
-                                    size: 12, color: stale ? const Color(0xFFD9822B) : sub),
+                                    size: 12, color: stale ? const Color(0xFFAD5F1C) : sub),
                                 const SizedBox(width: 3),
                                 Text(tr(CurrencyStrings.timeAgo(updatedAt, lang)),
-                                    style: TextStyle(fontSize: 10, color: stale ? const Color(0xFFD9822B) : sub, fontWeight: FontWeight.w600)),
+                                    style: TextStyle(fontSize: 12, color: stale ? const Color(0xFFAD5F1C) : sub, fontWeight: FontWeight.w600)),
                               ],
                             ),
                           ],
@@ -450,7 +450,7 @@ class _FuelStationsByTypeScreenState extends State<FuelStationsByTypeScreen> {
                               style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: Colors.white)),
                         ),
                         const SizedBox(height: 3),
-                        Text('${t('iqd')} / $unit', style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: sub)),
+                        Text('${t('iqd')} / $unit', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: sub)),
                       ],
                     ),
                   ],
@@ -460,18 +460,18 @@ class _FuelStationsByTypeScreenState extends State<FuelStationsByTypeScreen> {
                   Align(
                     alignment: AlignmentDirectional.centerStart,
                     child: Text('+${CurrencyService.formatPrice(diff, lang)} ${t('iqd')} ${t('more_than_best')}',
-                        style: const TextStyle(fontSize: 10, color: Color(0xFFD9822B), fontWeight: FontWeight.w700)),
+                        style: const TextStyle(fontSize: 12, color: Color(0xFFAD5F1C), fontWeight: FontWeight.w700)),
                   ),
                 ],
                 const SizedBox(height: 10),
                 Row(
                   children: [
                     if (phone.isNotEmpty) ...[
-                      Expanded(child: _actionBtn(Icons.call_rounded, t('call'), const Color(0xFF0F9D7A), () => _call(phone))),
+                      Expanded(child: _actionBtn(Icons.call_rounded, t('call'), const Color(0xFF0C8466), () => _call(phone))),
                       const SizedBox(width: 6),
                     ],
                     if (ll != null) ...[
-                      Expanded(child: _actionBtn(Icons.directions_rounded, t('directions'), const Color(0xFF1E88E5), () => _directions(ll.$1, ll.$2))),
+                      Expanded(child: _actionBtn(Icons.directions_rounded, t('directions'), const Color(0xFF1976D2), () => _directions(ll.$1, ll.$2))),
                       const SizedBox(width: 6),
                     ],
                     Expanded(child: _actionBtn(Icons.share_rounded, t('share'), const Color(0xFF4F5BD5), () => _share(s, lang))),
@@ -509,7 +509,7 @@ class _FuelStationsByTypeScreenState extends State<FuelStationsByTypeScreen> {
               child: Text(tr(label),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: color)),
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: color)),
             ),
           ],
         ),

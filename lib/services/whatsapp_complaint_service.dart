@@ -99,7 +99,7 @@ $imagesText
       final phone = _extractPhone(complaint);
       if (phone == null || phone.isEmpty) {
         _showSnack(context, tr('⚠️ ژمارەی مۆبایلی سکاڵاکە نەدۆزرایەوە'),
-            const Color(0xFFD9822B));
+            const Color(0xFFAD5F1C));
         return false;
       }
 
@@ -120,7 +120,7 @@ $imagesText
       // ٤. داگرتنی وێنە و ڤۆیسەکان
       if (!context.mounted) return false;
       _showSnack(
-          context, tr('⏳ ئامادەکردنی فایلەکان...'), const Color(0xFF1E88E5));
+          context, tr('⏳ ئامادەکردنی فایلەکان...'), const Color(0xFF1976D2));
       final mediaFiles = await _downloadMedia(complaint);
 
       // ٥. ناردن
@@ -419,7 +419,7 @@ $imagesText
 
       if (context.mounted) {
         _showSnack(
-            context, tr('⚠️ واتسئاپ دامەزراو نییە'), const Color(0xFFD9822B));
+            context, tr('⚠️ واتسئاپ دامەزراو نییە'), const Color(0xFFAD5F1C));
       }
       return false;
     } catch (e) {
@@ -450,7 +450,7 @@ $imagesText
     final message = buildMessage(complaint);
     await Clipboard.setData(ClipboardData(text: message));
     if (!context.mounted) return;
-    _showSnack(context, tr('✅ نامە کۆپی کرا'), const Color(0xFF0F9D7A));
+    _showSnack(context, tr('✅ نامە کۆپی کرا'), const Color(0xFF0C8466));
   }
 
   // ═══════════════════════════════════════════════════════════
@@ -635,7 +635,7 @@ class _WhatsAppPreviewSheet extends StatelessWidget {
                     icon: Icons.location_on_rounded,
                     label: tr('شوێن'),
                     value: hasLocation ? 'بەردەست' : 'نەماوە',
-                    color: hasLocation ? const Color(0xFF1E88E5) : Colors.grey,
+                    color: hasLocation ? const Color(0xFF1976D2) : Colors.grey,
                     isDark: isDark,
                   ),
                 ],
@@ -654,19 +654,19 @@ class _WhatsAppPreviewSheet extends StatelessWidget {
                     _buildFileChip(
                       icon: Icons.image_rounded,
                       label: trf('{0} وێنە', [imageCount]),
-                      color: const Color(0xFF1E88E5),
+                      color: const Color(0xFF1976D2),
                     ),
                   if (hasVoice)
                     _buildFileChip(
                       icon: Icons.mic_rounded,
                       label: tr('دەنگ'),
-                      color: const Color(0xFFC2557A),
+                      color: const Color(0xFFB44A6E),
                     ),
                   if (hasLocation)
                     _buildFileChip(
                       icon: Icons.map_rounded,
                       label: tr('لینکی نەخشە'),
-                      color: const Color(0xFFD9822B),
+                      color: const Color(0xFFAD5F1C),
                     ),
                 ],
               ),

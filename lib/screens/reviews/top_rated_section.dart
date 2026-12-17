@@ -56,12 +56,12 @@ class _TopRatedSectionState extends State<TopRatedSection> {
                   padding: const EdgeInsets.all(9),
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
-                      colors: [Color(0xFFD9822B), Color(0xFFD9822B)],
+                      colors: [Color(0xFFAD5F1C), Color(0xFFAD5F1C)],
                     ),
                     borderRadius: BorderRadius.circular(11),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFFD9822B).withValues(alpha: 0.4),
+                        color: const Color(0xFFAD5F1C).withValues(alpha: 0.4),
                         blurRadius: 10,
                         offset: const Offset(0, 4),
                       ),
@@ -112,12 +112,12 @@ class _TopRatedSectionState extends State<TopRatedSection> {
         int.tryParse(store['total_reviews']?.toString() ?? '0') ?? 0;
 
     final rankColor = rank == 1
-        ? const Color(0xFFD9822B)
+        ? const Color(0xFFAD5F1C)
         : rank == 2
         ? const Color(0xFFB0BEC5)
         : rank == 3
-        ? const Color(0xFFD9822B)
-        : const Color(0xFF9CA3AF);
+        ? const Color(0xFFAD5F1C)
+        : const Color(0xFF6F7682);
 
     return GestureDetector(
       onTap: () => StoreDetailsDialog.show(context, store),
@@ -196,7 +196,7 @@ class _TopRatedSectionState extends State<TopRatedSection> {
                           '#$rank',
                           style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 10,
+                            fontSize: 12,
                             fontWeight: FontWeight.w900,
                           ),
                         ),
@@ -229,15 +229,15 @@ class _TopRatedSectionState extends State<TopRatedSection> {
                       RatingStars(
                         rating: rating,
                         size: 12,
-                        color: const Color(0xFFD9822B),
+                        color: const Color(0xFFAD5F1C),
                       ),
                       const SizedBox(width: 4),
                       Text(
                         rating.toStringAsFixed(1),
                         style: const TextStyle(
-                          fontSize: 11,
+                          fontSize: 12,
                           fontWeight: FontWeight.w900,
-                          color: Color(0xFFD9822B),
+                          color: Color(0xFFAD5F1C),
                         ),
                       ),
                       if (totalReviews > 0) ...[
@@ -245,7 +245,7 @@ class _TopRatedSectionState extends State<TopRatedSection> {
                         Text(
                           '($totalReviews)',
                           style: TextStyle(
-                            fontSize: 10,
+                            fontSize: 12,
                             color: isDark ? Colors.white54 : Colors.grey.shade600,
                           ),
                         ),

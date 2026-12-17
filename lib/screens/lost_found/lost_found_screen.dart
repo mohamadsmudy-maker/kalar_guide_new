@@ -12,9 +12,9 @@ import '../../services/lost_found_service.dart';
 import '../../widgets/common/optimized_network_image.dart';
 import 'lost_item_editor.dart';
 
-const _blue = Color(0xFF1E88E5);
-const _orange = Color(0xFFD9822B);
-const _green = Color(0xFF0F9D7A);
+const _blue = Color(0xFF1976D2);
+const _orange = Color(0xFFAD5F1C);
+const _green = Color(0xFF0C8466);
 
 class LostFoundScreen extends StatefulWidget {
   const LostFoundScreen({super.key, this.loader, this.canManage});
@@ -185,7 +185,7 @@ class _LostFoundScreenState extends State<LostFoundScreen> {
       key: const ValueKey('lost-contact'),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(colors: [Color(0xFF0D47A1), Color(0xFF1E88E5)]),
+        gradient: const LinearGradient(colors: [Color(0xFF0D47A1), Color(0xFF1976D2)]),
         borderRadius: BorderRadius.circular(18),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -286,6 +286,6 @@ class _LostFoundScreenState extends State<LostFoundScreen> {
   Widget _badge(String text, Color color) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
         decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(8)),
-        child: Text(text, style: TextStyle(color: color, fontSize: 11, fontWeight: FontWeight.w800)),
+        child: Text(text, style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w800)),
       );
 }

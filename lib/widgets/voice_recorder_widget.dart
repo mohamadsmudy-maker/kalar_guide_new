@@ -184,13 +184,13 @@ class _VoiceRecorderWidgetState extends State<VoiceRecorderWidget> {
                   colors: [Color(0xFFDC3545), Color(0xFFDC3545)],
                 )
                     : const LinearGradient(
-                  colors: [Color(0xFF1E88E5), Color(0xFF1E88E5)],
+                  colors: [Color(0xFF1976D2), Color(0xFF1976D2)],
                 ),
                 boxShadow: [
                   BoxShadow(
                     color: (_isRecording
                         ? const Color(0xFFDC3545)
-                        : const Color(0xFF1E88E5))
+                        : const Color(0xFF1976D2))
                         .withValues(alpha: 0.3),
                     blurRadius: 10,
                     offset: const Offset(0, 4),
@@ -238,7 +238,7 @@ class _VoiceRecorderWidgetState extends State<VoiceRecorderWidget> {
                     _isPlaying
                         ? Icons.pause_circle_filled
                         : Icons.play_circle_fill,
-                    color: const Color(0xFF1E88E5),
+                    color: const Color(0xFF1976D2),
                     size: 36,
                   ),
                   onPressed: _togglePlay,
@@ -250,7 +250,7 @@ class _VoiceRecorderWidgetState extends State<VoiceRecorderWidget> {
                     style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF1E88E5),
+                      color: Color(0xFF1976D2),
                     ),
                   ),
                 ),
