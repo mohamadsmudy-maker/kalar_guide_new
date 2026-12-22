@@ -12,6 +12,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart' as gmaps;
 import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:uuid/uuid.dart';
 
 import '../../config/app_colors.dart';
 import '../../services/app_control.dart';
@@ -128,6 +129,7 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
 
   bool _isSubmitting = false;
   bool _submitted = false;
+  final String _clientRef = const Uuid().v4();
   bool _isDraft = false;
   String _submitStage = '';
   double _uploadProgress = 0;
@@ -731,6 +733,8 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
     // ستوونە سەرەکییەکان (بێ وێنە و دەنگ) — بۆ ناردن یان هەڵگرتن بێ ئینتەرنێت
     final base = <String, dynamic>{
       if (userId != null && userId.isNotEmpty) 'user_id': userId,
+      // هەمان ناسنامە بۆ دووبارە ناردنەوە: سێرڤەر تەنها یەکجار پاشەکەوتی دەکات
+      'client_ref': _clientRef,
       'title': _type!.name,
       'description': desc,
       'category': _type!.name,
@@ -810,10 +814,14 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
         if (voiceUrl != null && voiceUrl.isNotEmpty) 'voice_url': voiceUrl,
       };
 
-      await Supabase.instance.client
-          .from('complaints')
-          .insert(data)
-          .timeout(const Duration(seconds: 30));
+      try {
+        await Supabase.instance.client
+            .from('complaints')
+            .insert(data)
+            .timeout(const Duration(seconds: 30));
+      } on PostgrestException catch (e) {
+        if (!ComplaintQueue.isAlreadySaved(e)) rethrow;
+      }
 
       _submitted = true;
       _draftDebounce?.cancel();
@@ -831,7 +839,10 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
       debugPrint('❌ Postgrest error: ${e.message}');
       if (!mounted) return;
       final m = e.message;
-      if (m.contains('voice_url')) {
+      if (m.contains('too_many_complaints')) {
+        _showSnackBar(tr('ئەمڕۆ ٢٠ سکاڵات ناردووە. تکایە سبەی هەوڵ بدەرەوە'),
+            const Color(0xFFAD5F1C));
+      } else if (m.contains('voice_url')) {
         _showSnackBar(tr('⚠️ ستوونی voice_url لە داتابەیسدا نییە. ئەدمین ئاگادار بکە.'),
             const Color(0xFFDC3545));
       } else if (m.contains('neighborhood_id')) {

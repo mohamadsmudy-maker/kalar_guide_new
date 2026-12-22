@@ -1,7 +1,7 @@
 ﻿# بەکارهێنان:  .\build_release.ps1          ← خێرا (clean ناکات)
 #              .\build_release.ps1 -Clean   ← پاککردنەوەی تەواو پێش build
 #              .\build_release.ps1 -NoObfuscate ← بێ شاردنەوەی ناوەکان (بۆ دۆزینەوەی کێشە)
-#              .\build_release.ps1 -Store  ← فایلی AAB بۆ Play Store (ژمارەی وەشان خۆکار +1)
+#              .\build_release.ps1 -Store  ← فایلی AAB بۆ Play Store
 param([switch]$Clean, [switch]$NoObfuscate, [switch]$Store)
 
 $ErrorActionPreference = "Stop"
@@ -29,16 +29,12 @@ if ($Store) {
         Write-Host "❌ android\key.properties نییە — بێ ئەو، AAB بە کلیلی debug واژۆ دەکرێت و Play ڕەتی دەکاتەوە." -ForegroundColor Red
         exit 1
     }
-    $pubspec = Join-Path $PSScriptRoot "pubspec.yaml"
-    $text = [IO.File]::ReadAllText($pubspec)
-    $m = [regex]::Match($text, '(?m)^version:\s*(\d+\.\d+\.\d+)\+(\d+)')
-    if (-not $m.Success) { Write-Host "❌ version لە pubspec.yaml نەدۆزرایەوە" -ForegroundColor Red; exit 1 }
-    $build = [int]$m.Groups[2].Value + 1
-    $newVersion = "$($m.Groups[1].Value)+$build"
-    $text = $text.Remove($m.Index, $m.Length).Insert($m.Index, "version: $newVersion")
-    [IO.File]::WriteAllText($pubspec, $text, (New-Object System.Text.UTF8Encoding($false)))
-    Write-Host "🔢 وەشان: $newVersion" -ForegroundColor Cyan
 }
+
+# 🔢 ژمارەی build خۆکارە (هەر ١٠ خولەک +1 لە ٢٠٢٦/١/١ ەوە): هەر APK ـێکی نوێ لە پێشووەکەی
+#    گەورەترە، و pubspec.yaml دەستکاری ناکرێت. وەشانی گەورە (1.2.0) لە pubspec خۆت دەیگۆڕیت.
+$BUILD = [int][Math]::Floor(((Get-Date).ToUniversalTime() - [datetime]"2026-01-01").TotalMinutes / 10)
+Write-Host "🔢 build: $BUILD" -ForegroundColor Cyan
 
 flutter pub get
 
@@ -57,6 +53,7 @@ $target = @("apk", "--split-per-abi")
 if ($Store) { $target = @("appbundle") }
 
 flutter build @target --release `
+    --build-number=$BUILD `
     @obf `
     --dart-define=SUPABASE_URL="$SUPABASE_URL" `
     --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY" `

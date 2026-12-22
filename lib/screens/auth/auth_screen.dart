@@ -7,6 +7,7 @@ import '../../config/app_colors.dart';
 import '../../services/auth_service.dart';
 import '../../services/google_auth_service.dart';
 import '../../l10n/tr.dart';
+import '../../utils/db_errors.dart';
 import '../../utils/place_display.dart';
 import '../legal/privacy_policy_screen.dart';
 
@@ -116,7 +117,12 @@ class _AuthScreenState extends State<AuthScreen> {
       debugPrint('❌ verify_vendor_code: $e');
       if (mounted) {
         setState(() => _storeCodeVerified = false);
-        _showSnackBar(tr('پشکنینی کۆد سەرنەکەوت، دووبارە هەوڵ بدەرەوە'), AppColors.red);
+        _showSnackBar(
+          isTooManyAttempts(e)
+              ? tr('زۆر جار کۆد بە هەڵە نووسرا. ١٥ خولەکی تر هەوڵ بدەرەوە')
+              : tr('پشکنینی کۆد سەرنەکەوت، دووبارە هەوڵ بدەرەوە'),
+          AppColors.red,
+        );
       }
     } finally {
       if (mounted) setState(() => _verifyingCode = false);
@@ -207,7 +213,12 @@ class _AuthScreenState extends State<AuthScreen> {
       debugPrint('❌ هەڵە: $e');
       // هەڵەی ناوخۆیی (ناوی خشتە، SQL…) نیشانی بەکارهێنەر نادرێت
       if (mounted) {
-        _showSnackBar(tr('هەڵەیەک ڕوویدا، تکایە دووبارە هەوڵ بدەرەوە'), AppColors.red);
+        _showSnackBar(
+          isTooManyAttempts(e)
+              ? tr('زۆر جار پاسۆرد بە هەڵە نووسرا. ١٥ خولەکی تر هەوڵ بدەرەوە')
+              : tr('هەڵەیەک ڕوویدا، تکایە دووبارە هەوڵ بدەرەوە'),
+          AppColors.red,
+        );
       }
     } finally {
       if (mounted) setState(() => _loading = false);

@@ -10,6 +10,7 @@ import '../../config/app_colors.dart';
 import '../../config/theme_provider.dart';
 import '../../services/auth_service.dart';
 import '../auth/auth_screen.dart';
+import 'change_password_sheet.dart';
 import '../favorites/favorites_screen.dart';
 import '../settings/settings_screen.dart';
 import '../about/about_screen.dart';
@@ -307,6 +308,13 @@ class _ProfileScreenState extends State<ProfileScreen>
                               subtitle: tr('زمان، فۆنت، ڕەنگ'),
                               onTap: () => _push(const SettingsScreen()),
                             ),
+                            if (isLogged)
+                              _GroupRow(
+                                icon: Icons.lock_reset_rounded,
+                                title: tr('گۆڕینی پاسۆرد'),
+                                subtitle: tr('پاسۆردی هەژمارەکەت'),
+                                onTap: _changePassword,
+                              ),
                             const _GroupRow.themeSwitch(),
                             _GroupRow(
                               icon: Icons.share_rounded,
@@ -1090,6 +1098,12 @@ class _ProfileScreenState extends State<ProfileScreen>
         ),
       ),
     );
+  }
+
+  Future<void> _changePassword() async {
+    if (await showChangePasswordSheet(context)) {
+      _snack(tr('✅ پاسۆردەکەت گۆڕدرا'), const Color(0xFF0C8466));
+    }
   }
 
   Future<void> _showLogoutDialog() async {

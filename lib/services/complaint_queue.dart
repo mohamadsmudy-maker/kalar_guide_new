@@ -58,6 +58,10 @@ class ComplaintQueue {
   @visibleForTesting
   static Future<Directory> Function() storageDir = getApplicationDocumentsDirectory;
 
+  /// ئەم سکاڵایە پێشتر گەیشتووە (وەڵامەکەی بەهۆی ئینتەرنێتی لاوازەوە ون بووە)
+  static bool isAlreadySaved(Object e) =>
+      e is PostgrestException && e.code == '23505' && e.message.contains('client_ref');
+
   static Future<List<QueuedComplaint>> load() async {
     final p = await SharedPreferences.getInstance();
     final raw = p.getString(_key);
@@ -129,15 +133,23 @@ class ComplaintQueue {
               debugPrint('⚠️ queued voice: $e'); // سکاڵاکە بێ دەنگیش دەنێردرێت
             }
           }
-          await insert({
-            ...item.data,
-            'images': urls,
-            if (voiceUrl != null && voiceUrl.isNotEmpty) 'voice_url': voiceUrl,
-          });
+          try {
+            await insert({
+              'client_ref': 'q${item.id}',
+              ...item.data,
+              'images': urls,
+              if (voiceUrl != null && voiceUrl.isNotEmpty) 'voice_url': voiceUrl,
+            });
+          } catch (e) {
+            if (!isAlreadySaved(e)) rethrow;
+          }
           left.remove(item);
           sent++;
           await _save(left);
           await _deleteFiles(item);
+        } on PostgrestException catch (e) {
+          // سێرڤەر ئەم سکاڵایەی ڕەت کردەوە: دەمێنێتەوە، بەڵام ڕێ لەوانی تر ناگرێت
+          debugPrint('📮 complaint queue: refused (${e.code} ${e.message})');
         } catch (e) {
           debugPrint('📮 complaint queue: will retry later ($e)');
           break;

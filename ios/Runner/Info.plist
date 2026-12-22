@@ -24,6 +24,12 @@
 		<string>????</string>
 		<key>CFBundleVersion</key>
 		<string>$(FLUTTER_BUILD_NUMBER)</string>
+		<key>NSLocationWhenInUseUsageDescription</key>
+		<string>بۆ دۆزینەوەی شوێنی سکاڵاکەت، شوێنە نزیکەکان و کاتی نوێژ</string>
+		<key>NSCameraUsageDescription</key>
+		<string>بۆ گرتنی وێنە بۆ سکاڵا و شوێنەکان</string>
+		<key>NSMicrophoneUsageDescription</key>
+		<string>بۆ تۆمارکردنی دەنگ بۆ سکاڵا</string>
 		<key>NSPhotoLibraryAddUsageDescription</key>
 		<string>بۆ پاشەکەوتکردنی وێنەکانی گەلەری لە وێنەکانی مۆبایلەکەت</string>
 		<key>NSPhotoLibraryUsageDescription</key>

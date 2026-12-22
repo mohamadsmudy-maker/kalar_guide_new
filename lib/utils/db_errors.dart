@@ -17,6 +17,10 @@ List<dynamic> expectChanged(Object? rows) {
 }
 
 /// پەیامی ڕوون بۆ بەکارهێنەر لە جیاتی دەقی تەکنیکی PostgrestException
+/// سێرڤەر دوای ٨ هەوڵی هەڵە بۆ ١٥ خولەک ڕایدەگرێت (app_login، verify_vendor_code)
+bool isTooManyAttempts(Object e) =>
+    e is PostgrestException && e.message.contains('too_many_attempts');
+
 String friendlyDbError(Object e) {
   final denied = e is NoRowsChanged ||
       (e is PostgrestException && (e.code == '42501' || e.message.contains('row-level security')));

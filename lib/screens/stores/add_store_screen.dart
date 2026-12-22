@@ -12,6 +12,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../config/app_colors.dart';
+import '../../services/auth_service.dart';
 import '../../services/image_service.dart';
 import '../../services/places/place_writer.dart';
 import 'map_picker.dart';
@@ -74,7 +75,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
       _phoneController.text = widget.storeToEdit!['phone'] ?? '';
       _addressController.text = widget.storeToEdit!['address'] ?? '';
       _descController.text = widget.storeToEdit!['description'] ?? '';
-      _vendorCodeController.text = widget.storeToEdit!['vendor_code'] ?? '';
+      _loadVendorCode();
       _hours = OpeningHours.fromJson(widget.storeToEdit!['opening_hours']);
 
       _selectedMainCategory = widget.storeToEdit!['category'] ??
@@ -136,6 +137,25 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
       }
     }
     _fetchCategories();
+  }
+
+  /// 🔐 کۆدەکە لە خشتەی dukan_private ـە و تەنها ئەدمین دەیبینێت.
+  /// شوێنێکی بێ کۆد، کۆدێکی نوێی بۆ دروست دەکرێت (لەگەڵ «پاشەکەوت» دەچەسپێت).
+  Future<void> _loadVendorCode() async {
+    if (!AuthSessionManager.isAdmin) return;
+    try {
+      final row = await Supabase.instance.client
+          .from('dukan_private')
+          .select('vendor_code')
+          .eq('store_id', widget.storeToEdit!['id'])
+          .maybeSingle();
+      if (!mounted) return;
+      final code = '${row?['vendor_code'] ?? ''}';
+      setState(() => _vendorCodeController.text =
+          code.isNotEmpty ? code : PlaceWriter.generateVendorCode());
+    } catch (e) {
+      debugPrint('❌ dukan_private: $e');
+    }
   }
 
   void _generateRandomVendorCode() {
@@ -450,7 +470,8 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
         'location': geoJsonPoint,
 
         'neighborhood_name': _detectedNeighborhood,
-        'vendor_code': _vendorCodeController.text.trim(),
+        if (_vendorCodeController.text.trim().isNotEmpty)
+          'vendor_code': _vendorCodeController.text.trim(),
 
         'image': allImages.isNotEmpty ? allImages.first : '',
         'images': allImages,
@@ -831,6 +852,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
             isDark: isDark,
           ),
           const SizedBox(height: 10),
+          if (_vendorCodeController.text.isNotEmpty) ...[
           TextField(
             controller: _vendorCodeController,
             readOnly: true,
@@ -871,6 +893,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
             ),
           ),
           const SizedBox(height: 10),
+          ],
           _buildTextField(_addressController, 'ناونیشان *', isDark: isDark),
           const SizedBox(height: 10),
           _buildTextField(

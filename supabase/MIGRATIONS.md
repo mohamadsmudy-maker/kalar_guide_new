@@ -45,6 +45,12 @@
 | 37 | `20261213_currency_history_columns.sql` | 🐛 نرخی دراو نوێ نەدەبووەوە: ستوونەکانی buy/sell بۆ currency_price_history | ✅ |
 | 38 | `20261214_restore_login_binding.sql` | 🐛 چوونەژوورەوە بە مۆبایل session ی نەدەبەست → ئەدمینی دووەم نەیدەتوانی هەواڵ/شوێن بگۆڕێت. ⚠️ ئیتر `20261107_secure_login.sql` دووبارە ڕا مەکە | ✅ |
 | 39 | `20261215_events_created_by.sql` | 🐛 ڕووداو پاشەکەوت نەدەبوو: ستوونی `created_by` لە events نەبوو | ✅ |
+| 40 | `20261216_dukan_admin_column_grants.sql` | 🐛 دەسەڵاتی ستوونەکانی dukan بۆ ئەدمین | ✅ |
+| 41 | `20261217_gallery_albums.sql` | ئەلبومەکانی گەلەری (gallery_albums) | ✅ |
+| 42 | `20261218_close_legacy_login.sql` | 🔐 سڕینەوەی فەنکشنە کۆنەکانی پاسۆرد (هەر کەسێک دەیتوانی پاسۆردی ئەدمین بگۆڕێت) و extension ـی http؛ ڕاگرتنی ١٥ خولەک دوای ٨ پاسۆردی هەڵە؛ `app_change_password` | ✅ |
+| 43 | `20261219_guest_ids_complaint_push.sql` | 🐛 سکاڵای میوان ڕەت دەکرایەوە و لیستی دڵخواز نەدەهات (user_id بوو بە text)؛ webhook ـی سکاڵا؛ ٢٠ سکاڵا لە ڕۆژێکدا؛ client_ref | ✅ |
+| 44 | `20261220_private_vendor_codes.sql` | 🔑 کۆدی نهێنیی شوێنەکان لە خشتەی گشتی دەرهێنرا (dukan_private — تەنها ئەدمین) | ✅ |
+| 45 | `20261221_storage_limits_counts.sql` | 🗂️ سنووری قەبارە و جۆری فایل، بارکردنی گەلەری تەنها ئەدمین؛ ژمارەی دروستی شوێنەکانی گەڕەک | ✅ |
 
 > ئەگەر نازانیت کامیان پێشتر جێبەجێ کراوە، ئەم پشکنینە لە SQL Editor بکە. `true` واتە کراوە:
 
@@ -136,8 +142,7 @@ select
 هەمان Secret ـی `FIREBASE_SERVICE_ACCOUNT_KEY` بەکاردێت. سەرەڕای ئەوە:
 1. مایگرەیشنی ٢٠ (`20261126_complaint_push.sql`) جێبەجێ بکە.
 2. فەنکشنی `send-complaint-notification` دووبارە دابنێ (Verify JWT ناچالاک).
-3. Webhook ـێکی تر: Table `complaints` — Events: **Insert** و **Update** — Type: Supabase Edge Functions ← `send-complaint-notification` ← `POST`.
-   (Update بۆ ئاگادارکردنەوەی هاوڵاتی کاتی گۆڕانی دۆخ؛ مایگرەیشنی ٢٢ پێویستە.)
+3. Webhook ـەکە خۆکار دروست دەبێت (مایگرەیشنی ٤٣). لە Database ← Webhooks هیچ زیاد مەکە، ئەگینا دوو جار دەنێردرێت.
 
 ئەدمین تەنها کاتێک وەری دەگرێت کە لە ئەپدا چووبێتە ژوورەوە (token ـەکەی پاشەکەوت کرابێت).
 هاوڵاتیش تەنها ئەگەر لە کاتی ناردنی سکاڵاکەدا چووبێتە ژوورەوە.
