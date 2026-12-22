@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../widgets/common/optimized_network_image.dart';
 import 'submit_complaint.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/feedback/widget_text.dart';
 
 /// 📢 دیالۆگی ڕێنمایی سکاڵا (Single Slide Version)
 class ComplaintInstructionDialog {
@@ -114,7 +115,7 @@ class _ComplaintInstructionContentState
         height: size.height * 0.85,
         decoration: BoxDecoration(
           color: const Color(0xFF1E1B2E),
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(28),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.5),
@@ -124,7 +125,7 @@ class _ComplaintInstructionContentState
           ],
         ),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(28),
           child: Stack(
             fit: StackFit.expand,
             children: [
@@ -236,88 +237,37 @@ class _ComplaintInstructionContentState
                       ),
 
                     // ✅ دوگمەی سەرەکی
-                    GestureDetector(
-                      onTap: _enableButton
-                          ? () {
-                        Navigator.pop(context);
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) =>
-                            const SubmitComplaintScreen(),
-                          ),
-                        );
-                      }
-                          : null,
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 500),
-                        curve: Curves.easeInOut,
-                        width: 60,
-                        height: 60,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          gradient: _enableButton
-                              ? const LinearGradient(
-                            colors: [
-                              Color(0xFF0C8466),
-                              Color(0xFF0C8466),
-                            ],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          )
-                              : LinearGradient(
-                            colors: [
-                              Colors.grey.shade500,
-                              Colors.grey.shade700,
-                            ],
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: _enableButton
-                                  ? const Color(0xFF0C8466)
-                                  .withValues(alpha: 0.5)
-                                  : Colors.black.withValues(alpha: 0.3),
-                              blurRadius: _enableButton ? 20 : 10,
-                              spreadRadius: _enableButton ? 2 : 0,
-                              offset: const Offset(0, 6),
-                            ),
-                          ],
-                        ),
-                        child: AnimatedScale(
-                          scale: _enableButton ? 1.0 : 0.9,
-                          duration: const Duration(milliseconds: 500),
-                          child: Icon(
-                            _enableButton
-                                ? Icons.check_rounded
-                                : Icons.lock_clock_rounded,
-                            color: Colors.white,
-                            size: 30,
-                          ),
-                        ),
-                      ),
-                    ),
-
-                    const SizedBox(height: 10),
-                    AnimatedOpacity(
-                      opacity: 1.0,
-                      duration: const Duration(milliseconds: 300),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 14,
-                          vertical: 6,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.black.withValues(alpha: 0.6),
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Text(
-                          tr(_enableButton
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: FilledButton.icon(
+                          onPressed: _enableButton
+                              ? () {
+                                  Navigator.pop(context);
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => const SubmitComplaintScreen(),
+                                    ),
+                                  );
+                                }
+                              : null,
+                          icon: Icon(_enableButton
+                              ? Icons.edit_note_rounded
+                              : Icons.lock_clock_rounded),
+                          label: Text(stripEdgeEmoji(tr(_enableButton
                               ? "کرتە بکە بۆ ناردنی سکاڵا ✅"
-                              : "چاوەڕوانی چالاکبوون..."),
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold,
+                              : "چاوەڕوانی چالاکبوون..."))),
+                          style: FilledButton.styleFrom(
+                            backgroundColor: const Color(0xFF0C8466),
+                            foregroundColor: Colors.white,
+                            disabledBackgroundColor: const Color(0xFF3A3A46),
+                            disabledForegroundColor: Colors.white70,
+                            minimumSize: const Size(0, 54),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16),
+                            ),
                           ),
                         ),
                       ),

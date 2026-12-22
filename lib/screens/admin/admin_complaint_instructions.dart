@@ -9,6 +9,8 @@ import '../../config/app_colors.dart';
 import '../../widgets/common/optimized_network_image.dart';
 import '../../services/image_service.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
 
 // ═══════════════════════════════════════════════════════════
 // ⚙️ Constants
@@ -26,11 +28,9 @@ void _toast(ScaffoldMessengerState messenger, String msg, {bool isError = false}
   messenger
     ..hideCurrentSnackBar()
     ..showSnackBar(
-      SnackBar(
+      AppSnackBar(
         content: Text(tr(msg), style: const TextStyle(fontWeight: FontWeight.bold)),
         backgroundColor: isError ? const Color(0xFFDC3545) : const Color(0xFF0C8466),
-        behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
     );
 }
@@ -48,8 +48,8 @@ Future<bool> _confirmDialog(
     context: context,
     builder: (ctx) => Directionality(
       textDirection: AppLang.direction,
-      child: AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      child: AppAlertDialog(
+          tone: color == const Color(0xFFDC3545) ? DialogTone.danger : DialogTone.info,
         title: Row(
           children: [
             Icon(icon, color: color),

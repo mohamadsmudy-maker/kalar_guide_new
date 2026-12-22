@@ -2414,4 +2414,7 @@ const Map<String, String> stringsEn = {
   'دەستپێکردنەوە': 'Restart',
   'تەنها شوێنە کراوەکانی ئێستا': 'Only places open now',
   'نیشاندانی شوێنەکان لەسەر نەخشە': 'Show places on the map',
+  'هەڵبژاردنی هەواڵ': 'Choose a news item',
+  'هەڵبژاردنی شوێن': 'Choose a place',
+  'تێدەگەم': 'Got it',
 };

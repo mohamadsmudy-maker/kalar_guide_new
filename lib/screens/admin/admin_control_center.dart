@@ -13,6 +13,7 @@ import '../../services/admin_stats.dart';
 import '../../services/app_control.dart';
 import '../../utils/place_display.dart';
 import 'admin_live_users.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
 
 /// 🎛️ ناوەندی کۆنترۆڵی ئەپ — ئامار، کۆنترۆڵ، و دۆخی سیستەم.
 class AdminControlCenterScreen extends StatefulWidget implements WidePage {
@@ -949,7 +950,7 @@ class _ControlsTabState extends State<_ControlsTab> {
     final ok = await widget.saver(key, value);
     if (!mounted) return;
     setState(() => _busy = null);
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+    ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(
       content: Text(ok ? tr('✅ پاشەکەوتکرا') : tr('پاشەکەوت نەکرا — تەنها ئەدمین دەتوانێت')),
       backgroundColor: ok ? AppColors.green : AppColors.red,
     ));
@@ -1177,7 +1178,7 @@ class _ControlsTabState extends State<_ControlsTab> {
                     : await widget.saver('features', Map.of(_features));
                 if (!mounted) return;
                 setState(() => _busy = null);
-                messenger.showSnackBar(SnackBar(
+                messenger.showSnackBar(AppSnackBar(
                   content: Text(ok ? tr('✅ پاشەکەوتکرا') : tr('پاشەکەوت نەکرا — تەنها ئەدمین دەتوانێت')),
                   backgroundColor: ok ? AppColors.green : AppColors.red,
                 ));

@@ -8,6 +8,7 @@ import '../../config/app_colors.dart';
 import '../../l10n/tr.dart';
 import '../../widgets/common/auto_translate.dart';
 import '../../widgets/common/optimized_network_image.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
 
 /// 🎬 شاشەی ڤیدیۆ و ڕێنماییەکان
 /// وێنۆچکەی یوتیووب ئەگەر بەستەرەکە یوتیووب بێت
@@ -59,7 +60,7 @@ class _UserVideosScreenState extends State<UserVideosScreen> {
         await launchUrl(uri, mode: LaunchMode.externalApplication);
     if (!ok && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(tr('نەتوانرا ڤیدیۆکە بکرێتەوە'))),
+        AppSnackBar(kind: AppMessageKind.error, content: Text(tr('نەتوانرا ڤیدیۆکە بکرێتەوە'))),
       );
     }
   }

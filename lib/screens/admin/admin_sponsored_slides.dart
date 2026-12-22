@@ -15,6 +15,9 @@ import '../../l10n/tr.dart';
 import '../../services/image_service.dart';
 import '../../services/sponsored_slides_service.dart';
 import '../../widgets/common/optimized_network_image.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
+import '../../widgets/feedback/app_sheet.dart';
 
 const _orange = Color(0xFFE67E22);
 
@@ -71,7 +74,8 @@ class _AdminSponsoredSlidesScreenState extends State<AdminSponsoredSlidesScreen>
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
+        child: AppAlertDialog(
+          tone: DialogTone.danger,
           title: Text(tr('سڕینەوە')),
           content: Text(s.title),
           actions: [
@@ -91,7 +95,7 @@ class _AdminSponsoredSlidesScreenState extends State<AdminSponsoredSlidesScreen>
       _load();
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('هەڵەیەک ڕوویدا'))));
+        ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(kind: AppMessageKind.error, content: Text(tr('هەڵەیەک ڕوویدا'))));
       }
     }
   }
@@ -269,7 +273,6 @@ class _SponsoredSlideEditorState extends State<SponsoredSlideEditor> {
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
       builder: (_) => SponsoredSourcePicker(kind: _source),
     );
     if (row == null || !mounted) return;
@@ -319,13 +322,13 @@ class _SponsoredSlideEditorState extends State<SponsoredSlideEditor> {
 
   Future<void> _save() async {
     if (_source != 'custom' && _value.text.trim().isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text(tr(_source == 'place' ? 'تکایە شوێنێک هەڵبژێرە ⚠' : 'تکایە هەواڵێک هەڵبژێرە ⚠'))));
+      ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(
+          content: Text(tr(_source == 'place' ? 'تکایە شوێنێک هەڵبژێرە ⚠' : 'تکایە هەواڵێک هەڵبژێرە ⚠')),));
       return;
     }
     if (_title.text.trim().isEmpty || (_imageUrl.isEmpty && _picked == null)) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(tr('وێنە و ناونیشان پێویستن ⚠'))));
+          .showSnackBar(AppSnackBar(content: Text(tr('وێنە و ناونیشان پێویستن ⚠'))));
       return;
     }
     setState(() => _saving = true);
@@ -351,7 +354,7 @@ class _SponsoredSlideEditorState extends State<SponsoredSlideEditor> {
       if (fresh != null) unawaited(ImageCompressionService.discard([fresh]));
       if (!mounted) return;
       setState(() => _saving = false);
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('هەڵەیەک ڕوویدا'))));
+      ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(kind: AppMessageKind.error, content: Text(tr('هەڵەیەک ڕوویدا'))));
     }
   }
 
@@ -600,8 +603,13 @@ class _SponsoredSourcePickerState extends State<SponsoredSourcePicker> {
         height: MediaQuery.sizeOf(context).height * 0.75,
         child: Column(
           children: [
+            SheetHeader(
+              title: tr(isNews ? 'هەڵبژاردنی هەواڵ' : 'هەڵبژاردنی شوێن'),
+              icon: isNews ? Icons.newspaper_rounded : Icons.storefront_rounded,
+              color: _orange,
+            ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
               child: TextField(
                 controller: _q,
                 onChanged: _search,

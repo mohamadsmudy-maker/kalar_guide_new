@@ -10,6 +10,8 @@ import '../../services/places/osm_import_filter.dart';
 import '../../services/places/osm_import_service.dart';
 import '../../services/places/place_writer.dart';
 import '../stores/add_store_screen.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_sheet.dart';
 
 /// 🗺️ هێنانی شوێنەکانی کەلار لە OpenStreetMap — ئەدمین هەڵیاندەبژێرێت
 class AdminOsmImportScreen extends StatefulWidget {
@@ -118,7 +120,6 @@ class _AdminOsmImportScreenState extends State<AdminOsmImportScreen> {
   }) async {
     final picked = await showModalBottomSheet<String>(
       context: context,
-      showDragHandle: true,
       isScrollControlled: true,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
@@ -129,11 +130,7 @@ class _AdminOsmImportScreenState extends State<AdminOsmImportScreen> {
           builder: (_, controller) => ListView(
             controller: controller,
             children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-                child: Text(title,
-                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
-              ),
+              SheetHeader(title: title, icon: Icons.filter_list_rounded),
               ListTile(
                 title: Text(tr('هەموو')),
                 trailing: current == null
@@ -223,7 +220,7 @@ class _AdminOsmImportScreenState extends State<AdminOsmImportScreen> {
     }
     if (!mounted) return;
     setState(() => _saving = false);
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+    ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(
       backgroundColor: failed == 0 ? AppColors.toneTeal : AppColors.toneAmber,
       content: Text(trf('{0} شوێن زیاد کرا، {1} سەرکەوتوو نەبوو', [ok, failed])),
     ));

@@ -4,6 +4,7 @@ import '../../config/app_colors.dart';
 import '../../l10n/tr.dart';
 import '../../models/gallery/gallery_album.dart';
 import '../../models/gallery/gallery_category_registry.dart';
+import '../feedback/app_sheet.dart';
 
 class GalleryAlbumDraft {
   final String title;
@@ -47,20 +48,17 @@ class _GalleryAlbumEditSheetState extends State<GalleryAlbumEditSheet> {
     return Directionality(
       textDirection: AppLang.direction,
       child: Padding(
-        padding: EdgeInsets.fromLTRB(16, 16, 16, MediaQuery.of(context).viewInsets.bottom + 16),
+        padding: EdgeInsets.fromLTRB(20, 0, 20, MediaQuery.of(context).viewInsets.bottom + 16),
         child: SafeArea(
           child: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    const Icon(Icons.create_new_folder_rounded, color: AppColors.primary),
-                    const SizedBox(width: 8),
-                    Text(tr(widget.album == null ? 'ئەلبومی نوێ' : 'دەستکاری ئەلبوم'),
-                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900)),
-                  ],
+                SheetHeader(
+                  title: tr(widget.album == null ? 'ئەلبومی نوێ' : 'دەستکاری ئەلبوم'),
+                  icon: Icons.create_new_folder_rounded,
+                  inset: 0,
                 ),
                 const SizedBox(height: 16),
                 TextField(

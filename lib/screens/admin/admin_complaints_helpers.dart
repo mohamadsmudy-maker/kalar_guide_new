@@ -264,13 +264,10 @@ extension _AdminComplaintsProScreenStateHelpers
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
+        AppSnackBar(
           content: Text(tr(msg),
               style: const TextStyle(fontWeight: FontWeight.bold)),
           backgroundColor: color,
-          behavior: SnackBarBehavior.floating,
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           duration: Duration(seconds: action == null ? 2 : 5),
           action: action,
         ),
@@ -437,7 +434,6 @@ extension _AdminComplaintsProScreenStateHelpers
 
   Future<void> _showBulkActions() async {
     if (_selectedIds.isEmpty) return;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     Widget tile(String key, String label, IconData icon, Color color) =>
         ListTile(
@@ -457,31 +453,15 @@ extension _AdminComplaintsProScreenStateHelpers
 
     final choice = await showModalBottomSheet<String>(
       context: context,
-      backgroundColor: _surface(isDark),
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
       builder: (_) => Directionality(
         textDirection: AppLang.direction,
         child: SafeArea(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const SizedBox(height: 10),
-              Container(
-                width: 40,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: Colors.grey.shade400,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(14),
-                child: Text(
-                    trf('کار لەسەر {0} سکاڵا', [_ku(_selectedIds.length)]),
-                    style: const TextStyle(
-                        fontWeight: FontWeight.w900, fontSize: 16)),
+              SheetHeader(
+                title: trf('کار لەسەر {0} سکاڵا', [_ku(_selectedIds.length)]),
+                icon: Icons.checklist_rounded,
               ),
               tile('in_progress', 'پەسەندکردن', Icons.verified_rounded,
                   const Color(0xFF0C8466)),
@@ -515,9 +495,8 @@ extension _AdminComplaintsProScreenStateHelpers
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        child: AppAlertDialog(
+          tone: DialogTone.danger,
           title: Row(children: [
             const Icon(Icons.warning_amber_rounded, color: Color(0xFFDC3545)),
             const SizedBox(width: 8),

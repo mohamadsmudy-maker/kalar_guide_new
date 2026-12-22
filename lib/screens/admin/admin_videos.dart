@@ -12,6 +12,9 @@ import '../../services/link_preview_service.dart';
 import '../../services/youtube_service.dart';
 import '../../utils/db_errors.dart';
 import '../../widgets/common/optimized_network_image.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
+import '../../widgets/feedback/app_sheet.dart';
 
 const _red = Color(0xFFDC3545);
 const _green = Color(0xFF0C8466);
@@ -19,7 +22,7 @@ const _ytRed = Color(0xFFFF0033);
 
 void _snack(BuildContext context, String text, Color color) {
   ScaffoldMessenger.of(context).showSnackBar(
-    SnackBar(content: Text(text), backgroundColor: color),
+    AppSnackBar(content: Text(text), backgroundColor: color),
   );
 }
 
@@ -102,8 +105,8 @@ class _AdminVideosScreenState extends State<AdminVideosScreen> {
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        child: AppAlertDialog(
+          tone: DialogTone.danger,
           title: Text(tr('سڕینەوەی ڤیدیۆ')),
           content: Text(tr('ئایا دڵنیایت لە سڕینەوەی ئەم ڤیدیۆیە؟')),
           actions: [
@@ -163,8 +166,8 @@ class _AdminVideosScreenState extends State<AdminVideosScreen> {
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        child: AppAlertDialog(
+          icon: Icons.smart_display_rounded,
           title: Text(tr('کەناڵی یوتیووب')),
           content: Column(
             mainAxisSize: MainAxisSize.min,
@@ -830,35 +833,16 @@ class _VideoEditorSheetState extends State<VideoEditorSheet> {
           clipBehavior: Clip.antiAlias,
           shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
           child: SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(20, 10, 20, MediaQuery.paddingOf(context).bottom + 16),
+            padding: EdgeInsets.fromLTRB(20, 0, 20, MediaQuery.paddingOf(context).bottom + 16),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Center(
-                  child: Container(
-                    width: 45,
-                    height: 5,
-                    decoration: BoxDecoration(color: Colors.grey.shade300, borderRadius: BorderRadius.circular(10)),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(7),
-                      decoration: BoxDecoration(color: _ytRed, borderRadius: BorderRadius.circular(10)),
-                      child: const Icon(Icons.smart_display_rounded, color: Colors.white, size: 20),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        _isEditing ? tr('دەستکاریکردنی ڤیدیۆ') : tr('زیادکردنی ڤیدیۆ'),
-                        style: TextStyle(fontWeight: FontWeight.w900, fontSize: 17, color: fg),
-                      ),
-                    ),
-                    IconButton(icon: const Icon(Icons.close_rounded), onPressed: () => Navigator.pop(context)),
-                  ],
+                SheetHeader(
+                  title: _isEditing ? tr('دەستکاریکردنی ڤیدیۆ') : tr('زیادکردنی ڤیدیۆ'),
+                  icon: Icons.smart_display_rounded,
+                  color: _ytRed,
+                  inset: 0,
                 ),
                 const SizedBox(height: 12),
                 _field(

@@ -7,6 +7,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../l10n/tr.dart';
+import '../../widgets/feedback/app_sheet.dart';
 
 class PlacePickerSheet extends StatefulWidget {
   final Future<List<Map<String, dynamic>>> Function(String query) search;
@@ -68,8 +69,8 @@ class _PlacePickerSheetState extends State<PlacePickerSheet> {
     return Directionality(
       textDirection: AppLang.direction,
       child: Material(
-        color: Colors.white,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+        color: Theme.of(context).colorScheme.surface,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
         clipBehavior: Clip.antiAlias,
         child: Container(
           height: MediaQuery.of(context).size.height * 0.75,
@@ -77,8 +78,13 @@ class _PlacePickerSheetState extends State<PlacePickerSheet> {
               EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
           child: Column(
             children: [
+              SheetHeader(
+                title: tr('هەڵبژاردنی شوێن'),
+                icon: Icons.storefront_rounded,
+                color: widget.color,
+              ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
                 child: TextField(
                   controller: _q,
                   autofocus: false,
@@ -87,7 +93,9 @@ class _PlacePickerSheetState extends State<PlacePickerSheet> {
                     hintText: tr('گەڕان بە ناوی شوێن...'),
                     prefixIcon: Icon(Icons.search_rounded, color: widget.color),
                     filled: true,
-                    fillColor: const Color(0xFFF4F6FA),
+                    fillColor: Theme.of(context).brightness == Brightness.dark
+                        ? const Color(0xFF0F0F14)
+                        : const Color(0xFFF4F6FA),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(14),
                       borderSide: BorderSide.none,

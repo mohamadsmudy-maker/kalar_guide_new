@@ -6,6 +6,8 @@ import '../../services/fuel_service.dart';
 import '../fuel/fuel_history_screen.dart';
 import '../../l10n/tr.dart';
 import '../../utils/place_display.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
 
 /// 💰 نوێکردنەوەی نرخی بەنزینخانە + مێژوو
 class AdminFuelPricesScreen extends StatefulWidget {
@@ -66,10 +68,7 @@ class _AdminFuelPricesScreenState extends State<AdminFuelPricesScreen> {
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-          ),
+        child: AppAlertDialog(
           title: Row(
             children: [
               Container(
@@ -203,7 +202,7 @@ class _AdminFuelPricesScreenState extends State<AdminFuelPricesScreen> {
                 final newPrice = parsePrice(priceCtrl.text);
                 if (newPrice == null || newPrice < 0) {
                   ScaffoldMessenger.of(ctx).showSnackBar(
-                    SnackBar(
+                    AppSnackBar(
                       content: Text(tr('تکایە نرخێکی دروست بنووسە')),
                       backgroundColor: const Color(0xFFAD5F1C),
                     ),
@@ -226,11 +225,10 @@ class _AdminFuelPricesScreenState extends State<AdminFuelPricesScreen> {
                   Navigator.pop(ctx, true);
                 } else {
                   ScaffoldMessenger.of(ctx).showSnackBar(
-                    SnackBar(
+                    AppSnackBar(
                       content: Text(result.messageFor(admin: AuthSessionManager.isAdmin)),
                       duration: const Duration(seconds: 8),
                       backgroundColor: const Color(0xFFDC3545),
-                      behavior: SnackBarBehavior.floating,
                     ),
                   );
                 }
@@ -261,7 +259,7 @@ class _AdminFuelPricesScreenState extends State<AdminFuelPricesScreen> {
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          AppSnackBar(
             content: Text(tr('✅ نرخ نوێکرایەوە')),
             backgroundColor: const Color(0xFF0C8466),
           ),

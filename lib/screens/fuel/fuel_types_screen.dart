@@ -19,6 +19,7 @@ import 'fuel_stations_map_screen.dart';
 import 'fuel_strings.dart';
 import 'global_fuel_chart_screen.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
 
 /// 🛢️ شاشەی سەرەکی سووتەمەنی — ULTRA PRO MAX
 ///   • نرخی ڕاستەوخۆ (Realtime) • هەرزانترین/گرانترین/تێکڕا • حیسابکەری تێچوون
@@ -108,7 +109,7 @@ class _FuelTypesScreenState extends State<FuelTypesScreen> {
   Future<void> _generatePdf(String lang) async {
     if (_snapshot?.history.isEmpty ?? true) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(tr(FuelStrings.of(lang, 'no_history'))), backgroundColor: const Color(0xFFAD5F1C)),
+        AppSnackBar(content: Text(tr(FuelStrings.of(lang, 'no_history'))), backgroundColor: const Color(0xFFAD5F1C)),
       );
       return;
     }
@@ -122,7 +123,7 @@ class _FuelTypesScreenState extends State<FuelTypesScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(FuelStrings.of(lang, 'error')), backgroundColor: const Color(0xFFDC3545)),
+          AppSnackBar(content: Text(FuelStrings.of(lang, 'error')), backgroundColor: const Color(0xFFDC3545)),
         );
       }
     } finally {

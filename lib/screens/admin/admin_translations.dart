@@ -8,6 +8,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../config/app_colors.dart';
 import '../../l10n/tr.dart';
 import '../../services/translation_service.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
 
 /// 🌍 وەرگێڕانە هاوبەشەکان (خشتەی text_translations)
 ///
@@ -113,10 +115,9 @@ class _AdminTranslationsScreenState extends State<AdminTranslationsScreen> {
   }
 
   void _snack(String msg, {bool ok = true}) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+    ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(
       content: Text(msg),
       backgroundColor: ok ? AppColors.toneTeal : AppColors.toneRed,
-      behavior: SnackBarBehavior.floating,
     ));
   }
 
@@ -126,8 +127,8 @@ class _AdminTranslationsScreenState extends State<AdminTranslationsScreen> {
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        child: AppAlertDialog(
+          icon: Icons.edit_rounded,
           title: Text(tr('ڕاستکردنەوەی وەرگێڕان')),
           content: SingleChildScrollView(
             child: Column(
@@ -251,7 +252,8 @@ class _AdminTranslationsScreenState extends State<AdminTranslationsScreen> {
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
+        child: AppAlertDialog(
+          icon: Icons.translate_rounded,
           title: Text(tr('وەرگێڕانی هەموو شوێنەکان')),
           content: Text(tr(
               'ناوی هەموو شوێن، ناونیشان، بەش و هەواڵەکان بۆ ئینگلیزی، عەرەبی و فارسی وەردەگێڕدرێن. چەند خولەکێک دەخایەنێت؛ تا تەواو دەبێت ئەم شاشەیە دامەخە.')),
@@ -292,7 +294,7 @@ class _AdminTranslationsScreenState extends State<AdminTranslationsScreen> {
       barrierDismissible: false,
       builder: (_) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
+        child: AppAlertDialog(
           content: Row(children: [
             const CircularProgressIndicator(),
             const SizedBox(width: 18),
@@ -329,7 +331,8 @@ class _AdminTranslationsScreenState extends State<AdminTranslationsScreen> {
         context: context,
         builder: (ctx) => Directionality(
           textDirection: AppLang.direction,
-          child: AlertDialog(
+          child: AppAlertDialog(
+            tone: DialogTone.warning, icon: Icons.error_outline_rounded,
             title: Text(tr('وەرگێڕان سەرکەوتوو نەبوو')),
             content: Text('${tr(_translateErrorHint(err))}\n\n$err'),
             actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('باشە')))],
@@ -368,7 +371,8 @@ class _AdminTranslationsScreenState extends State<AdminTranslationsScreen> {
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
+        child: AppAlertDialog(
+          tone: DialogTone.danger,
           title: Text(tr('سڕینەوەی وەرگێڕان')),
           content: Text(tr('ئەم دەقە جارێکی تر بە Gemini وەردەگێڕدرێتەوە.')),
           actions: [

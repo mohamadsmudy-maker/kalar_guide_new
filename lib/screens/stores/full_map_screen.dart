@@ -16,6 +16,8 @@ import 'store_details_dialog.dart';
 import '../../l10n/tr.dart';
 import '../../utils/place_display.dart';
 import '../../widgets/maps/adaptive_google_map.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_sheet.dart';
 
 part 'full_map_screen_ui.dart';
 
@@ -475,13 +477,10 @@ class _FullMapScreenState extends State<FullMapScreen> {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
+        AppSnackBar(
           content:
           Text(tr(msg), style: const TextStyle(fontWeight: FontWeight.bold)),
           backgroundColor: color,
-          behavior: SnackBarBehavior.floating,
-          shape:
-          RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         ),
       );
   }
@@ -1046,71 +1045,12 @@ class _StoreListSheetState extends State<_StoreListSheet> {
             ),
             child: Column(
               children: [
-                const SizedBox(height: 10),
-                Container(
-                  width: 45,
-                  height: 5,
-                  decoration: BoxDecoration(
-                    color: Colors.grey.shade300,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                ),
-                const SizedBox(height: 16),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.all(10),
-                        decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [AppColors.primary, Color(0xFF4F5BD5)],
-                          ),
-                          borderRadius: BorderRadius.circular(14),
-                          boxShadow: [
-                            BoxShadow(
-                              color: AppColors.primary.withValues(alpha: 0.35),
-                              blurRadius: 12,
-                              offset: const Offset(0, 4),
-                            ),
-                          ],
-                        ),
-                        child: const Icon(Icons.location_on_rounded,
-                            color: Colors.white, size: 22),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              tr(widget.title),
-                              style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w900,
-                                color: isDark
-                                    ? Colors.white
-                                    : const Color(0xFF1A1A2E),
-                              ),
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              tr(widget.userPos != null
-                                  ? trf('{0} شوێن • نزیکترین یەکەم', [_ku(list.length)])
-                                  : trf('{0} شوێن', [_ku(list.length)])),
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: isDark
-                                    ? Colors.white54
-                                    : Colors.grey.shade600,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
+                SheetHeader(
+                  title: tr(widget.title),
+                  subtitle: tr(widget.userPos != null
+                      ? trf('{0} شوێن • نزیکترین یەکەم', [_ku(list.length)])
+                      : trf('{0} شوێن', [_ku(list.length)])),
+                  icon: Icons.location_on_rounded,
                 ),
                 const SizedBox(height: 16),
                 Padding(

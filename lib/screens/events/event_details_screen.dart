@@ -4,6 +4,7 @@ import '../../models/event.dart';
 import '../../services/auth_service.dart';
 import '../../services/event_service.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
 
 class EventDetailsScreen extends StatefulWidget {
   final AppEvent event;
@@ -49,7 +50,7 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
     final user = AuthSessionManager.currentUser;
     if (user == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
+        AppSnackBar(
           content: Text(tr('تکایە سەرەتا بچۆ ژوورەوە ⚠')),
           backgroundColor: const Color(0xFFAD5F1C),
         ),

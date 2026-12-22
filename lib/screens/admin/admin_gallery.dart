@@ -19,6 +19,9 @@ import '../../widgets/gallery/gallery_image_card.dart';
 import '../../widgets/gallery/gallery_shimmer_grid.dart';
 import '../../widgets/gallery/gallery_upload_sheet.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
+import '../../widgets/feedback/app_sheet.dart';
 
 class AdminGallery extends StatefulWidget {
   const AdminGallery({super.key});
@@ -130,10 +133,6 @@ class _AdminGalleryState extends State<AdminGallery> {
     final result = await showModalBottomSheet<GalleryUploadResult>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: isDark ? AppColors.darkCard : AppColors.surface,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(25)),
-      ),
       builder: (_) => GalleryUploadSheet(
         isDark: isDark,
         albums: _albums,
@@ -183,10 +182,6 @@ class _AdminGalleryState extends State<AdminGallery> {
     return showModalBottomSheet<GalleryAlbumDraft>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: isDark ? AppColors.darkCard : AppColors.surface,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(25)),
-      ),
       builder: (_) => GalleryAlbumEditSheet(album: a, isDark: isDark),
     );
   }
@@ -220,7 +215,8 @@ class _AdminGalleryState extends State<AdminGallery> {
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
+        child: AppAlertDialog(
+          tone: DialogTone.danger,
           title: Text(tr('سڕینەوەی ئەلبوم')),
           content: Text(trf('ئەلبومی "{0}" دەسڕدرێتەوە. وێنەکانی لە گەلەری دەمێننەوە.', [a.title])),
           actions: [
@@ -255,24 +251,12 @@ class _AdminGalleryState extends State<AdminGallery> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                ListTile(
-                  leading: const Icon(Icons.create_new_folder_rounded, color: AppColors.primary),
-                  title: Text(tr('ئەلبومی نوێ'), style: const TextStyle(fontWeight: FontWeight.w800)),
-                  onTap: () => Navigator.pop(ctx, '+'),
-                ),
+                SheetHeader(title: tr(img.albumId == null ? 'خستنە ناو ئەلبوم' : 'گۆڕینی ئەلبوم'), icon: Icons.drive_file_move_rounded),
+                SheetTile(title: tr('ئەلبومی نوێ'), icon: Icons.create_new_folder_rounded, onTap: () => Navigator.pop(ctx, '+')),
                 if (img.albumId != null)
-                  ListTile(
-                    leading: const Icon(Icons.folder_off_rounded, color: AppColors.red),
-                    title: Text(tr('دەرکردن لە ئەلبوم'), style: const TextStyle(fontWeight: FontWeight.w800)),
-                    onTap: () => Navigator.pop(ctx, ''),
-                  ),
+                  SheetTile(title: tr('دەرکردن لە ئەلبوم'), icon: Icons.folder_off_rounded, color: AppColors.red, onTap: () => Navigator.pop(ctx, '')),
                 for (final a in _albums)
-                  ListTile(
-                    leading: Icon(Icons.folder_rounded, color: GalleryCategoryRegistry.byId(a.categoryId).color),
-                    title: Text(a.title),
-                    trailing: img.albumId == a.id ? const Icon(Icons.check_rounded) : null,
-                    onTap: () => Navigator.pop(ctx, a.id),
-                  ),
+                  SheetTile(title: a.title, icon: Icons.folder_rounded, color: GalleryCategoryRegistry.byId(a.categoryId).color, selected: img.albumId == a.id, onTap: () => Navigator.pop(ctx, a.id)),
               ],
             ),
           ),
@@ -312,10 +296,6 @@ class _AdminGalleryState extends State<AdminGallery> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final action = await showModalBottomSheet<AdminAction>(
       context: context,
-      backgroundColor: isDark ? AppColors.darkCard : AppColors.surface,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(25)),
-      ),
       builder: (_) => GalleryAdminOptionsSheet(image: img, isDark: isDark, inAlbum: _albumFilter != null),
     );
     if (action == null) return;
@@ -344,7 +324,8 @@ class _AdminGalleryState extends State<AdminGallery> {
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
+        child: AppAlertDialog(
+          icon: Icons.edit_rounded,
           title: Text(tr('دەستکاری ناونیشان')),
           content: TextField(
             controller: c,
@@ -381,16 +362,11 @@ class _AdminGalleryState extends State<AdminGallery> {
         child: SafeArea(
           child: Column(
             mainAxisSize: MainAxisSize.min,
-            children: GalleryCategoryRegistry.all
-                .map((c) => ListTile(
-                      leading: Icon(c.icon, color: c.color),
-                      title: Text(tr(c.label)),
-                      trailing: img.categoryId == c.id
-                          ? const Icon(Icons.check_rounded)
-                          : null,
-                      onTap: () => Navigator.pop(ctx, c.id),
-                    ))
-                .toList(),
+            children: [
+              SheetHeader(title: tr('گۆڕینی جۆر'), icon: Icons.category_rounded),
+              ...GalleryCategoryRegistry.all.map((c) => SheetTile(title: tr(c.label), icon: c.icon, color: c.color, selected: img.categoryId == c.id, onTap: () => Navigator.pop(ctx, c.id))),
+              const SizedBox(height: 12),
+            ],
           ),
         ),
       ),
@@ -409,7 +385,8 @@ class _AdminGalleryState extends State<AdminGallery> {
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
+        child: AppAlertDialog(
+          tone: DialogTone.danger,
           title: Text(tr('سڕینەوە')),
           content: Text(trf('ئایا دڵنیایت لە سڕینەوەی "{0}"؟', [img.title])),
           actions: [
@@ -440,12 +417,10 @@ class _AdminGalleryState extends State<AdminGallery> {
     if (!mounted) return;
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(
+      ..showSnackBar(AppSnackBar(
         content:
             Text(tr(m), style: const TextStyle(fontWeight: FontWeight.w700)),
         backgroundColor: error ? AppColors.red : AppColors.green,
-        behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ));
   }
 

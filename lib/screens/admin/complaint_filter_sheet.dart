@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../config/app_colors.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/feedback/app_sheet.dart';
 
 /// 🎯 ئەنجامی فلتەر
 class FilterResult {
@@ -102,58 +103,18 @@ class _ComplaintFilterSheetState extends State<ComplaintFilterSheet> {
 
     return Directionality(
       textDirection: AppLang.direction,
-      child: Container(
+      child: Material(
+        color: isDark ? const Color(0xFF1A1A22) : Colors.white,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+        clipBehavior: Clip.antiAlias,
+        child: SizedBox(
         height: MediaQuery.sizeOf(context).height * 0.85,
-        decoration: BoxDecoration(
-          color: isDark ? const Color(0xFF1A1A22) : Colors.white,
-          borderRadius: const BorderRadius.vertical(
-            top: Radius.circular(28),
-          ),
-        ),
         child: Column(
           children: [
-            // Header
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [Color(0xFF4F5BD5), Color(0xFFB44A6E)],
-                ),
-                borderRadius: BorderRadius.vertical(
-                  top: Radius.circular(28),
-                ),
-              ),
-              child: Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.2),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: const Icon(
-                      Icons.tune_rounded,
-                      color: Colors.white,
-                      size: 20,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
-                      tr('فلتەرکردن و ڕیزبەندکردن'),
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w900,
-                        fontSize: 16,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.close_rounded, color: Colors.white),
-                    onPressed: () => Navigator.pop(context),
-                  ),
-                ],
-              ),
+            SheetHeader(
+              title: tr('فلتەرکردن و ڕیزبەندکردن'),
+              icon: Icons.tune_rounded,
+              color: const Color(0xFF4F5BD5),
             ),
 
             Expanded(
@@ -192,24 +153,23 @@ class _ComplaintFilterSheetState extends State<ComplaintFilterSheet> {
                     child: Container(
                       padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          colors: [Color(0xFFAD5F1C), Color(0xFFAD5F1C)],
-                        ),
+                        color: isDark ? const Color(0xFF0F0F14) : Colors.grey.shade50,
                         borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: Theme.of(context).dividerColor),
                       ),
                       child: Row(
                         children: [
                           const Icon(
                             Icons.calendar_today_rounded,
-                            color: Color(0xFF0F1421),
+                            color: AppColors.primary,
                             size: 20,
                           ),
                           const SizedBox(width: 10),
                           Expanded(
                             child: Text(
                               trf('{0} بۆ {1}', [_formatDate(_fromDate), _formatDate(_toDate)]),
-                              style: const TextStyle(
-                                color: Color(0xFF0F1421),
+                              style: TextStyle(
+                                color: isDark ? Colors.white : AppColors.textPrimary,
                                 fontSize: 13,
                                 fontWeight: FontWeight.w900,
                               ),
@@ -217,7 +177,7 @@ class _ComplaintFilterSheetState extends State<ComplaintFilterSheet> {
                           ),
                           const Icon(
                             Icons.arrow_forward_ios_rounded,
-                            color: Color(0xFF0F1421),
+                            color: AppColors.textSecondary,
                             size: 14,
                           ),
                         ],
@@ -339,8 +299,9 @@ class _ComplaintFilterSheetState extends State<ComplaintFilterSheet> {
                           });
                         },
                         icon: const Icon(Icons.refresh_rounded, size: 18),
-                        label: Text(tr('پاککردنەوە')),
+                        label: FittedBox(fit: BoxFit.scaleDown, child: Text(tr('پاککردنەوە'))),
                         style: OutlinedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
                           minimumSize: const Size(0, 50),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(14),
@@ -385,6 +346,7 @@ class _ComplaintFilterSheetState extends State<ComplaintFilterSheet> {
             ),
           ],
         ),
+      ),
       ),
     );
   }

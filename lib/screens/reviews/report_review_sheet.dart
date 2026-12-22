@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import '../../config/app_colors.dart';
 import '../../l10n/tr.dart';
 import '../../services/review_report_service.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_sheet.dart';
 
 /// 🚩 ڕاپۆرتکردنی هەڵسەنگاندنێک. هۆکار + تێبینی ئارەزوومەندانە.
 /// [send] بۆ تاقیکردنەوە دەگۆڕدرێت.
@@ -16,8 +18,6 @@ Future<void> showReportReviewSheet(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
-    shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
     builder: (_) => ReportReviewSheet(
       reviewId: reviewId,
       send: send ??
@@ -26,7 +26,7 @@ Future<void> showReportReviewSheet(
     ),
   );
   if (result == null || !context.mounted) return;
-  ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+  ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(
     content: Text(tr(switch (result) {
       ReportResult.ok => '✅ سوپاس، ڕاپۆرتەکەت گەیشت و پێداچوونەوەی بۆ دەکرێت',
       ReportResult.duplicate => 'پێشتر ئەم کۆمێنتەت ڕاپۆرت کردووە',
@@ -75,28 +75,17 @@ class _ReportReviewSheetState extends State<ReportReviewSheet> {
         padding: EdgeInsets.only(
             bottom: MediaQuery.viewInsetsOf(context).bottom),
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Center(
-                child: Container(
-                  width: 40,
-                  height: 4,
-                  decoration: BoxDecoration(
-                      color: Colors.grey.shade400,
-                      borderRadius: BorderRadius.circular(2)),
-                ),
+              SheetHeader(
+                title: tr('ڕاپۆرتکردنی کۆمێنت'),
+                icon: Icons.flag_rounded,
+                color: AppColors.red,
+                inset: 0,
               ),
-              const SizedBox(height: 14),
-              Row(children: [
-                const Icon(Icons.flag_rounded, color: AppColors.red),
-                const SizedBox(width: 8),
-                Text(tr('ڕاپۆرتکردنی کۆمێنت'),
-                    style: const TextStyle(
-                        fontSize: 17, fontWeight: FontWeight.w900)),
-              ]),
               const SizedBox(height: 6),
               Text(
                 tr('ئەدمین پێداچوونەوە دەکات و ئەگەر یاسای ئەپەکەی پێشێل کردبێت دەیسڕێتەوە.'),

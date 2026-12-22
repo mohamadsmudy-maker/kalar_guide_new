@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/tr.dart';
 import '../../services/neighborhood_alert_service.dart';
+import '../feedback/app_snack_bar.dart';
 
 class NeighborhoodAlertsCard extends StatefulWidget {
   final int neighborhoodId;
@@ -56,8 +57,8 @@ class _NeighborhoodAlertsCardState extends State<NeighborhoodAlertsCard> {
     } catch (e) {
       debugPrint('⚠️ neighborhood topic: $e');
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          behavior: SnackBarBehavior.floating,
+        ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(
+          kind: AppMessageKind.error,
           content: Text(tr('نەتوانرا، دووبارە هەوڵ بدەرەوە')),
         ));
       }

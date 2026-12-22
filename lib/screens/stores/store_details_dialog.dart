@@ -17,6 +17,7 @@ import '../../l10n/tr.dart';
 import '../../models/opening_hours.dart';
 import '../../widgets/opening_hours_widgets.dart';
 import '../../utils/place_display.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
 
 /// 🏪 دیالۆگی وردەکاری شوێن — ULTRA PRO V3
 ///
@@ -108,17 +109,13 @@ class _StoreDetailsDialogContentState extends State<_StoreDetailsDialogContent> 
     Navigator.pop(context);
     // دوای pop، messenger ی ڕەسەن هێشتا کاردەکات
     messenger.showSnackBar(
-      SnackBar(
+      AppSnackBar(
         content: Text(
           tr(message),
           style: const TextStyle(fontWeight: FontWeight.bold),
         ),
         backgroundColor: color,
-        behavior: SnackBarBehavior.floating,
         duration: const Duration(seconds: 2),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
       ),
     );
   }

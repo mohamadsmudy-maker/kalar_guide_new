@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
 import '../services/fuel_service.dart';
 import '../l10n/tr.dart';
+import 'feedback/app_snack_bar.dart';
 
 /// 📈 Chart ی گۆڕانکاری هەموو جۆرەکانی سووتەمەنی — FULL PRO
 class MultiFuelChartWidget extends StatefulWidget {
@@ -257,7 +258,7 @@ class _MultiFuelChartWidgetState extends State<MultiFuelChartWidget> {
           _resetZoom();
         } else {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
+            AppSnackBar(
               content: Text(tr('تەنها ٥ جۆر دەتوانرێت هەڵبژێردرێن')),
               backgroundColor: Colors.orange,
               duration: const Duration(seconds: 2),

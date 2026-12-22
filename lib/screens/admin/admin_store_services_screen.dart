@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import '../../models/store_service.dart';
 import '../../services/store_service_service.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
+import '../../widgets/feedback/app_sheet.dart';
 
 /// 📋 شاشەی بەڕێوەبردنی مامەڵەکانی شوێن (بۆ ئەدمین)
 class AdminStoreServicesScreen extends StatefulWidget {
@@ -66,10 +69,8 @@ class _AdminStoreServicesScreenState
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-          ),
+        child: AppAlertDialog(
+          tone: DialogTone.danger,
           title: Text(tr('سڕینەوەی مامەڵە')),
           content: Text(trf('ئایا دڵنیایت لە سڕینەوەی "{0}"؟', [service.titleKu])),
           actions: [
@@ -414,7 +415,7 @@ class _ServiceEditorDialogState extends State<_ServiceEditorDialog> {
   Future<void> _save() async {
     if (_titleKuCtrl.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
+        AppSnackBar(
           content: Text(tr('ناونیشان پێویستە')),
           backgroundColor: const Color(0xFFAD5F1C),
         ),
@@ -479,9 +480,6 @@ class _ServiceEditorDialogState extends State<_ServiceEditorDialog> {
     return Directionality(
       textDirection: AppLang.direction,
       child: Dialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-        ),
         child: Container(
           padding: const EdgeInsets.all(20),
           constraints: BoxConstraints(
@@ -492,26 +490,11 @@ class _ServiceEditorDialogState extends State<_ServiceEditorDialog> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    const Icon(
-                      Icons.description_rounded,
-                      color: Color(0xFF1976D2),
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      tr(isEditing ? 'دەستکاریکردن' : 'زیادکردنی مامەڵە'),
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w900,
-                        fontSize: 16,
-                      ),
-                    ),
-                    const Spacer(),
-                    IconButton(
-                      icon: const Icon(Icons.close_rounded),
-                      onPressed: () => Navigator.pop(context),
-                    ),
-                  ],
+                SheetHeader(
+                  title: tr(isEditing ? 'دەستکاریکردن' : 'زیادکردنی مامەڵە'),
+                  icon: Icons.description_rounded,
+                  handle: false,
+                  inset: 0,
                 ),
                 const SizedBox(height: 16),
 

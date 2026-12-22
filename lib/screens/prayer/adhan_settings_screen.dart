@@ -3,6 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../services/adhan_service.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
+import '../../widgets/feedback/app_sheet.dart';
 
 /// 🎵 شاشەی ڕێکخستنی دەنگی ئەدان (Pro Ultra Max)
 ///
@@ -188,13 +191,12 @@ class _AdhanSettingsScreenState extends State<AdhanSettingsScreen> {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
+        AppSnackBar(
           content: Directionality(
             textDirection: AppLang.direction,
             child: Text(tr(text)),
           ),
           backgroundColor: error ? _C.danger : _C.success,
-          behavior: SnackBarBehavior.floating,
           duration: const Duration(seconds: 2),
         ),
       );
@@ -205,12 +207,8 @@ class _AdhanSettingsScreenState extends State<AdhanSettingsScreen> {
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
+        child: AppAlertDialog(
           backgroundColor: _C.card,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(18),
-            side: BorderSide(color: _C.gold.withValues(alpha: 0.3)),
-          ),
           title: Text(
             tr(title),
             style: const TextStyle(
@@ -250,52 +248,23 @@ class _AdhanSettingsScreenState extends State<AdhanSettingsScreen> {
     final picked = await showModalBottomSheet<String>(
       context: context,
       backgroundColor: _C.card,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
-      ),
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
         child: SafeArea(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const SizedBox(height: 12),
-              Container(
-                width: 40,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: Colors.white24,
-                  borderRadius: BorderRadius.circular(4),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(16),
-                child: Text(
-                  tr('دەنگێک هەڵبژێرە بۆ هەموو نوێژەکان'),
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 15,
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
+              SheetHeader(
+                title: tr('دەنگێک هەڵبژێرە بۆ هەموو نوێژەکان'),
+                icon: Icons.music_note_rounded,
+                color: _C.gold,
+                onDark: true,
               ),
               Flexible(
                 child: ListView(
                   shrinkWrap: true,
                   children: sounds.entries.map((e) {
-                    return ListTile(
-                      leading: const Icon(Icons.music_note_rounded,
-                          color: _C.gold),
-                      title: Text(
-                        tr(e.value),
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      onTap: () => Navigator.pop(ctx, e.key),
-                    );
+                    return SheetTile(title: tr(e.value), icon: Icons.music_note_rounded, color: _C.gold, onDark: true, onTap: () => Navigator.pop(ctx, e.key));
                   }).toList(),
                 ),
               ),

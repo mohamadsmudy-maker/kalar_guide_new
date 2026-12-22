@@ -9,6 +9,8 @@ import '../../l10n/tr.dart';
 import '../../models/neighborhood.dart';
 import '../../services/neighborhood_service.dart';
 import '../../services/waste_schedule_service.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_sheet.dart';
 
 const _green = Color(0xFF0C8466);
 
@@ -60,7 +62,6 @@ class _AdminWasteScheduleScreenState extends State<AdminWasteScheduleScreen> {
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
       builder: (_) => WasteScheduleSheet(
         initial: _byId[id] ?? WasteSchedule(neighborhoodId: id, neighborhoodName: n.nameKu),
         neighborhoodName: n.nameKu,
@@ -69,8 +70,7 @@ class _AdminWasteScheduleScreenState extends State<AdminWasteScheduleScreen> {
     );
     if (saved != null && mounted) {
       setState(() => _byId[id] = saved);
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        behavior: SnackBarBehavior.floating,
+      ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(
         backgroundColor: _green,
         content: Text(tr('✅ پاشەکەوتکرا')),
       ));
@@ -183,7 +183,7 @@ class _WasteScheduleSheetState extends State<WasteScheduleSheet> {
     } catch (_) {
       if (!mounted) return;
       setState(() => _saving = false);
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('هەڵەیەک ڕوویدا'))));
+      ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(kind: AppMessageKind.error, content: Text(tr('هەڵەیەک ڕوویدا'))));
     }
   }
 
@@ -194,13 +194,17 @@ class _WasteScheduleSheetState extends State<WasteScheduleSheet> {
       child: Padding(
         padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(trf('گەڕەکی {0}', [tr(widget.neighborhoodName)]),
-                  style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900)),
+              SheetHeader(
+                title: trf('گەڕەکی {0}', [tr(widget.neighborhoodName)]),
+                icon: Icons.local_shipping_rounded,
+                color: _green,
+                inset: 0,
+              ),
               const SizedBox(height: 12),
               Text(tr('ڕۆژەکانی هاتنی ئۆتۆمبێل'), style: const TextStyle(fontWeight: FontWeight.w800)),
               const SizedBox(height: 8),

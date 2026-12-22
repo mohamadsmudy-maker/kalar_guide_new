@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../l10n/tr.dart';
 import '../../utils/fee_total.dart';
+import '../feedback/app_snack_bar.dart';
 
 /// 🎨 ویدجێتەکانی هاوبەش بۆ وردەکاری مامەڵە (v2)
 ///
@@ -323,10 +324,9 @@ class ServiceDetailWidgets {
               ScaffoldMessenger.of(context)
                 ..hideCurrentSnackBar()
                 ..showSnackBar(
-                  SnackBar(
+                  AppSnackBar(kind: AppMessageKind.success, 
                     content: Text(tr(copiedMessage)),
                     duration: const Duration(seconds: 1),
-                    behavior: SnackBarBehavior.floating,
                   ),
                 );
             },

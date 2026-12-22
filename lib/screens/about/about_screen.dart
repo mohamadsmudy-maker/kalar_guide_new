@@ -10,6 +10,7 @@ import '../../config/app_colors.dart';
 import '../../config/app_links.dart';
 import '../../l10n/tr.dart';
 import '../../widgets/official_status_note.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
 
 /// 👨‍💻 دەربارە — دروستکەری ئەپ، پەیوەندی، هاوبەشکردن
 class AboutScreen extends StatefulWidget {
@@ -74,10 +75,9 @@ class _AboutScreenState extends State<AboutScreen> {
     if (!mounted) return;
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(
+      ..showSnackBar(AppSnackBar(
         content: Text(msg, style: const TextStyle(fontWeight: FontWeight.w700)),
         backgroundColor: error ? AppColors.red : AppColors.green,
-        behavior: SnackBarBehavior.floating,
         duration: const Duration(seconds: 1),
       ));
   }

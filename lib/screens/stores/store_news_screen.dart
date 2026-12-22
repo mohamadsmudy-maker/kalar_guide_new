@@ -9,6 +9,8 @@ import '../admin/admin_news.dart';
 import '../../l10n/tr.dart';
 import '../../utils/place_display.dart';
 import '../currency/currency_strings.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
 
 class StoreNewsScreen extends StatefulWidget {
   final Map<String, dynamic> store;
@@ -56,7 +58,8 @@ class _StoreNewsScreenState extends State<StoreNewsScreen> {
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
+        child: AppAlertDialog(
+          tone: DialogTone.danger,
           title: Text(tr('سڕینەوەی هەواڵ')),
           content: Text(trf('«{0}» بە وێنەکانییەوە دەسڕێتەوە. دڵنیایت؟', [tr(n['title']?.toString() ?? '')])),
           actions: [
@@ -76,13 +79,13 @@ class _StoreNewsScreenState extends State<StoreNewsScreen> {
       // .select() بۆ ئەوەی بزانین RLS ڕێگەی دا (٠ ڕیز = مۆڵەت نییە)
       final res = await Supabase.instance.client.from('news').delete().eq('id', n['id']).select('id');
       final ok = (res as List).isNotEmpty;
-      messenger.showSnackBar(SnackBar(
+      messenger.showSnackBar(AppSnackBar(
         backgroundColor: ok ? const Color(0xFF0C8466) : const Color(0xFFDC3545),
         content: Text(tr(ok ? '✅ هەواڵەکە سڕایەوە' : 'مۆڵەتی سڕینەوەی ئەم هەواڵەت نییە')),
       ));
       if (ok && mounted) _fetchStoreNews();
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text(tr('هەڵەیەک ڕوویدا'))));
+      messenger.showSnackBar(AppSnackBar(kind: AppMessageKind.error, content: Text(tr('هەڵەیەک ڕوویدا'))));
     }
   }
 

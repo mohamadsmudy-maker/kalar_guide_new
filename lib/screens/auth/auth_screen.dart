@@ -9,6 +9,8 @@ import '../../services/google_auth_service.dart';
 import '../../l10n/tr.dart';
 import '../../utils/place_display.dart';
 import '../legal/privacy_policy_screen.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
 
 /// 🔐 شاشەی چوونەژوورەوە / تۆمارکردن — ULTRA PRO MAX V2
 class AuthScreen extends StatefulWidget {
@@ -131,17 +133,13 @@ class _AuthScreenState extends State<AuthScreen> {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
+        AppSnackBar(
           content: Text(
             tr(msg),
             style: const TextStyle(fontWeight: FontWeight.w700),
           ),
           backgroundColor: color,
           duration: const Duration(seconds: 3),
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
         ),
       );
   }
@@ -367,10 +365,8 @@ class _AuthScreenState extends State<AuthScreen> {
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-          ),
+        child: AppAlertDialog(
+          tone: DialogTone.warning,
           title: Row(
             children: [
               const Icon(Icons.hourglass_top_rounded, color: AppColors.orange),

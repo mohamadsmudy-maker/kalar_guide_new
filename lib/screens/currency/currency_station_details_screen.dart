@@ -14,6 +14,8 @@ import 'currency_history_screen.dart';
 import 'currency_strings.dart';
 import '../../l10n/tr.dart';
 import '../../utils/place_display.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_sheet.dart';
 
 /// 🏢 وردەکاری نوسینگەی دراو — ULTRA PRO MAX
 ///   🔐 دەستکاری تەنها بۆ ئەدمین یان خاوەنی نوسینگە (پێشتر هەموو کەسێک دەیتوانی)
@@ -483,19 +485,15 @@ class _CurrencyStationDetailsScreenState extends State<CurrencyStationDetailsScr
   Future<void> _pickNewType(String lang, bool isDark) async {
     final type = await showModalBottomSheet<String>(
       context: context,
-      backgroundColor: isDark ? const Color(0xFF1E293B) : Colors.white,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
       builder: (ctx) => SafeArea(
         child: ListView(
           shrinkWrap: true,
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          children: _missingTypes
-              .map((k) => ListTile(
-            leading: Text(tr(CurrencyService.getFlag(k)), style: const TextStyle(fontSize: 22)),
-            title: Text(tr(CurrencyService.getNameByLang(k, lang)), style: const TextStyle(fontWeight: FontWeight.w800)),
-            onTap: () => Navigator.pop(ctx, k),
-          ))
-              .toList(),
+          padding: const EdgeInsets.only(bottom: 12),
+          children: [
+            SheetHeader(title: CurrencyStrings.of(lang, 'edit_price'), icon: Icons.currency_exchange_rounded),
+            ..._missingTypes
+              .map((k) => SheetTile(title: tr(CurrencyService.getNameByLang(k, lang)), leading: Text(tr(CurrencyService.getFlag(k)), style: const TextStyle(fontSize: 22)), onTap: () => Navigator.pop(ctx, k)))
+          ],
         ),
       ),
     );
@@ -505,7 +503,7 @@ class _CurrencyStationDetailsScreenState extends State<CurrencyStationDetailsScr
   Future<void> _showEditSheet(String type, double buy, double sell, String lang, bool isDark) async {
     if (!_canEdit) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(tr(CurrencyStrings.of(lang, 'no_permission'))), backgroundColor: const Color(0xFFAD5F1C)),
+        AppSnackBar(content: Text(tr(CurrencyStrings.of(lang, 'no_permission'))), backgroundColor: const Color(0xFFAD5F1C)),
       );
       return;
     }
@@ -519,8 +517,6 @@ class _CurrencyStationDetailsScreenState extends State<CurrencyStationDetailsScr
     final saved = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: isDark ? const Color(0xFF1E293B) : Colors.white,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setSheet) {
           InputDecoration deco(String label, IconData icon, Color c) => InputDecoration(
@@ -534,17 +530,17 @@ class _CurrencyStationDetailsScreenState extends State<CurrencyStationDetailsScr
           return Directionality(
             textDirection: lang == 'en' ? TextDirection.ltr : TextDirection.rtl,
             child: Padding(
-              padding: EdgeInsets.fromLTRB(20, 20, 20, MediaQuery.of(ctx).viewInsets.bottom + 20),
+              padding: EdgeInsets.fromLTRB(20, 0, 20, MediaQuery.of(ctx).viewInsets.bottom + 20),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text('${CurrencyService.getFlag(type)}  ${t('edit_price')} — ${CurrencyService.getNameByLang(type, lang)}',
-                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900)),
-                  const SizedBox(height: 4),
-                  Text(
-                    '${t('per')} ${CurrencyService.localizeDigits('${CurrencyService.getQuoteUnit(type)}', lang)} ${CurrencyService.getUnitName(type, lang)} (${t('iqd')})',
-                    style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                  SheetHeader(
+                    title: '${t('edit_price')} — ${CurrencyService.getNameByLang(type, lang)}',
+                    subtitle: '${t('per')} ${CurrencyService.localizeDigits('${CurrencyService.getQuoteUnit(type)}', lang)} ${CurrencyService.getUnitName(type, lang)} (${t('iqd')})',
+                    icon: Icons.currency_exchange_rounded,
+                    color: color,
+                    inset: 0,
                   ),
                   const SizedBox(height: 16),
                   TextField(
@@ -642,10 +638,9 @@ class _CurrencyStationDetailsScreenState extends State<CurrencyStationDetailsScr
     final ok = result.isOk;
 
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
+      AppSnackBar(
         content: Text(ok ? '✅ ${t('saved')}' : result.messageFor(admin: AuthSessionManager.isAdmin)),
         backgroundColor: ok ? const Color(0xFF0C8466) : const Color(0xFFDC3545),
-        behavior: SnackBarBehavior.floating,
       ),
     );
     if (ok) {

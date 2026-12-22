@@ -8,6 +8,7 @@ import '../../l10n/tr.dart';
 import '../../services/currency_service.dart';
 import '../../services/fuel_service.dart';
 import '../../services/price_types.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
 
 const _fuelColor = Color(0xFFAD5F1C);
 const _currencyColor = Color(0xFF0C8466);
@@ -189,8 +190,7 @@ class _AdminGeneralPricesScreenState extends State<AdminGeneralPricesScreen> {
         : await CurrencyService.saveGeneralPrices(out);
     if (!mounted) return;
     setState(() => _saving = false);
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      behavior: SnackBarBehavior.floating,
+    ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(
       backgroundColor: ok ? const Color(0xFF0C8466) : const Color(0xFFDC3545),
       content: Text(tr(ok ? 'نرخی گشتی پاشەکەوت کرا' : 'پاشەکەوت نەکرا. دووبارە هەوڵ بدەرەوە.')),
     ));

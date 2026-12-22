@@ -67,6 +67,8 @@ class _BreakingDialogState extends State<_BreakingDialog>
   @override
   Widget build(BuildContext context) {
     final items = widget.items;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final red = isDark ? const Color(0xFFFF8A8A) : _red;
     return Stack(
       clipBehavior: Clip.none,
       alignment: Alignment.topCenter,
@@ -76,8 +78,8 @@ class _BreakingDialogState extends State<_BreakingDialog>
           margin: const EdgeInsets.only(top: 34),
           padding: const EdgeInsets.fromLTRB(18, 50, 18, 18),
           decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(26),
+            color: isDark ? const Color(0xFF1E1E27) : Colors.white,
+            borderRadius: BorderRadius.circular(28),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.25),
@@ -91,8 +93,8 @@ class _BreakingDialogState extends State<_BreakingDialog>
             children: [
               Text(
                 tr('هەواڵی بەپەلە'),
-                style: const TextStyle(
-                  color: _red,
+                style: TextStyle(
+                  color: red,
                   fontSize: 21,
                   fontWeight: FontWeight.w900,
                 ),
@@ -102,7 +104,7 @@ class _BreakingDialogState extends State<_BreakingDialog>
                 width: 44,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: _red.withValues(alpha: 0.25),
+                  color: red.withValues(alpha: 0.25),
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -118,9 +120,10 @@ class _BreakingDialogState extends State<_BreakingDialog>
                     itemBuilder: (_, i) => Container(
                       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFFF5F5),
+                        color: isDark ? const Color(0xFF33222A) : const Color(0xFFFFF5F5),
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: const Color(0xFFFAD4D4)),
+                        border: Border.all(
+                            color: isDark ? const Color(0xFF5A3038) : const Color(0xFFFAD4D4)),
                       ),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -148,11 +151,11 @@ class _BreakingDialogState extends State<_BreakingDialog>
                           Expanded(
                             child: Text(
                               items[i],
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 15.5,
                                 height: 1.6,
                                 fontWeight: FontWeight.w700,
-                                color: Color(0xFF1A1A2E),
+                                color: isDark ? Colors.white : const Color(0xFF1A1A2E),
                               ),
                             ),
                           ),

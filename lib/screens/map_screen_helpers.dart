@@ -531,7 +531,7 @@ extension _MapScreenStateHelpers on _MapScreenState {
     final m = ScaffoldMessenger.of(context);
     m.hideCurrentSnackBar();
     m.showSnackBar(
-      SnackBar(
+      AppSnackBar(
         content: Row(
           children: [
             Icon(icon, color: Colors.white, size: 20),
@@ -546,8 +546,6 @@ extension _MapScreenStateHelpers on _MapScreenState {
           ],
         ),
         backgroundColor: color,
-        behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         duration: const Duration(seconds: 3),
       ),
     );

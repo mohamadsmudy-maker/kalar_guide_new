@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../config/app_colors.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/feedback/app_sheet.dart';
 
 /// 🗄️ شاشەی بەڕێوەبردنی داتابەیس (Secure Edition)
 ///
@@ -196,15 +197,7 @@ class _AdminDatabaseViewerScreenState
             ),
             child: Column(
               children: [
-                Container(
-                  width: 45,
-                  height: 5,
-                  margin: const EdgeInsets.only(top: 12),
-                  decoration: BoxDecoration(
-                    color: Colors.grey.shade300,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                ),
+                const SheetHandle(),
                 const SizedBox(height: 8),
                 Padding(
                   padding: const EdgeInsets.symmetric(

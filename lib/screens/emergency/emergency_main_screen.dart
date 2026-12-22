@@ -13,6 +13,8 @@ import '../../models/emergency_service.dart';
 import '../../services/emergency_repository.dart';
 import '../../services/location_service.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_sheet.dart';
 
 part 'emergency_main_screen_ui.dart';
 
@@ -265,9 +267,8 @@ class _EmergencyScreenState extends ConsumerState<EmergencyScreen>
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
+        AppSnackBar(
           content: Text(tr(msg)),
-          behavior: SnackBarBehavior.floating,
           duration: const Duration(seconds: 2),
         ),
       );
@@ -304,9 +305,8 @@ class _EmergencyScreenState extends ConsumerState<EmergencyScreen>
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
+        AppSnackBar(kind: AppMessageKind.success, 
           content: Text(tr('زانیاری کۆپی کرا — ئێستا هاوبەشی بکە')),
-          behavior: SnackBarBehavior.floating,
         ),
       );
   }
@@ -829,47 +829,33 @@ class _EmergencyCard extends ConsumerWidget {
       ) {
     showModalBottomSheet<void>(
       context: context,
-      backgroundColor: isDark ? const Color(0xFF1A1A22) : Colors.white,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
       builder: (ctx) => SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            ListTile(
-              leading: const Icon(Icons.call_rounded),
-              title: Text(tr('پەیوەندی')),
-              onTap: () {
+            SheetHeader(
+              title: AppLang.isKurdish ? service.nameKu : tr(service.nameKu),
+              subtitle: service.phone,
+              icon: Icons.emergency_rounded,
+              color: const Color(0xFFDC3545),
+            ),
+            SheetTile(title: tr('پەیوەندی'), icon: Icons.call_rounded, onTap: () {
                 Navigator.pop(ctx);
                 onCall();
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.copy_rounded),
-              title: Text(tr('کۆپیکردنی ژمارە')),
-              onTap: () {
+              }),
+            SheetTile(title: tr('کۆپیکردنی ژمارە'), icon: Icons.copy_rounded, onTap: () {
                 Navigator.pop(ctx);
                 onCopied(service.phone);
-              },
-            ),
+              }),
             if (service.hasLocation)
-              ListTile(
-                leading: const Icon(Icons.directions_rounded),
-                title: Text(tr('ئاراستە')),
-                onTap: () {
+              SheetTile(title: tr('ئاراستە'), icon: Icons.directions_rounded, onTap: () {
                   Navigator.pop(ctx);
                   onDirections();
-                },
-              ),
-            ListTile(
-              leading: const Icon(Icons.share_rounded),
-              title: Text(tr('هاوبەشکردن')),
-              onTap: () {
+                }),
+            SheetTile(title: tr('هاوبەشکردن'), icon: Icons.share_rounded, onTap: () {
                 Navigator.pop(ctx);
                 onShare();
-              },
-            ),
+              }),
           ],
         ),
       ),

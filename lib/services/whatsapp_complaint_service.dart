@@ -7,6 +7,8 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../l10n/tr.dart';
+import '../widgets/feedback/app_snack_bar.dart';
+import '../widgets/feedback/app_sheet.dart';
 
 /// 📱 خزمەتگوزاری پرۆ بۆ ناردنی سکاڵا بۆ واتسئاپ
 /// ✅ نامەی فۆرماتکراو + لۆکەیشن + وێنە + ڤۆیس
@@ -480,7 +482,7 @@ $imagesText
   static void _showSnack(BuildContext context, String msg, Color color) {
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
+      AppSnackBar(
         content: Text(
           tr(msg),
           style: const TextStyle(
@@ -489,10 +491,6 @@ $imagesText
           ),
         ),
         backgroundColor: color,
-        behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
         duration: const Duration(seconds: 2),
       ),
     );
@@ -540,73 +538,11 @@ class _WhatsAppPreviewSheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             // ═══ Drag Handle ═══
-            const SizedBox(height: 10),
-            Container(
-              width: 45,
-              height: 5,
-              decoration: BoxDecoration(
-                color: Colors.grey.shade300,
-                borderRadius: BorderRadius.circular(10),
-              ),
-            ),
-            const SizedBox(height: 16),
-
-            // ═══ Header ═══
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Row(
-                children: [
-                  // ئایکۆنی واتسئاپ
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [Color(0xFF25D366), Color(0xFF128C7E)],
-                      ),
-                      borderRadius: BorderRadius.circular(14),
-                      boxShadow: [
-                        BoxShadow(
-                          color: const Color(0xFF25D366).withValues(alpha: 0.4),
-                          blurRadius: 12,
-                          offset: const Offset(0, 4),
-                        ),
-                      ],
-                    ),
-                    child: const Icon(
-                      Icons.chat_rounded,
-                      color: Colors.white,
-                      size: 24,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          tr('ناردن بۆ واتسئاپ'),
-                          style: TextStyle(
-                            fontSize: 17,
-                            fontWeight: FontWeight.w900,
-                            color:
-                                isDark ? Colors.white : const Color(0xFF1A1A2E),
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          tr('پێداچوونەوە بکە پێش ناردن'),
-                          style: TextStyle(
-                            fontSize: 11,
-                            color:
-                                isDark ? Colors.white54 : Colors.grey.shade600,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
+            SheetHeader(
+              title: tr('ناردن بۆ واتسئاپ'),
+              subtitle: tr('پێداچوونەوە بکە پێش ناردن'),
+              icon: Icons.chat_rounded,
+              color: const Color(0xFF128C7E),
             ),
             const SizedBox(height: 18),
 

@@ -7,6 +7,9 @@ import '../../models/event.dart';
 import '../../services/auth_service.dart';
 import '../../services/event_service.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
+import '../../widgets/feedback/app_sheet.dart';
 
 /// 📅 شاشەی بەڕێوەبردنی ڕووداوەکان
 class AdminEventsScreen extends StatefulWidget {
@@ -97,7 +100,7 @@ class _AdminEventsScreenState extends State<AdminEventsScreen>
         await EventService.updateEvent(event.id!, result);
       }
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(
           content: Text(tr(event == null ? '✅ ڕووداوەکە بڵاوکرایەوە' : '✅ دەستکاری کرا')),
           backgroundColor: const Color(0xFF0C8466),
         ));
@@ -107,7 +110,7 @@ class _AdminEventsScreenState extends State<AdminEventsScreen>
       debugPrint('❌ _openEditor error: $e');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          AppSnackBar(
             content: Text(friendlyDbError(e)),
             backgroundColor: const Color(0xFFDC3545),
           ),
@@ -124,10 +127,8 @@ class _AdminEventsScreenState extends State<AdminEventsScreen>
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-          ),
+        child: AppAlertDialog(
+          tone: DialogTone.danger,
           title: Text(tr('سڕینەوە')),
           content: Text(trf('ئایا دڵنیایت لە سڕینەوەی "{0}"؟', [event.titleKu])),
           actions: [
@@ -595,7 +596,7 @@ class _EventEditorDialogState extends State<_EventEditorDialog> {
   Future<void> _save() async {
     if (_titleKuCtrl.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
+        AppSnackBar(
           content: Text(tr('ناونیشان پێویستە')),
           backgroundColor: const Color(0xFFAD5F1C),
         ),
@@ -684,37 +685,9 @@ class _EventEditorDialogState extends State<_EventEditorDialog> {
             child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const SizedBox(height: 10),
-              Container(
-                width: 45,
-                height: 5,
-                decoration: BoxDecoration(
-                  color: Colors.grey.shade300,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 12, 8, 0),
-                child: Row(
-                  children: [
-                    const Icon(Icons.event_rounded, color: AppColors.primary),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        tr(isEditing ? 'دەستکاریکردنی ڕووداو' : 'ڕووداوی نوێ'),
-                        style: TextStyle(
-                          fontWeight: FontWeight.w900,
-                          fontSize: 17,
-                          color: fg,
-                        ),
-                      ),
-                    ),
-                    IconButton(
-                      icon: const Icon(Icons.close_rounded),
-                      onPressed: () => Navigator.pop(context),
-                    ),
-                  ],
-                ),
+              SheetHeader(
+                title: tr(isEditing ? 'دەستکاریکردنی ڕووداو' : 'ڕووداوی نوێ'),
+                icon: Icons.event_rounded,
               ),
               Flexible(
                 child: SingleChildScrollView(

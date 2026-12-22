@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import '../../services/prayer_notification_service.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
 /// 🧪 شاشەی تاقیکردنەوەی Notifications
 class NotificationTestScreen extends StatefulWidget {
   const NotificationTestScreen({super.key});
@@ -66,7 +67,7 @@ class _NotificationTestScreenState extends State<NotificationTestScreen> {
 
   void _showSnack(String msg, Color color) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(tr(msg)), backgroundColor: color),
+      AppSnackBar(content: Text(tr(msg)), backgroundColor: color),
     );
   }
 

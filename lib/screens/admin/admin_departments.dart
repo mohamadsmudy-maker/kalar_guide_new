@@ -7,6 +7,9 @@ import 'admin_department_services_screen.dart';
 import '../../services/auth_service.dart';
 import '../../widgets/common/optimized_network_image.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
+import '../../widgets/feedback/app_sheet.dart';
 
 part 'admin_department_editor_sheet.dart';
 
@@ -118,7 +121,7 @@ class _AdminDepartmentsScreenState extends State<AdminDepartmentsScreen> {
       if (mounted) {
         HapticFeedback.mediumImpact();
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          AppSnackBar(
             content: Text(tr(department == null ? '✅ زیادکرا' : '✅ نوێکرایەوە')),
             backgroundColor: const Color(0xFF0C8466),
           ),
@@ -127,7 +130,7 @@ class _AdminDepartmentsScreenState extends State<AdminDepartmentsScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(friendlyDbError(e)), backgroundColor: const Color(0xFFDC3545)),
+          AppSnackBar(content: Text(friendlyDbError(e)), backgroundColor: const Color(0xFFDC3545)),
         );
       }
     }
@@ -163,7 +166,7 @@ class _AdminDepartmentsScreenState extends State<AdminDepartmentsScreen> {
       if (!mounted) return;
       HapticFeedback.mediumImpact();
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
+        AppSnackBar(
           content: Text(tr('✅ فەرمانگە زیادکرا — ئێستا مامەڵەکانی زیاد بکە')),
           backgroundColor: const Color(0xFF0C8466),
         ),
@@ -173,7 +176,7 @@ class _AdminDepartmentsScreenState extends State<AdminDepartmentsScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          AppSnackBar(
             content: Text(friendlyDbError(e)),
             backgroundColor: const Color(0xFFDC3545),
           ),
@@ -192,10 +195,8 @@ class _AdminDepartmentsScreenState extends State<AdminDepartmentsScreen> {
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-          ),
+        child: AppAlertDialog(
+          tone: DialogTone.danger,
           title: Row(
             children: [
               const Icon(Icons.warning_amber_rounded, color: Color(0xFFDC3545)),
@@ -239,7 +240,7 @@ class _AdminDepartmentsScreenState extends State<AdminDepartmentsScreen> {
       if (mounted) {
         HapticFeedback.heavyImpact();
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          AppSnackBar(
             content: Text(tr('✅ فەرمانگە سڕایەوە')),
             backgroundColor: const Color(0xFF0C8466),
           ),
@@ -248,7 +249,7 @@ class _AdminDepartmentsScreenState extends State<AdminDepartmentsScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(friendlyDbError(e)), backgroundColor: const Color(0xFFDC3545)),
+          AppSnackBar(content: Text(friendlyDbError(e)), backgroundColor: const Color(0xFFDC3545)),
         );
       }
     } finally {

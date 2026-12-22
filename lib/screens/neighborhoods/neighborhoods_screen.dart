@@ -8,6 +8,7 @@ import '../../models/neighborhood.dart';
 import 'neighborhood_details_screen.dart';
 import '../../l10n/tr.dart';
 import '../../utils/place_display.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
 
 /// 🏘️ شاشەی گەڕەکان — ULTRA PRO MAX V2
 class NeighborhoodsScreen extends StatefulWidget {
@@ -108,16 +109,12 @@ class _NeighborhoodsScreenState extends State<NeighborhoodsScreen> {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
+        AppSnackBar(
           content: Text(
             tr(message),
             style: const TextStyle(fontWeight: FontWeight.w700),
           ),
           backgroundColor: isError ? AppColors.red : AppColors.green,
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
         ),
       );
   }

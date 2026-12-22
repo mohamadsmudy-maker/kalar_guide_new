@@ -9,6 +9,7 @@ import '../../config/app_colors.dart';
 import '../../config/settings_provider.dart';
 import '../../l10n/tr.dart';
 import 'language_picker_step.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
 
 /// 🎉 شاشەی ئۆن بۆردینگ — ULTRA PRO MAX V2
 class OnboardingScreen extends StatefulWidget {
@@ -162,16 +163,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
       setState(() => _isCompleting = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
+        AppSnackBar(
           content: Text(
             tr('هەڵە لە پاشەکەوتکردن، تکایە دووبارە هەوڵبدەرەوە'),
             style: const TextStyle(fontWeight: FontWeight.w700),
           ),
           backgroundColor: AppColors.red,
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
         ),
       );
     }

@@ -90,6 +90,8 @@ import 'utils/kurdish_localizations.dart';
 // ═══════════════════════════════════════════════════════════
 import 'widgets/pro_bottom_nav.dart';
 import 'widgets/offline_banner.dart';
+import 'widgets/feedback/app_snack_bar.dart';
+import 'widgets/feedback/app_alert_dialog.dart';
 
 // ═══════════════════════════════════════════════════════════
 // ⚙️ App config (one place to tweak behaviour)
@@ -820,7 +822,7 @@ class _MainContainerScreenState extends State<MainContainerScreen> {
       final row = await db.from(table).select().eq('id', id).maybeSingle();
       if (!mounted) return;
       if (row == null) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('ئەم بابەتە نەدۆزرایەوە'))));
+        ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(kind: AppMessageKind.warning, content: Text(tr('ئەم بابەتە نەدۆزرایەوە'))));
         return;
       }
       if (type == 'place') {
@@ -844,7 +846,8 @@ class _MainContainerScreenState extends State<MainContainerScreen> {
   void _openSharedNews(SharedNewsDraft draft) {
     if (!mounted) return;
     if (!AuthSessionManager.isAdmin) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(
+        kind: AppMessageKind.warning,
         content: Text(tr('تەنها ئەدمین دەتوانێت هەواڵ لە ڕێگەی شێرەوە بڵاو بکاتەوە')),
       ));
       return;
@@ -865,7 +868,7 @@ class _MainContainerScreenState extends State<MainContainerScreen> {
     final clean = title.contains('http') || title.toLowerCase().contains('youtube') ? null : title;
     final saved = await VideoEditorSheet.show(context, initialUrl: url, initialTitle: clean);
     if (saved == true && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(
         content: Text(tr('✅ ڤیدیۆکە بڵاوکرایەوە')),
         backgroundColor: const Color(0xFF0C8466),
       ));
@@ -909,13 +912,9 @@ class _MainContainerScreenState extends State<MainContainerScreen> {
     scaffoldMessengerKey.currentState
       ?..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
+        AppSnackBar(
           content: Text(tr(msg)),
           duration: _kExitConfirmWindow,
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
         ),
       );
   }
@@ -1245,10 +1244,8 @@ class _AppDrawer extends StatelessWidget {
       context: ctx,
       builder: (dCtx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-          ),
+        child: AppAlertDialog(
+          tone: DialogTone.danger,
           title: Row(
             children: [
               const Icon(Icons.logout_rounded, color: Color(0xFFDC3545)),

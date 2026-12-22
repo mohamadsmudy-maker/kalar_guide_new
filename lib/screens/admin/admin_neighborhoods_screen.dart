@@ -5,6 +5,9 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import '../../models/neighborhood.dart';
 import '../../services/neighborhood_service.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
+import '../../widgets/feedback/app_sheet.dart';
 
 /// 🏘️ شاشەی بەڕێوەبردنی گەڕەکەکان — ULTRA PRO
 class AdminNeighborhoodsScreen extends StatefulWidget {
@@ -60,7 +63,7 @@ class _AdminNeighborhoodsScreenState extends State<AdminNeighborhoodsScreen> {
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          AppSnackBar(
             content: Text(
               tr(neighborhood == null ? '✅ زیادکرا' : '✅ نوێکرایەوە'),
             ),
@@ -72,7 +75,7 @@ class _AdminNeighborhoodsScreenState extends State<AdminNeighborhoodsScreen> {
       debugPrint('❌ _openEditor error: $e');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          AppSnackBar(
             content: Text(friendlyDbError(e)),
             backgroundColor: const Color(0xFFDC3545),
           ),
@@ -89,10 +92,8 @@ class _AdminNeighborhoodsScreenState extends State<AdminNeighborhoodsScreen> {
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-          ),
+        child: AppAlertDialog(
+          tone: DialogTone.danger,
           title: Text(tr('سڕینەوەی گەڕەک')),
           content: Text(
             trf('ئایا دڵنیایت لە سڕینەوەی "{0}"؟', [n.nameKu]),
@@ -124,7 +125,7 @@ class _AdminNeighborhoodsScreenState extends State<AdminNeighborhoodsScreen> {
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          AppSnackBar(
             content: Text(tr('✅ گەڕەک سڕایەوە')),
             backgroundColor: const Color(0xFF0C8466),
           ),
@@ -134,7 +135,7 @@ class _AdminNeighborhoodsScreenState extends State<AdminNeighborhoodsScreen> {
       debugPrint('❌ _deleteNeighborhood error: $e');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          AppSnackBar(
             content: Text(friendlyDbError(e)),
             backgroundColor: const Color(0xFFDC3545),
           ),
@@ -424,7 +425,7 @@ class _NeighborhoodEditorDialogState
   Future<void> _save() async {
     if (_nameKuCtrl.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
+        AppSnackBar(
           content: Text(tr('ناوی گەڕەک پێویستە')),
           backgroundColor: const Color(0xFFAD5F1C),
         ),
@@ -441,7 +442,7 @@ class _NeighborhoodEditorDialogState
       if (boundaryPoints.isNotEmpty && boundaryPoints.length < 3) {
         setState(() => _loading = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          AppSnackBar(
             content: Text(
               trf('⚠️ سنوور دەبێت لانیکەم ٣ خاڵ بێت (ئێستا: {0})', [boundaryPoints.length]),
             ),
@@ -481,9 +482,6 @@ class _NeighborhoodEditorDialogState
     return Directionality(
       textDirection: AppLang.direction,
       child: Dialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-        ),
         child: Container(
           padding: const EdgeInsets.all(20),
           constraints: BoxConstraints(
@@ -494,26 +492,11 @@ class _NeighborhoodEditorDialogState
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    const Icon(
-                      Icons.location_city_rounded,
-                      color: Color(0xFF1976D2),
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      tr(isEditing ? 'دەستکاریکردن' : 'زیادکردنی گەڕەک'),
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w900,
-                        fontSize: 16,
-                      ),
-                    ),
-                    const Spacer(),
-                    IconButton(
-                      icon: const Icon(Icons.close_rounded),
-                      onPressed: () => Navigator.pop(context),
-                    ),
-                  ],
+                SheetHeader(
+                  title: tr(isEditing ? 'دەستکاریکردن' : 'زیادکردنی گەڕەک'),
+                  icon: Icons.location_city_rounded,
+                  handle: false,
+                  inset: 0,
                 ),
                 const SizedBox(height: 16),
                 _buildField(tr('ناوی کوردی *'), _nameKuCtrl),

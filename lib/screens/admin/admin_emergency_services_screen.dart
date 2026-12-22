@@ -6,6 +6,9 @@ import '../../config/app_colors.dart';
 import '../../models/emergency_service.dart';
 import '../../services/emergency_repository.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
+import '../../widgets/feedback/app_sheet.dart';
 
 /// 🚑 پانێڵی بەڕێوەبردنی فریاکەوتن — ULTRA PRO
 class AdminEmergencyServicesScreen extends StatefulWidget {
@@ -76,7 +79,7 @@ class _AdminEmergencyServicesScreenState
         HapticFeedback.mediumImpact();
         _loadData();
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          AppSnackBar(
             content: Text(tr(service == null ? '✅ زیادکرا' : '✅ نوێکرایەوە')),
             backgroundColor: const Color(0xFF0C8466),
           ),
@@ -85,7 +88,7 @@ class _AdminEmergencyServicesScreenState
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          AppSnackBar(
             content: Text(friendlyDbError(e)),
             backgroundColor: const Color(0xFFDC3545),
           ),
@@ -99,10 +102,8 @@ class _AdminEmergencyServicesScreenState
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(24),
-          ),
+        child: AppAlertDialog(
+          tone: DialogTone.danger,
           title: Row(
             children: [
               const Icon(Icons.warning_amber_rounded, color: Color(0xFFDC3545)),
@@ -141,7 +142,7 @@ class _AdminEmergencyServicesScreenState
       _loadData();
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          AppSnackBar(
             content: Text(tr('✅ سڕایەوە')),
             backgroundColor: const Color(0xFF0C8466),
           ),
@@ -150,7 +151,7 @@ class _AdminEmergencyServicesScreenState
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          AppSnackBar(
             content: Text(friendlyDbError(e)),
             backgroundColor: const Color(0xFFDC3545),
           ),
@@ -607,7 +608,7 @@ class _EmergencyEditorSheetState extends State<_EmergencyEditorSheet> {
     if (_nameKuCtrl.text.trim().isEmpty ||
         _phoneCtrl.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
+        AppSnackBar(
           content: Text(tr('ناو و ژمارە پێویستن')),
           backgroundColor: const Color(0xFFAD5F1C),
         ),
@@ -670,55 +671,10 @@ class _EmergencyEditorSheetState extends State<_EmergencyEditorSheet> {
           mainAxisSize: MainAxisSize.min,
           children: [
             // ═══ Handle ═══
-            const SizedBox(height: 10),
-            Container(
-              width: 45,
-              height: 5,
-              decoration: BoxDecoration(
-                color: Colors.grey.shade300,
-                borderRadius: BorderRadius.circular(10),
-              ),
-            ),
-            const SizedBox(height: 16),
-
-            // ═══ Header ═══
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [Color(0xFFDC3545), Color(0xFFE35D6A)],
-                      ),
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: const Icon(
-                      Icons.emergency_rounded,
-                      color: Colors.white,
-                      size: 22,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
-                      tr(isEditing ? 'دەستکاریکردن' : 'زیادکردنی نوێ'),
-                      style: TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w900,
-                        color: isDark
-                            ? Colors.white
-                            : const Color(0xFF1A1A2E),
-                      ),
-                    ),
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.close_rounded),
-                    onPressed: () => Navigator.pop(context),
-                  ),
-                ],
-              ),
+            SheetHeader(
+              title: tr(isEditing ? 'دەستکاریکردن' : 'زیادکردنی نوێ'),
+              icon: Icons.emergency_rounded,
+              color: AppColors.red,
             ),
             const SizedBox(height: 8),
 

@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../l10n/tr.dart';
 import '../../widgets/common/optimized_network_image.dart';
+import '../../widgets/feedback/app_sheet.dart';
 
 /// یارمەتیدەرەکانی هەڵبژاردنی فەرمانگە لە شوێنە تۆمارکراوەکان
 class DepartmentPlaces {
@@ -163,45 +164,11 @@ class _DepartmentPlacePickerSheetState
         ),
         child: Column(
           children: [
-            const SizedBox(height: 10),
-            Container(
-              width: 45,
-              height: 5,
-              decoration: BoxDecoration(
-                color: Colors.grey.shade300,
-                borderRadius: BorderRadius.circular(10),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 14, 8, 4),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          tr('هەڵبژاردنی فەرمانگە'),
-                          style: TextStyle(
-                            fontSize: 17,
-                            fontWeight: FontWeight.w900,
-                            color: fg,
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          tr('لە شوێنە تۆمارکراوەکان یەکێک هەڵبژێرە'),
-                          style: TextStyle(fontSize: 12, color: sub),
-                        ),
-                      ],
-                    ),
-                  ),
-                  IconButton(
-                    icon: Icon(Icons.close_rounded, color: sub),
-                    onPressed: () => Navigator.pop(context),
-                  ),
-                ],
-              ),
+            SheetHeader(
+              title: tr('هەڵبژاردنی فەرمانگە'),
+              icon: Icons.account_balance_rounded,
+              color: const Color(0xFF0C8466),
+              subtitle: tr('لە شوێنە تۆمارکراوەکان یەکێک هەڵبژێرە'),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),

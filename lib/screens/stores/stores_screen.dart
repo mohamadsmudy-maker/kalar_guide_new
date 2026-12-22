@@ -22,6 +22,7 @@ import '../categories/categories_screen.dart';
 import '../../utils/place_display.dart';
 import '../../services/app_settings_service.dart';
 import 'suggest_place_screen.dart';
+import '../../widgets/feedback/app_sheet.dart';
 
 part 'stores_screen_widgets.dart';
 
@@ -1024,12 +1025,6 @@ class _StoresScreenState extends State<StoresScreen>
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Theme.of(context).brightness == Brightness.dark
-          ? const Color(0xFF16161D)
-          : Colors.white,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
       builder: (ctx) => StatefulBuilder(
         // پەنجەرەکە خۆی نوێ دەبێتەوە کاتێک شتێک هەڵدەبژێردرێت
         builder: (ctx, setSheet) {
@@ -1050,40 +1045,25 @@ class _StoresScreenState extends State<StoresScreen>
           return Directionality(
             textDirection: AppLang.direction,
             child: Container(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
               height: MediaQuery.of(context).size.height * 0.75,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Center(
-                    child: Container(
-                      width: 40,
-                      height: 4,
-                      decoration: BoxDecoration(
-                        color: Colors.grey.shade300,
-                        borderRadius: BorderRadius.circular(2),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(tr('فلتەرکردن و ڕیزکردن'),
-                            style: const TextStyle(
-                                fontWeight: FontWeight.w900, fontSize: 18)),
-                      ),
-                      if (_selectedType != 'هەموو' ||
-                          _selectedCategory != 'هەموو')
-                        TextButton(
-                          onPressed: () => update(() {
-                            _selectedType = 'هەموو';
-                            _selectedCategory = 'هەموو';
-                            _selectedSub = null;
-                          }),
-                          child: Text(tr('پاککردنەوە')),
-                        ),
-                    ],
+                  SheetHeader(
+                    title: tr('فلتەرکردن و ڕیزکردن'),
+                    icon: Icons.tune_rounded,
+                    inset: 0,
+                    trailing: _selectedType != 'هەموو' || _selectedCategory != 'هەموو'
+                        ? TextButton(
+                            onPressed: () => update(() {
+                              _selectedType = 'هەموو';
+                              _selectedCategory = 'هەموو';
+                              _selectedSub = null;
+                            }),
+                            child: Text(tr('پاککردنەوە')),
+                          )
+                        : null,
                   ),
                   if (_currentPosition != null) ...[
                     title('ڕیزکردن'),

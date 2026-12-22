@@ -8,6 +8,7 @@ import '../../config/app_colors.dart';
 import '../../l10n/tr.dart';
 import '../../services/app_settings_service.dart';
 import '../stores/add_store_screen.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
 
 /// 📥 پێشنیاری شوێنەکانی هاوڵاتیان — چالاک/ناچالاک، پەسەند/ڕەتکردنەوە
 class AdminPlaceSuggestionsScreen extends StatefulWidget {
@@ -71,7 +72,7 @@ class _AdminPlaceSuggestionsScreenState
   }
 
   void _snack(String msg, Color color) => ScaffoldMessenger.of(context)
-      .showSnackBar(SnackBar(content: Text(msg), backgroundColor: color));
+      .showSnackBar(AppSnackBar(content: Text(msg), backgroundColor: color));
 
   Future<void> _toggle(bool on) async {
     setState(() => _toggling = true);

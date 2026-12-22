@@ -16,6 +16,7 @@ import '../../services/image_service.dart';
 import '../../services/places/place_writer.dart';
 import 'map_picker.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
 
 /// 🏪 شاشەی زیادکردن / دەستکاریکردنی شوێن — Full Pro Edition V7
 class AddStoreScreen extends StatefulWidget {
@@ -349,14 +350,10 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
   void _showSnackBar(String message, Color color) {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
+      AppSnackBar(
         content: Text(tr(message), style: const TextStyle(fontSize: 12)),
         backgroundColor: color,
-        behavior: SnackBarBehavior.floating,
         duration: const Duration(seconds: 2),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10),
-        ),
       ),
     );
   }

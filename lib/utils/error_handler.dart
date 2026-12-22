@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'app_logger.dart';
 import '../l10n/tr.dart';
+import '../widgets/feedback/app_snack_bar.dart';
 
 /// ⚠️ بەڕێوەبردنی هەڵەکان
 class ErrorHandler {
@@ -56,17 +57,13 @@ class ErrorHandler {
     if (!context.mounted) return;
 
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
+      AppSnackBar(
         content: Text(
           tr(getUserMessage(error)),
           style: const TextStyle(fontFamily: 'Rabar'),
         ),
         backgroundColor: Colors.red.shade600,
-        behavior: SnackBarBehavior.floating,
         duration: const Duration(seconds: 3),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
       ),
     );
   }
@@ -78,17 +75,13 @@ class ErrorHandler {
     if (!context.mounted) return;
 
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
+      AppSnackBar(
         content: Text(
           '✅ $message',
           style: const TextStyle(fontFamily: 'Rabar'),
         ),
         backgroundColor: Colors.green.shade600,
-        behavior: SnackBarBehavior.floating,
         duration: const Duration(seconds: 2),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
       ),
     );
   }
@@ -100,17 +93,13 @@ class ErrorHandler {
     if (!context.mounted) return;
 
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
+      AppSnackBar(
         content: Text(
           '⚠️ $message',
           style: const TextStyle(fontFamily: 'Rabar'),
         ),
         backgroundColor: Colors.orange.shade600,
-        behavior: SnackBarBehavior.floating,
         duration: const Duration(seconds: 3),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
       ),
     );
   }

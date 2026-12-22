@@ -23,6 +23,7 @@ import 'prayer_times_screen.dart';
 import '../events/events_screen.dart';
 import '../weather/weather_screen.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
 
 class DailyScreen extends StatefulWidget {
   final VoidCallback? onMenuTap;
@@ -202,12 +203,8 @@ class _DailyScreenState extends State<DailyScreen>
         ScaffoldMessenger.of(context)
           ..hideCurrentSnackBar()
           ..showSnackBar(
-            SnackBar(
+            AppSnackBar(kind: AppMessageKind.error, 
               content: Text(_t('refresh_error')),
-              behavior: SnackBarBehavior.floating,
-              margin: const EdgeInsets.all(16),
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16)),
             ),
           );
       }

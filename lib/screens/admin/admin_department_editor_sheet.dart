@@ -69,7 +69,7 @@ class _DepartmentEditorSheetState extends State<_DepartmentEditorSheet> {
   void _save() {
     if (_nameKuCtrl.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
+        AppSnackBar(
           content: Text(tr('ناوی فەرمانگە پێویستە')),
           backgroundColor: const Color(0xFFAD5F1C),
         ),
@@ -128,57 +128,10 @@ class _DepartmentEditorSheetState extends State<_DepartmentEditorSheet> {
           mainAxisSize: MainAxisSize.min,
           children: [
             // Handle
-            const SizedBox(height: 10),
-            Container(
-              width: 45,
-              height: 5,
-              decoration: BoxDecoration(
-                color: Colors.grey.shade300,
-                borderRadius: BorderRadius.circular(10),
-              ),
-            ),
-            const SizedBox(height: 16),
-
-            // Header
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [Color(0xFF0C8466), Color(0xFF0C8466)],
-                      ),
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: const Icon(
-                      Icons.business_rounded,
-                      color: Colors.white,
-                      size: 22,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
-                      tr(isEditing
-                          ? 'دەستکاریکردنی فەرمانگە'
-                          : 'زیادکردنی فەرمانگە'),
-                      style: TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w900,
-                        color: isDark
-                            ? Colors.white
-                            : const Color(0xFF1A1A2E),
-                      ),
-                    ),
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.close_rounded),
-                    onPressed: () => Navigator.pop(context),
-                  ),
-                ],
-              ),
+            SheetHeader(
+              title: tr(isEditing ? 'دەستکاریکردنی فەرمانگە' : 'زیادکردنی فەرمانگە'),
+              icon: Icons.business_rounded,
+              color: const Color(0xFF0C8466),
             ),
             const SizedBox(height: 8),
 
