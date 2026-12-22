@@ -218,15 +218,7 @@ class _AdminVideosScreenState extends State<AdminVideosScreen> {
       child: Scaffold(
         backgroundColor: isDark ? const Color(0xFF0F0F14) : const Color(0xFFF4F6FA),
         appBar: AppBar(
-          title: Text(
-            tr('بەڕێوەبردنی ڤیدیۆکان'),
-            style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16, color: Colors.white),
-          ),
-          backgroundColor: isDark ? const Color(0xFF1A1B2E) : AppColors.primary,
-          foregroundColor: Colors.white,
-          elevation: 0,
-          scrolledUnderElevation: 0,
-          centerTitle: true,
+          title: Text(tr('بەڕێوەبردنی ڤیدیۆکان')),
           actions: [
             IconButton(tooltip: tr('نوێکردنەوە'), icon: const Icon(Icons.refresh_rounded), onPressed: _fetchVideos),
           ],

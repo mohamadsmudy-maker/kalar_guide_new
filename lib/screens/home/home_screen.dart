@@ -1,6 +1,9 @@
 import 'package:flutter/foundation.dart' show kIsWeb;
 // lib/screens/home/home_screen.dart
+import '../../services/today_service.dart';
 import '../../widgets/common/net_image.dart';
+import '../../widgets/common/page_header.dart';
+import 'today_card.dart';
 import '../../services/sponsored_slides_service.dart';
 import '../../services/app_control.dart';
 import '../../widgets/announcement_banner.dart';
@@ -111,6 +114,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
   Future<void> _onRefresh() async {
     HapticFeedback.mediumImpact();
     unawaited(_loadAds());
+    unawaited(TodayService.refresh());
     await ref.read(newsProvider.notifier).refresh().catchError((e) {
       debugPrint('⚠️ news refresh error: $e');
     });
@@ -160,8 +164,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     });
 
     final iconColor = isDark ? Colors.white : AppColors.primary;
-    final bgColor = isDark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC);
-    final surfaceColor = isDark ? const Color(0xFF1E293B) : Colors.white;
+    final bgColor = isDark ? const Color(0xFF0F0F14) : const Color(0xFFF5F6FA);
+    final surfaceColor = isDark ? const Color(0xFF1E1E28) : Colors.white;
 
     final newsOn = AppControl.state.value.feature('news');
     // 📢 ڕیکلامەکان لە نێوان هەواڵەکاندا (دوای هەر ٢ هەواڵ یەک ڕیکلام، زۆرترین ٣)
@@ -206,14 +210,26 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                               title: newsError != null
                                   ? tr('بارکردن سەرکەوتوو نەبوو')
                                   : t('no_news', 'هیچ هەواڵێک نییە'),
-                              subtitle: newsError ??
-                                  t('pull_to_refresh',
+                              // دەقی تەکنیکیی هەڵەکە پیشانی هاوڵاتی نادرێت
+                              subtitle: newsError != null
+                                  ? tr('ئینتەرنێتەکەت بپشکنە و دووبارە هەوڵبدەوە')
+                                  : t('pull_to_refresh',
                                       'بۆ نوێکردنەوە ڕایبکێشە خوارەوە'),
                               retryLabel: t('retry', 'دووبارە'),
                               onRetry: _onRefresh,
                             ),
                 ),
               ),
+
+            // 🗓️ ئەمڕۆ + ڕێگا خێراکان
+            const SliverPadding(
+              padding: EdgeInsets.fromLTRB(16, 14, 16, 0),
+              sliver: SliverToBoxAdapter(child: TodayCard()),
+            ),
+            const SliverPadding(
+              padding: EdgeInsets.fromLTRB(16, 12, 16, 0),
+              sliver: SliverToBoxAdapter(child: QuickActions()),
+            ),
 
             // 📣 ناردنی سکاڵا — دوگمەی سەوزی بەرچاو (ئەدمین دەتوانێت بیشارێتەوە)
             SliverToBoxAdapter(
@@ -277,21 +293,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
   Widget _buildAppBar(bool isDark, Color surfaceColor, Color iconColor,
       String Function(String, String) t) {
     return SliverAppBar(
-      floating: true,
       pinned: true,
-      backgroundColor: surfaceColor,
-      elevation: 0,
-      scrolledUnderElevation: 3,
-      surfaceTintColor: Colors.transparent,
-      shadowColor: isDark
-          ? Colors.black.withValues(alpha: 0.35)
-          : AppColors.primary.withValues(alpha: 0.08),
       leading: Builder(
-        builder: (ctx) => IconButton(
-          tooltip: t('menu', 'مێنیو'),
-          icon: Icon(Icons.menu_rounded, color: iconColor),
-          onPressed: () {
-            HapticFeedback.selectionClick();
+        builder: (ctx) => MenuButton(
+          onTap: () {
             final cb = widget.onMenuTap;
             if (cb != null) {
               cb();
@@ -1100,7 +1105,7 @@ class _NewsSkeleton extends StatelessWidget {
               news: _fake,
               isDark: isDark,
               lang: 'ku',
-              forwardIcon: Icons.chevron_left_rounded,
+              forwardIcon: Icons.chevron_right_rounded,
               onTap: () {},
             ),
           ),
@@ -1128,7 +1133,7 @@ class _NoNewsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 180,
+      constraints: const BoxConstraints(minHeight: 180),
       margin: const EdgeInsets.symmetric(horizontal: 16),
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
@@ -1288,11 +1293,9 @@ class _ComplaintBanner extends StatelessWidget {
                         BoxShadow(color: Colors.black26, blurRadius: 6),
                       ],
                     ),
-                    child: Icon(
-                      AppLang.isRtl
-                          ? Icons.arrow_back_rounded
-                          : Icons.arrow_forward_rounded,
-                      color: const Color(0xFF0B8C6C),
+                    child: const Icon(
+ Icons.arrow_forward_rounded,
+                      color: Color(0xFF0B8C6C),
                       size: 18,
                     ),
                   ),

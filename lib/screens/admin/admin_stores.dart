@@ -238,13 +238,7 @@ class _AdminStoresScreenState extends State<AdminStoresScreen> {
       child: Scaffold(
         backgroundColor: const Color(0xFFF6F5F7),
         appBar: AppBar(
-          title: Text(
-            tr("بەڕێوەبردنی شوێنەکان 🏪"),
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-          ),
-          backgroundColor: AppColors.primary,
-          foregroundColor: Colors.white,
-          centerTitle: true,
+          title: Text(tr("بەڕێوەبردنی شوێنەکان 🏪")),
         ),
         floatingActionButton: FloatingActionButton.extended(
           backgroundColor: AppColors.primary,

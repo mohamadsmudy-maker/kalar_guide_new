@@ -426,7 +426,7 @@ class FuelChartWidget extends StatelessWidget {
         Text(
           tr(label),
           style: TextStyle(
-            fontSize: 8,
+            fontSize: 10,
             color: isDark ? Colors.white54 : Colors.grey.shade600,
             fontWeight: FontWeight.bold,
           ),

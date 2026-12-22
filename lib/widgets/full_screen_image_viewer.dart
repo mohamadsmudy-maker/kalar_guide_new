@@ -114,7 +114,7 @@ class _FullScreenImageViewerState extends State<FullScreenImageViewer> {
       final ok = await ImageExport.save(_url);
       m.showSnackBar(SnackBar(
         content:
-            Text(tr(ok ? 'وێنەکە پاشەکەوت کرا ✅' : 'ڕێگەی پاشەکەوتکردن نەدرا')),
+            Text(tr(ok ? 'وێنەکە پاشەکەوت کرا' : 'ڕێگەی پاشەکەوتکردن نەدرا')),
         behavior: SnackBarBehavior.floating,
       ));
     } catch (_) {

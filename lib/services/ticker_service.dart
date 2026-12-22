@@ -11,6 +11,9 @@ class NewsTicker {
   final bool isActive;
   final int displayOrder;
 
+  /// null = بێ کۆتایی
+  final DateTime? expiresAt;
+
   const NewsTicker({
     required this.id,
     required this.textKu,
@@ -19,6 +22,7 @@ class NewsTicker {
     required this.textFa,
     required this.isActive,
     required this.displayOrder,
+    this.expiresAt,
   });
 
   factory NewsTicker.fromMap(Map<String, dynamic> m) => NewsTicker(
@@ -29,7 +33,13 @@ class NewsTicker {
         textFa: (m['text_fa'] as String?) ?? '',
         isActive: (m['is_active'] as bool?) ?? true,
         displayOrder: (m['display_order'] as int?) ?? 0,
+        expiresAt: DateTime.tryParse('${m['expires_at']}')?.toLocal(),
       );
+
+  bool isExpired([DateTime? now]) {
+    final end = expiresAt;
+    return end != null && !end.isAfter(now ?? DateTime.now());
+  }
 
   String textFor(String lang) {
     switch (lang) {
@@ -59,6 +69,8 @@ class TickerService {
         .order('created_at');
     return (res as List)
         .map((e) => NewsTicker.fromMap(e as Map<String, dynamic>))
+        // ئەدمین هەواڵی بەسەرچووش دەخوێنێتەوە، بەڵام نابێت لە بارەکەدا بێت
+        .where((t) => !t.isExpired())
         .toList();
   }
 

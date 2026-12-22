@@ -169,14 +169,7 @@ class _AdminEmergencyServicesScreenState
         backgroundColor:
         isDark ? const Color(0xFF0A0A0F) : const Color(0xFFF0F4F9),
         appBar: AppBar(
-          elevation: 0,
-          backgroundColor: const Color(0xFFDC3545),
-          foregroundColor: Colors.white,
-          centerTitle: true,
-          title: Text(
-            tr('بەڕێوەبردنی فریاکەوتن'),
-            style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16),
-          ),
+          title: Text(tr('بەڕێوەبردنی فریاکەوتن')),
           actions: [
             IconButton(
               icon: const Icon(Icons.refresh_rounded),

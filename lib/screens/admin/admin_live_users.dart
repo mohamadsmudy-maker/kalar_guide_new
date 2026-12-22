@@ -51,20 +51,7 @@ class _AdminLiveUsersScreenState extends State<AdminLiveUsersScreen> {
       backgroundColor:
       isDark ? const Color(0xFF0A0A0F) : const Color(0xFFF4F6F9),
       appBar: AppBar(
-        backgroundColor: const Color(0xFF0A0A0F),
-        foregroundColor: Colors.white,
-        title: Row(
-          children: [
-            const Icon(Icons.people_alt_rounded, color: Color(0xFF0C8466)),
-            const SizedBox(width: 8),
-            Text(
-              tr('بەکارهێنەرانی چالاک'),
-              style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16),
-            ),
-          ],
-        ),
-        centerTitle: true,
-        elevation: 0,
+        title: Text(tr('بەکارهێنەرانی چالاک')),
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh_rounded),

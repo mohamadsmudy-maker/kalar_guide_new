@@ -1,5 +1,4 @@
 import '../../widgets/common/wide_screen_frame.dart';
-import '../../config/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart' as gmaps;
 
@@ -7,7 +6,7 @@ import '../../services/fuel_service.dart';
 import '../../l10n/tr.dart';
 import '../../widgets/maps/adaptive_google_map.dart';
 
-/// 🗺️ نەخشەی وێستگەکانی سووتەمەنی
+/// نەخشەی وێستگەکانی سووتەمەنی
 class FuelStationsMapScreen extends StatefulWidget implements FullWidthPage {
   final String? fuelType;
 
@@ -83,12 +82,7 @@ class _FuelStationsMapScreenState extends State<FuelStationsMapScreen> {
         backgroundColor:
         isDark ? const Color(0xFF0F1421) : const Color(0xFFF5F6FA),
         appBar: AppBar(
-          backgroundColor: AppColors.heroDark,
-          foregroundColor: Colors.white,
-          title: Text(
-            tr('🗺️ نەخشەی وێستگەکان'),
-            style: const TextStyle(fontWeight: FontWeight.w900),
-          ),
+          title: Text(tr('نەخشەی وێستگەکان')),
         ),
         body: _loading
             ? const Center(

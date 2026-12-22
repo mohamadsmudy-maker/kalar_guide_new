@@ -1,3 +1,4 @@
+import '../../widgets/common/app_search_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -78,7 +79,7 @@ class _StoreNewsScreenState extends State<StoreNewsScreen> {
       final ok = (res as List).isNotEmpty;
       messenger.showSnackBar(SnackBar(
         backgroundColor: ok ? const Color(0xFF0C8466) : const Color(0xFFDC3545),
-        content: Text(tr(ok ? '✅ هەواڵەکە سڕایەوە' : 'مۆڵەتی سڕینەوەی ئەم هەواڵەت نییە')),
+        content: Text(tr(ok ? 'هەواڵەکە سڕایەوە' : 'مۆڵەتی سڕینەوەی ئەم هەواڵەت نییە')),
       ));
       if (ok && mounted) _fetchStoreNews();
     } catch (e) {
@@ -344,19 +345,10 @@ class _StoreNewsScreenState extends State<StoreNewsScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      TextField(
-                        controller: _searchCtrl,
-                        onChanged: (val) => setState(() => _searchQuery = val.trim()),
-                        style: TextStyle(color: text),
-                        decoration: InputDecoration(
-                          hintText: tr('گەڕان بەدوای هەواڵەکاندا...'),
-                          hintStyle: TextStyle(fontSize: 13, color: sub),
-                          prefixIcon: const Icon(Icons.search_rounded, color: AppColors.primary, size: 22),
-                          filled: true,
-                          fillColor: card,
-                          contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
-                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
-                        ),
+                      AppSearchField(
+controller: _searchCtrl,
+hint: tr('گەڕان بەدوای هەواڵەکاندا...'),
+onChanged: (v) => setState(() => _searchQuery = v.trim()),
                       ),
                       const SizedBox(height: 16),
                       Row(

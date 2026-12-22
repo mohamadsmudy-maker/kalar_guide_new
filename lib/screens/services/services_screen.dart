@@ -141,10 +141,6 @@ class ServicesScreen extends StatelessWidget {
       child: Scaffold(
         backgroundColor: bg,
         appBar: AppBar(
-          backgroundColor: isDark ? const Color(0xFF1A1A22) : Colors.white,
-          elevation: 0,
-          scrolledUnderElevation: 0,
-          centerTitle: true,
           leading: onMenuTap != null
               ? IconButton(
                   icon: Icon(Icons.menu_rounded, color: fg),
@@ -152,11 +148,7 @@ class ServicesScreen extends StatelessWidget {
                   tooltip: tr('مێنیو'),
                 )
               : null,
-          title: Text(
-            tr('خزمەتگوزارییەکان'),
-            style:
-                TextStyle(fontSize: 15, fontWeight: FontWeight.w900, color: fg),
-          ),
+          title: Text(tr('خزمەتگوزارییەکان')),
         ),
         body: ValueListenableBuilder<AppControlState>(
           valueListenable: AppControl.state,
@@ -335,9 +327,7 @@ class _ServiceRow extends StatelessWidget {
                 ),
               ),
               Icon(
-                AppLang.isRtl
-                    ? Icons.chevron_left_rounded
-                    : Icons.chevron_right_rounded,
+ Icons.chevron_right_rounded,
                 color: isDark ? Colors.white30 : const Color(0xFFB4B9C6),
                 size: 22,
               ),

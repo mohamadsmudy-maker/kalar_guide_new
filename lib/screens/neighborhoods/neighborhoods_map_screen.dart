@@ -145,13 +145,7 @@ class _NeighborhoodsMapScreenState extends State<NeighborhoodsMapScreen> {
       textDirection: lang == 'en' ? TextDirection.ltr : TextDirection.rtl,
       child: Scaffold(
         appBar: AppBar(
-          title: Text(
-            tr(title),
-            style: const TextStyle(fontWeight: FontWeight.w900),
-          ),
-          backgroundColor: isDark ? AppColors.darkCard : AppColors.primary,
-          foregroundColor: Colors.white,
-          elevation: 0,
+          title: Text(tr(title)),
         ),
         body: _loading
             ? const Center(

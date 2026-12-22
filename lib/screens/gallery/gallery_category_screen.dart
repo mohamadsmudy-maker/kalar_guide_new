@@ -50,8 +50,6 @@ class _GalleryCategoryScreenState extends State<GalleryCategoryScreen> {
         isDark ? AppColors.darkBackground : AppColors.background,
         appBar: AppBar(
           title: Text(tr(widget.category.label)),
-          backgroundColor: widget.category.color,
-          foregroundColor: Colors.white,
         ),
         body: _loading
             ? GalleryShimmerGrid(isDark: isDark)

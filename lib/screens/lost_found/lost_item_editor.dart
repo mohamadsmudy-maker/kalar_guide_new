@@ -194,7 +194,7 @@ class _LostItemEditorState extends State<LostItemEditor> {
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(color: const Color(0xFFFFF7E6), borderRadius: BorderRadius.circular(12)),
                 child: Text(
-                  tr('⚠️ وێنەی ناسنامە، پاسپۆرت یان کارتی بانک دامەنێ. تەنها جۆری بەڵگەنامەکە بنووسە؛ خاوەنەکەی بە پەیوەندیکردن دەیسەلمێنێت.'),
+                  tr('وێنەی ناسنامە، پاسپۆرت یان کارتی بانک دامەنێ. تەنها جۆری بەڵگەنامەکە بنووسە؛ خاوەنەکەی بە پەیوەندیکردن دەیسەلمێنێت.'),
                   style: const TextStyle(fontSize: 12.5, height: 1.5, color: Color(0xFF92400E)),
                 ),
               ),

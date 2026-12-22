@@ -28,6 +28,16 @@ void main() {
   final text = find.byKey(const ValueKey('ticker-text'));
   tearDown(() => AppLang.setCode('ku'));
 
+  test('هەواڵی بەپەلە دوای کاتی خۆی بەسەردەچێت', () {
+    final now = DateTime(2026, 12, 22, 12);
+    NewsTicker ticker(String? end) => NewsTicker.fromMap({
+          'id': 1, 'text_ku': 'x', 'is_active': true, 'expires_at': end,
+        });
+    expect(ticker(null).isExpired(now), isFalse);
+    expect(ticker('2026-12-20T00:00:00Z').isExpired(now), isTrue);
+    expect(ticker('2026-12-25T00:00:00Z').isExpired(now), isFalse);
+  });
+
   testWidgets('بێ تووڵی چالاک دەرناکەوێت', (tester) async {
     await _pump(tester, []);
     expect(text, findsNothing);

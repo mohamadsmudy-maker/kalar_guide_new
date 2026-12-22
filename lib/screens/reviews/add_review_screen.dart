@@ -65,13 +65,13 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
     // ✅ پشکنینی چوونەژوورەوە
     final user = AuthSessionManager.currentUser;
     if (user == null) {
-      _showSnack(tr('تکایە سەرەتا بچۆ ژوورەوە ⚠'), const Color(0xFFAD5F1C));
+      _showSnack(tr('تکایە سەرەتا بچۆ ژوورەوە'), const Color(0xFFAD5F1C));
       return;
     }
 
     // ✅ پشکنینی Rating
     if (_rating < 1 || _rating > 5) {
-      _showSnack(tr('تکایە ئەستێرەیەک هەڵبژێرە ⭐'), const Color(0xFFAD5F1C));
+      _showSnack(tr('تکایە ئەستێرەیەک هەڵبژێرە'), const Color(0xFFAD5F1C));
       return;
     }
 
@@ -103,8 +103,8 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
                 const SizedBox(width: 8),
                 Text(
                   tr(widget.existingReview != null
-                      ? '✅ کۆمێنتەکەت نوێکرایەوە'
-                      : '✅ سوپاس بۆ هەڵسەنگاندنەکەت!'),
+                      ? 'کۆمێنتەکەت نوێکرایەوە'
+                      : 'سوپاس بۆ هەڵسەنگاندنەکەت!'),
                   style: const TextStyle(
                     fontWeight: FontWeight.w900,
                     color: Colors.white,
@@ -168,19 +168,7 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
         backgroundColor:
         isDark ? const Color(0xFF0F0F14) : const Color(0xFFF4F6F9),
         appBar: AppBar(
-          title: Text(
-            tr(isEditing ? 'دەستکاری کۆمێنت' : 'نووسینی کۆمێنت'),
-            style: const TextStyle(
-              fontWeight: FontWeight.w900,
-              fontSize: 17,
-              color: Colors.white,
-            ),
-          ),
-          backgroundColor:
-          isDark ? const Color(0xFF1A1A22) : const Color(0xFF1A1A2E),
-          foregroundColor: Colors.white,
-          centerTitle: true,
-          elevation: 0,
+          title: Text(tr(isEditing ? 'دەستکاری کۆمێنت' : 'نووسینی کۆمێنت')),
           actions: [
             if (isEditing)
               IconButton(
@@ -637,7 +625,7 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
         Navigator.pop(context, true);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(tr('✅ کۆمێنت سڕایەوە')),
+            content: Text(tr('کۆمێنت سڕایەوە')),
             backgroundColor: const Color(0xFF0C8466),
             behavior: SnackBarBehavior.floating,
           ),
@@ -654,15 +642,15 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
   String _getRatingLabel(int rating) {
     switch (rating) {
       case 5:
-        return '⭐ زۆر باش';
+        return 'زۆر باش';
       case 4:
-        return '😊 باش';
+        return 'باش';
       case 3:
-        return '😐 ئاسایی';
+        return 'ئاسایی';
       case 2:
-        return '😕 خراپ';
+        return 'خراپ';
       case 1:
-        return '😡 زۆر خراپ';
+        return 'زۆر خراپ';
       default:
         return '';
     }

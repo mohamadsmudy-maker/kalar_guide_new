@@ -1,4 +1,4 @@
-import '../../config/app_colors.dart';
+import '../../widgets/common/page_header.dart';
 import 'package:flutter/material.dart';
 import '../../services/currency_service.dart';
 import '../../services/currency_pdf_service.dart';
@@ -142,41 +142,16 @@ class _CurrencyHistoryScreenState extends State<CurrencyHistoryScreen> {
         backgroundColor:
         isDark ? const Color(0xFF0F1421) : const Color(0xFFF5F6FA),
         appBar: AppBar(
-          title: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                tr('مێژووی نرخەکان'),
-                style: const TextStyle(
-                  fontWeight: FontWeight.w900,
-                  fontSize: 16,
-                  color: Colors.white,
-                ),
-              ),
-              Text(
-                tr(widget.currencyType != null
-                    ? '${widget.stationName} • ${CurrencyService.getNameKu(widget.currencyType!)}'
-                    : widget.stationName),
-                style: const TextStyle(fontSize: 12, color: Colors.white70),
-              ),
-            ],
+          title: PageTitle(
+            tr('مێژووی نرخەکان'),
+            subtitle: tr(widget.currencyType != null
+                ? '${widget.stationName} • ${CurrencyService.getNameKu(widget.currencyType!)}'
+                : widget.stationName),
           ),
-          backgroundColor: AppColors.heroDark,
-          foregroundColor: Colors.white,
-          elevation: 0,
-          centerTitle: false,
           actions: [
             IconButton(
               icon: _generatingPdf
-                  ? const SizedBox(
-                width: 18,
-                height: 18,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  color: Color(0xFF0C8466),
-                ),
-              )
+                  ? const BarSpinner()
                   : const Icon(Icons.picture_as_pdf_rounded),
               tooltip: tr('ڕاپۆرتی PDF'),
               onPressed:
@@ -213,7 +188,7 @@ class _CurrencyHistoryScreenState extends State<CurrencyHistoryScreen> {
                 const SizedBox(height: 20),
               ],
               _buildSectionTitle(
-                tr('📋 لیستی گۆڕانکارییەکان'),
+                tr('لیستی گۆڕانکارییەکان'),
                 isDark,
               ),
               const SizedBox(height: 12),

@@ -157,13 +157,7 @@ class _AdminNewsScreenState extends State<AdminNewsScreen> {
       child: Scaffold(
         backgroundColor: isDark ? const Color(0xFF0F0F14) : const Color(0xFFF7F5F8),
         appBar: AppBar(
-          title: Text(
-            tr(isVendor ? "هەواڵەکانم 📰" : "بەڕێوەبردنی هەواڵەکان 📰"),
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-          ),
-          backgroundColor: AppColors.primary,
-          foregroundColor: Colors.white,
-          centerTitle: true,
+          title: Text(tr(isVendor ? "هەواڵەکانم 📰" : "بەڕێوەبردنی هەواڵەکان 📰")),
         ),
         body: Column(
           children: [
@@ -667,12 +661,7 @@ class _AddNewsScreenState extends State<AddNewsScreen> {
       child: Scaffold(
         backgroundColor: isDark ? const Color(0xFF0F0F14) : const Color(0xFFF4F6FA),
         appBar: AppBar(
-          title: Text(
-            tr(isEditing ? 'دەستکاریکردنی هەواڵ' : 'بڵاوکردنەوەی هەواڵی نوێ'),
-            style: const TextStyle(fontWeight: FontWeight.w900),
-          ),
-          backgroundColor: AppColors.primary,
-          foregroundColor: Colors.white,
+          title: Text(tr(isEditing ? 'دەستکاریکردنی هەواڵ' : 'بڵاوکردنەوەی هەواڵی نوێ')),
         ),
         body: ListView(
           padding: const EdgeInsets.fromLTRB(18, 18, 18, 24),

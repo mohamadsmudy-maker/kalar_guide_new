@@ -28,7 +28,7 @@ Future<void> showReportReviewSheet(
   if (result == null || !context.mounted) return;
   ScaffoldMessenger.of(context).showSnackBar(SnackBar(
     content: Text(tr(switch (result) {
-      ReportResult.ok => '✅ سوپاس، ڕاپۆرتەکەت گەیشت و پێداچوونەوەی بۆ دەکرێت',
+      ReportResult.ok => 'سوپاس، ڕاپۆرتەکەت گەیشت و پێداچوونەوەی بۆ دەکرێت',
       ReportResult.duplicate => 'پێشتر ئەم کۆمێنتەت ڕاپۆرت کردووە',
       ReportResult.failed => 'ناردن سەرکەوتوو نەبوو، دووبارە هەوڵبدەرەوە',
     })),

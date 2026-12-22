@@ -133,11 +133,7 @@ class _AdminLatinNamesScreenState extends State<AdminLatinNamesScreen> {
       child: Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
-          backgroundColor: _purple,
-          foregroundColor: Colors.white,
-          centerTitle: true,
-          title: Text(tr('ناوە لاتینییەکان'),
-              style: const TextStyle(fontWeight: FontWeight.w900, color: Colors.white)),
+          title: Text(tr('ناوە لاتینییەکان')),
           actions: [IconButton(onPressed: _busy ? null : _load, icon: const Icon(Icons.refresh_rounded))],
         ),
         bottomNavigationBar: rows == null || rows.isEmpty

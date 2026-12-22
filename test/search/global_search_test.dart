@@ -1,3 +1,4 @@
+import 'package:kalar_guide_new/widgets/common/filter_pill.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kalar_guide_new/screens/search/global_search_screen.dart';
@@ -77,7 +78,7 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text('گەڕەکان'), findsWidgets);
     expect(find.text('هەواڵی کەلار'), findsOneWidget);
-    expect(find.textContaining('هەموو  '), findsOneWidget);
+    expect(find.widgetWithText(FilterPill, 'هەموو'), findsOneWidget);
 
     await t.enterText(find.byType(TextField), 'زززز');
     await t.pump(const Duration(milliseconds: 500));

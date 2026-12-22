@@ -171,7 +171,7 @@ class _ChangePasswordSheetState extends State<ChangePasswordSheet> {
                 tr('دووبارە پاسۆردی نوێ'),
                 autofill: const [AutofillHints.newPassword],
                 last: true,
-                validator: (v) => v == _new.text.trim() ? null : tr('پاسۆردەکان وەک یەک نین ⚠'),
+                validator: (v) => v == _new.text.trim() ? null : tr('پاسۆردەکان وەک یەک نین'),
               ),
               if (_error != null)
                 Padding(

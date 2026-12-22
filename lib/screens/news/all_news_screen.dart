@@ -1,3 +1,4 @@
+import '../../widgets/common/app_search_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,6 +9,7 @@ import '../../providers/news_providers.dart';
 import '../../widgets/common/optimized_network_image.dart';
 import 'news_details.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/common/filter_pill.dart';
 
 /// 📰 شاشەی هەموو هەواڵەکان — ULTRA PRO MAX V2
 class AllNewsScreen extends ConsumerStatefulWidget {
@@ -129,14 +131,7 @@ class _AllNewsScreenState extends ConsumerState<AllNewsScreen> {
       child: Scaffold(
         backgroundColor: bgColor,
         appBar: AppBar(
-          title: Text(
-            tr('هەموو هەواڵەکان'),
-            style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 17),
-          ),
-          backgroundColor: isDark ? AppColors.darkCard : AppColors.primary,
-          foregroundColor: Colors.white,
-          centerTitle: true,
-          elevation: 0,
+          title: Text(tr('هەموو هەواڵەکان')),
         ),
         body: Column(
           children: [
@@ -157,51 +152,10 @@ class _AllNewsScreenState extends ConsumerState<AllNewsScreen> {
   Widget _buildSearchBar(bool isDark) {
     return Padding(
       padding: const EdgeInsets.all(16),
-      child: Container(
-        decoration: BoxDecoration(
-          color: isDark ? AppColors.darkCard : AppColors.surface,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: isDark
-                ? Colors.white.withValues(alpha: 0.05)
-                : AppColors.border,
-          ),
-        ),
-        child: TextField(
-          controller: _searchCtrl,
-          onChanged: (val) => setState(() => _searchQuery = val.trim()),
-          style: TextStyle(
-            color: isDark ? Colors.white : AppColors.textPrimary,
-          ),
-          decoration: InputDecoration(
-            hintText: tr('گەڕان بەدوای هەواڵەکان...'),
-            hintStyle: TextStyle(
-              color: isDark ? Colors.white60 : AppColors.textTertiary,
-            ),
-            prefixIcon: const Icon(
-              Icons.search_rounded,
-              color: AppColors.primary,
-            ),
-            suffixIcon: _searchQuery.isNotEmpty
-                ? IconButton(
-              icon: Icon(
-                Icons.close_rounded,
-                size: 18,
-                color: isDark ? Colors.white54 : Colors.grey,
-              ),
-              onPressed: () {
-                _searchCtrl.clear();
-                setState(() => _searchQuery = '');
-              },
-            )
-                : null,
-            border: InputBorder.none,
-            contentPadding: const EdgeInsets.symmetric(
-              vertical: 14,
-              horizontal: 16,
-            ),
-          ),
-        ),
+      child: AppSearchField(
+controller: _searchCtrl,
+hint: tr('گەڕان بەدوای هەواڵەکان...'),
+onChanged: (v) => setState(() => _searchQuery = v.trim()),
       ),
     );
   }
@@ -210,63 +164,17 @@ class _AllNewsScreenState extends ConsumerState<AllNewsScreen> {
   // 🏷️ Type chips: هەموو / هەواڵ / ئاگاداری / هۆشداری ...
   // ═══════════════════════════════════════════════════════════
   Widget _buildTypeChips(List<String> types, bool isDark) {
-    Widget chip(String? type) {
-      final selected = _type == type;
-      final color = type == null ? AppColors.primary : _getTypeColor(type);
-      final icon = type == null ? Icons.apps_rounded : _getTypeIcon(type);
-      return Padding(
-        padding: const EdgeInsetsDirectional.only(end: 8),
-        child: GestureDetector(
-          onTap: () {
-            HapticFeedback.selectionClick();
-            setState(() => _type = type);
-          },
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 180),
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-            decoration: BoxDecoration(
-              color: selected
-                  ? color
-                  : (isDark ? AppColors.darkCard : Colors.white),
-              borderRadius: BorderRadius.circular(22),
-              border: Border.all(
-                color: selected
-                    ? color
-                    : (isDark
-                        ? Colors.white.withValues(alpha: 0.08)
-                        : AppColors.border),
-              ),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(icon,
-                    size: 15, color: selected ? Colors.white : color),
-                const SizedBox(width: 6),
-                Text(
-                  tr(type ?? 'هەموو'),
-                  style: TextStyle(
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w800,
-                    color: selected
-                        ? Colors.white
-                        : (isDark ? Colors.white70 : AppColors.textPrimary),
-                  ),
-                ),
-              ],
-            ),
+    return FilterPillRow(
+      children: [
+        for (final type in [null, ...types])
+          FilterPill(
+            label: tr(type ?? 'هەموو'),
+            icon: type == null ? Icons.apps_rounded : _getTypeIcon(type),
+            color: type == null ? null : _getTypeColor(type),
+            selected: _type == type,
+            onTap: () => setState(() => _type = type),
           ),
-        ),
-      );
-    }
-
-    return SizedBox(
-      height: 44,
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
-        children: [chip(null), for (final t in types) chip(t)],
-      ),
+      ],
     );
   }
 

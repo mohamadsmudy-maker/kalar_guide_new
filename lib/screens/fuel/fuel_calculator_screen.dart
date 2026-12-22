@@ -1,11 +1,10 @@
-import '../../config/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../services/fuel_service.dart';
 import '../../l10n/tr.dart';
 
-/// 🧮 حسابکەری نرخ
+/// حسابکەری نرخ
 class FuelCalculatorScreen extends StatefulWidget {
   const FuelCalculatorScreen({super.key});
 
@@ -91,12 +90,7 @@ class _FuelCalculatorScreenState extends State<FuelCalculatorScreen> {
         backgroundColor:
         isDark ? const Color(0xFF0F1421) : const Color(0xFFF5F6FA),
         appBar: AppBar(
-          backgroundColor: AppColors.heroDark,
-          foregroundColor: Colors.white,
-          title: Text(
-            tr('🧮 حسابکەری نرخ'),
-            style: const TextStyle(fontWeight: FontWeight.w900),
-          ),
+          title: Text(tr('حسابکەری نرخ')),
         ),
         body: _loading
             ? const Center(

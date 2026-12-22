@@ -345,7 +345,7 @@ class _FuelChartScreenState extends State<FuelChartScreen>
                     _buildBigStatsSection(sorted, isDark),
                   ],
                   if (_viewMode == 'list') ...[
-                    _buildSectionTitle(tr('📋 لیستی گۆڕانکارییەکان'), isDark),
+                    _buildSectionTitle(tr('لیستی گۆڕانکارییەکان'), isDark),
                     const SizedBox(height: 12),
                     ...sorted.reversed.toList().asMap().entries.map(
                           (entry) => _buildHistoryCard(

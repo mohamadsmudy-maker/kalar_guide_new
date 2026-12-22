@@ -88,11 +88,7 @@ class _AdminPlaceClaimsScreenState extends State<AdminPlaceClaimsScreen> {
       child: Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
-          backgroundColor: _blue,
-          foregroundColor: Colors.white,
-          centerTitle: true,
-          title: Text(tr('داوای خاوەنداریەتی'),
-              style: const TextStyle(fontWeight: FontWeight.w900, color: Colors.white)),
+          title: Text(tr('داوای خاوەنداریەتی')),
           actions: [IconButton(onPressed: _load, icon: const Icon(Icons.refresh_rounded))],
         ),
         body: _error

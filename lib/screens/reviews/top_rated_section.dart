@@ -76,7 +76,7 @@ class _TopRatedSectionState extends State<TopRatedSection> {
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    tr('باشترین شوێنەکان ⭐'),
+                    tr('باشترین شوێنەکان'),
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w900,

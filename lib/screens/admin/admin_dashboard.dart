@@ -1,3 +1,4 @@
+import '../../widgets/common/app_search_field.dart';
 import '../../widgets/common/wide_screen_frame.dart';
 import '../../widgets/common/wide_tile_grid.dart';
 import '../../widgets/stale_prices_banner.dart';
@@ -27,6 +28,7 @@ import 'admin_currency_stations.dart';
 import 'admin_prayer_times.dart';
 import 'admin_translations.dart';
 import 'admin_osm_import.dart';
+import 'admin_incomplete_places.dart';
 import 'admin_place_suggestions.dart';
 import 'admin_place_claims.dart';
 import 'admin_vendor_requests.dart';
@@ -594,6 +596,15 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen>
           screen: () => const AdminPlaceSuggestionsScreen(),
         ),
         _DashItem(
+          id: 'incomplete_places',
+          icon: Icons.rule_rounded,
+          color: blue,
+          title: tr('شوێنە ناتەواوەکان'),
+          subtitle: tr('ئەو شوێنانەی ژمارە، وێنە یان شوێنیان کەمە'),
+          adminOnly: true,
+          screen: () => const AdminIncompletePlacesScreen(),
+        ),
+        _DashItem(
           id: 'osm_import',
           icon: Icons.download_for_offline_rounded,
           color: blue,
@@ -859,57 +870,10 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen>
   // 🔍 Search
   // ═══════════════════════════════════════════════════════════
   Widget _buildSearchBar(_Palette p) {
-    return Container(
-      height: 48,
-      margin: const EdgeInsets.only(top: 0),
-      decoration: BoxDecoration(
-        color: p.card,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: _searchQuery.isNotEmpty
-              ? AppColors.primary.withValues(alpha: 0.4)
-              : p.border,
-          width: 2,
-        ),
-      ),
-      child: Row(
-        children: [
-          const SizedBox(width: 14),
-          const Icon(Icons.search_rounded, color: AppColors.primary, size: 20),
-          const SizedBox(width: 10),
-          Expanded(
-            child: TextField(
-              controller: _searchCtrl,
-              textInputAction: TextInputAction.search,
-              onChanged: (val) => setState(() => _searchQuery = val.trim()),
-              style: TextStyle(
-                color: p.isDark ? Colors.white : Colors.black87,
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-              ),
-              decoration: InputDecoration(
-                hintText: tr('گەڕان لە پانێڵ...'),
-                hintStyle: TextStyle(
-                  fontSize: 12,
-                  color: p.isDark ? Colors.white60 : Colors.grey.shade600,
-                ),
-                border: InputBorder.none,
-              ),
-            ),
-          ),
-          if (_searchQuery.isNotEmpty)
-            IconButton(
-              tooltip: tr('سڕینەوەی گەڕان'),
-              icon: Icon(Icons.close_rounded, size: 18, color: p.textSub),
-              onPressed: () {
-                _searchCtrl.clear();
-                FocusScope.of(context).unfocus();
-                setState(() => _searchQuery = '');
-              },
-            ),
-          const SizedBox(width: 4),
-        ],
-      ),
+    return AppSearchField(
+controller: _searchCtrl,
+hint: tr('گەڕان لە پانێڵ...'),
+onChanged: (v) => setState(() => _searchQuery = v.trim()),
     );
   }
 

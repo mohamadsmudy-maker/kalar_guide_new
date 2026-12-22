@@ -338,12 +338,16 @@ select t.check(t.rows($$insert into place_suggestions(name, latitude, longitude,
                'cannot self-approve');
 select t.check(t.rows($$update place_suggestions set status = 'approved'$$) = 0, 'customer cannot approve');
 select t.check((select count(*) from place_suggestions) = 1, 'customer sees own suggestion');
+select t.check(t.rows($$insert into place_suggestions(name) values ('no map point')$$) = -2, 'a new place needs a point on the map');
+select t.check(t.rows($$insert into place_suggestions(name, dukan_id, phone) values ('ghost', 99999, '1')$$) = -1, 'only a real place can be corrected');
+select t.check(t.rows($$insert into place_suggestions(name, dukan_id, phone) values ('fix', 1, '07700000000')$$) = 1, 'customer corrects a listed place');
+select t.check(t.rows($$update dukan set phone = '1' where id = 1$$) <= 0, 'but cannot change the place directly');
 select t.as_user('00000000-0000-0000-0000-0000000000c2');
 select app_login('07500000001', 'adminpass');                                       -- admin
 select t.check(t.rows($$update app_settings set value = 'false', updated_at = now() where key = 'place_suggestions_enabled'$$) = 1,
                'admin turns suggestions off');
 select t.check((select count(*) from place_suggestions) >= 1, 'admin sees suggestions');
-select t.check(t.rows($$update place_suggestions set status = 'approved', dukan_id = 1, reviewed_at = now()$$) = 1,
+select t.check(t.rows($$update place_suggestions set status = 'approved', dukan_id = 1, reviewed_at = now()$$) = 2,
                'admin approves');
 select t.as_user('00000000-0000-0000-0000-0000000000c1');
 select t.check(t.rows($$insert into place_suggestions(name, latitude, longitude) values ('Z', 34.6, 45.3)$$) = -1,
@@ -521,5 +525,24 @@ select t.check(t.rows($$update dukan set vendor_code = 'NEW1' where id = 2$$) = 
 select t.check((select vendor_code from dukan_private where store_id = 2) = 'NEW1', 'the new code is saved privately');
 select t.check(t.rows($$update dukan set vendor_code = '' where id = 2$$) = 1, 'old app versions save an empty code');
 select t.check((select vendor_code from dukan_private where store_id = 2) = 'NEW1', 'and the code is kept');
+
+-- ── breaking news expires ────────────────────────────────────────
+reset role;
+-- Supabase grants new tables to both API roles on its own
+grant all on news_tickers to anon, authenticated;
+grant all on all sequences in schema public to anon, authenticated;
+set role authenticated;
+insert into news_tickers(text_ku) values ('ticker new');
+select t.check((select expires_at between now() + interval '2 days' and now() + interval '4 days' from news_tickers where text_ku = 'ticker new'),
+               'breaking news ends after 3 days unless the admin says otherwise');
+insert into news_tickers(text_ku, expires_at) values ('ticker old', now() - interval '1 hour'), ('ticker forever', null);
+select t.as_user('00000000-0000-0000-0000-0000000009f5');
+select t.check((select array_agg(text_ku order by text_ku) from news_tickers where text_ku like 'ticker%') = array['ticker forever', 'ticker new'],
+               'expired breaking news is hidden from everyone');
+select app_login('07500000001', 'adminpass');
+select t.check((select count(*) from news_tickers where text_ku = 'ticker old') = 1, 'the admin still sees it');
+update news_tickers set is_active = false where text_ku = 'ticker old';
+update news_tickers set is_active = true where text_ku = 'ticker old';
+select t.check((select expires_at > now() + interval '2 days' from news_tickers where text_ku = 'ticker old'), 'switching it on again gives 3 new days');
 
 \echo 'ALL RLS TESTS PASSED'

@@ -186,14 +186,7 @@ class _AdminVendorRequestsScreenState extends State<AdminVendorRequestsScreen>
       child: Scaffold(
         backgroundColor: isDark ? const Color(0xFF0F0F14) : const Color(0xFFF4F6F9),
         appBar: AppBar(
-          title: Text(
-            tr('داواکاری ئەدمینەکان'),
-            style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16),
-          ),
-          backgroundColor: const Color(0xFF1A1A2E),
-          foregroundColor: Colors.white,
-          elevation: 0,
-          centerTitle: true,
+          title: Text(tr('داواکاری ئەدمینەکان')),
         ),
         body: Column(
           children: [

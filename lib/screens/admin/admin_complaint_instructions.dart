@@ -17,7 +17,6 @@ const String _kTable = 'complaint_instructions';
 const int _kMaxInstructions = 20;
 const int _kTitleMax = 80;
 const int _kDescMax = 600;
-const Color _kAppBarColor = Color(0xFF1E1B2E);
 
 // ═══════════════════════════════════════════════════════════
 // 🛠️ Shared UI Helpers
@@ -294,14 +293,7 @@ class _AdminComplaintInstructionsListScreenState
       child: Scaffold(
         backgroundColor: isDark ? AppColors.darkBackground : const Color(0xFFF4F6F9),
         appBar: AppBar(
-          title: Text(
-            tr("ڕێنماییەکانی سکاڵا 📢"),
-            style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16),
-          ),
-          backgroundColor: _kAppBarColor,
-          foregroundColor: Colors.white,
-          centerTitle: true,
-          elevation: 0,
+          title: Text(tr("ڕێنماییەکانی سکاڵا 📢")),
           actions: [
             IconButton(
               tooltip: tr("نوێکردنەوە"),
@@ -1023,14 +1015,7 @@ class _AdminEditComplaintInstructionScreenState extends State<AdminEditComplaint
         child: Scaffold(
           backgroundColor: isDark ? AppColors.darkBackground : const Color(0xFFF4F6F9),
           appBar: AppBar(
-            title: Text(
-              tr(isEditing ? "دەستکاریکردنی ڕێنمایی ✏️" : "زیادکردنی ڕێنمایی نوێ 📢"),
-              style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16),
-            ),
-            backgroundColor: _kAppBarColor,
-            foregroundColor: Colors.white,
-            centerTitle: true,
-            elevation: 0,
+            title: Text(tr(isEditing ? "دەستکاریکردنی ڕێنمایی ✏️" : "زیادکردنی ڕێنمایی نوێ 📢")),
           ),
           body: Stack(
             children: [

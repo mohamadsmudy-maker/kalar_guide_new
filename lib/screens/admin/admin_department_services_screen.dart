@@ -153,18 +153,7 @@ class _AdminDepartmentServicesScreenState extends State<AdminDepartmentServicesS
         backgroundColor:
         isDark ? const Color(0xFF0F1421) : const Color(0xFFF5F6FA),
         appBar: AppBar(
-          title: Text(
-            trf('مامەڵەکانی {0}', [name]),
-            style: const TextStyle(
-              fontWeight: FontWeight.w900,
-              fontSize: 15,
-              color: Colors.white,
-            ),
-          ),
-          backgroundColor: const Color(0xFF1A1B2E),
-          foregroundColor: Colors.white,
-          elevation: 0,
-          centerTitle: true,
+          title: Text(trf('مامەڵەکانی {0}', [name])),
           actions: [
             IconButton(
               icon: const Icon(Icons.refresh_rounded),

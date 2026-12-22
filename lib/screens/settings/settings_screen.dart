@@ -1,3 +1,5 @@
+import '../../widgets/common/app_search_field.dart';
+import '../../widgets/common/page_header.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -19,7 +21,7 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen>
-    with TickerProviderStateMixin {
+    with SingleTickerProviderStateMixin {
   String _searchQuery = '';
   final TextEditingController _searchCtrl = TextEditingController();
 
@@ -27,8 +29,6 @@ class _SettingsScreenState extends State<SettingsScreen>
   Timer? _savedTimer;
 
   late final AnimationController _entryController;
-  late final AnimationController _pulseController;
-  late final Animation<double> _pulseAnimation;
 
   @override
   void initState() {
@@ -38,14 +38,6 @@ class _SettingsScreenState extends State<SettingsScreen>
       vsync: this,
       duration: const Duration(milliseconds: 1200),
     )..forward();
-
-    _pulseController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 2000),
-    );
-    _pulseAnimation = Tween<double>(begin: 0.95, end: 1.05).animate(
-      CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
-    );
   }
 
   @override
@@ -54,11 +46,6 @@ class _SettingsScreenState extends State<SettingsScreen>
     final reduce = MediaQuery.disableAnimationsOf(context);
     if (reduce) {
       _entryController.value = 1;
-      _pulseController
-        ..stop()
-        ..value = 0.5;
-    } else if (!_pulseController.isAnimating) {
-      _pulseController.repeat(reverse: true);
     }
   }
 
@@ -66,7 +53,6 @@ class _SettingsScreenState extends State<SettingsScreen>
   void dispose() {
     _savedTimer?.cancel();
     _entryController.dispose();
-    _pulseController.dispose();
     _searchCtrl.dispose();
     super.dispose();
   }
@@ -447,125 +433,9 @@ class _SettingsScreenState extends State<SettingsScreen>
   // ───────────────────────── AppBar ─────────────────────────
 
   Widget _buildAppBar(_Pal pal) {
-    return SliverAppBar(
-      expandedHeight: 140,
-      pinned: true,
-      backgroundColor: pal.surface,
-      foregroundColor: pal.text,
-      elevation: 0,
-      scrolledUnderElevation: 0,
+    return SliverPageBar(
+      title: tr('ڕێکخستنەکان'),
       actions: [_buildSavedBadge()],
-      flexibleSpace: FlexibleSpaceBar(
-        background: Container(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: pal.isDark
-                  ? const [Color(0xFF1A1A22), Color(0xFF252530)]
-                  : [
-                      Colors.white,
-                      AppColors.primary.withValues(alpha: 0.05),
-                    ],
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-            ),
-          ),
-          child: Stack(
-            children: [
-              Positioned(
-                top: -50,
-                right: -50,
-                child: RepaintBoundary(
-                  child: AnimatedBuilder(
-                    animation: _pulseAnimation,
-                    builder: (context, child) => Transform.scale(
-                      scale: _pulseAnimation.value,
-                      child: child,
-                    ),
-                    child: Container(
-                      width: 180,
-                      height: 180,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: AppColors.primary.withValues(alpha: 0.08),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              SafeArea(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 60, 20, 16),
-                  child: Row(
-                    children: [
-                      RepaintBoundary(
-                        child: AnimatedBuilder(
-                          animation: _pulseAnimation,
-                          builder: (context, child) => Transform.scale(
-                            scale: 1.0 + (_pulseAnimation.value - 1.0) * 0.4,
-                            child: child,
-                          ),
-                          child: Container(
-                            padding: const EdgeInsets.all(12),
-                            decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                colors: [
-                                  AppColors.primary,
-                                  Color.lerp(
-                                      AppColors.primary, Colors.white, 0.2)!,
-                                ],
-                              ),
-                              borderRadius: BorderRadius.circular(16),
-                              boxShadow: [
-                                BoxShadow(
-                                  color:
-                                      AppColors.primary.withValues(alpha: 0.4),
-                                  blurRadius: 16,
-                                  offset: const Offset(0, 6),
-                                ),
-                              ],
-                            ),
-                            child: const Icon(
-                              Icons.settings_rounded,
-                              color: Colors.white,
-                              size: 24,
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 14),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              tr('ڕێکخستنەکان'),
-                              style: TextStyle(
-                                fontSize: 22,
-                                fontWeight: FontWeight.w900,
-                                color: pal.text,
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              tr('زمان، فۆنت، ڕەنگ، ئاگادارکردنەوە'),
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: pal.subText,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 
@@ -677,63 +547,10 @@ class _SettingsScreenState extends State<SettingsScreen>
   }
 
   Widget _buildSearchBar(_Pal pal) {
-    final active = _searchQuery.isNotEmpty;
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 200),
-      height: 48,
-      decoration: BoxDecoration(
-        color: pal.surface,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: active
-              ? AppColors.primary.withValues(alpha: 0.4)
-              : (pal.isDark
-                  ? Colors.white.withValues(alpha: 0.06)
-                  : Colors.grey.shade200),
-          width: 2,
-        ),
-      ),
-      child: Row(
-        children: [
-          const SizedBox(width: 14),
-          const Icon(Icons.search_rounded, color: AppColors.primary, size: 20),
-          const SizedBox(width: 10),
-          Expanded(
-            child: TextField(
-              controller: _searchCtrl,
-              textInputAction: TextInputAction.search,
-              onChanged: (v) => setState(() => _searchQuery = v.trim()),
-              style: TextStyle(
-                color: pal.isDark ? Colors.white : Colors.black87,
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-              ),
-              decoration: InputDecoration(
-                hintText: tr('گەڕان بەدوای ڕێکخستن...'),
-                hintStyle: TextStyle(
-                  fontSize: 12,
-                  color: pal.isDark ? Colors.white60 : Colors.grey.shade600,
-                ),
-                border: InputBorder.none,
-              ),
-            ),
-          ),
-          if (active)
-            IconButton(
-              tooltip: tr('سڕینەوە'),
-              icon: Icon(
-                Icons.close_rounded,
-                size: 18,
-                color: pal.isDark ? Colors.white54 : Colors.grey,
-              ),
-              onPressed: () {
-                _searchCtrl.clear();
-                setState(() => _searchQuery = '');
-              },
-            ),
-          const SizedBox(width: 4),
-        ],
-      ),
+    return AppSearchField(
+controller: _searchCtrl,
+hint: tr('گەڕان بەدوای ڕێکخستن...'),
+onChanged: (v) => setState(() => _searchQuery = v.trim()),
     );
   }
 
@@ -903,7 +720,7 @@ class _SettingsScreenState extends State<SettingsScreen>
       messenger.showSnackBar(
         SnackBar(
           content: Text(
-            tr('✅ ڕێکخستنەکان گەڕێنرانەوە'),
+            tr('ڕێکخستنەکان گەڕێنرانەوە'),
             style: const TextStyle(fontWeight: FontWeight.w900),
           ),
           backgroundColor: _Pal.success,
@@ -915,7 +732,7 @@ class _SettingsScreenState extends State<SettingsScreen>
       messenger.showSnackBar(
         SnackBar(
           content: Text(
-            tr('❌ نەتوانرا ڕێکخستنەکان بگەڕێنرێنەوە'),
+            tr('نەتوانرا ڕێکخستنەکان بگەڕێنرێنەوە'),
             style: const TextStyle(fontWeight: FontWeight.w900),
           ),
           backgroundColor: const Color(0xFFDC3545),

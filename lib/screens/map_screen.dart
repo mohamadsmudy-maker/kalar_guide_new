@@ -748,10 +748,6 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
         child: Scaffold(
           key: _scaffoldKey,
           appBar: AppBar(
-            backgroundColor: isDark ? const Color(0xFF1A1A22) : Colors.white,
-            elevation: 0,
-            scrolledUnderElevation: 0,
-            centerTitle: true,
             leading: widget.onMenuTap != null
                 ? IconButton(
                     icon: Icon(Icons.menu_rounded, color: fg),
@@ -770,10 +766,9 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
               duration: const Duration(milliseconds: 250),
               child: Text(
                 tr(_selected?.nameKu ??
-                    _t('نەخشەی گەڕەکان 🗺️', 'Neighborhoods 🗺️')),
+                    _t('نەخشەی گەڕەکان', 'Neighborhoods')),
                 key: ValueKey(_selected?.nameKu),
-                style: TextStyle(
-                    fontSize: 14, fontWeight: FontWeight.w900, color: fg),
+                
               ),
             ),
             actions: [

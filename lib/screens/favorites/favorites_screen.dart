@@ -1,11 +1,11 @@
 // lib/screens/favorites/favorites_screen.dart
+import '../../widgets/common/page_header.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../config/app_colors.dart';
 import '../../services/auth_service.dart';
 import '../../widgets/common/optimized_network_image.dart';
 import '../../widgets/ultra_pro/ultra_pro_components.dart';
@@ -560,12 +560,7 @@ class _FavoritesScreenState extends State<FavoritesScreen>
       child: Scaffold(
         backgroundColor: _bg(isDark),
         appBar: AppBar(
-          title: Text(tr('دڵخوازەکان'),
-              style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 17)),
-          backgroundColor: _card(isDark),
-          foregroundColor: isDark ? Colors.white : AppColors.primary,
-          centerTitle: true,
-          elevation: 0,
+          title: Text(tr('دڵخوازەکان')),
         ),
         body: ProEmptyState(
           icon: Icons.favorite_rounded,
@@ -590,36 +585,25 @@ class _FavoritesScreenState extends State<FavoritesScreen>
 
   Widget _buildAppBar(bool isDark) {
     final total = _items[_Kind.stores]!.length + _items[_Kind.news]!.length;
-    final iconColor = isDark ? Colors.white : AppColors.primary;
 
-    return SliverAppBar(
-      expandedHeight: 180,
-      pinned: true,
-      backgroundColor: _card(isDark),
-      elevation: 0,
-      scrolledUnderElevation: 0,
-      leading: widget.onMenuTap != null
-          ? IconButton(
-        icon: Icon(Icons.menu_rounded, color: iconColor),
-        onPressed: widget.onMenuTap,
-      )
-          : null,
+    return SliverPageBar(
+      title: tr('دڵخوازەکان'),
+      subtitle: trf('{0} دڵخواز', [_ku(total)]),
+      onMenu: widget.onMenuTap,
       actions: [
         IconButton(
-          icon: Icon(Icons.refresh_rounded, color: iconColor),
+          icon: const Icon(Icons.refresh_rounded),
           tooltip: tr('نوێکردنەوە'),
           onPressed: () async {
             HapticFeedback.lightImpact();
             await _loadAll(silent: true);
-            _showSnack(tr('داتاکان نوێکرانەوە ✅'), const Color(0xFF0C8466));
+            _showSnack(tr('داتاکان نوێکرانەوە'), const Color(0xFF0C8466));
           },
         ),
         if (!_onLocalTab)
         IconButton(
           icon: Icon(
-            _batchMode ? Icons.close_rounded : Icons.checklist_rounded,
-            color: iconColor,
-          ),
+            _batchMode ? Icons.close_rounded : Icons.checklist_rounded),
           tooltip: _batchMode ? tr('هەڵوەشاندنەوە') : tr('هەڵبژاردنی چەند'),
           onPressed: () {
             HapticFeedback.selectionClick();
@@ -630,120 +614,7 @@ class _FavoritesScreenState extends State<FavoritesScreen>
             }
           },
         ),
-        const SizedBox(width: 8),
       ],
-      flexibleSpace: FlexibleSpaceBar(
-        background: Container(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: isDark
-                  ? [const Color(0xFF1A1A22), const Color(0xFF252530)]
-                  : [Colors.white, _kPink.withValues(alpha: 0.05)],
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-            ),
-          ),
-          child: Stack(
-            children: [
-              Positioned(
-                top: -50,
-                right: -50,
-                child: AnimatedBuilder(
-                  animation: _pulseAnimation,
-                  builder: (_, __) => Transform.scale(
-                    scale: _pulseAnimation.value,
-                    child: Container(
-                      width: 180,
-                      height: 180,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: _kPink.withValues(alpha: 0.08),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              SafeArea(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 70, 20, 12),
-                  child: Row(
-                    children: [
-                      AnimatedBuilder(
-                        animation: _pulseAnimation,
-                        builder: (_, __) => Transform.scale(
-                          scale: 1.0 + (_pulseAnimation.value - 1.0) * 0.4,
-                          child: Container(
-                            width: 60,
-                            height: 60,
-                            decoration: BoxDecoration(
-                              gradient: const LinearGradient(
-                                  colors: [_kPink, _kPurple]),
-                              borderRadius: BorderRadius.circular(20),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: _kPink.withValues(alpha: 0.5),
-                                  blurRadius: 20,
-                                  offset: const Offset(0, 8),
-                                  spreadRadius: -4,
-                                ),
-                              ],
-                            ),
-                            child: const Icon(Icons.favorite_rounded,
-                                color: Colors.white, size: 30),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 14),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              tr('دڵخوازەکان'),
-                              style: TextStyle(
-                                fontSize: 24,
-                                fontWeight: FontWeight.w900,
-                                color: _title(isDark),
-                                letterSpacing: 0.2,
-                              ),
-                            ),
-                            const SizedBox(height: 6),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 10, vertical: 4),
-                              decoration: BoxDecoration(
-                                color: _kPink.withValues(alpha: 0.15),
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  const Icon(Icons.favorite_rounded,
-                                      color: _kPink, size: 12),
-                                  const SizedBox(width: 4),
-                                  Text(
-                                    trf('{0} دڵخواز', [_ku(total)]),
-                                    style: const TextStyle(
-                                        color: _kPink,
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w900),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 

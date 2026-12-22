@@ -61,22 +61,14 @@ extension _SubmitComplaintScreenStateUi on _SubmitComplaintScreenState {
 
   PreferredSizeWidget _buildAppBar() {
     return AppBar(
-      backgroundColor: AppColors.primary,
-      elevation: 0,
-      title: Text(
-        tr('ناردنی سکاڵای هاوڵاتی'),
-        style: const TextStyle(
-            fontWeight: FontWeight.bold, fontSize: 17, color: Colors.white),
-      ),
-      centerTitle: true,
-      iconTheme: const IconThemeData(color: Colors.white),
+      title: Text(tr('ناردنی سکاڵای هاوڵاتی')),
       actions: [
         IconButton(
           icon: const Icon(Icons.save_rounded),
           tooltip: tr('پاشەکەوتکردنی ڕەشنووس'),
           onPressed: () async {
             await _saveDraft();
-            _showSnackBar(tr('💾 ڕەشنووس پاشەکەوت کرا'), const Color(0xFF0C8466));
+            _showSnackBar(tr('ڕەشنووس پاشەکەوت کرا'), const Color(0xFF0C8466));
           },
         ),
       ],

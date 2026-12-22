@@ -305,7 +305,7 @@ class _AllComplaintsMapScreenState extends State<AllComplaintsMapScreen> {
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: const Icon(
-                          Icons.arrow_forward_rounded,
+                          Icons.arrow_back_rounded,
                           color: Colors.white,
                           size: 20,
                         ),

@@ -156,18 +156,7 @@ class _AdminNeighborhoodsScreenState extends State<AdminNeighborhoodsScreen> {
         backgroundColor:
         isDark ? const Color(0xFF0F0F14) : const Color(0xFFF4F6F9),
         appBar: AppBar(
-          title: Text(
-            trf('گەڕەکەکان 🏘️ ({0})', [_neighborhoods.length]),
-            style: const TextStyle(
-              fontWeight: FontWeight.w900,
-              fontSize: 16,
-              color: Colors.white,
-            ),
-          ),
-          backgroundColor: const Color(0xFF1A1A2E),
-          foregroundColor: Colors.white,
-          elevation: 0,
-          centerTitle: true,
+          title: Text(trf('گەڕەکەکان 🏘️ ({0})', [_neighborhoods.length])),
           actions: [
             IconButton(
               icon: const Icon(Icons.refresh_rounded),

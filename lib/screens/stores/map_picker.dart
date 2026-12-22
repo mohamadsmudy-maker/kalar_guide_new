@@ -400,7 +400,7 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
                     ],
                   ),
                   child: const Icon(
-                    Icons.arrow_forward_rounded,
+                    Icons.arrow_back_rounded,
                     color: Colors.black87,
                   ),
                 ),

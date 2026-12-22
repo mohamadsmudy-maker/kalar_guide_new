@@ -51,13 +51,7 @@ class _AdminControlCenterScreenState extends State<AdminControlCenterScreen>
       child: Scaffold(
         backgroundColor: isDark ? const Color(0xFF0F0F14) : const Color(0xFFF4F6FA),
         appBar: AppBar(
-          backgroundColor: isDark ? const Color(0xFF1A1B2E) : AppColors.primary,
-          foregroundColor: Colors.white,
-          elevation: 0,
-          scrolledUnderElevation: 0,
-          centerTitle: true,
-          title: Text(tr('ناوەندی کۆنترۆڵ'),
-              style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16, color: Colors.white)),
+          title: Text(tr('ناوەندی کۆنترۆڵ')),
           actions: [
             AnimatedBuilder(
               animation: _tabs,
@@ -75,11 +69,6 @@ class _AdminControlCenterScreenState extends State<AdminControlCenterScreen>
           ],
           bottom: TabBar(
             controller: _tabs,
-            indicatorColor: Colors.white,
-            indicatorWeight: 3,
-            labelColor: Colors.white,
-            unselectedLabelColor: Colors.white60,
-            labelStyle: const TextStyle(fontWeight: FontWeight.w900, fontSize: 13),
             tabs: [
               Tab(icon: const Icon(Icons.insights_rounded, size: 20), text: tr('ئامار')),
               Tab(icon: const Icon(Icons.tune_rounded, size: 20), text: tr('کۆنترۆڵ')),

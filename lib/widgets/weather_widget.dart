@@ -51,8 +51,8 @@ class _WeatherWidgetState extends State<WeatherWidget>
   // ═══════════════════════════════════════════════════════════
   static const Map<String, Map<String, String>> _tr = {
     'location': {'ku': 'کەلار', 'ar': 'كلار', 'en': 'Kalar'},
-    'official': {'ku': '🏛️ فەرمی', 'ar': '🏛️ رسمي', 'en': '🏛️ Official'},
-    'live': {'ku': '🌐 ڕاستەوخۆ', 'ar': '🌐 مباشر', 'en': '🌐 Live'},
+    'official': {'ku': 'فەرمی', 'ar': 'رسمي', 'en': 'Official'},
+    'live': {'ku': 'ڕاستەوخۆ', 'ar': 'مباشر', 'en': 'Live'},
     'feels': {'ku': 'هەست پێکراو', 'ar': 'يبدو كأنه', 'en': 'Feels like'},
     'humidity': {'ku': 'شێداری', 'ar': 'الرطوبة', 'en': 'Humidity'},
     'wind': {'ku': 'با', 'ar': 'الرياح', 'en': 'Wind'},

@@ -768,7 +768,7 @@ class _FullMapScreenState extends State<FullMapScreen> {
                 height: 50,
                 decoration: _floatDecoration(isDark),
                 child: Icon(
-                  Icons.arrow_forward_rounded,
+                  Icons.arrow_back_rounded,
                   color: isDark ? Colors.white : Colors.black87,
                   size: 22,
                 ),

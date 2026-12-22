@@ -1,3 +1,5 @@
+import '../../widgets/common/app_search_field.dart';
+import '../../widgets/common/page_header.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -160,179 +162,17 @@ class _DepartmentsScreenState extends State<DepartmentsScreen>
   }
 
   Widget _buildAppBar(bool isDark, String lang) {
-    return SliverAppBar(
-      floating: true,
-      pinned: true,
-      expandedHeight: 160,
-      backgroundColor: isDark ? const Color(0xFF0A0A0F) : Colors.white,
-      elevation: 0,
-      scrolledUnderElevation: 0,
-      leading: IconButton(
-        icon: Container(
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: const Color(0xFF0C8466).withValues(alpha: 0.15),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Icon(
-            Icons.arrow_forward_rounded,
-            color: isDark ? Colors.white : const Color(0xFF0C8466),
-            size: 20,
-          ),
-        ),
-        onPressed: () => Navigator.pop(context),
-      ),
-      flexibleSpace: FlexibleSpaceBar(
-        background: Container(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: isDark
-                  ? [const Color(0xFF0A0A0F), const Color(0xFF0D2818)]
-                  : [const Color(0xFFF0F4F9), Colors.white],
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-            ),
-          ),
-          child: SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 60, 20, 16),
-              child: Row(
-                children: [
-                  Container(
-                    width: 58,
-                    height: 58,
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [Color(0xFF0C8466), Color(0xFF0C8466)],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                      borderRadius: BorderRadius.circular(18),
-                      boxShadow: [
-                        BoxShadow(
-                          color:
-                          const Color(0xFF0C8466).withValues(alpha: 0.45),
-                          blurRadius: 20,
-                          offset: const Offset(0, 8),
-                          spreadRadius: -4,
-                        ),
-                      ],
-                    ),
-                    child: const Icon(
-                      Icons.business_rounded,
-                      color: Colors.white,
-                      size: 30,
-                    ),
-                  ),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        AutoTranslate(
-                          text: tr('فەرمانگەکان'),
-                          lang: lang,
-                          style: TextStyle(
-                            fontSize: 24,
-                            fontWeight: FontWeight.w900,
-                            color: isDark
-                                ? Colors.white
-                                : const Color(0xFF1A1A2E),
-                            letterSpacing: 0.3,
-                          ),
-                          maxLines: 1,
-                        ),
-                        const SizedBox(height: 4),
-                        AutoTranslate(
-                          text: trf('{0} فەرمانگە بەردەستن', [_departments.length]),
-                          lang: lang,
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: isDark
-                                ? Colors.white54
-                                : Colors.grey.shade600,
-                          ),
-                          maxLines: 1,
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
+    return SliverPageBar(
+      title: tr('فەرمانگەکان'),
+      subtitle: trf('{0} فەرمانگە بەردەستن', [AppLang.localDigits('${_departments.length}')]),
     );
   }
 
   Widget _buildSearchBar(bool isDark, String lang) {
-    return Container(
-      height: 56,
-      decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1A1A22) : Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: _searchQuery.isNotEmpty
-              ? const Color(0xFF0C8466).withValues(alpha: 0.5)
-              : (isDark
-              ? Colors.white.withValues(alpha: 0.06)
-              : Colors.grey.shade200),
-          width: 2,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.05),
-            blurRadius: 16,
-            offset: const Offset(0, 6),
-            spreadRadius: -4,
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          const SizedBox(width: 16),
-          const Icon(
-            Icons.search_rounded,
-            color: Color(0xFF0C8466),
-            size: 22,
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: TextField(
-              controller: _searchCtrl,
-              onChanged: (v) => setState(() => _searchQuery = v.trim()),
-              style: TextStyle(
-                color: isDark ? Colors.white : Colors.black87,
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-              ),
-              decoration: InputDecoration(
-                hintText: tr('گەڕان بەدوای فەرمانگەکان...'),
-                hintStyle: TextStyle(
-                  fontSize: 13,
-                  color: isDark ? Colors.white60 : Colors.grey.shade600,
-                ),
-                border: InputBorder.none,
-              ),
-            ),
-          ),
-          if (_searchQuery.isNotEmpty)
-            IconButton(
-              icon: Icon(
-                Icons.close_rounded,
-                size: 18,
-                color: isDark ? Colors.white54 : Colors.grey,
-              ),
-              onPressed: () {
-                _searchCtrl.clear();
-                setState(() => _searchQuery = '');
-              },
-            ),
-        ],
-      ),
+    return AppSearchField(
+      controller: _searchCtrl,
+      hint: tr('گەڕان بەدوای فەرمانگەکان...'),
+      onChanged: (v) => setState(() => _searchQuery = v.trim()),
     );
   }
 

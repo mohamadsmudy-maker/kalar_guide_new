@@ -1,3 +1,4 @@
+import '../../widgets/common/app_search_field.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -37,6 +38,7 @@ import '../stores/store_details_dialog.dart';
 import '../stores/suggest_place_screen.dart';
 import '../videos/user_videos.dart';
 import '../weather/weather_screen.dart';
+import '../../widgets/common/filter_pill.dart';
 
 /// 🔎 گەڕانی گشتی — شوێن، فەرمانگە و مامەڵە، گەڕەک، فریاکەوتن، ڕووداو،
 /// هەواڵ و بەشەکانی ئەپ لە یەک شوێن.
@@ -417,7 +419,7 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final bg = isDark ? AppColors.darkBackground : const Color(0xFFF4F6FA);
     final fg = isDark ? Colors.white : const Color(0xFF1A1A2E);
-    final sub = isDark ? Colors.white54 : const Color(0xFF8A90A0);
+    final sub = isDark ? Colors.white54 : const Color(0xFF5B6270);
 
     final all = _query.isEmpty
         ? const <SearchItem>[]
@@ -431,42 +433,16 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
       child: Scaffold(
         backgroundColor: bg,
         appBar: AppBar(
-          backgroundColor: isDark ? const Color(0xFF1A1A22) : Colors.white,
-          elevation: 0,
-          scrolledUnderElevation: 0,
-          titleSpacing: 0,
-          iconTheme: IconThemeData(color: fg),
+          toolbarHeight: 64,
           title: Padding(
             padding: const EdgeInsetsDirectional.only(end: 12),
-            child: TextField(
+            child: AppSearchField(
               controller: _ctrl,
               focusNode: _focus,
               autofocus: true,
-              textInputAction: TextInputAction.search,
+              hint: tr('گەڕان بۆ شوێن، مامەڵە، گەڕەک...'),
               onChanged: _onChanged,
               onSubmitted: _remember,
-              style: TextStyle(fontSize: 15, color: fg),
-              decoration: InputDecoration(
-                hintText: tr('گەڕان بۆ شوێن، مامەڵە، گەڕەک...'),
-                hintStyle: TextStyle(fontSize: 14, color: sub),
-                prefixIcon:
-                    const Icon(Icons.search_rounded, color: AppColors.primary),
-                suffixIcon: _query.isEmpty
-                    ? null
-                    : IconButton(
-                        tooltip: tr('سڕینەوە'),
-                        icon: Icon(Icons.close_rounded, color: sub, size: 20),
-                        onPressed: () => _setQuery(''),
-                      ),
-                filled: true,
-                fillColor:
-                    isDark ? const Color(0xFF0F0F14) : const Color(0xFFF4F6FA),
-                contentPadding: const EdgeInsets.symmetric(vertical: 10),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(14),
-                  borderSide: BorderSide.none,
-                ),
-              ),
             ),
           ),
           bottom: _loading
@@ -585,46 +561,25 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
 
   // ─── چیپی جۆرەکان بە ژمارەوە ───
   Widget _buildChips(Map<SearchKind, int> counts, int total, bool isDark) {
-    Widget chip(String label, int n, SearchKind? kind) {
-      final selected = _only == kind;
-      return Padding(
-        padding: const EdgeInsetsDirectional.only(end: 8),
-        child: GestureDetector(
-          onTap: () => setState(() => _only = kind),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-            decoration: BoxDecoration(
-              color: selected
-                  ? AppColors.primary
-                  : (isDark ? AppColors.darkCard : Colors.white),
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: Text(
-              '$label  $n',
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w800,
-                color: selected
-                    ? Colors.white
-                    : (isDark ? Colors.white70 : const Color(0xFF4B5563)),
-              ),
-            ),
-          ),
+    return FilterPillRow(
+      children: [
+        FilterPill(
+          label: tr('هەموو'),
+          count: total,
+          selected: _only == null,
+          onTap: () => setState(() => _only = null),
         ),
-      );
-    }
-
-    return SizedBox(
-      height: 48,
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 6),
-        children: [
-          chip(tr('هەموو'), total, null),
-          for (final k in _order)
-            if ((counts[k] ?? 0) > 0) chip(_meta(k).$1, counts[k]!, k),
-        ],
-      ),
+        for (final k in _order)
+          if ((counts[k] ?? 0) > 0)
+            FilterPill(
+              label: _meta(k).$1,
+              icon: _meta(k).$2,
+              color: _meta(k).$3,
+              count: counts[k],
+              selected: _only == k,
+              onTap: () => setState(() => _only = k),
+            ),
+      ],
     );
   }
 
@@ -751,9 +706,7 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
             Icon(
               isCall
                   ? Icons.call_rounded
-                  : (AppLang.isRtl
-                      ? Icons.chevron_left_rounded
-                      : Icons.chevron_right_rounded),
+                  : Icons.chevron_right_rounded,
               size: isCall ? 20 : 22,
               color: isCall ? AppColors.red : sub,
             ),

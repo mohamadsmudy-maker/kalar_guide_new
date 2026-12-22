@@ -93,11 +93,7 @@ class _AdminNeighborhoodAlertsScreenState extends State<AdminNeighborhoodAlertsS
       child: Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
-          backgroundColor: _blue,
-          foregroundColor: Colors.white,
-          centerTitle: true,
-          title: Text(tr('ئاگاداریی گەڕەکەکان'),
-              style: const TextStyle(fontWeight: FontWeight.w900, color: Colors.white)),
+          title: Text(tr('ئاگاداریی گەڕەکەکان')),
           actions: [IconButton(onPressed: _load, icon: const Icon(Icons.refresh_rounded))],
         ),
         floatingActionButton: FloatingActionButton.extended(

@@ -1,4 +1,5 @@
 // lib/screens/weather/weather_screen.dart
+import '../../widgets/common/page_header.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -39,14 +40,7 @@ class WeatherScreen extends StatelessWidget {
         backgroundColor:
         isDark ? AppColors.darkBackground : AppColors.background,
         appBar: AppBar(
-          title: Text(
-            AppTranslations.t('weather', lang),
-            style: const TextStyle(fontWeight: FontWeight.w900),
-          ),
-          centerTitle: true,
-          backgroundColor: AppColors.primary,
-          foregroundColor: Colors.white,
-          elevation: 0,
+          title: Text(AppTranslations.t('weather', lang)),
           actions: [
             ValueListenableBuilder<bool>(
               valueListenable: WeatherService.instance.refreshing,
@@ -54,14 +48,7 @@ class WeatherScreen extends StatelessWidget {
                 tooltip: trRow(_refreshTip, lang),
                 onPressed: busy ? null : () => unawaited(_refresh()),
                 icon: busy
-                    ? const SizedBox(
-                  width: 18,
-                  height: 18,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    color: Colors.white,
-                  ),
-                )
+                    ? const BarSpinner()
                     : const Icon(Icons.refresh_rounded),
               ),
             ),

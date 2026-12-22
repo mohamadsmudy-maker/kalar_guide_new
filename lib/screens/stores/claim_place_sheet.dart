@@ -52,7 +52,7 @@ class _ClaimPlaceSheetState extends State<ClaimPlaceSheet> {
     if (!mounted) return;
     setState(() => _busy = false);
     final msg = switch (r) {
-      'ok' => '✅ داواکارییەکەت نێردرا. دوای پشکنین ئاگادار دەکرێیتەوە.',
+      'ok' => 'داواکارییەکەت نێردرا. دوای پشکنین ئاگادار دەکرێیتەوە.',
       'duplicate' => 'پێشتر داوات ناردووە، چاوەڕێی وەڵامی ئەدمین بە.',
       'already_owner' => 'تۆ پێشتر خاوەنی ئەم شوێنەیت.',
       'login' => 'سەرەتا بچۆ ژوورەوە.',

@@ -184,9 +184,7 @@ class _VendorPanelScreenState extends State<VendorPanelScreen> {
       child: Scaffold(
         backgroundColor: bg,
         appBar: AppBar(
-          title: Text(tr('پانێڵەکەم'), style: const TextStyle(fontWeight: FontWeight.w900)),
-          backgroundColor: const Color(0xFF111827),
-          foregroundColor: Colors.white,
+          title: Text(tr('پانێڵەکەم')),
           actions: [
             IconButton(
               tooltip: tr('نوێکردنەوە'),
@@ -348,9 +346,7 @@ class _VendorPanelScreenState extends State<VendorPanelScreen> {
                   textDirection: AppLang.direction,
                   child: Scaffold(
                     appBar: AppBar(
-                      title: Text(tr(p['name']?.toString() ?? ''), style: const TextStyle(fontWeight: FontWeight.w900)),
-                      backgroundColor: const Color(0xFF111827),
-                      foregroundColor: Colors.white,
+                      title: Text(tr(p['name']?.toString() ?? '')),
                     ),
                     body: ListView(
                       padding: const EdgeInsets.all(16),
@@ -427,9 +423,7 @@ class _VendorChartScreen extends StatelessWidget {
       child: Scaffold(
         backgroundColor: isDark ? AppColors.darkBackground : const Color(0xFFF2F5FA),
         appBar: AppBar(
-          title: Text(title, style: const TextStyle(fontWeight: FontWeight.w900)),
-          backgroundColor: const Color(0xFF111827),
-          foregroundColor: Colors.white,
+          title: Text(title),
         ),
         body: FutureBuilder<List<Map<String, dynamic>>>(
           future: load(),

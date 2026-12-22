@@ -312,7 +312,7 @@ class _ComplaintInstructionContentState
                         ),
                         child: Text(
                           tr(_enableButton
-                              ? "کرتە بکە بۆ ناردنی سکاڵا ✅"
+                              ? "کرتە بکە بۆ ناردنی سکاڵا"
                               : "چاوەڕوانی چالاکبوون..."),
                           style: const TextStyle(
                             color: Colors.white,

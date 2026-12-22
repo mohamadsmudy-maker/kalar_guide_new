@@ -8,6 +8,7 @@ import '../../config/app_colors.dart';
 import '../../l10n/tr.dart';
 import '../../widgets/common/auto_translate.dart';
 import '../../widgets/common/optimized_network_image.dart';
+import '../../widgets/common/filter_pill.dart';
 
 /// 🎬 شاشەی ڤیدیۆ و ڕێنماییەکان
 /// وێنۆچکەی یوتیووب ئەگەر بەستەرەکە یوتیووب بێت
@@ -73,13 +74,7 @@ class _UserVideosScreenState extends State<UserVideosScreen> {
             ? AppColors.darkBackground
             : const Color(0xFFF7F5F8),
         appBar: AppBar(
-          title: Text(
-            tr("ڤیدیۆ و ڕێنماییەکان 🎬"),
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-          ),
-          backgroundColor: AppColors.primary,
-          foregroundColor: Colors.white,
-          centerTitle: true,
+          title: Text(tr("ڤیدیۆ و ڕێنماییەکان")),
         ),
         body: RefreshIndicator(
           color: AppColors.primary,
@@ -236,40 +231,16 @@ class _UserVideosScreenState extends State<UserVideosScreen> {
   }
 
   Widget _chips(List<String> cats) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    Widget chip(String? key, String label) {
-      final sel = _category == key;
-      return Padding(
-        padding: const EdgeInsetsDirectional.only(end: 8),
-        child: ChoiceChip(
-          label: Text(label),
-          selected: sel,
-          showCheckmark: false,
-          onSelected: (_) => setState(() => _category = key),
-          selectedColor: AppColors.primary,
-          backgroundColor: isDark ? AppColors.darkCard : Colors.white,
-          labelStyle: TextStyle(
-            fontSize: 12.5,
-            fontWeight: FontWeight.w800,
-            color: sel ? Colors.white : (isDark ? Colors.white70 : const Color(0xFF4A5060)),
-          ),
-          side: BorderSide(color: sel ? AppColors.primary : (isDark ? AppColors.darkBorder : const Color(0xFFE3E6EE))),
-        ),
-      );
-    }
-
-    return Padding(
+    return FilterPillRow(
       padding: const EdgeInsets.only(bottom: 14),
-      child: SizedBox(
-        height: 40,
-        child: ListView(
-          scrollDirection: Axis.horizontal,
-          children: [
-            chip(null, tr('هەموو')),
-            for (final k in cats) chip(k, tr(YoutubeService.categoryLabel(k))),
-          ],
-        ),
-      ),
+      children: [
+        for (final key in [null, ...cats])
+          FilterPill(
+            label: tr(key == null ? 'هەموو' : YoutubeService.categoryLabel(key)),
+            selected: _category == key,
+            onTap: () => setState(() => _category = key),
+          ),
+      ],
     );
   }
 

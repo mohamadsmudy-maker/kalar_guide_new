@@ -38,7 +38,7 @@ class _CurrencyRatesScreenState extends State<CurrencyRatesScreen> {
   Timer? _ticker;
   bool _liveFlash = false;
 
-  static const Color _dark = Color(0xFF0F172A);
+  static const Color _dark = Color(0xFF0F0F14);
   static const Color _green = Color(0xFF0C8466);
 
   @override
@@ -224,7 +224,7 @@ class _CurrencyRatesScreenState extends State<CurrencyRatesScreen> {
                 children: [
                   Row(
                     children: [
-                      Text('🇺🇸  ${CurrencyService.getNameByLang('usd', lang)}',
+                      Text('${CurrencyService.getNameByLang('usd', lang)}',
                           style: const TextStyle(color: Colors.white70, fontSize: 13, fontWeight: FontWeight.bold)),
                       const Spacer(),
                       LiveBadge(updated: updated, flash: _liveFlash || _refreshing),
@@ -409,7 +409,7 @@ class _CurrencyRatesScreenState extends State<CurrencyRatesScreen> {
     return Container(
       padding: const EdgeInsets.all(30),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1E293B) : Colors.white,
+        color: isDark ? const Color(0xFF1E1E28) : Colors.white,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
@@ -455,7 +455,7 @@ class _MarketCard extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Material(
-        color: isDark ? const Color(0xFF1E293B) : Colors.white,
+        color: isDark ? const Color(0xFF1E1E28) : Colors.white,
         borderRadius: BorderRadius.circular(20),
         child: InkWell(
           borderRadius: BorderRadius.circular(20),
@@ -659,7 +659,7 @@ class _Skeleton extends StatelessWidget {
       height: 130,
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1E293B) : Colors.white,
+        color: isDark ? const Color(0xFF1E1E28) : Colors.white,
         borderRadius: BorderRadius.circular(20),
       ),
       padding: const EdgeInsets.all(14),

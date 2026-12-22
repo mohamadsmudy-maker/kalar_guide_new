@@ -37,7 +37,7 @@ void main() {
     await fill(t, 'oldpass1', 'short', 'short');
     expect(find.text('پاسۆردی نوێ دەبێت لانیکەم ٨ پیت بێت'), findsOneWidget);
     await fill(t, 'oldpass1', 'newpass123', 'newpass124');
-    expect(find.text('پاسۆردەکان وەک یەک نین ⚠'), findsOneWidget);
+    expect(find.text('پاسۆردەکان وەک یەک نین'), findsOneWidget);
     await fill(t, 'oldpass1', 'oldpass1', 'oldpass1');
     expect(find.text('پاسۆردی نوێ وەک کۆنەکەیە'), findsOneWidget);
     expect(calls, isEmpty);

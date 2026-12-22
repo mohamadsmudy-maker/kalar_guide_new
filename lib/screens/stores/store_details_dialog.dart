@@ -1,4 +1,6 @@
+import '../../services/app_settings_service.dart';
 import 'claim_place_sheet.dart';
+import 'correct_place_sheet.dart';
 import '../../config/app_links.dart';
 import 'dart:ui' as ui;
 
@@ -52,6 +54,7 @@ class _StoreDetailsDialogContentState extends State<_StoreDetailsDialogContent> 
   void initState() {
     super.initState();
     _checkIsFav();
+    _checkCorrections();
     _loadDepartment();
   }
 
@@ -83,6 +86,15 @@ class _StoreDetailsDialogContentState extends State<_StoreDetailsDialogContent> 
         builder: (_) => DepartmentServicesScreen(department: dept),
       ),
     );
+  }
+
+  /// ڕاستکردنەوەی زانیاری لە هاوڵاتیانەوە (هەمان کلیلی «پێشنیاری شوێن»)
+  bool _correctionsOn = false;
+
+  Future<void> _checkCorrections() async {
+    final on =
+        await AppSettingsService.isOn(AppSettingsService.placeSuggestions);
+    if (mounted && on) setState(() => _correctionsOn = true);
   }
 
   Future<void> _checkIsFav() async {
@@ -126,7 +138,7 @@ class _StoreDetailsDialogContentState extends State<_StoreDetailsDialogContent> 
   Future<void> _toggleFavorite() async {
     final user = AuthSessionManager.currentUser;
     if (user == null || user['id'] == null) {
-      _showSnackBarOnParent('تکایە سەرەتا بچۆ ژوورەوە ⚠', const Color(0xFFAD5F1C));
+      _showSnackBarOnParent('تکایە سەرەتا بچۆ ژوورەوە', const Color(0xFFAD5F1C));
       return;
     }
 
@@ -142,7 +154,7 @@ class _StoreDetailsDialogContentState extends State<_StoreDetailsDialogContent> 
             .eq('store_id', storeId);
         if (mounted) {
           setState(() => _isFav = false);
-          _showSnackBarOnParent('لە دڵخوازەکان لادرا 💔', Colors.grey.shade700);
+          _showSnackBarOnParent('لە دڵخوازەکان لادرا', Colors.grey.shade700);
         }
       } else {
         await Supabase.instance.client.from('favorite_stores').insert({
@@ -151,13 +163,13 @@ class _StoreDetailsDialogContentState extends State<_StoreDetailsDialogContent> 
         });
         if (mounted) {
           setState(() => _isFav = true);
-          _showSnackBarOnParent('بۆ دڵخوازەکان زیادکرا ❤️', const Color(0xFF0C8466));
+          _showSnackBarOnParent('بۆ دڵخوازەکان زیادکرا', const Color(0xFF0C8466));
         }
       }
     } catch (e) {
       debugPrint('❌ Favorite error: $e');
       if (mounted) {
-        _showSnackBarOnParent('⚠️ هەڵە لە پاشەکەوتکردن', const Color(0xFFDC3545));
+        _showSnackBarOnParent('هەڵە لە پاشەکەوتکردن', const Color(0xFFDC3545));
       }
     } finally {
       if (mounted) setState(() => _loadingFav = false);
@@ -741,6 +753,20 @@ class _StoreDetailsDialogContentState extends State<_StoreDetailsDialogContent> 
                   ),
                 ),
               ),
+              // ✏️ زانیاریی هەڵە یان کەم
+              if (_correctionsOn && widget.store['id'] != null)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(18, 0, 18, 0),
+                  child: TextButton.icon(
+                    key: const ValueKey('correct-place'),
+                    onPressed: () =>
+                        CorrectPlaceSheet.show(context, widget.store),
+                    icon: const Icon(Icons.edit_note_rounded, size: 20),
+                    label: Text(tr(phone.isEmpty
+                        ? 'ژمارەی ئەم شوێنە دەزانیت؟ زیادی بکە'
+                        : 'زانیارییەک هەڵەیە؟ ڕاستی بکەرەوە')),
+                  ),
+                ),
               // 🏪 «ئەم شوێنە هی منە؟» — بۆ خاوەن شوێن (نەک ئەدمین یان خاوەنی ئێستا)
               if (!AuthSessionManager.isAdmin &&
                   '${AuthSessionManager.storeId ?? ''}' != '${widget.store['id'] ?? ''}' &&

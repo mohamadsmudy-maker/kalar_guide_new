@@ -139,11 +139,7 @@ class _OnDutyPharmacyScreenState extends State<OnDutyPharmacyScreen> {
       child: Scaffold(
         backgroundColor: bg,
         appBar: AppBar(
-          backgroundColor: _green,
-          foregroundColor: Colors.white,
-          centerTitle: true,
-          title: Text(tr('دەرمانخانەی ئێشکگر'),
-              style: const TextStyle(fontWeight: FontWeight.w900, color: Colors.white)),
+          title: Text(tr('دەرمانخانەی ئێشکگر')),
         ),
         body: body,
       ),

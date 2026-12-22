@@ -50,7 +50,7 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
     if (user == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(tr('تکایە سەرەتا بچۆ ژوورەوە ⚠')),
+          content: Text(tr('تکایە سەرەتا بچۆ ژوورەوە')),
           backgroundColor: const Color(0xFFAD5F1C),
         ),
       );
@@ -497,15 +497,15 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
   String _getCategoryLabel(String cat) {
     switch (cat) {
       case 'national':
-        return '🇮🇶 نیشتمانی';
+        return 'نیشتمانی';
       case 'religious':
-        return '🕌 ئاینی';
+        return 'ئاینی';
       case 'sports':
-        return '⚽ وەرزشی';
+        return 'وەرزشی';
       case 'cultural':
-        return '📚 کلتوری';
+        return 'کلتوری';
       default:
-        return '📅 ڕووداو';
+        return 'ڕووداو';
     }
   }
 }

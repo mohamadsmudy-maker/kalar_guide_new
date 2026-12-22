@@ -244,9 +244,7 @@ class _AdminPrayerTimesScreenState extends State<AdminPrayerTimesScreen> {
       child: Scaffold(
         backgroundColor: const Color(0xFF0F1421),
         appBar: AppBar(
-          backgroundColor: const Color(0xFF1A1B2E),
-          foregroundColor: Colors.white,
-          title: Text(tr('کاتەکانی نوێژ'), style: const TextStyle(fontWeight: FontWeight.w900)),
+          title: Text(tr('کاتەکانی نوێژ')),
           actions: [
             IconButton(
               tooltip: tr('پەیستکردنی مانگ'),
@@ -268,7 +266,7 @@ class _AdminPrayerTimesScreenState extends State<AdminPrayerTimesScreen> {
               child: Row(
                 children: [
                   IconButton(
-                    icon: const Icon(Icons.chevron_right_rounded, color: _gold),
+                    icon: const Icon(Icons.chevron_left_rounded, color: _gold),
                     onPressed: () => setState(() => _month = _month == 1 ? 12 : _month - 1),
                   ),
                   Expanded(
@@ -279,7 +277,7 @@ class _AdminPrayerTimesScreenState extends State<AdminPrayerTimesScreen> {
                     ),
                   ),
                   IconButton(
-                    icon: const Icon(Icons.chevron_left_rounded, color: _gold),
+                    icon: const Icon(Icons.chevron_right_rounded, color: _gold),
                     onPressed: () => setState(() => _month = _month == 12 ? 1 : _month + 1),
                   ),
                 ],

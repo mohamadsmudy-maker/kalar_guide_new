@@ -499,7 +499,7 @@ class _BootErrorAppState extends State<_BootErrorApp> {
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           color: Color(0xFFAD5F1C),
-                          fontSize: 10,
+                          fontSize: 12,
                         ),
                       ),
                     ),
@@ -1000,7 +1000,7 @@ class _MainContainerScreenState extends State<MainContainerScreen> {
           onTap: _goTo,
           items: navItems,
           enableHaptics: true,
-          activeColor: isDark ? AppColors.secondary : AppColors.primary,
+          activeColor: isDark ? AppColors.primaryOnDark : AppColors.primary,
         ),
       ),
     );

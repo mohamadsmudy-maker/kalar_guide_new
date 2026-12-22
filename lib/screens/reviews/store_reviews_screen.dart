@@ -67,7 +67,7 @@ class _StoreReviewsScreenState extends State<StoreReviewsScreen> {
     if (user == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(tr('تکایە سەرەتا بچۆ ژوورەوە ⚠')),
+          content: Text(tr('تکایە سەرەتا بچۆ ژوورەوە')),
           backgroundColor: const Color(0xFFAD5F1C),
         ),
       );
@@ -99,19 +99,7 @@ class _StoreReviewsScreenState extends State<StoreReviewsScreen> {
         backgroundColor:
         isDark ? const Color(0xFF0F0F14) : const Color(0xFFF4F6F9),
         appBar: AppBar(
-          title: Text(
-            tr('کۆمێنت و هەڵسەنگاندن'),
-            style: const TextStyle(
-              fontWeight: FontWeight.w900,
-              fontSize: 17,
-            ),
-          ),
-          backgroundColor: isDark
-              ? const Color(0xFF1A1A22)
-              : const Color(0xFF1A1A2E),
-          foregroundColor: Colors.white,
-          centerTitle: true,
-          elevation: 0,
+          title: Text(tr('کۆمێنت و هەڵسەنگاندن')),
         ),
         body: _loading
             ? const Center(
@@ -582,7 +570,7 @@ class _StoreReviewsScreenState extends State<StoreReviewsScreen> {
     if (mounted && success) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(tr('✅ کۆمێنت سڕایەوە')),
+          content: Text(tr('کۆمێنت سڕایەوە')),
           backgroundColor: const Color(0xFF0C8466),
         ),
       );

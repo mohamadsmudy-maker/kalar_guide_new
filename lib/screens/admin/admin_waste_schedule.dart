@@ -85,11 +85,7 @@ class _AdminWasteScheduleScreenState extends State<AdminWasteScheduleScreen> {
       child: Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
-          backgroundColor: _green,
-          foregroundColor: Colors.white,
-          centerTitle: true,
-          title: Text(tr('کاتی ئۆتۆمبێلی خۆڵ'),
-              style: const TextStyle(fontWeight: FontWeight.w900, color: Colors.white)),
+          title: Text(tr('کاتی ئۆتۆمبێلی خۆڵ')),
           actions: [IconButton(onPressed: _load, icon: const Icon(Icons.refresh_rounded))],
         ),
         body: _error

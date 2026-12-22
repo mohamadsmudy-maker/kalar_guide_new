@@ -137,7 +137,7 @@ class _TileCardState extends State<_TileCard> {
                         )
                       else
                         Icon(
-                          AppLang.isRtl ? Icons.arrow_back_rounded : Icons.arrow_forward_rounded,
+                          Icons.arrow_forward_rounded,
                           size: 18,
                           color: _hover ? t.color : sub.withValues(alpha: 0.6),
                         ),
