@@ -205,14 +205,7 @@ class _AdminGeneralPricesScreenState extends State<AdminGeneralPricesScreen> {
       child: Scaffold(
         backgroundColor: isDark ? const Color(0xFF0F1421) : const Color(0xFFF5F6FA),
         appBar: AppBar(
-          title: Text(
-            tr('نرخی گشتی کەلار'),
-            style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16, color: Colors.white),
-          ),
-          backgroundColor: const Color(0xFF1A1B2E),
-          foregroundColor: Colors.white,
-          elevation: 0,
-          centerTitle: true,
+          title: Text(tr('نرخی گشتی کەلار')),
         ),
         bottomNavigationBar: _loading
             ? null

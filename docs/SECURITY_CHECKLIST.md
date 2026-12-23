@@ -2,13 +2,13 @@
 
 ## 🔐 Authentication
 
-- [x] SHA-256 + Salt بۆ پاسۆرد
+- [x] bcrypt بۆ پاسۆرد (لەسەر سێرڤەر)
 - [x] Session Management
 - [x] Auto-logout
 - [ ] JWT Tokens
 - [ ] 2FA (Two-Factor Auth)
-- [ ] Rate Limiting ی Login
-- [ ] Account Lockout دوای ٥ هەوڵ
+- [x] Rate Limiting ی Login
+- [x] ڕاگرتنی ١٥ خولەک دوای ٨ هەوڵی هەڵە
 
 ## 🛡️ Authorization
 
@@ -31,7 +31,7 @@
 
 - [x] API Keys لە .env
 - [x] --dart-define بۆ Release
-- [ ] Rate Limiting
+- [x] Rate Limiting
 - [ ] Request Validation
 - [ ] CORS
 - [ ] API Gateway
@@ -41,7 +41,7 @@
 - [x] No Hardcoded Secrets
 - [x] Input Validation
 - [x] Error Handling
-- [ ] Code Obfuscation
+- [x] Code Obfuscation
 - [ ] Certificate Pinning
 - [ ] Root Detection
 - [ ] Anti-Tampering
@@ -68,12 +68,10 @@
 ## 🎯 Priority
 
 ### 🔴 گرنگ
-1. Rate Limiting
-2. JWT Tokens
-3. Code Obfuscation
+1. 2FA بۆ ئەدمین
+2. پاشەکەوتی خۆکاری داتابەیس
 
 ### 🟡 مامناوەند
-4. 2FA
 5. Audit Logs
 6. Certificate Pinning
 

@@ -159,10 +159,8 @@ class _NeighborhoodMapScreenState extends State<NeighborhoodMapScreen> {
                     children: [
                       IconButton(
                         tooltip: tr('گەڕانەوە'),
-                        icon: Icon(
-                          AppLang.isRtl
-                              ? Icons.arrow_forward_rounded
-                              : Icons.arrow_back_rounded,
+                        icon: const Icon(
+                          Icons.arrow_back_rounded,
                         ),
                         onPressed: () => Navigator.pop(context),
                       ),

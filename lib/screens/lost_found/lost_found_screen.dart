@@ -11,6 +11,7 @@ import '../../services/app_control.dart';
 import '../../services/lost_found_service.dart';
 import '../../widgets/common/optimized_network_image.dart';
 import 'lost_item_editor.dart';
+import '../../widgets/common/filter_pill.dart';
 
 const _blue = Color(0xFF1976D2);
 const _orange = Color(0xFFAD5F1C);
@@ -93,11 +94,7 @@ class _LostFoundScreenState extends State<LostFoundScreen> {
       child: Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
-          backgroundColor: _blue,
-          foregroundColor: Colors.white,
-          centerTitle: true,
-          title: Text(tr('ونبوو و دۆزراوە'),
-              style: const TextStyle(fontWeight: FontWeight.w900, color: Colors.white)),
+          title: Text(tr('ونبوو و دۆزراوە')),
           actions: [IconButton(onPressed: _load, icon: const Icon(Icons.refresh_rounded))],
         ),
         floatingActionButton: _manager
@@ -126,15 +123,12 @@ class _LostFoundScreenState extends State<LostFoundScreen> {
                 onSelectionChanged: (s) => setState(() => _kind = s.first),
               ),
               const SizedBox(height: 10),
-              SizedBox(
-                height: 40,
-                child: ListView(
-                  scrollDirection: Axis.horizontal,
-                  children: [
-                    _chip(null, tr('هەموو')),
-                    for (final e in lostCategories.entries) _chip(e.key, tr(e.value)),
-                  ],
-                ),
+              FilterPillRow(
+                padding: EdgeInsets.zero,
+                children: [
+                  _chip(null, tr('هەموو')),
+                  for (final e in lostCategories.entries) _chip(e.key, tr(e.value)),
+                ],
               ),
               const SizedBox(height: 10),
               if (_error)
@@ -169,14 +163,10 @@ class _LostFoundScreenState extends State<LostFoundScreen> {
   }
 
   Widget _chip(String? key, String label) {
-    final selected = _category == key;
-    return Padding(
-      padding: const EdgeInsetsDirectional.only(end: 6),
-      child: ChoiceChip(
-        label: Text(label),
-        selected: selected,
-        onSelected: (_) => setState(() => _category = key),
-      ),
+    return FilterPill(
+      label: label,
+      selected: _category == key,
+      onTap: () => setState(() => _category = key),
     );
   }
 
@@ -249,7 +239,7 @@ class _LostFoundScreenState extends State<LostFoundScreen> {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Wrap(spacing: 6, runSpacing: 4, children: [
                   _badge(tr(lostCategories[i.category] ?? 'شتی تر'), color),
-                  if (i.resolved) _badge(tr('✅ گەڕێندرایەوە'), _green),
+                  if (i.resolved) _badge(tr('گەڕێندرایەوە'), _green),
                 ]),
                 const SizedBox(height: 4),
                 Text(i.title, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15)),

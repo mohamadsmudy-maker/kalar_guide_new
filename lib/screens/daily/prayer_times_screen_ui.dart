@@ -14,7 +14,7 @@ extension _PrayerTimesScreenStateUi on _PrayerTimesScreenState {
         children: [
           IconButton(
             tooltip: tr('گەڕانەوە'),
-            icon: const Icon(Icons.arrow_forward_rounded, color: Colors.white, size: 22),
+            icon: const Icon(Icons.arrow_back_rounded, color: Colors.white, size: 22),
             onPressed: () => Navigator.maybePop(context),
           ),
           Expanded(
@@ -192,7 +192,7 @@ extension _PrayerTimesScreenStateUi on _PrayerTimesScreenState {
       ),
       child: Text(
         tr(text),
-        style: TextStyle(color: color, fontSize: 8, fontWeight: FontWeight.w900),
+        style: TextStyle(color: color, fontSize: 11, fontWeight: FontWeight.w900),
       ),
     );
   }
@@ -393,7 +393,7 @@ extension _PrayerTimesScreenStateUi on _PrayerTimesScreenState {
       child: Column(
         children: [
           Text(
-            '🌙 ڕەمەزانی پیرۆز — ڕۆژی ${_digits('$dayOfRamadan')}',
+            'ڕەمەزانی پیرۆز — ڕۆژی ${_digits('$dayOfRamadan')}',
             style: const TextStyle(color: AppColors.yellow, fontSize: 14, fontWeight: FontWeight.w900),
           ),
           const SizedBox(height: 12),
@@ -418,7 +418,7 @@ extension _PrayerTimesScreenStateUi on _PrayerTimesScreenState {
               } else if (now.isBefore(i)) {
                 text = trf('{0} ماوە بۆ بەربانگ', [_left(i.difference(now))]);
               } else {
-                text = 'بەربانگت پیرۆز بێت 🤲';
+                text = 'بەربانگت پیرۆز بێت';
               }
               return Text(
                 tr(text),

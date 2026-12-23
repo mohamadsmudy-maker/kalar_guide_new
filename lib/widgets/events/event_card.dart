@@ -164,7 +164,7 @@ class EventCard extends StatelessWidget {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Text(
-                            tr('🔥 ئەمڕۆ'),
+                            tr('ئەمڕۆ'),
                             style: const TextStyle(
                               fontSize: 12,
                               color: Colors.white,
@@ -275,15 +275,15 @@ class EventCard extends StatelessWidget {
   String _getCategoryLabel(String cat) {
     switch (cat) {
       case 'national':
-        return '🇮🇶 نیشتمانی';
+        return 'نیشتمانی';
       case 'religious':
-        return '🕌 ئاینی';
+        return 'ئاینی';
       case 'sports':
-        return '⚽ وەرزشی';
+        return 'وەرزشی';
       case 'cultural':
-        return '📚 کلتوری';
+        return 'کلتوری';
       default:
-        return '📅 ڕووداو';
+        return 'ڕووداو';
     }
   }
 

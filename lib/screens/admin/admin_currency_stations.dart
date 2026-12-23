@@ -106,20 +106,9 @@ class _AdminCurrencyStationsScreenState
         backgroundColor:
         isDark ? const Color(0xFF0F1421) : const Color(0xFFF5F6FA),
         appBar: AppBar(
-          title: Text(
-            tr(isVendor
+          title: Text(tr(isVendor
                 ? 'نوسینگەکەم'
-                : trf('نوسینگەکانی دراو ({0})', [_stations.length])),
-            style: const TextStyle(
-              fontWeight: FontWeight.w900,
-              fontSize: 17,
-              color: Colors.white,
-            ),
-          ),
-          backgroundColor: const Color(0xFF1A1B2E),
-          foregroundColor: Colors.white,
-          elevation: 0,
-          centerTitle: true,
+                : trf('نوسینگەکانی دراو ({0})', [_stations.length]))),
           actions: [
             IconButton(
               icon: const Icon(Icons.refresh_rounded),

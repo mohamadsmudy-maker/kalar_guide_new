@@ -43,7 +43,7 @@ class _FuelTypesScreenState extends State<FuelTypesScreen> {
   Timer? _ticker;
   bool _liveFlash = false;
 
-  static const Color _dark = Color(0xFF0F172A);
+  static const Color _dark = Color(0xFF0F0F14);
   static const Color _amber = Color(0xFFAD5F1C);
 
   @override
@@ -242,7 +242,7 @@ class _FuelTypesScreenState extends State<FuelTypesScreen> {
                 children: [
                   Row(
                     children: [
-                      Text('⛽  ${FuelService.getNameByLang('normal', lang)}',
+                      Text('${FuelService.getNameByLang('normal', lang)}',
                           style: const TextStyle(color: Colors.white70, fontSize: 13, fontWeight: FontWeight.bold)),
                       const Spacer(),
                       LiveBadge(updated: updated, flash: _liveFlash || _refreshing),
@@ -354,7 +354,7 @@ class _FuelTypesScreenState extends State<FuelTypesScreen> {
     Widget action(IconData icon, String label, Color c, VoidCallback onTap) {
       return Expanded(
         child: Material(
-          color: isDark ? const Color(0xFF1E293B) : Colors.white,
+          color: isDark ? const Color(0xFF1E1E28) : Colors.white,
           borderRadius: BorderRadius.circular(16),
           child: InkWell(
             borderRadius: BorderRadius.circular(16),
@@ -494,7 +494,7 @@ class _FuelTypesScreenState extends State<FuelTypesScreen> {
     return Container(
       padding: const EdgeInsets.all(30),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1E293B) : Colors.white,
+        color: isDark ? const Color(0xFF1E1E28) : Colors.white,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
@@ -540,7 +540,7 @@ class _FuelCard extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Material(
-        color: isDark ? const Color(0xFF1E293B) : Colors.white,
+        color: isDark ? const Color(0xFF1E1E28) : Colors.white,
         borderRadius: BorderRadius.circular(20),
         child: InkWell(
           borderRadius: BorderRadius.circular(20),
@@ -647,7 +647,7 @@ class _FuelCard extends StatelessWidget {
                             style: TextStyle(fontSize: 12, color: sub, fontWeight: FontWeight.w600)),
                         const Spacer(),
                         if (m.saving != null)
-                          Text('💰 ${t('saving')} ${fmt(m.saving)}',
+                          Text('${t('saving')} ${fmt(m.saving)}',
                               style:
                                   const TextStyle(fontSize: 12, color: Color(0xFF0C8466), fontWeight: FontWeight.w800)),
                       ],
@@ -741,7 +741,7 @@ class _Skeleton extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-          color: isDark ? const Color(0xFF1E293B) : Colors.white, borderRadius: BorderRadius.circular(20)),
+          color: isDark ? const Color(0xFF1E1E28) : Colors.white, borderRadius: BorderRadius.circular(20)),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

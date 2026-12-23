@@ -85,7 +85,7 @@ class _AboutScreenState extends State<AboutScreen> {
   Future<void> _call() async {
     HapticFeedback.lightImpact();
     final ok = await launchUrl(Uri(scheme: 'tel', path: _phone)).catchError((_) => false);
-    if (!ok) _snack(tr('⚠️ نەتوانرا پەیوەندی بکرێت'), error: true);
+    if (!ok) _snack(tr('نەتوانرا پەیوەندی بکرێت'), error: true);
   }
 
   Future<void> _openWhatsApp({String? text}) async {
@@ -97,7 +97,7 @@ class _AboutScreenState extends State<AboutScreen> {
       ok = await launchUrl(uri, mode: LaunchMode.externalNonBrowserApplication);
     } catch (_) {}
     if (!ok) ok = await launchUrl(uri, mode: LaunchMode.externalApplication).catchError((_) => false);
-    if (!ok) _snack(tr('⚠️ واتسئاپ دەستنەکەوێت'), error: true);
+    if (!ok) _snack(tr('واتسئاپ دەستنەکەوێت'), error: true);
   }
 
   Future<void> _share() async {
@@ -108,7 +108,7 @@ class _AboutScreenState extends State<AboutScreen> {
         subject: tr('ڕێبەری کەلار — ئەپی شاری کەلار'),
       );
     } catch (_) {
-      _snack(tr('⚠️ نەتوانرا هاوبەش بکرێت'), error: true);
+      _snack(tr('نەتوانرا هاوبەش بکرێت'), error: true);
     }
   }
 
@@ -128,7 +128,7 @@ class _AboutScreenState extends State<AboutScreen> {
       ok = await launchUrl(Uri.parse(AppLinks.playStoreUrl), mode: LaunchMode.externalApplication)
           .catchError((_) => false);
     }
-    if (!ok) _snack(tr('⚠️ نەتوانرا Play Store بکرێتەوە'), error: true);
+    if (!ok) _snack(tr('نەتوانرا Play Store بکرێتەوە'), error: true);
   }
 
   // ═══════════════════════════════════════════════════════════
@@ -475,7 +475,7 @@ class _AboutScreenState extends State<AboutScreen> {
           title: Text(title, style: TextStyle(fontWeight: FontWeight.w800, color: text, fontSize: 14.5)),
           subtitle: Text(subtitle, style: TextStyle(color: sub, fontSize: 12.5)),
           trailing: trailing ??
-              (onTap == null ? null : Icon(Icons.chevron_left_rounded, color: sub, textDirection: AppLang.direction)),
+              (onTap == null ? null : Icon(Icons.chevron_right_rounded, color: sub)),
         );
 
     return Container(
@@ -484,7 +484,7 @@ class _AboutScreenState extends State<AboutScreen> {
       child: Material(
         type: MaterialType.transparency,
         child: Column(children: [
-          tile(Icons.star_rounded, const Color(0xFFE0A100), tr('ئەپەکە بەدڵتە؟'), tr('تکایە ٥ ئەستێرەمان پێبدە ⭐'), _rate),
+          tile(Icons.star_rounded, const Color(0xFFE0A100), tr('ئەپەکە بەدڵتە؟'), tr('تکایە ٥ ئەستێرەمان پێبدە'), _rate),
           const Divider(height: 1, indent: 16, endIndent: 16),
           tile(
             Icons.bug_report_rounded,

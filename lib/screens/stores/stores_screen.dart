@@ -1,3 +1,5 @@
+import '../../widgets/common/app_search_field.dart';
+import '../../widgets/common/page_header.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -23,6 +25,7 @@ import '../../utils/place_display.dart';
 import '../../services/app_settings_service.dart';
 import 'suggest_place_screen.dart';
 import '../../widgets/feedback/app_sheet.dart';
+import '../../widgets/common/filter_pill.dart';
 
 part 'stores_screen_widgets.dart';
 
@@ -431,29 +434,23 @@ class _StoresScreenState extends State<StoresScreen>
   // 🎨 AppBar (بچووکتر و پاکتر)
   // ═══════════════════════════════════════════════════════════
   Widget _buildPremiumAppBar(bool isDark, String lang) {
-    return SliverAppBar(
-      expandedHeight: 140, // ✅ بچووکتر کراوە
-      pinned: true,
-      backgroundColor: isDark ? const Color(0xFF1A1A22) : Colors.white,
-      elevation: 0,
-      scrolledUnderElevation: 0,
-      leading: widget.onMenuTap != null
-          ? IconButton(
-              icon: Icon(
-                Icons.menu_rounded,
-                color: isDark ? Colors.white : AppColors.primary,
-              ),
-              tooltip: tr('مێنیو'),
-              onPressed: widget.onMenuTap,
-            )
-          : null,
+    return SliverPageBar(
+      title: tr('شوێنەکان'),
+      subtitle: _allStores.isEmpty
+          ? tr('خەریکی هێنان...')
+          : _activeFilterCount == 0
+              ? trf('{0} شوێن لە شاری کەلار',
+                  [PlaceDisplay.digits(_allStores.length)])
+              : trf('{0} لە {1} شوێن', [
+                  PlaceDisplay.digits(_filteredStores.length),
+                  PlaceDisplay.digits(_allStores.length)
+                ]),
+      onMenu: widget.onMenuTap,
       actions: [
         if (_suggestionsOn)
           IconButton(
-            icon: Icon(
-              Icons.add_location_alt_rounded,
-              color: isDark ? Colors.white : AppColors.primary,
-            ),
+            icon: const Icon(
+              Icons.add_location_alt_rounded),
             tooltip: tr('پێشنیاری شوێنی نوێ'),
             onPressed: () {
               HapticFeedback.selectionClick();
@@ -467,9 +464,7 @@ class _StoresScreenState extends State<StoresScreen>
           icon: Icon(
             _viewMode == 'grid'
                 ? Icons.view_list_rounded
-                : Icons.grid_view_rounded,
-            color: isDark ? Colors.white : AppColors.primary,
-          ),
+                : Icons.grid_view_rounded),
           onPressed: () {
             HapticFeedback.selectionClick();
             setState(() {
@@ -478,97 +473,7 @@ class _StoresScreenState extends State<StoresScreen>
           },
           tooltip: _viewMode == 'grid' ? tr('لیست') : tr('گرید'),
         ),
-        const SizedBox(width: 8),
       ],
-      flexibleSpace: FlexibleSpaceBar(
-        background: Container(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: isDark
-                  ? [const Color(0xFF1A1A22), const Color(0xFF252530)]
-                  : [Colors.white, AppColors.primary.withValues(alpha: 0.05)],
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-            ),
-          ),
-          child: SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 50, 20, 16),
-              child: Row(
-                children: [
-                  Container(
-                    width: 50,
-                    height: 50,
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          AppColors.primary,
-                          Color.lerp(AppColors.primary, Colors.white, 0.2)!,
-                        ],
-                      ),
-                      borderRadius: BorderRadius.circular(16),
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.primary.withValues(alpha: 0.3),
-                          blurRadius: 15,
-                          offset: const Offset(0, 5),
-                        ),
-                      ],
-                    ),
-                    child: const Icon(
-                      Icons.storefront_rounded,
-                      color: Colors.white,
-                      size: 26,
-                    ),
-                  ),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        AutoTranslate(
-                          text: tr('شوێنەکان'),
-                          lang: lang,
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w900,
-                            color:
-                                isDark ? Colors.white : const Color(0xFF1A1A2E),
-                          ),
-                          maxLines: 1,
-                        ),
-                        const SizedBox(height: 2),
-                        AutoTranslate(
-                          text: _allStores.isEmpty
-                              ? tr('خەریکی هێنان...')
-                              : _activeFilterCount == 0
-                                  ? trf('{0} شوێن لە شاری کەلار',
-                                      [PlaceDisplay.digits(_allStores.length)])
-                                  : trf('{0} لە {1} شوێن', [
-                                      PlaceDisplay.digits(
-                                          _filteredStores.length),
-                                      PlaceDisplay.digits(_allStores.length)
-                                    ]),
-                          lang: lang,
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color:
-                                isDark ? Colors.white54 : Colors.grey.shade600,
-                          ),
-                          maxLines: 1,
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
     );
   }
 
@@ -581,74 +486,13 @@ class _StoresScreenState extends State<StoresScreen>
       child: Row(
         children: [
           Expanded(
-            child: Container(
-              height: 48, // ✅ بچووکتر
-              decoration: BoxDecoration(
-                color: isDark ? const Color(0xFF1A1A22) : Colors.white,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(
-                  color: _searchQuery.isNotEmpty
-                      ? AppColors.primary.withValues(alpha: 0.4)
-                      : Colors.transparent,
-                  width: 1.5,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.05),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
-              child: Row(
-                children: [
-                  const SizedBox(width: 14),
-                  const Icon(Icons.search_rounded,
-                      color: AppColors.primary, size: 20),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: TextField(
-                      controller: _searchCtrl,
-                      onChanged: (val) {
-                        setState(() => _searchQuery = val.trim());
-                        _applyFilters();
-                      },
-                      style: TextStyle(
-                        color: isDark ? Colors.white : Colors.black87,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                      ),
-                      decoration: InputDecoration(
-                        hintText: tr('گەڕان بەدوای شوێنەکان...'),
-                        hintStyle: TextStyle(
-                          fontSize: 12,
-                          color: isDark ? Colors.white60 : Colors.grey.shade600,
-                        ),
-                        border: InputBorder.none,
-                        enabledBorder: InputBorder.none,
-                        focusedBorder: InputBorder.none,
-                        filled: false,
-                        isDense: true,
-                        contentPadding:
-                            const EdgeInsets.symmetric(vertical: 12),
-                      ),
-                    ),
-                  ),
-                  if (_searchQuery.isNotEmpty)
-                    IconButton(
-                      icon: Icon(Icons.close_rounded,
-                          size: 16,
-                          color: isDark ? Colors.white54 : Colors.grey),
-                      tooltip: tr('سڕینەوەی گەڕان'),
-                      onPressed: () {
-                        _searchCtrl.clear();
-                        setState(() => _searchQuery = '');
-                        _applyFilters();
-                      },
-                    ),
-                  const SizedBox(width: 4),
-                ],
-              ),
+            child: AppSearchField(
+controller: _searchCtrl,
+hint: tr('گەڕان...'),
+onChanged: (v) {
+setState(() => _searchQuery = v.trim());
+_applyFilters();
+},
             ),
           ),
           const SizedBox(width: 8),
@@ -856,80 +700,29 @@ class _StoresScreenState extends State<StoresScreen>
     if (counts.length < 2) return const SizedBox.shrink();
     final subs = counts.entries.toList()
       ..sort((a, b) => b.value.compareTo(a.value));
-    final accent = PlaceDisplay.color(_selectedCategory);
-    final total = _countFor(_selectedCategory);
-
-    Widget pill(String label, int count, bool selected, VoidCallback onTap) {
-      return Material(
-        color: selected
-            ? accent
-            : (isDark ? Colors.white.withValues(alpha: 0.06) : Colors.white),
-        shape: StadiumBorder(
-          side: BorderSide(
-            color: selected
-                ? accent
-                : (isDark ? Colors.white12 : const Color(0xFFE2E8F0)),
-          ),
-        ),
-        child: InkWell(
-          customBorder: const StadiumBorder(),
+    return FilterPillRow(
+      children: [
+        FilterPill(
+          label: tr('هەموو'),
+          count: _countFor(_selectedCategory),
+          selected: _selectedSub == null,
           onTap: () {
-            HapticFeedback.selectionClick();
-            onTap();
-          },
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  tr(label),
-                  style: TextStyle(
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w800,
-                    color: selected
-                        ? Colors.white
-                        : (isDark ? Colors.white70 : const Color(0xFF334155)),
-                  ),
-                ),
-                const SizedBox(width: 6),
-                Text(
-                  PlaceDisplay.digits(count),
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w900,
-                    color: selected ? Colors.white70 : accent,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      );
-    }
-
-    return SizedBox(
-      height: 46,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.fromLTRB(16, 2, 16, 6),
-        itemCount: subs.length + 1,
-        separatorBuilder: (_, __) => const SizedBox(width: 8),
-        itemBuilder: (context, i) {
-          if (i == 0) {
-            return pill('هەموو', total, _selectedSub == null, () {
-              setState(() => _selectedSub = null);
-              _applyFilters();
-            });
-          }
-          final e = subs[i - 1];
-          final selected = _selectedSub == e.key;
-          return pill(e.key, e.value, selected, () {
-            setState(() => _selectedSub = selected ? null : e.key);
+            setState(() => _selectedSub = null);
             _applyFilters();
-          });
-        },
-      ),
+          },
+        ),
+        for (final e in subs)
+          FilterPill(
+            label: tr(e.key),
+            count: e.value,
+            selected: _selectedSub == e.key,
+            onTap: () {
+              setState(
+                  () => _selectedSub = _selectedSub == e.key ? null : e.key);
+              _applyFilters();
+            },
+          ),
+      ],
     );
   }
 

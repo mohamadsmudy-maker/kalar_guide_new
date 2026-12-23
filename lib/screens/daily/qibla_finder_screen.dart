@@ -466,13 +466,13 @@ class _QiblaFinderScreenState extends State<QiblaFinderScreen>
   String _statusText() {
     if (_noSensor) return 'مۆبایلەکەت هەستیاری کۆمپاسی نییە';
     if (_compassError) return 'هەڵە لە کۆمپاس';
-    if (_facing) return '✅ ئاراستەی قیبلە دروستە!';
+    if (_facing) return 'ئاراستەی قیبلە دروستە!';
     if (_loc == _LocState.loading) return 'خەریکی دۆزینەوەی شوێن...';
     if (_heading.value == null) return 'چاوەڕێی کۆمپاس...';
-    if (_needsCalibration) return '⚠️ مۆبایلەکە بە شێوەی ٨ بجوڵێنە (Calibration)';
+    if (_needsCalibration) return 'مۆبایلەکە بە شێوەی ٨ بجوڵێنە (Calibration)';
     if (_confidence > 0.7) return 'مۆبایلەکە بسوڕێنە تا تیرەکە سەوز دەبێت';
-    if (_confidence > 0.4) return '⚠️ هەستیاری کەمە — بجوڵێنە';
-    return '🔴 سێنسەر ناجێگیرە — لە کەرەستەی ئاسنین دوور بکەوە';
+    if (_confidence > 0.4) return 'هەستیاری کەمە — بجوڵێنە';
+    return 'سێنسەر ناجێگیرە — لە کەرەستەی ئاسنین دوور بکەوە';
   }
 
   Color _statusColor() {
@@ -750,7 +750,7 @@ class _QiblaFinderScreenState extends State<QiblaFinderScreen>
             borderRadius: BorderRadius.circular(10),
           ),
           child: Text(
-            tr(_facing ? 'دروست ✅' : 'قیبلە'),
+            tr(_facing ? 'دروست' : 'قیبلە'),
             style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w900),
           ),
         ),
@@ -845,7 +845,7 @@ class _QiblaFinderScreenState extends State<QiblaFinderScreen>
                       off >= 0 ? Icons.rotate_right_rounded : Icons.rotate_left_rounded,
                       'لادان لە قیبلە',
                       off.abs() < 0.5
-                          ? tr('ڕێک ✓')
+                          ? tr('ڕێک')
                           : trf(off >= 0 ? '{0}° بەرەو ڕاست' : '{0}° بەرەو چەپ',
                               [_toLocalDigits(off.abs().toStringAsFixed(1))]),
                       off.abs() < _enterFacingDeg ? AppColors.green : AppColors.orange,
@@ -955,13 +955,13 @@ class _QiblaFinderScreenState extends State<QiblaFinderScreen>
     final String tip;
     final Color tipColor;
     if (_needsCalibration) {
-      tip = '⚠️ مۆبایلەکەت چەند جارێک بە شێوەی ژمارە ٨ لە هەوادا بجوڵێنە بۆ ڕێکخستنی کۆمپاس';
+      tip = 'مۆبایلەکەت چەند جارێک بە شێوەی ژمارە ٨ لە هەوادا بجوڵێنە بۆ ڕێکخستنی کۆمپاس';
       tipColor = AppColors.orange;
     } else if (_confidence < 0.4 && _heading.value != null) {
-      tip = '🔴 لە ئۆتۆمبێل، ئامێری کارەبایی و کەرەستەی ئاسنین دوور بکەوە';
+      tip = 'لە ئۆتۆمبێل، ئامێری کارەبایی و کەرەستەی ئاسنین دوور بکەوە';
       tipColor = AppColors.red;
     } else {
-      tip = '💡 مۆبایلەکەت بە ڕاستی (تەخت) بگرە و لە کەرەستەی ئاسنین دوور بکەوە بۆ وردبینی باشتر';
+      tip = 'مۆبایلەکەت بە ڕاستی (تەخت) بگرە و لە کەرەستەی ئاسنین دوور بکەوە بۆ وردبینی باشتر';
       tipColor = AppColors.orange;
     }
 

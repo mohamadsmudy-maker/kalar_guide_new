@@ -187,6 +187,12 @@ class AppColors {
   // ═══════════════════════════════════════════════════════════
   // 🌓 Theme-aware helpers
   // ═══════════════════════════════════════════════════════════
+  /// شینی سەرەکی لەسەر باکگراوندی تاریک کاڵترە (جیاوازی ڕەنگ ≥ ٤.٥)
+  static const Color primaryOnDark = Color(0xFF64B5F6);
+
+  static Color primaryOf(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark ? primaryOnDark : primary;
+
   static Color backgroundOf(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark
           ? darkBackground

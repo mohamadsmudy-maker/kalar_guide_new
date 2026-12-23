@@ -23,7 +23,7 @@ class CurrencyStrings {
     'all': {'ku': 'هەموو', 'ar': 'الكل', 'en': 'All'},
     'fiat': {'ku': 'دراوەکان', 'ar': 'العملات', 'en': 'Currencies'},
     'gold': {'ku': 'زێڕ', 'ar': 'الذهب', 'en': 'Gold'},
-    'markets': {'ku': 'بازاڕی ئەمڕۆ', 'ar': 'سوق اليوم', 'en': "Today's market"},
+    'markets': {'ku': 'نرخی بازاڕ', 'ar': 'أسعار السوق', 'en': 'Market prices'},
     'chart': {'ku': 'چارتی گۆڕانکارییەکان', 'ar': 'مخطط التغيرات', 'en': 'Price changes'},
     'pdf': {'ku': 'ڕاپۆرتی PDF', 'ar': 'تقرير PDF', 'en': 'PDF report'},
     'global_chart': {'ku': 'چارتی گشتی', 'ar': 'المخطط العام', 'en': 'Full chart'},

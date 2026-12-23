@@ -387,7 +387,7 @@ class _AdminDatabaseViewerScreenState
                         .last
                         .toUpperCase()),
                     style: TextStyle(
-                      fontSize: 8,
+                      fontSize: 11,
                       fontWeight: FontWeight.w900,
                       color: isNull ? const Color(0xFFDC3545) : color,
                     ),

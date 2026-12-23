@@ -429,7 +429,7 @@ extension _AdminDashboardScreenStateUi on _AdminDashboardScreenState {
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
-                        Icons.arrow_back_ios_new_rounded,
+                        Icons.arrow_forward_ios_rounded,
                         color: Colors.white,
                         size: 14,
                       ),
@@ -674,9 +674,7 @@ extension _AdminDashboardScreenStateUi on _AdminDashboardScreenState {
               ],
               const SizedBox(width: 4),
               Icon(
-                AppLang.isRtl
-                    ? Icons.chevron_left_rounded
-                    : Icons.chevron_right_rounded,
+ Icons.chevron_right_rounded,
                 size: 22,
                 color: p.chevron,
               ),

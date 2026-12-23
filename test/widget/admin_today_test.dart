@@ -14,6 +14,13 @@ const _food = IncompletePlace(
 const _bank =
     IncompletePlace(id: 8, name: 'بانکی کەلار', category: '', subCategory: 'بانک', noPhone: false, noHours: true);
 
+const _rows = [
+  {'id': 9, 'name': 'قوتابخانەی شۆڕش', 'category': 'پەروەردە', 'sub_category': 'قوتابخانە'},
+  {'id': 7, 'name': 'چێشتخانەی شار', 'category': 'چێشتخانە', 'sub_category': 'چێشتخانەکان'},
+  {'id': 8, 'name': 'بانکی کەلار', 'category': 'بانک', 'sub_category': 'بانک', 'phone': '0750'},
+  {'id': 6, 'name': 'مزگەوتی گەورە', 'category': 'ئاینی', 'sub_category': 'مزگەوت'},
+];
+
 void main() {
   final now = DateTime(2026, 12, 23, 12);
   setUp(() => SharedPreferences.setMockInitialValues({}));
@@ -73,7 +80,7 @@ void main() {
   });
 
   group('شوێنە ناتەواوەکان', () {
-    late List<IncompletePlace> places;
+    late List<Map<String, dynamic>> places;
     (Object, String?, OpeningHours?)? saved;
     Object? failure;
 
@@ -81,7 +88,7 @@ void main() {
       t.view.physicalSize = const Size(400, 1400);
       t.view.devicePixelRatio = 1;
       addTearDown(t.view.reset);
-      places = [_food, _bank];
+      places = List.of(_rows);
       saved = null;
       failure = null;
       await t.pumpWidget(MaterialApp(
@@ -91,7 +98,7 @@ void main() {
           saver: (id, {phone, hours}) async {
             if (failure != null) throw failure!;
             saved = (id, phone, hours);
-            places.removeWhere((p) => p.id == id);
+            places.removeWhere((p) => p['id'] == id);
           },
         ),
       ));
@@ -101,6 +108,10 @@ void main() {
     testWidgets('ژمارەی کوردی پاشەکەوت دەکرێت، ئامانج زیاد دەکات و شوێنەکە لادەچێت', (t) async {
       await screen(t);
       expect(find.text('بانکی کەلار'), findsNothing); // تەلەفۆنی هەیە
+      expect(find.text('مزگەوتی گەورە'), findsNothing); // تەلەفۆنی پێویست نییە
+      // چێشتخانە پێش قوتابخانە
+      expect(t.getTopLeft(find.text('چێشتخانەی شار')).dy,
+          lessThan(t.getTopLeft(find.text('قوتابخانەی شۆڕش')).dy));
       await t.tap(find.text('چێشتخانەی شار'));
       await t.pumpAndSettle();
       expect(find.byType(OpeningHoursEditor), findsNothing);

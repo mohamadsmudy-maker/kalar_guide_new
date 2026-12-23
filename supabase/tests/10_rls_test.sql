@@ -338,12 +338,16 @@ select t.check(t.rows($$insert into place_suggestions(name, latitude, longitude,
                'cannot self-approve');
 select t.check(t.rows($$update place_suggestions set status = 'approved'$$) = 0, 'customer cannot approve');
 select t.check((select count(*) from place_suggestions) = 1, 'customer sees own suggestion');
+select t.check(t.rows($$insert into place_suggestions(name) values ('no map point')$$) = -2, 'a new place needs a point on the map');
+select t.check(t.rows($$insert into place_suggestions(name, dukan_id, phone) values ('ghost', 99999, '1')$$) = -1, 'only a real place can be corrected');
+select t.check(t.rows($$insert into place_suggestions(name, dukan_id, phone) values ('fix', 1, '07700000000')$$) = 1, 'customer corrects a listed place');
+select t.check(t.rows($$update dukan set phone = '1' where id = 1$$) <= 0, 'but cannot change the place directly');
 select t.as_user('00000000-0000-0000-0000-0000000000c2');
 select app_login('07500000001', 'adminpass');                                       -- admin
 select t.check(t.rows($$update app_settings set value = 'false', updated_at = now() where key = 'place_suggestions_enabled'$$) = 1,
                'admin turns suggestions off');
 select t.check((select count(*) from place_suggestions) >= 1, 'admin sees suggestions');
-select t.check(t.rows($$update place_suggestions set status = 'approved', dukan_id = 1, reviewed_at = now()$$) = 1,
+select t.check(t.rows($$update place_suggestions set status = 'approved', dukan_id = 1, reviewed_at = now()$$) = 2,
                'admin approves');
 select t.as_user('00000000-0000-0000-0000-0000000000c1');
 select t.check(t.rows($$insert into place_suggestions(name, latitude, longitude) values ('Z', 34.6, 45.3)$$) = -1,
@@ -414,7 +418,8 @@ select t.check(app_rate_hit('places', 2, 100), 'first call allowed');
 select t.check(app_rate_hit('places', 2, 100), 'second call allowed');
 select t.check(not app_rate_hit('places', 2, 100), 'per-user limit reached');
 select t.as_user('00000000-0000-0000-0000-0000000000ab');
-select t.check(not app_rate_hit('places', 50, 3), 'global limit counts everyone');
+select t.check(not app_rate_hit('places', 50, 2), 'global limit counts everyone');
+select t.check(not app_rate_hit('other', 50, 100), 'unknown functions are refused');
 select t.check(app_rate_hit('translate', 5, 5), 'limits are per function');
 select t.check(not has_table_privilege('api_usage', 'select'), 'usage table is not readable by clients');
 
@@ -451,5 +456,93 @@ select t.check(app_role() = 'vendor', 'reactivated vendor gets rights back');
 select t.check(t.rows($$update news set title = 'edited' where store_id = 1$$) >= 1, 'vendor edits own news');
 select t.check(t.rows($$delete from news where store_id = 1$$) >= 1, 'vendor deletes own news');
 select t.check(t.rows($$delete from news where store_id = 2$$) = 0, 'vendor cannot delete another place''s news');
+
+-- ── old login functions are gone ─────────────────────────────────
+select t.check(to_regprocedure('public.upgrade_user_password(text,text)') is null
+           and to_regprocedure('public.get_user_for_login(text)') is null, 'old password functions are gone');
+
+-- ── password guessing and changing the password ──────────────────
+select t.as_user('00000000-0000-0000-0000-0000000009f1');
+do $$ begin
+  for i in 1..8 loop perform app_login('0750 000 0004', 'guess' || i); end loop;
+end $$;
+do $$ begin
+  perform app_login('07500000004', 'custpass1');
+  raise exception 'FAILED: login still open after 8 wrong passwords';
+exception when raise_exception then
+  if sqlerrm <> 'too_many_attempts' then raise; end if;
+  raise notice 'ok: login is paused after 8 wrong passwords';
+end $$;
+select t.check((select role from app_login('07500000001', 'adminpass')) = 'admin', 'other accounts are not paused');
+select t.check(t.rows($$select * from app_login_attempts$$) = -1, 'attempts are not readable');
+reset role;
+delete from app_login_attempts;
+set role authenticated;
+
+select t.as_user('00000000-0000-0000-0000-0000000009f2');
+select t.check(app_change_password('x', 'newpass123') = 'not_logged_in', 'guest has no password to change');
+select app_login('07500000004', 'custpass1');
+select t.as_user('00000000-0000-0000-0000-0000000009f3');
+select app_login('07500000004', 'custpass1');
+select t.check(app_change_password('wrong', 'newpass123') = 'wrong_password', 'the old password is needed');
+select t.check(app_change_password('custpass1', 'short') = 'invalid', 'new password needs 8 characters');
+select t.check(app_change_password('custpass1', 'newpass123') = 'ok', 'password changed');
+select t.check(app_user_id() = '4', 'this phone stays signed in');
+select t.check((select id from app_login('07500000004', 'newpass123')) = '4', 'the new password works');
+select t.check(not exists (select 1 from app_login('07500000004', 'custpass1')), 'the old password does not');
+select t.as_user('00000000-0000-0000-0000-0000000009f2');
+select t.check(app_role() = 'guest', 'other phones are signed out');
+
+-- ── complaints: the server decides who and which status ──────────
+select t.as_user('00000000-0000-0000-0000-0000000009f4');
+select t.check(t.rows($$insert into complaints(user_id, status, client_ref) values ('4', 'completed', 'r1')$$) = 1, 'guest sends a complaint');
+select t.check((select user_id = '00000000-0000-0000-0000-0000000009f4' and status = 'pending' from complaints where client_ref = 'r1'),
+               'a guest cannot use another user or skip the queue');
+do $$ begin
+  insert into complaints(client_ref) values ('r1');
+  raise exception 'FAILED: the same complaint was saved twice';
+exception when unique_violation then raise notice 'ok: a re-sent complaint is saved once';
+end $$;
+do $$ begin
+  for i in 1..25 loop insert into complaints(title) values ('spam'); end loop;
+  raise exception 'FAILED: no daily limit';
+exception when raise_exception then
+  if sqlerrm <> 'too_many_complaints' then raise; end if;
+  raise notice 'ok: 20 complaints a day';
+end $$;
+select t.check((select count(*) from favorite_stores
+                 where user_id in ('4', '00000000-0000-0000-0000-0000000009f4')) = 0, 'favourites can be asked for with both ids');
+
+-- ── vendor codes are private ─────────────────────────────────────
+select t.check(not exists (select 1 from dukan where vendor_code is not null or password is not null), 'no vendor code in the public table');
+select t.check((select count(*) from dukan_private) = 0, 'guest cannot read the codes');
+select t.check(verify_vendor_code('2', '222') and not verify_vendor_code('2', '111'), 'the code is still checked');
+select t.check(app_request_vendor('07509999999', 'vendpass99', '2', 'bad') = 'bad_code', 'wrong code refused');
+select t.check(app_request_vendor('07509999999', 'vendpass99', '2', '222') = 'ok', 'right code accepted');
+select app_login('07500000001', 'adminpass');
+select t.check((select vendor_code from dukan_private where store_id = 2) = '222', 'admin reads the code');
+select t.check(t.rows($$update dukan set vendor_code = 'NEW1' where id = 2$$) = 1, 'admin changes the code');
+select t.check((select vendor_code from dukan_private where store_id = 2) = 'NEW1', 'the new code is saved privately');
+select t.check(t.rows($$update dukan set vendor_code = '' where id = 2$$) = 1, 'old app versions save an empty code');
+select t.check((select vendor_code from dukan_private where store_id = 2) = 'NEW1', 'and the code is kept');
+
+-- ── breaking news expires ────────────────────────────────────────
+reset role;
+-- Supabase grants new tables to both API roles on its own
+grant all on news_tickers to anon, authenticated;
+grant all on all sequences in schema public to anon, authenticated;
+set role authenticated;
+insert into news_tickers(text_ku) values ('ticker new');
+select t.check((select expires_at between now() + interval '2 days' and now() + interval '4 days' from news_tickers where text_ku = 'ticker new'),
+               'breaking news ends after 3 days unless the admin says otherwise');
+insert into news_tickers(text_ku, expires_at) values ('ticker old', now() - interval '1 hour'), ('ticker forever', null);
+select t.as_user('00000000-0000-0000-0000-0000000009f5');
+select t.check((select array_agg(text_ku order by text_ku) from news_tickers where text_ku like 'ticker%') = array['ticker forever', 'ticker new'],
+               'expired breaking news is hidden from everyone');
+select app_login('07500000001', 'adminpass');
+select t.check((select count(*) from news_tickers where text_ku = 'ticker old') = 1, 'the admin still sees it');
+update news_tickers set is_active = false where text_ku = 'ticker old';
+update news_tickers set is_active = true where text_ku = 'ticker old';
+select t.check((select expires_at > now() + interval '2 days' from news_tickers where text_ku = 'ticker old'), 'switching it on again gives 3 new days');
 
 \echo 'ALL RLS TESTS PASSED'

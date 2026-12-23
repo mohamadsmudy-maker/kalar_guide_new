@@ -1,4 +1,4 @@
-import '../../config/app_colors.dart';
+import '../../widgets/common/page_header.dart';
 import 'package:flutter/material.dart';
 import '../../services/fuel_service.dart';
 import '../../services/fuel_pdf_service.dart';
@@ -63,29 +63,11 @@ class _GlobalFuelChartScreenState extends State<GlobalFuelChartScreen> {
         backgroundColor:
         isDark ? const Color(0xFF0F1421) : const Color(0xFFF5F6FA),
         appBar: AppBar(
-          title: Text(
-            tr('چارت ی گشتی سووتەمەنی 📈'),
-            style: const TextStyle(
-              fontWeight: FontWeight.w900,
-              fontSize: 17,
-              color: Colors.white,
-            ),
-          ),
-          backgroundColor: AppColors.heroDark,
-          foregroundColor: Colors.white,
-          elevation: 0,
-          centerTitle: true,
+          title: Text(tr('چارتی گشتیی سووتەمەنی')),
           actions: [
             IconButton(
               icon: _generatingPdf
-                  ? const SizedBox(
-                width: 18,
-                height: 18,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  color: Color(0xFFFFD700),
-                ),
-              )
+                  ? const BarSpinner()
                   : const Icon(Icons.picture_as_pdf_rounded),
               tooltip: tr('ڕاپۆرتی PDF'),
               onPressed: _generatingPdf || _allHistory.isEmpty
@@ -115,7 +97,7 @@ class _GlobalFuelChartScreenState extends State<GlobalFuelChartScreen> {
                 isDark: isDark,
               ),
               const SizedBox(height: 20),
-              _buildSectionTitle(tr('📊 ئاماری گشتی'), isDark),
+              _buildSectionTitle(tr('ئاماری گشتی'), isDark),
               const SizedBox(height: 12),
               _buildGlobalStats(isDark),
               const SizedBox(height: 30),

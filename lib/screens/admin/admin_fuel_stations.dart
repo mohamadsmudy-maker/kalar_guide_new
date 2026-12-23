@@ -1,3 +1,4 @@
+import '../../widgets/common/page_header.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../config/settings_provider.dart';
@@ -141,30 +142,12 @@ class _AdminFuelStationsScreenState extends State<AdminFuelStationsScreen> {
         backgroundColor:
         isDark ? const Color(0xFF0F1421) : const Color(0xFFF5F6FA),
         appBar: AppBar(
-          title: Text(
-            tr(role == 'vendor' ? 'بەنزینخانەکەم' : 'بەڕێوەبردنی سووتەمەنی'),
-            style: const TextStyle(
-              fontWeight: FontWeight.w900,
-              fontSize: 16,
-              color: Colors.white,
-            ),
-          ),
-          backgroundColor: const Color(0xFF1A1B2E),
-          foregroundColor: Colors.white,
-          elevation: 0,
-          centerTitle: true,
+          title: Text(tr(role == 'vendor' ? 'بەنزینخانەکەم' : 'بەڕێوەبردنی سووتەمەنی')),
           actions: [
             // ✅ دوگمەی PDF
             IconButton(
               icon: _generatingPdf
-                  ? const SizedBox(
-                width: 18,
-                height: 18,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  color: Color(0xFFAD5F1C),
-                ),
-              )
+                  ? const BarSpinner()
                   : const Icon(Icons.picture_as_pdf_rounded),
               tooltip: tr('ڕاپۆرتی PDF'),
               onPressed: _generatingPdf ? null : _generatePdf,

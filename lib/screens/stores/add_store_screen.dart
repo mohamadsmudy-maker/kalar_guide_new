@@ -12,6 +12,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../config/app_colors.dart';
+import '../../services/auth_service.dart';
 import '../../services/image_service.dart';
 import '../../services/places/place_writer.dart';
 import 'map_picker.dart';
@@ -75,7 +76,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
       _phoneController.text = widget.storeToEdit!['phone'] ?? '';
       _addressController.text = widget.storeToEdit!['address'] ?? '';
       _descController.text = widget.storeToEdit!['description'] ?? '';
-      _vendorCodeController.text = widget.storeToEdit!['vendor_code'] ?? '';
+      _loadVendorCode();
       _hours = OpeningHours.fromJson(widget.storeToEdit!['opening_hours']);
 
       _selectedMainCategory = widget.storeToEdit!['category'] ??
@@ -137,6 +138,25 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
       }
     }
     _fetchCategories();
+  }
+
+  /// 🔐 کۆدەکە لە خشتەی dukan_private ـە و تەنها ئەدمین دەیبینێت.
+  /// شوێنێکی بێ کۆد، کۆدێکی نوێی بۆ دروست دەکرێت (لەگەڵ «پاشەکەوت» دەچەسپێت).
+  Future<void> _loadVendorCode() async {
+    if (!AuthSessionManager.isAdmin) return;
+    try {
+      final row = await Supabase.instance.client
+          .from('dukan_private')
+          .select('vendor_code')
+          .eq('store_id', widget.storeToEdit!['id'])
+          .maybeSingle();
+      if (!mounted) return;
+      final code = '${row?['vendor_code'] ?? ''}';
+      setState(() => _vendorCodeController.text =
+          code.isNotEmpty ? code : PlaceWriter.generateVendorCode());
+    } catch (e) {
+      debugPrint('❌ dukan_private: $e');
+    }
   }
 
   void _generateRandomVendorCode() {
@@ -260,7 +280,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
     try {
       final serviceEnabled = await Geolocator.isLocationServiceEnabled();
       if (!serviceEnabled) {
-        _showSnackBar(tr('تکایە GPS هەڵبکە ⚠'), const Color(0xFFAD5F1C));
+        _showSnackBar(tr('تکایە GPS هەڵبکە'), const Color(0xFFAD5F1C));
         if (mounted) setState(() => _gettingLocation = false);
         return;
       }
@@ -269,7 +289,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
       if (permission == LocationPermission.denied) {
         permission = await Geolocator.requestPermission();
         if (permission == LocationPermission.denied) {
-          _showSnackBar(tr('مۆڵەتی لۆکەیشن ڕەتکرایەوە ❌'), const Color(0xFFDC3545));
+          _showSnackBar(tr('مۆڵەتی لۆکەیشن ڕەتکرایەوە'), const Color(0xFFDC3545));
           if (mounted) setState(() => _gettingLocation = false);
           return;
         }
@@ -287,7 +307,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
         await _detectNeighborhood(position.latitude, position.longitude);
       }
 
-      _showSnackBar(tr('GPS وەرگیرا ✅'), const Color(0xFF0C8466));
+      _showSnackBar(tr('GPS وەرگیرا'), const Color(0xFF0C8466));
     } catch (e) {
       _showSnackBar(friendlyDbError(e), const Color(0xFFDC3545));
     } finally {
@@ -336,14 +356,14 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
         await _detectNeighborhood(location.latitude, location.longitude);
       }
 
-      _showSnackBar(tr('زانیاری شوێنەکە هێنرا ✅'), const Color(0xFF0C8466));
+      _showSnackBar(tr('زانیاری شوێنەکە هێنرا'), const Color(0xFF0C8466));
     } else if (result is gmaps.LatLng) {
       setState(() {
         _latitude = result.latitude;
         _longitude = result.longitude;
       });
       await _detectNeighborhood(result.latitude, result.longitude);
-      _showSnackBar(tr('شوێن هەڵبژێردرا ✅'), const Color(0xFF0C8466));
+      _showSnackBar(tr('شوێن هەڵبژێردرا'), const Color(0xFF0C8466));
     }
   }
 
@@ -362,19 +382,19 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
     // وێنە تازە بارکراوەکان — ئەگەر پاشەکەوت شکستی هێنا دەسڕێنەوە
     final newImageUrls = <String>[];
     if (_nameController.text.trim().isEmpty) {
-      _showSnackBar(tr('ناوی شوێن بنووسە ⚠'), const Color(0xFFAD5F1C));
+      _showSnackBar(tr('ناوی شوێن بنووسە'), const Color(0xFFAD5F1C));
       return;
     }
     if (_selectedMainCategory == null) {
-      _showSnackBar(tr('کەرت هەڵبژێرە ⚠'), const Color(0xFFAD5F1C));
+      _showSnackBar(tr('کەرت هەڵبژێرە'), const Color(0xFFAD5F1C));
       return;
     }
     if (_addressController.text.trim().isEmpty) {
-      _showSnackBar(tr('ناونیشان بنووسە ⚠'), const Color(0xFFAD5F1C));
+      _showSnackBar(tr('ناونیشان بنووسە'), const Color(0xFFAD5F1C));
       return;
     }
     if (_latitude == null || _longitude == null) {
-      _showSnackBar(tr('تکایە شوێنەکە دیاری بکە (GPS یان نەخشە) ⚠'), const Color(0xFFAD5F1C));
+      _showSnackBar(tr('تکایە شوێنەکە دیاری بکە (GPS یان نەخشە)'), const Color(0xFFAD5F1C));
       return;
     }
     // مۆبایل ئارەزوومەندانەیە (زۆر شوێنی حکومی یان OSM ژمارەیان نییە)؛
@@ -394,7 +414,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
           .maybeSingle();
 
       if (existingStore != null) {
-        _showSnackBar(tr('شوێنێک بەم ناوە پێشتر هەیە! ❌'), const Color(0xFFDC3545));
+        _showSnackBar(tr('شوێنێک بەم ناوە پێشتر هەیە!'), const Color(0xFFDC3545));
         if (mounted) setState(() => _loading = false);
         return;
       }
@@ -447,7 +467,8 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
         'location': geoJsonPoint,
 
         'neighborhood_name': _detectedNeighborhood,
-        'vendor_code': _vendorCodeController.text.trim(),
+        if (_vendorCodeController.text.trim().isNotEmpty)
+          'vendor_code': _vendorCodeController.text.trim(),
 
         'image': allImages.isNotEmpty ? allImages.first : '',
         'images': allImages,
@@ -474,7 +495,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
             .insert(storeData)
             .select('id')
             .single();
-        _showSnackBar(tr('زیادکرا ✅'), const Color(0xFF0C8466));
+        _showSnackBar(tr('زیادکرا'), const Color(0xFF0C8466));
         if (mounted && p != null) {
           Navigator.pop(context, (created['id'] as num?)?.toInt());
           return;
@@ -485,7 +506,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
             .update(storeData)
             .eq('id', editingId)
             .select('id'));
-        _showSnackBar(tr('نوێکرایەوە ✅'), const Color(0xFF0C8466));
+        _showSnackBar(tr('نوێکرایەوە'), const Color(0xFF0C8466));
       }
 
       if (mounted) Navigator.pop(context, true);
@@ -509,17 +530,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
         backgroundColor:
         isDark ? const Color(0xFF0F0F14) : const Color(0xFFF4F6F9),
         appBar: AppBar(
-          title: Text(
-            tr(isEditing ? 'دەستکاریکردنی شوێن' : 'زیادکردنی شوێن'),
-            style: const TextStyle(
-              fontWeight: FontWeight.w900,
-              fontSize: 16,
-            ),
-          ),
-          backgroundColor: AppColors.primary,
-          foregroundColor: Colors.white,
-          centerTitle: true,
-          elevation: 0,
+          title: Text(tr(isEditing ? 'دەستکاریکردنی شوێن' : 'زیادکردنی شوێن')),
         ),
         body: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
@@ -828,6 +839,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
             isDark: isDark,
           ),
           const SizedBox(height: 10),
+          if (_vendorCodeController.text.isNotEmpty) ...[
           TextField(
             controller: _vendorCodeController,
             readOnly: true,
@@ -849,7 +861,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
                 icon: const Icon(Icons.copy_rounded, size: 20),
                 onPressed: () {
                   Clipboard.setData(ClipboardData(text: _vendorCodeController.text));
-                  _showSnackBar(tr('کۆدەکە کۆپی کرا ✅'), const Color(0xFF0C8466));
+                  _showSnackBar(tr('کۆدەکە کۆپی کرا'), const Color(0xFF0C8466));
                 },
                 tooltip: tr('کۆپیکردن'),
               ),
@@ -868,6 +880,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
             ),
           ),
           const SizedBox(height: 10),
+          ],
           _buildTextField(_addressController, 'ناونیشان *', isDark: isDark),
           const SizedBox(height: 10),
           _buildTextField(
@@ -904,7 +917,7 @@ class _AddStoreScreenState extends State<AddStoreScreen> {
                 child: _buildLocationButton(
                   icon: Icons.my_location_rounded,
                   label:
-                  _latitude != null ? tr('GPS وەرگیرا ✓') : tr('وەرگرتنی GPS'),
+                  _latitude != null ? tr('GPS وەرگیرا') : tr('وەرگرتنی GPS'),
                   color:
                   _latitude != null ? const Color(0xFF0C8466) : AppColors.primary,
                   isLoading: _gettingLocation,

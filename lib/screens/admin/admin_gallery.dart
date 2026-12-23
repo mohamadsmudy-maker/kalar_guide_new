@@ -435,12 +435,7 @@ class _AdminGalleryState extends State<AdminGallery> {
       child: Scaffold(
         backgroundColor: bg,
         appBar: AppBar(
-          title: Text(tr('بەڕێوەبردنی گەلەری'),
-              style:
-                  const TextStyle(fontWeight: FontWeight.w900, fontSize: 16)),
-          centerTitle: true,
-          backgroundColor: isDark ? AppColors.darkCard : AppColors.primary,
-          foregroundColor: Colors.white,
+          title: Text(tr('بەڕێوەبردنی گەلەری')),
         ),
         body: Column(
           children: [
@@ -471,7 +466,6 @@ class _AdminGalleryState extends State<AdminGallery> {
               ),
             ),
             GalleryCategoryChips(
-              isDark: isDark,
               selectedId: _selectedCategory,
               counts: _counts,
               onSelected: (id) => setState(() => _selectedCategory = id),

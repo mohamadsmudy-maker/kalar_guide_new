@@ -296,9 +296,7 @@ class _DepartmentServicesScreenState extends State<DepartmentServicesScreen> {
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
-                        lang == 'en'
-                            ? Icons.arrow_forward_ios_rounded
-                            : Icons.arrow_back_ios_rounded,
+                        Icons.arrow_forward_ios_rounded,
                         color: color,
                         size: 14,
                       ),

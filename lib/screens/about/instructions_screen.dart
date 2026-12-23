@@ -1,3 +1,4 @@
+import '../../widgets/common/app_search_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
@@ -40,7 +41,7 @@ class _InstructionsScreenState extends State<InstructionsScreen> {
         const _Item.doc('پشکنینی پزیشکی', 'لە فەرمانگەکە دەکرێت'),
         const _Item.doc('کۆدی سەردانیکردن', 'لە ماڵپەڕی هاتوچۆ وەربگرە'),
         const _Item.info('⏱️ ماوە', '٣٠-٦٠ خولەک'),
-        const _Item.info('💰 نرخ', '٩١,٠٠٠ دینار'),
+        const _Item.info('نرخ', '٩١,٠٠٠ دینار'),
       ],
     ),
     _InstructionData(
@@ -53,8 +54,8 @@ class _InstructionsScreenState extends State<InstructionsScreen> {
         const _Item.doc('چەسپاندنی سنوور', 'لە ٣ مانگ کۆنتر نەبێت'),
         const _Item.doc('ناسنامەی باری شارستانی', 'ڕەسەن'),
         const _Item.doc('بریکارنامە', 'ئەگەر بریکار هەبێت'),
-        const _Item.info('💰 نرخ', 'لە ٢٠٠,٠٠٠ دینارەوە'),
-        const _Item.info('📝 تێبینی', 'نرخ بەپێی قەبارە دەگۆڕێت'),
+        const _Item.info('نرخ', 'لە ٢٠٠,٠٠٠ دینارەوە'),
+        const _Item.info('تێبینی', 'نرخ بەپێی قەبارە دەگۆڕێت'),
       ],
     ),
     _InstructionData(
@@ -67,8 +68,8 @@ class _InstructionsScreenState extends State<InstructionsScreen> {
         const _Item.doc('کارتی زانیاری', 'ڕەسەن'),
         const _Item.doc('پاسپۆرتە کۆنەکە', 'ئەگەر هەبێت'),
         const _Item.info('⏱️ ماوە', '٣٠-٦٠ خولەک'),
-        const _Item.info('💰 نرخ', '٩١,٠٠٠ دینار'),
-        const _Item.info('💳 پارەدان', 'تەنها بە کارتی بانکی'),
+        const _Item.info('نرخ', '٩١,٠٠٠ دینار'),
+        const _Item.info('پارەدان', 'تەنها بە کارتی بانکی'),
       ],
     ),
   ];
@@ -100,11 +101,18 @@ class _InstructionsScreenState extends State<InstructionsScreen> {
   // ═══════════════════════════════════════════════════════════
   // 📊 State
   // ═══════════════════════════════════════════════════════════
+  final _searchCtrl = TextEditingController();
   String _query = '';
   final Set<int> _expanded = {0};
 
   /// بەڵگەنامە ئامادەکراوەکان: "cardIndex:itemIndex"
   final Set<String> _checked = {};
+
+  @override
+  void dispose() {
+    _searchCtrl.dispose();
+    super.dispose();
+  }
 
   String _norm(String s) => s
       .toLowerCase()
@@ -147,10 +155,10 @@ class _InstructionsScreenState extends State<InstructionsScreen> {
   Future<void> _launchUrl(String url) async {
     try {
       final ok = await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
-      if (!ok && mounted) _snack(tr('⚠️ نەتوانرا ماڵپەڕەکە بکرێتەوە'));
+      if (!ok && mounted) _snack(tr('نەتوانرا ماڵپەڕەکە بکرێتەوە'));
     } catch (e) {
       debugPrint('❌ $e');
-      if (mounted) _snack(tr('⚠️ نەتوانرا ماڵپەڕەکە بکرێتەوە'));
+      if (mounted) _snack(tr('نەتوانرا ماڵپەڕەکە بکرێتەوە'));
     }
   }
 
@@ -169,14 +177,7 @@ class _InstructionsScreenState extends State<InstructionsScreen> {
       child: Scaffold(
         backgroundColor: bgColor,
         appBar: AppBar(
-          title: Text(
-            tr('ڕێنمایی مامەڵە فەرمانگەکان'),
-            style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16, color: Colors.white),
-          ),
-          backgroundColor: AppColors.darkBackground,
-          foregroundColor: Colors.white,
-          elevation: 0,
-          centerTitle: true,
+          title: Text(tr('ڕێنمایی مامەڵە فەرمانگەکان')),
         ),
         body: ListView(
           padding: const EdgeInsets.all(16),
@@ -206,7 +207,7 @@ class _InstructionsScreenState extends State<InstructionsScreen> {
             const SizedBox(height: 6),
             _buildNotesCard(textTheme),
             const SizedBox(height: 20),
-            _buildSectionTitle(tr('📞 پەیوەندی'), isDark, textTheme),
+            _buildSectionTitle(tr('پەیوەندی'), isDark, textTheme),
             const SizedBox(height: 12),
             for (int i = 0; i < _contacts.length; i++) ...[
               _buildContactRow(_contacts[i], isDark, textTheme),
@@ -242,16 +243,10 @@ class _InstructionsScreenState extends State<InstructionsScreen> {
   }
 
   Widget _buildSearch(bool isDark) {
-    return TextField(
+    return AppSearchField(
+      controller: _searchCtrl,
+      hint: tr('گەڕان... (پاسپۆرت، شۆفێری، نرخ)'),
       onChanged: (v) => setState(() => _query = v),
-      decoration: InputDecoration(
-        hintText: tr('گەڕان... (پاسپۆرت، شۆفێری، نرخ)'),
-        prefixIcon: const Icon(Icons.search_rounded),
-        filled: true,
-        fillColor: isDark ? AppColors.darkCard : AppColors.surface,
-        isDense: true,
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
-      ),
     );
   }
 
@@ -358,7 +353,7 @@ class _InstructionsScreenState extends State<InstructionsScreen> {
                         child: _smallBtn(Icons.copy_rounded, 'کۆپی لیست', data.color, () {
                           Clipboard.setData(ClipboardData(text: _asText(data)));
                           HapticFeedback.mediumImpact();
-                          _snack(tr('✅ کۆپی کرا'));
+                          _snack(tr('کۆپی کرا'));
                         }),
                       ),
                       const SizedBox(width: 8),
@@ -639,7 +634,7 @@ class _InstructionsScreenState extends State<InstructionsScreen> {
                 icon: Icon(Icons.copy_rounded, size: 16, color: isDark ? Colors.white54 : Colors.grey),
                 onPressed: () {
                   Clipboard.setData(ClipboardData(text: contact.url));
-                  _snack(tr('✅ لینک کۆپی کرا'));
+                  _snack(tr('لینک کۆپی کرا'));
                 },
               ),
               Icon(Icons.open_in_new_rounded, size: 16, color: contact.color),

@@ -301,7 +301,7 @@ class _NewsDetailsScreenState extends State<NewsDetailsScreen> {
       ..showSnackBar(
         AppSnackBar(
           content: Text(
-            tr('تکایە سەرەتا بچۆ ژوورەوە ⚠'),
+            tr('تکایە سەرەتا بچۆ ژوورەوە'),
             style: const TextStyle(fontWeight: FontWeight.w700),
           ),
           backgroundColor: AppColors.orange,
@@ -410,16 +410,7 @@ class _NewsDetailsScreenState extends State<NewsDetailsScreen> {
       child: Scaffold(
         backgroundColor: bgColor,
         appBar: AppBar(
-          title: Text(
-            tr('وردەکاری هەواڵ'),
-            style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16),
-          ),
-          backgroundColor:
-          isDark ? AppColors.darkCard : AppColors.surface,
-          foregroundColor:
-          isDark ? Colors.white : AppColors.textPrimary,
-          elevation: 0,
-          centerTitle: true,
+          title: Text(tr('وردەکاری هەواڵ')),
           actions: [
             Builder(
               builder: (c) => IconButton(

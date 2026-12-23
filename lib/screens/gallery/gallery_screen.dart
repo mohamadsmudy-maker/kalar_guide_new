@@ -18,6 +18,7 @@ import '../../widgets/full_screen_image_viewer.dart';
 import '../../utils/gallery_helpers.dart';
 import '../../l10n/tr.dart';
 import '../../models/gallery/gallery_category_registry.dart';
+import '../../widgets/common/page_header.dart';
 
 /// 🖼️ گەلەری بەکارهێنەر — FULL ULTRA PRO MAX
 class GalleryScreen extends StatefulWidget {
@@ -124,7 +125,6 @@ class _GalleryScreenState extends State<GalleryScreen> {
     return v.reduce((a, b) => b.views > a.views ? b : a);
   }
 
-  int get _totalViews => _images.fold(0, (a, i) => a + i.views);
 
   /// کردنەوەی وێنە لە بینەر؛ [list] = ئەو وێنانەی بە ڕاکێشان دەگۆڕدرێن
   Future<void> _onTap(GalleryImage img, List<GalleryImage> list) async {
@@ -156,18 +156,22 @@ class _GalleryScreenState extends State<GalleryScreen> {
         body: RefreshIndicator(
           onRefresh: _load,
           color: AppColors.primary,
-          edgeOffset: 140,
+          edgeOffset: 90,
           child: CustomScrollView(
             physics: const BouncingScrollPhysics(
               parent: AlwaysScrollableScrollPhysics(),
             ),
             slivers: [
-              _buildHeader(isDark),
+              SliverPageBar(
+                title: tr('گەلەری کەلار'),
+                subtitle: _images.isEmpty
+                    ? null
+                    : trf('{0} وێنە', [toLocalDigits('${_images.length}')]),
+              ),
               SliverToBoxAdapter(
                 child: Padding(
                   padding: const EdgeInsets.only(top: 10, bottom: 6),
                   child: GalleryCategoryChips(
-                    isDark: isDark,
                     selectedId: _selectedCategory,
                     counts: _counts,
                     hideEmpty: true,
@@ -183,79 +187,6 @@ class _GalleryScreenState extends State<GalleryScreen> {
     );
   }
 
-  /// سەرپەڕە: ناونیشان + ئامار لەسەر گرادیێنت
-  Widget _buildHeader(bool isDark) {
-    return SliverAppBar(
-      pinned: true,
-      expandedHeight: 148,
-      collapsedHeight: 60,
-      backgroundColor: isDark ? const Color(0xFF1A1A22) : AppColors.primary,
-      foregroundColor: Colors.white,
-      elevation: 0,
-      centerTitle: true,
-      title: Text(
-        tr('گەلەری کەلار'),
-        style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16),
-      ),
-      flexibleSpace: FlexibleSpaceBar(
-        background: Container(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: isDark
-                  ? const [Color(0xFF1A1A22), Color(0xFF232334)]
-                  : const [Color(0xFF1976D2), Color(0xFF42A5F5)],
-            ),
-          ),
-          child: SafeArea(
-            child: Align(
-              alignment: Alignment.bottomCenter,
-              child: Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    _stat(Icons.photo_library_rounded,
-                        toLocalDigits('${_images.length}'), tr('وێنە')),
-                    const SizedBox(width: 10),
-                    _stat(Icons.visibility_rounded,
-                        toLocalDigits('$_totalViews'), ''),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _stat(IconData icon, String value, String label) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.16),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.22)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, color: Colors.white, size: 15),
-          const SizedBox(width: 6),
-          Text(
-            label.isEmpty ? value : '$value $label',
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 12,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 
   List<Widget> _buildBody(bool isDark) {
     if (_isLoading) {

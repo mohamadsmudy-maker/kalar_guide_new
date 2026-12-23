@@ -14,7 +14,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final p = PrivacyPolicyText.of(AppLang.code);
-    final card = isDark ? const Color(0xFF1E293B) : Colors.white;
+    final card = isDark ? const Color(0xFF1E1E28) : Colors.white;
     final hairline = isDark ? Colors.white.withValues(alpha: 0.06) : const Color(0xFFE8EDF3);
     final body = TextStyle(
       fontSize: 14,
@@ -25,11 +25,9 @@ class PrivacyPolicyScreen extends StatelessWidget {
     return Directionality(
       textDirection: AppLang.direction,
       child: Scaffold(
-        backgroundColor: isDark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC),
+        backgroundColor: isDark ? const Color(0xFF0F0F14) : const Color(0xFFF5F6FA),
         appBar: AppBar(
           title: Text(p.title),
-          backgroundColor: AppColors.primary,
-          foregroundColor: Colors.white,
         ),
         body: ListView(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),

@@ -324,9 +324,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                                 BorderRadius.circular(16)),
                                       ),
                                       child: Icon(
-                                        AppLang.isRtl
-                                            ? Icons.arrow_forward_rounded
-                                            : Icons.arrow_back_rounded,
+                                        Icons.arrow_back_rounded,
                                         color: isDark ? _gold : _navyBottom,
                                       ),
                                     ),
@@ -367,10 +365,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                         Icon(
                                           last
                                               ? Icons.check_rounded
-                                              : (AppLang.isRtl
-                                                  ? Icons.arrow_back_rounded
-                                                  : Icons
-                                                      .arrow_forward_rounded),
+                                              : Icons.arrow_forward_rounded,
                                           size: 20,
                                         ),
                                       ],

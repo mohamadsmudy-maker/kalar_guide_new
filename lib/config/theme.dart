@@ -33,7 +33,7 @@ class AppTheme {
     bodySmall: TextStyle(fontSize: 11, fontWeight: FontWeight.w500),
     labelLarge: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
     labelMedium: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
-    labelSmall: TextStyle(fontSize: 10, fontWeight: FontWeight.w600),
+    labelSmall: TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
   );
 
   static TextTheme baseTextTheme() => _baseTextTheme;
@@ -108,8 +108,8 @@ class AppTheme {
       hint: AppColors.darkTextTertiary,
       appBarFg: Colors.white,
       navBg: AppColors.darkSurface,
-      navSelected: primaryColor,
-      navUnselected: AppColors.darkTextTertiary,
+      navSelected: AppColors.primaryOnDark,
+      navUnselected: AppColors.darkTextSecondary,
       dialogBg: AppColors.darkCard,
       sheetBg: AppColors.darkCard,
       snackBg: AppColors.darkSurface,
@@ -198,12 +198,24 @@ class AppTheme {
         backgroundColor: surface,
         foregroundColor: appBarFg,
         elevation: 0,
-        scrolledUnderElevation: 0.5,
-        centerTitle: true,
+        scrolledUnderElevation: 0,
+        surfaceTintColor: Colors.transparent,
+        // یەک سەرپەڕە بۆ هەموو ئەپەکە: ناونیشان لە سەرەتای دێڕ، هێڵێکی باریک لە ژێر
+        centerTitle: false,
+        toolbarHeight: 60,
+        shape: Border(bottom: BorderSide(color: border)),
         // ⚠️ titleTextStyle و iconTheme لێرە دانانرێن: ئەگەر ڕەنگیان تێدا بێت،
         // foregroundColor ی هەر شاشەیەک پشتگوێ دەخەن (ئایکۆنی ڕەش لەسەر
         // app bar ی تاریک). ستایلی ناونیشان لە textTheme.titleLarge دێت
         // (18، w800) و ڕەنگەکەی لە foregroundColor.
+      ),
+      tabBarTheme: TabBarThemeData(
+        labelColor: navSelected,
+        unselectedLabelColor: hint,
+        indicatorColor: navSelected,
+        dividerColor: Colors.transparent,
+        labelStyle: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w900),
+        unselectedLabelStyle: textTheme.titleSmall,
       ),
       iconTheme: IconThemeData(
         color: brightness == Brightness.dark ? Colors.white : primaryColor,

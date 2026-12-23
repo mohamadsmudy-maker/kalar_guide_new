@@ -6,7 +6,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../widgets/common/optimized_network_image.dart';
 import 'submit_complaint.dart';
 import '../../l10n/tr.dart';
-import '../../widgets/feedback/widget_text.dart';
 
 /// 📢 دیالۆگی ڕێنمایی سکاڵا (Single Slide Version)
 class ComplaintInstructionDialog {
@@ -256,9 +255,9 @@ class _ComplaintInstructionContentState
                           icon: Icon(_enableButton
                               ? Icons.edit_note_rounded
                               : Icons.lock_clock_rounded),
-                          label: Text(stripEdgeEmoji(tr(_enableButton
-                              ? "کرتە بکە بۆ ناردنی سکاڵا ✅"
-                              : "چاوەڕوانی چالاکبوون..."))),
+                          label: Text(tr(_enableButton
+                              ? "کرتە بکە بۆ ناردنی سکاڵا"
+                              : "چاوەڕوانی چالاکبوون...")),
                           style: FilledButton.styleFrom(
                             backgroundColor: const Color(0xFF0C8466),
                             foregroundColor: Colors.white,

@@ -171,11 +171,9 @@ class _SuggestPlaceScreenState extends State<SuggestPlaceScreen> {
     return Directionality(
       textDirection: AppLang.direction,
       child: Scaffold(
-        backgroundColor: isDark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC),
+        backgroundColor: isDark ? const Color(0xFF0F0F14) : const Color(0xFFF5F6FA),
         appBar: AppBar(
           title: Text(tr('پێشنیاری شوێنی نوێ')),
-          backgroundColor: AppColors.primary,
-          foregroundColor: Colors.white,
         ),
         body: !loggedIn
             ? Center(

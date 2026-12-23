@@ -285,18 +285,7 @@ class _AdminDepartmentsScreenState extends State<AdminDepartmentsScreen> {
         backgroundColor:
         isDark ? const Color(0xFF0A0A0F) : const Color(0xFFF0F4F9),
         appBar: AppBar(
-          title: Text(
-            tr(isVendor ? 'فەرمانگەکەم' : 'بەڕێوەبردنی فەرمانگەکان'),
-            style: const TextStyle(
-              fontWeight: FontWeight.w900,
-              fontSize: 16,
-              color: Colors.white,
-            ),
-          ),
-          backgroundColor: const Color(0xFF0C8466),
-          foregroundColor: Colors.white,
-          elevation: 0,
-          centerTitle: true,
+          title: Text(tr(isVendor ? 'فەرمانگەکەم' : 'بەڕێوەبردنی فەرمانگەکان')),
           actions: [
             IconButton(
               icon: const Icon(Icons.refresh_rounded),

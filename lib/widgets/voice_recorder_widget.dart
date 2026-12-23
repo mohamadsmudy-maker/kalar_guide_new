@@ -265,7 +265,7 @@ class _VoiceRecorderWidgetState extends State<VoiceRecorderWidget> {
               ],
             )
                 : Text(
-              tr('🎤 کلیک بکە بۆ تۆمارکردنی دەنگ'),
+              tr('کلیک بکە بۆ تۆمارکردنی دەنگ'),
               style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,

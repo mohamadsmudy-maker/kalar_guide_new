@@ -7,6 +7,7 @@ import '../../config/app_colors.dart';
 import '../../services/auth_service.dart';
 import '../../services/google_auth_service.dart';
 import '../../l10n/tr.dart';
+import '../../utils/db_errors.dart';
 import '../../utils/place_display.dart';
 import '../legal/privacy_policy_screen.dart';
 import '../../widgets/feedback/app_snack_bar.dart';
@@ -111,14 +112,19 @@ class _AuthScreenState extends State<AuthScreen> {
       final isValid = ok == true;
       setState(() => _storeCodeVerified = isValid);
       _showSnackBar(
-        isValid ? tr('کۆد ڕاستە ✅') : tr('کۆد هەڵەیە ❌'),
+        isValid ? tr('کۆد ڕاستە') : tr('کۆد هەڵەیە'),
         isValid ? AppColors.green : AppColors.red,
       );
     } catch (e) {
       debugPrint('❌ verify_vendor_code: $e');
       if (mounted) {
         setState(() => _storeCodeVerified = false);
-        _showSnackBar(tr('پشکنینی کۆد سەرنەکەوت، دووبارە هەوڵ بدەرەوە'), AppColors.red);
+        _showSnackBar(
+          isTooManyAttempts(e)
+              ? tr('زۆر جار کۆد بە هەڵە نووسرا. ١٥ خولەکی تر هەوڵ بدەرەوە')
+              : tr('پشکنینی کۆد سەرنەکەوت، دووبارە هەوڵ بدەرەوە'),
+          AppColors.red,
+        );
       }
     } finally {
       if (mounted) setState(() => _verifyingCode = false);
@@ -154,35 +160,35 @@ class _AuthScreenState extends State<AuthScreen> {
 
     // ✅ Pshknin
     if (phone.isEmpty || pass.isEmpty) {
-      _showSnackBar(tr('مۆبایل و پاسۆرد پێویستە ⚠'), AppColors.orange);
+      _showSnackBar(tr('مۆبایل و پاسۆرد پێویستە'), AppColors.orange);
       return;
     }
     // تەنها لە تۆمارکردندا درێژی پشکنین دەکرێت، بۆ ئەوەی بەکارهێنەرە کۆنەکان
     // (کە پاسۆردی ٦-٧ پیتییان هەیە) هێشتا بتوانن بچنە ژوورەوە.
     if (_isSignUp && pass.length < _minPasswordLength) {
       _showSnackBar(
-        trf('پاسۆرد دەبێت لانیکەم {0} پیت بێت ⚠', [PlaceDisplay.digits(_minPasswordLength)]),
+        trf('پاسۆرد دەبێت لانیکەم {0} پیت بێت', [PlaceDisplay.digits(_minPasswordLength)]),
         AppColors.orange,
       );
       return;
     }
     if (_isSignUp && pass != _pass2Ctrl.text.trim()) {
-      _showSnackBar(tr('پاسۆردەکان وەک یەک نین ⚠'), AppColors.orange);
+      _showSnackBar(tr('پاسۆردەکان وەک یەک نین'), AppColors.orange);
       return;
     }
     if (phone.length < 10) {
-      _showSnackBar(tr('ژمارەی مۆبایل دروست نییە ⚠'), AppColors.orange);
+      _showSnackBar(tr('ژمارەی مۆبایل دروست نییە'), AppColors.orange);
       return;
     }
 
     if (_isSignUp) {
       if (_selectedRole == 'admin') {
         if (_selectedStore == null) {
-          _showSnackBar(tr('تکایە شوێنەکەت هەڵبژێرە 🏪'), AppColors.orange);
+          _showSnackBar(tr('تکایە شوێنەکەت هەڵبژێرە'), AppColors.orange);
           return;
         }
         if (!_storeCodeVerified) {
-          _showSnackBar(tr('تکایە کۆدی شوێن پشتڕاست بکەرەوە 🔑'), AppColors.orange);
+          _showSnackBar(tr('تکایە کۆدی شوێن پشتڕاست بکەرەوە'), AppColors.orange);
           return;
         }
       } else {
@@ -205,7 +211,12 @@ class _AuthScreenState extends State<AuthScreen> {
       debugPrint('❌ هەڵە: $e');
       // هەڵەی ناوخۆیی (ناوی خشتە، SQL…) نیشانی بەکارهێنەر نادرێت
       if (mounted) {
-        _showSnackBar(tr('هەڵەیەک ڕوویدا، تکایە دووبارە هەوڵ بدەرەوە'), AppColors.red);
+        _showSnackBar(
+          isTooManyAttempts(e)
+              ? tr('زۆر جار پاسۆرد بە هەڵە نووسرا. ١٥ خولەکی تر هەوڵ بدەرەوە')
+              : tr('هەڵەیەک ڕوویدا، تکایە دووبارە هەوڵ بدەرەوە'),
+          AppColors.red,
+        );
       }
     } finally {
       if (mounted) setState(() => _loading = false);
@@ -234,12 +245,12 @@ class _AuthScreenState extends State<AuthScreen> {
       if (!mounted) return;
 
       if (res == 'phone_exists') {
-        _showSnackBar(tr('ئەم ژمارەیە پێشتر تۆمار کراوە ⚠'), AppColors.orange);
+        _showSnackBar(tr('ئەم ژمارەیە پێشتر تۆمار کراوە'), AppColors.orange);
         return;
       }
       if (res != 'ok') {
         setState(() => _storeCodeVerified = false);
-        _showSnackBar(tr('کۆدی شوێن هەڵەیە ❌'), AppColors.red);
+        _showSnackBar(tr('کۆدی شوێن هەڵەیە'), AppColors.red);
         return;
       }
 
@@ -268,7 +279,7 @@ class _AuthScreenState extends State<AuthScreen> {
     if (!mounted) return;
 
     if (res == 'phone_exists') {
-      _showSnackBar(tr('ئەم ژمارەیە پێشتر تۆمار کراوە ⚠'), AppColors.orange);
+      _showSnackBar(tr('ئەم ژمارەیە پێشتر تۆمار کراوە'), AppColors.orange);
       return;
     }
     if (res != 'ok') {
@@ -301,7 +312,7 @@ class _AuthScreenState extends State<AuthScreen> {
 
     final rows = res is List ? res : const [];
     if (rows.isEmpty) {
-      _showSnackBar(tr('مۆبایل یان پاسۆرد هەڵەیە ❌'), AppColors.red);
+      _showSnackBar(tr('مۆبایل یان پاسۆرد هەڵەیە'), AppColors.red);
       return;
     }
     final userRes = Map<String, dynamic>.from(rows.first as Map);
@@ -833,7 +844,7 @@ class _AuthScreenState extends State<AuthScreen> {
           size: 18,
         ),
         label: Text(
-          tr(_storeCodeVerified ? 'کۆد ڕاستە ✅' : 'پشتڕاستکردنەوەی کۆد'),
+          tr(_storeCodeVerified ? 'کۆد ڕاستە' : 'پشتڕاستکردنەوەی کۆد'),
           style: TextStyle(
             color: _storeCodeVerified ? AppColors.green : AppColors.primary,
             fontWeight: FontWeight.w900,

@@ -99,11 +99,7 @@ class _AdminReviewReportsScreenState extends State<AdminReviewReportsScreen> {
       child: Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
-          backgroundColor: _red,
-          foregroundColor: Colors.white,
-          centerTitle: true,
-          title: Text(tr('کۆمێنتە ڕاپۆرتکراوەکان'),
-              style: const TextStyle(fontWeight: FontWeight.w900, color: Colors.white)),
+          title: Text(tr('کۆمێنتە ڕاپۆرتکراوەکان')),
           actions: [IconButton(onPressed: _load, icon: const Icon(Icons.refresh_rounded))],
         ),
         body: _error

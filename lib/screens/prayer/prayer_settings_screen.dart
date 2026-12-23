@@ -123,7 +123,7 @@ class _PrayerSettingsScreenState extends State<PrayerSettingsScreen>
             : ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
-                  _section(tr('🔔 ئاگادارکردنەوە')),
+                  _section(tr('ئاگادارکردنەوە')),
                   if (_notifications && _notifAllowed == false) _notifBlockedCard(),
                   if (_notifications && _exactAlarm == false) _alarmPermissionCard(),
                   _switchTile(
@@ -140,7 +140,7 @@ class _PrayerSettingsScreenState extends State<PrayerSettingsScreen>
                     onTap: () => _push(const AdhanSettingsScreen()),
                   ),
                   const SizedBox(height: 16),
-                  _section(tr('🕌 نوێژی هەینی')),
+                  _section(tr('نوێژی هەینی')),
                   _switchTile(
                     icon: Icons.mosque_rounded,
                     title: tr('بیرخستنەوەی هەینی'),
@@ -151,7 +151,7 @@ class _PrayerSettingsScreenState extends State<PrayerSettingsScreen>
                   if (_friday)
                     _minutesTile(_fridayMinutes, (v) => _set(() => _fridayMinutes = v)),
                   const SizedBox(height: 16),
-                  _section(tr('🌙 ڕەمەزان')),
+                  _section(tr('ڕەمەزان')),
                   _switchTile(
                     icon: Icons.nights_stay_rounded,
                     title: tr('بیرخستنەوەی پارشێو و بەربانگ'),
@@ -162,7 +162,7 @@ class _PrayerSettingsScreenState extends State<PrayerSettingsScreen>
                   if (_ramadan)
                     _minutesTile(_ramadanMinutes, (v) => _set(() => _ramadanMinutes = v)),
                   const SizedBox(height: 16),
-                  _section(tr('🔢 پیشاندان')),
+                  _section(tr('پیشاندان')),
                   _switchTile(
                     icon: Icons.translate_rounded,
                     title: tr('ژمارەی کوردی'),
@@ -171,7 +171,7 @@ class _PrayerSettingsScreenState extends State<PrayerSettingsScreen>
                     onChanged: (v) => _set(() => _kurdishDigits = v),
                   ),
                   const SizedBox(height: 16),
-                  _section(tr('🧪 تاقیکردنەوە')),
+                  _section(tr('تاقیکردنەوە')),
                   _actionTile(
                     icon: Icons.bug_report_rounded,
                     title: tr('تاقیکردنەوەی ئاگادارکردنەوە'),
@@ -365,7 +365,7 @@ class _PrayerSettingsScreenState extends State<PrayerSettingsScreen>
               _leading(icon),
               const SizedBox(width: 12),
               _texts(title, subtitle),
-              const Icon(Icons.arrow_back_ios_rounded, color: _gold, size: 14),
+              const Icon(Icons.arrow_forward_ios_rounded, color: _gold, size: 14),
             ],
           ),
         ),

@@ -46,7 +46,18 @@ class _AdminTickersScreenState extends State<AdminTickersScreen> {
   Future<void> _toggle(NewsTicker t) async {
     setState(() => _busy = '${t.id}');
     try {
-      await TickerService.setActive(t.id, active: !t.isActive);
+      if (t.isActive && t.isExpired()) {
+        // کاتی بەسەرچووە و ئەدمین دووبارە دەیەوێت → ٣ ڕۆژی نوێ
+        await TickerService.upsert({
+          'id': t.id,
+          'expires_at': DateTime.now()
+              .add(const Duration(days: 3))
+              .toUtc()
+              .toIso8601String(),
+        });
+      } else {
+        await TickerService.setActive(t.id, active: !t.isActive);
+      }
       await _load();
     } finally {
       if (mounted) setState(() => _busy = null);
@@ -105,10 +116,7 @@ class _AdminTickersScreenState extends State<AdminTickersScreen> {
       child: Scaffold(
         backgroundColor: const Color(0xFFF4F6F9),
         appBar: AppBar(
-          backgroundColor: const Color(0xFFB71C1C),
-          foregroundColor: Colors.white,
-          title: Text(tr('توڵی هەواڵەکان'),
-              style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
+          title: Text(tr('توڵی هەواڵەکان')),
           actions: [
             IconButton(
               icon: const Icon(Icons.refresh_rounded),
@@ -188,7 +196,9 @@ class _AdminTickersScreenState extends State<AdminTickersScreen> {
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: t.isActive ? const Color(0xFFEF9A9A) : Colors.grey.shade300,
+          color: t.isActive && !t.isExpired()
+              ? const Color(0xFFEF9A9A)
+              : Colors.grey.shade300,
           width: 1.5,
         ),
       ),
@@ -207,7 +217,9 @@ class _AdminTickersScreenState extends State<AdminTickersScreen> {
                       fontWeight: FontWeight.bold,
                       fontSize: 14,
                       height: 1.5,
-                      color: t.isActive ? const Color(0xFFB71C1C) : Colors.grey.shade600,
+                      color: t.isActive && !t.isExpired()
+                          ? const Color(0xFFB71C1C)
+                          : Colors.grey.shade600,
                     ),
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
@@ -225,11 +237,34 @@ class _AdminTickersScreenState extends State<AdminTickersScreen> {
                       ),
                     )
                   : Switch(
-                      value: t.isActive,
+                      value: t.isActive && !t.isExpired(),
                       activeThumbColor: const Color(0xFFB71C1C),
                       onChanged: (_) => _toggle(t),
                     ),
             ],
+          ),
+          Padding(
+            padding: const EdgeInsets.only(top: 2, bottom: 4),
+            child: Row(
+              children: [
+                Icon(
+                  t.isExpired()
+                      ? Icons.timer_off_rounded
+                      : Icons.timer_outlined,
+                  size: 16,
+                  color: Colors.grey.shade600,
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  _expiryLabel(t),
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.grey.shade700,
+                  ),
+                ),
+              ],
+            ),
           ),
           Row(
             children: [
@@ -262,6 +297,16 @@ class _AdminTickersScreenState extends State<AdminTickersScreen> {
         ],
       ),
     );
+  }
+
+  static String _expiryLabel(NewsTicker t) {
+    final end = t.expiresAt;
+    if (end == null) return tr('بێ کۆتایی');
+    if (t.isExpired()) return tr('کاتی بەسەرچووە');
+    final left = end.difference(DateTime.now());
+    return left.inHours >= 24
+        ? trf('{0} ڕۆژی ماوە', [AppLang.localDigits('${left.inDays}')])
+        : trf('{0} کاتژمێری ماوە', [AppLang.localDigits('${left.inHours + 1}')]);
   }
 
   Widget _langChip(String code, String text) {
@@ -301,6 +346,9 @@ class _TickerEditSheetState extends State<_TickerEditSheet> {
   final _faCtrl = TextEditingController();
   final _orderCtrl = TextEditingController();
   bool _isActive = true;
+
+  /// ماوەی پیشاندان بە کاتژمێر؛ null = وەک خۆی، ٠ = بێ کۆتایی
+  int? _hours;
   bool _saving = false;
   bool _translating = false;
 
@@ -347,6 +395,8 @@ class _TickerEditSheetState extends State<_TickerEditSheet> {
       _orderCtrl.text = widget.ticker!.displayOrder.toString();
       _isActive = widget.ticker!.isActive;
     }
+    // هەواڵی نوێ یان بەسەرچوو: ٣ ڕۆژ
+    if (!_isEdit || widget.ticker!.isExpired()) _hours = 72;
   }
 
   @override
@@ -370,6 +420,13 @@ class _TickerEditSheetState extends State<_TickerEditSheet> {
         'text_fa': _faCtrl.text.trim(),
         'is_active': _isActive,
         'display_order': int.tryParse(_orderCtrl.text.trim()) ?? 0,
+        if (_hours != null)
+          'expires_at': _hours == 0
+              ? null
+              : DateTime.now()
+                  .add(Duration(hours: _hours!))
+                  .toUtc()
+                  .toIso8601String(),
       };
       if (_isEdit) data['id'] = widget.ticker!.id;
       await TickerService.upsert(data);
@@ -437,6 +494,28 @@ class _TickerEditSheetState extends State<_TickerEditSheet> {
                 rtl: false,
               ),
               const SizedBox(height: 16),
+              Text(tr('ماوەی پیشاندان'),
+                  style: const TextStyle(fontWeight: FontWeight.bold)),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  for (final (hours, label) in [
+                    (6, trf('{0} کاتژمێر', [AppLang.localDigits('6')])),
+                    (24, trf('{0} ڕۆژ', [AppLang.localDigits('1')])),
+                    (72, trf('{0} ڕۆژ', [AppLang.localDigits('3')])),
+                    (168, trf('{0} ڕۆژ', [AppLang.localDigits('7')])),
+                    (0, tr('بێ کۆتایی')),
+                  ])
+                    ChoiceChip(
+                      label: Text(label),
+                      selected: _hours == hours,
+                      onSelected: (_) => setState(() => _hours = hours),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 12),
               Row(
                 children: [
                   Expanded(

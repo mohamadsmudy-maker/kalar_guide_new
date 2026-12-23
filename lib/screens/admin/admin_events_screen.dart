@@ -165,54 +165,19 @@ class _AdminEventsScreenState extends State<AdminEventsScreen>
         backgroundColor:
         isDark ? const Color(0xFF0F0F14) : const Color(0xFFF4F6F9),
         appBar: AppBar(
-          backgroundColor: isDark ? const Color(0xFF1A1B2E) : AppColors.primary,
-          foregroundColor: Colors.white,
-          elevation: 0,
-          scrolledUnderElevation: 0,
-          centerTitle: true,
-          title: Text(
-            tr('بەڕێوەبردنی ڕووداوەکان'),
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 16,
-              fontWeight: FontWeight.w900,
-            ),
-          ),
+          title: Text(tr('بەڕێوەبردنی ڕووداوەکان')),
           actions: [
             IconButton(
               icon: const Icon(Icons.refresh_rounded),
               onPressed: _loadData,
             ),
           ],
-          bottom: PreferredSize(
-            preferredSize: const Size.fromHeight(58),
-            child: Container(
-              margin: const EdgeInsets.fromLTRB(16, 0, 16, 10),
-              padding: const EdgeInsets.all(4),
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.16),
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: TabBar(
-                controller: _tabController,
-                indicatorSize: TabBarIndicatorSize.tab,
-                dividerColor: Colors.transparent,
-                indicator: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                labelColor: AppColors.primary,
-                unselectedLabelColor: Colors.white,
-                labelStyle: const TextStyle(
-                  fontWeight: FontWeight.w900,
-                  fontSize: 13,
-                ),
-                tabs: [
+          bottom: TabBar(
+controller: _tabController,
+tabs: [
                   Tab(height: 40, text: trf('داهاتوو ({0})', [_upcoming.length])),
                   Tab(height: 40, text: trf('ڕابردوو ({0})', [_past.length])),
                 ],
-              ),
-            ),
           ),
         ),
         body: _loading

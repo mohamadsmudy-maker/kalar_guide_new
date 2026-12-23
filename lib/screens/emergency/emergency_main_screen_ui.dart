@@ -17,12 +17,9 @@ extension _EmergencyScreenStateUi on _EmergencyScreenState {
       orElse: () => 0,
     );
 
-    return SliverAppBar(
-      expandedHeight: 180,
-      pinned: true,
-      backgroundColor: const Color(0xFFDC3545),
-      foregroundColor: Colors.white,
-      elevation: 0,
+    return SliverPageBar(
+      title: tr('ژمارەکانی فریاکەوتن'),
+      subtitle: trf('{0} ژمارە', [AppLang.localDigits('$count')]),
       actions: [
         IconButton(
           icon: const Icon(Icons.refresh_rounded),
@@ -30,139 +27,6 @@ extension _EmergencyScreenStateUi on _EmergencyScreenState {
           tooltip: tr('نوێکردنەوە'),
         ),
       ],
-      flexibleSpace: FlexibleSpaceBar(
-        background: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [Color(0xFFB0283A), Color(0xFFDC3545), Color(0xFFE35D6A)],
-              begin: Alignment.topRight,
-              end: Alignment.bottomLeft,
-            ),
-          ),
-          child: Stack(
-            children: [
-              // …decorative circles unchanged…
-              Positioned(
-                top: -50,
-                right: -50,
-                child: AnimatedBuilder(
-                  animation: _pulseController,
-                  builder: (_, __) => Transform.scale(
-                    scale: _pulseAnimation.value,
-                    child: Container(
-                      width: 200,
-                      height: 200,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Colors.white.withValues(alpha: 0.08),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              Positioned(
-                bottom: -30,
-                left: -30,
-                child: Container(
-                  width: 130,
-                  height: 130,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: Colors.white.withValues(alpha: 0.06),
-                  ),
-                ),
-              ),
-              SafeArea(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 60, 20, 16),
-                  child: Row(
-                    children: [
-                      AnimatedBuilder(
-                        animation: _pulseController,
-                        builder: (_, __) => Transform.scale(
-                          scale: 1.0 + (_pulseAnimation.value - 1.0) * 0.6,
-                          child: Container(
-                            padding: const EdgeInsets.all(14),
-                            decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: 0.25),
-                              borderRadius: BorderRadius.circular(18),
-                              border: Border.all(
-                                color: Colors.white.withValues(alpha: 0.4),
-                                width: 2,
-                              ),
-                            ),
-                            child: const Icon(
-                              Icons.emergency_rounded,
-                              color: Colors.white,
-                              size: 32,
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              tr('ژمارەکانی فریاکەوتن'),
-                              style: const TextStyle(
-                                fontSize: 24,
-                                fontWeight: FontWeight.w900,
-                                color: Colors.white,
-                              ),
-                            ),
-                            const SizedBox(height: 6),
-                            Row(
-                              children: [
-                                _pill(
-                                  icon: Icons.phone_rounded,
-                                  label: trf('{0} ژمارە', [AppLang.localDigits('$count')]),
-                                ),
-                                const SizedBox(width: 8),
-                                _pill(
-                                  icon: Icons.access_time_filled_rounded,
-                                  label: tr('٢٤/٧'),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _pill({required IconData icon, required String label}) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.25),
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, color: Colors.white, size: 12),
-          const SizedBox(width: 4),
-          Text(
-            tr(label),
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 12,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ],
-      ),
     );
   }
 
@@ -170,86 +34,18 @@ extension _EmergencyScreenStateUi on _EmergencyScreenState {
   // Filters
   // ───────────────────────────────────────────────────────
   Widget _buildFilters(bool isDark, EmergencyFilter filter) {
-    return SizedBox(
-      height: 44,
-      child: ListView.builder(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        itemCount: EmergencyCategories.all.length,
-        itemBuilder: (context, i) {
-          final cat = EmergencyCategories.all[i];
-          final selected = filter.category == cat.key;
-
-          return Padding(
-            padding: const EdgeInsetsDirectional.only(end: 8),
-            child: GestureDetector(
-              onTap: () {
-                HapticFeedback.selectionClick();
-                ref.read(emergencyFilterProvider.notifier).setCategory(cat.key);
-              },
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 220),
-                padding:
-                const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                decoration: BoxDecoration(
-                  gradient: selected
-                      ? LinearGradient(
-                    colors: [
-                      cat.color,
-                      cat.color.withValues(alpha: 0.7),
-                    ],
-                  )
-                      : null,
-                  color: selected
-                      ? null
-                      : (isDark ? const Color(0xFF1A1A22) : Colors.white),
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(
-                    color: selected
-                        ? Colors.transparent
-                        : (isDark
-                        ? Colors.white.withValues(alpha: 0.08)
-                        : Colors.grey.shade200),
-                  ),
-                  boxShadow: selected
-                      ? [
-                    BoxShadow(
-                      color: cat.color.withValues(alpha: 0.4),
-                      blurRadius: 12,
-                      offset: const Offset(0, 4),
-                      spreadRadius: -2,
-                    ),
-                  ]
-                      : null,
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      cat.iconData,
-                      size: 14,
-                      color: selected
-                          ? Colors.white
-                          : cat.color,
-                    ),
-                    const SizedBox(width: 6),
-                    Text(
-                      tr(cat.getName('ku')),
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w900,
-                        color: selected
-                            ? Colors.white
-                            : (isDark ? Colors.white70 : Colors.grey.shade700),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          );
-        },
-      ),
+    return FilterPillRow(
+      children: [
+        for (final cat in EmergencyCategories.all)
+          FilterPill(
+            label: tr(cat.getName('ku')),
+            icon: cat.iconData,
+            color: cat.key == 'all' ? null : cat.color,
+            selected: filter.category == cat.key,
+            onTap: () =>
+                ref.read(emergencyFilterProvider.notifier).setCategory(cat.key),
+          ),
+      ],
     );
   }
 

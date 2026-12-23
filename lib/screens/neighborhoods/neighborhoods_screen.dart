@@ -1,3 +1,5 @@
+import '../../widgets/common/app_search_field.dart';
+import '../../widgets/common/page_header.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -167,98 +169,9 @@ class _NeighborhoodsScreenState extends State<NeighborhoodsScreen> {
   // 🎨 AppBar
   // ═══════════════════════════════════════════════════════════
   Widget _buildAppBar(bool isDark) {
-    return SliverAppBar(
-      expandedHeight: 200.0,
-      floating: false,
-      pinned: true,
-      elevation: 0,
-      backgroundColor: AppColors.green,
-      leading: IconButton(
-        icon: const Icon(
-          Icons.arrow_back_ios_new_rounded,
-          color: Colors.white,
-        ),
-        onPressed: () => Navigator.pop(context),
-      ),
-      flexibleSpace: FlexibleSpaceBar(
-        centerTitle: true,
-        titlePadding: const EdgeInsets.only(
-          bottom: 20,
-          left: 16,
-          right: 16,
-        ),
-        title: Text(
-          tr('گەڕەکانی کەلار'),
-          style: const TextStyle(
-            fontWeight: FontWeight.w900,
-            color: Colors.white,
-            fontSize: 22,
-            shadows: [
-              Shadow(
-                color: Colors.black45,
-                blurRadius: 6,
-                offset: Offset(0, 2),
-              ),
-            ],
-          ),
-        ),
-        background: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [AppColors.green, AppColors.primary],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-          ),
-          child: Stack(
-            children: [
-              Positioned(
-                right: -20,
-                bottom: -10,
-                child: Icon(
-                  Icons.location_city_rounded,
-                  size: 180,
-                  color: Colors.white.withValues(alpha: 0.1),
-                ),
-              ),
-              SafeArea(
-                child: Align(
-                  alignment: Alignment.topCenter,
-                  child: Padding(
-                    padding: const EdgeInsets.only(top: 30),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.all(12),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.2),
-                            shape: BoxShape.circle,
-                          ),
-                          child: const Icon(
-                            Icons.location_city_rounded,
-                            color: Colors.white,
-                            size: 36,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          trf('{0} گەڕەک', [PlaceDisplay.digits(_neighborhoods.length)]),
-                          style: const TextStyle(
-                            color: Colors.white70,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
+    return SliverPageBar(
+      title: tr('گەڕەکانی کەلار'),
+      subtitle: trf('{0} گەڕەک', [PlaceDisplay.digits(_neighborhoods.length)]),
     );
   }
 
@@ -365,52 +278,10 @@ class _NeighborhoodsScreenState extends State<NeighborhoodsScreen> {
     return SliverToBoxAdapter(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 10, 16, 20),
-        child: Container(
-          decoration: BoxDecoration(
-            color: isDark ? AppColors.darkCard : AppColors.surface,
-            borderRadius: BorderRadius.circular(16),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black
-                    .withValues(alpha: isDark ? 0.3 : 0.05),
-                blurRadius: 10,
-                offset: const Offset(0, 5),
-              ),
-            ],
-          ),
-          child: TextField(
-            controller: _searchController,
-            onChanged: _filterNeighborhoods,
-            style: TextStyle(
-              color: isDark ? Colors.white : AppColors.textPrimary,
-            ),
-            decoration: InputDecoration(
-              hintText: tr('گەڕان بۆ گەڕەک...'),
-              hintStyle: TextStyle(
-                color: isDark ? Colors.white54 : Colors.grey.shade600,
-              ),
-              prefixIcon: const Icon(
-                Icons.search_rounded,
-                color: AppColors.primary,
-              ),
-              suffixIcon: _searchController.text.isNotEmpty
-                  ? IconButton(
-                icon: Icon(
-                  Icons.close_rounded,
-                  size: 18,
-                  color: isDark ? Colors.white54 : Colors.grey,
-                ),
-                onPressed: () {
-                  _searchController.clear();
-                  _filterNeighborhoods('');
-                },
-              )
-                  : null,
-              border: InputBorder.none,
-              contentPadding:
-              const EdgeInsets.symmetric(vertical: 16),
-            ),
-          ),
+        child: AppSearchField(
+controller: _searchController,
+hint: tr('گەڕان بۆ گەڕەک...'),
+onChanged: _filterNeighborhoods,
         ),
       ),
     );

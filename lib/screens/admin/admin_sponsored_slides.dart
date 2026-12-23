@@ -109,11 +109,7 @@ class _AdminSponsoredSlidesScreenState extends State<AdminSponsoredSlidesScreen>
       child: Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
-          backgroundColor: _orange,
-          foregroundColor: Colors.white,
-          centerTitle: true,
-          title: Text(tr('سلایدی ڕیکلام'),
-              style: const TextStyle(fontWeight: FontWeight.w900, color: Colors.white)),
+          title: Text(tr('سلایدی ڕیکلام')),
           actions: [IconButton(onPressed: _load, icon: const Icon(Icons.refresh_rounded))],
         ),
         floatingActionButton: FloatingActionButton.extended(
@@ -370,10 +366,7 @@ class _SponsoredSlideEditorState extends State<SponsoredSlideEditor> {
       textDirection: AppLang.direction,
       child: Scaffold(
         appBar: AppBar(
-          backgroundColor: _orange,
-          foregroundColor: Colors.white,
-          title: Text(tr(widget.slide == null ? 'ڕیکلامی نوێ' : 'دەستکاریی ڕیکلام'),
-              style: const TextStyle(fontWeight: FontWeight.w900, color: Colors.white)),
+          title: Text(tr(widget.slide == null ? 'ڕیکلامی نوێ' : 'دەستکاریی ڕیکلام')),
         ),
         body: ListView(
           padding: const EdgeInsets.all(16),
@@ -408,7 +401,7 @@ class _SponsoredSlideEditorState extends State<SponsoredSlideEditor> {
                   subtitle: Text(tr(_source == 'place'
                       ? 'کرتەکردن لە ڕیکلامەکە پەیجی شوێنەکە دەکاتەوە'
                       : 'کرتەکردن لە ڕیکلامەکە هەواڵەکە دەکاتەوە')),
-                  trailing: const Icon(Icons.chevron_left_rounded),
+                  trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: _pickLinked,
                 ),
               ),

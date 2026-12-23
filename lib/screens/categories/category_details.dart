@@ -1,3 +1,5 @@
+import '../../widgets/common/app_search_field.dart';
+import '../../widgets/common/page_header.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -89,92 +91,7 @@ class _CategoryDetailsScreenState extends State<CategoryDetailsScreen>
             // ═══════════════════════════════════════════
             // 🎯 هێدەری پریمیۆم
             // ═══════════════════════════════════════════
-            SliverAppBar(
-              expandedHeight: 130,
-              pinned: true,
-              backgroundColor:
-              isDark ? const Color(0xFF1A1A22) : Colors.white,
-              foregroundColor:
-              isDark ? Colors.white : AppColors.primary,
-              elevation: 0,
-              scrolledUnderElevation: 0,
-              flexibleSpace: FlexibleSpaceBar(
-                background: Container(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: isDark
-                          ? [
-                        const Color(0xFF1A1A22),
-                        const Color(0xFF252530),
-                      ]
-                          : [
-                        Colors.white,
-                        AppColors.primary.withValues(alpha: 0.08),
-                      ],
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                    ),
-                  ),
-                  child: SafeArea(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 60, 20, 16),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          Row(
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.all(10),
-                                decoration: BoxDecoration(
-                                  gradient: LinearGradient(
-                                    colors: [
-                                      AppColors.primary,
-                                      Color.lerp(AppColors.primary,
-                                          Colors.white, 0.2)!,
-                                    ],
-                                  ),
-                                  borderRadius: BorderRadius.circular(14),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: AppColors.primary
-                                          .withValues(alpha: 0.4),
-                                      blurRadius: 14,
-                                      offset: const Offset(0, 5),
-                                    ),
-                                  ],
-                                ),
-                                child: const Icon(
-                                  Icons.category_rounded,
-                                  color: Colors.white,
-                                  size: 22,
-                                ),
-                              ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Text(
-                                  tr(widget.categoryName),
-                                  style: TextStyle(
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.w900,
-                                    color: isDark
-                                        ? Colors.white
-                                        : const Color(0xFF1A1A2E),
-                                    letterSpacing: 0.2,
-                                  ),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
+            SliverPageBar(title: tr(widget.categoryName)),
 
             // ═══════════════════════════════════════════
             // 🔍 گەڕان
@@ -291,70 +208,10 @@ class _CategoryDetailsScreenState extends State<CategoryDetailsScreen>
   // 🔍 بارێکی گەڕان
   // ═══════════════════════════════════════════════════════════
   Widget _buildSearchBar(bool isDark) {
-    return Container(
-      height: 54,
-      decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1A1A22) : Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: _searchQuery.isNotEmpty
-              ? AppColors.primary.withValues(alpha: 0.4)
-              : Colors.transparent,
-          width: 2,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.05),
-            blurRadius: 14,
-            offset: const Offset(0, 5),
-            spreadRadius: -3,
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          const SizedBox(width: 16),
-          const Icon(
-            Icons.search_rounded,
-            color: AppColors.primary,
-            size: 20,
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: TextField(
-              controller: _searchCtrl,
-              onChanged: (val) =>
-                  setState(() => _searchQuery = val.trim()),
-              style: TextStyle(
-                color: isDark ? Colors.white : Colors.black87,
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-              ),
-              decoration: InputDecoration(
-                hintText: tr('گەڕان بەدوای شوێن...'),
-                hintStyle: TextStyle(
-                  fontSize: 13,
-                  color: isDark ? Colors.white60 : Colors.grey.shade600,
-                ),
-                border: InputBorder.none,
-              ),
-            ),
-          ),
-          if (_searchQuery.isNotEmpty)
-            IconButton(
-              icon: Icon(
-                Icons.close_rounded,
-                size: 18,
-                color: isDark ? Colors.white54 : Colors.grey,
-              ),
-              onPressed: () {
-                _searchCtrl.clear();
-                setState(() => _searchQuery = '');
-              },
-            ),
-          const SizedBox(width: 6),
-        ],
-      ),
+    return AppSearchField(
+controller: _searchCtrl,
+hint: tr('گەڕان بەدوای شوێن...'),
+onChanged: (v) => setState(() => _searchQuery = v.trim()),
     );
   }
 

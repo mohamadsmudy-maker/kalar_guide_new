@@ -1,3 +1,4 @@
+import '../../widgets/common/page_header.dart';
 import '../../config/app_links.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -10,6 +11,7 @@ import '../../config/app_colors.dart';
 import '../../config/theme_provider.dart';
 import '../../services/auth_service.dart';
 import '../auth/auth_screen.dart';
+import 'change_password_sheet.dart';
 import '../favorites/favorites_screen.dart';
 import '../settings/settings_screen.dart';
 import '../about/about_screen.dart';
@@ -241,7 +243,7 @@ class _ProfileScreenState extends State<ProfileScreen>
   }
 
   Color _surface(bool isDark) =>
-      isDark ? const Color(0xFF1E293B) : Colors.white;
+      isDark ? const Color(0xFF1E1E28) : Colors.white;
   Color _text(bool isDark) => isDark ? Colors.white : const Color(0xFF1E293B);
   Color _sub(bool isDark) => isDark ? Colors.white54 : Colors.grey.shade600;
 
@@ -258,7 +260,7 @@ class _ProfileScreenState extends State<ProfileScreen>
       textDirection: AppLang.direction,
       child: Scaffold(
         backgroundColor:
-            isDark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC),
+            isDark ? const Color(0xFF0F0F14) : const Color(0xFFF5F6FA),
         body: RefreshIndicator(
           color: AppColors.primary,
           onRefresh: _manualRefresh,
@@ -306,6 +308,13 @@ class _ProfileScreenState extends State<ProfileScreen>
                               subtitle: tr('زمان، فۆنت، ڕەنگ'),
                               onTap: () => _push(const SettingsScreen()),
                             ),
+                            if (isLogged)
+                              _GroupRow(
+                                icon: Icons.lock_reset_rounded,
+                                title: tr('گۆڕینی پاسۆرد'),
+                                subtitle: tr('پاسۆردی هەژمارەکەت'),
+                                onTap: _changePassword,
+                              ),
                             const _GroupRow.themeSwitch(),
                             _GroupRow(
                               icon: Icons.share_rounded,
@@ -403,53 +412,17 @@ class _ProfileScreenState extends State<ProfileScreen>
   }
 
   Widget _buildAppBar(bool isDark) {
-    return SliverAppBar(
-      expandedHeight: 100,
-      pinned: true,
-      backgroundColor: isDark ? const Color(0xFF1E293B) : AppColors.primary,
-      foregroundColor: Colors.white,
-      elevation: 0,
+    return SliverPageBar(
+      title: tr('پرۆفایل'),
       actions: [
         IconButton(
           icon: _refreshing
-              ? const SizedBox(
-                  width: 18,
-                  height: 18,
-                  child: CircularProgressIndicator(
-                      strokeWidth: 2, color: Colors.white),
-                )
+              ? const BarSpinner()
               : const Icon(Icons.refresh_rounded),
           onPressed: _refreshing ? null : _manualRefresh,
           tooltip: tr('نوێکردنەوە'),
         ),
-        const SizedBox(width: 8),
       ],
-      flexibleSpace: FlexibleSpaceBar(
-        title: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.2),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: const Icon(Icons.person_rounded,
-                  color: Colors.white, size: 18),
-            ),
-            const SizedBox(width: 10),
-            Text(
-              tr('پرۆفایل'),
-              style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w900,
-                  color: Colors.white,
-                  letterSpacing: 0.3),
-            ),
-          ],
-        ),
-        centerTitle: true,
-      ),
     );
   }
 
@@ -547,7 +520,7 @@ class _ProfileScreenState extends State<ProfileScreen>
         decoration: BoxDecoration(
           gradient: LinearGradient(
             colors: isDark
-                ? const [Color(0xFF1E293B), Color(0xFF334155)]
+                ? const [Color(0xFF1E1E28), Color(0xFF2A2A35)]
                 : [Colors.white, AppColors.primary.withValues(alpha: 0.05)],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
@@ -634,7 +607,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                         HapticFeedback.selectionClick();
                         Clipboard.setData(ClipboardData(text: phone));
                         _snack(
-                            tr('📋 ژمارە کۆپی کرا'), const Color(0xFF0C8466));
+                            tr('ژمارە کۆپی کرا'), const Color(0xFF0C8466));
                       },
                       child: Container(
                         padding: const EdgeInsets.symmetric(
@@ -904,9 +877,7 @@ class _ProfileScreenState extends State<ProfileScreen>
               const SizedBox(width: 14),
               _rowTexts(r.title, r.subtitle, isDark, badge: r.badge),
               Icon(
-                AppLang.isRtl
-                    ? Icons.chevron_left_rounded
-                    : Icons.chevron_right_rounded,
+ Icons.chevron_right_rounded,
                 color: isDark ? Colors.white30 : const Color(0xFFB4B9C6),
                 size: 22,
               ),
@@ -1091,6 +1062,12 @@ class _ProfileScreenState extends State<ProfileScreen>
     );
   }
 
+  Future<void> _changePassword() async {
+    if (await showChangePasswordSheet(context)) {
+      _snack(tr('پاسۆردەکەت گۆڕدرا'), const Color(0xFF0C8466));
+    }
+  }
+
   Future<void> _showLogoutDialog() async {
     HapticFeedback.mediumImpact();
 
@@ -1142,11 +1119,11 @@ class _ProfileScreenState extends State<ProfileScreen>
         _favoritesCount = 0;
         _complaintsCount = 0;
       });
-      _snack(tr('✅ بە سەرکەوتوویی چوویتە دەرەوە'), const Color(0xFF0C8466));
+      _snack(tr('بە سەرکەوتوویی چوویتە دەرەوە'), const Color(0xFF0C8466));
       await _loadAll();
     } catch (e) {
       debugPrint('❌ Logout error: $e');
-      _snack(tr('⚠️ چوونەدەرەوە سەرنەکەوت، دووبارە هەوڵبدەوە'),
+      _snack(tr('چوونەدەرەوە سەرنەکەوت، دووبارە هەوڵبدەوە'),
           const Color(0xFFDC3545));
     } finally {
       if (mounted) setState(() => _loggingOut = false);
@@ -1210,7 +1187,7 @@ class _ProfileScreenState extends State<ProfileScreen>
       );
     } catch (e) {
       debugPrint('❌ Share error: $e');
-      _snack(tr('⚠️ نەتوانرا هاوبەش بکرێت'), const Color(0xFFDC3545));
+      _snack(tr('نەتوانرا هاوبەش بکرێت'), const Color(0xFFDC3545));
     }
   }
 

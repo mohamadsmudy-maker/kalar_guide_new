@@ -211,7 +211,7 @@ class AdminToday {
       rows.addAll(page);
       if (page.length < _pageSize) break;
     }
-    final skipped = await _skipped();
+    final skipped = await skippedPlaces();
     return [
       for (final p in IncompletePlace.from(rows))
         if (!skipped.contains('${p.id}')) p,
@@ -245,11 +245,11 @@ class AdminToday {
         .setString(_doneKey, '${PharmacyDutyService.dateKey(n)}|$count');
   }
 
-  static Future<Set<String>> _skipped() async =>
+  static Future<Set<String>> skippedPlaces() async =>
       ((await SharedPreferences.getInstance()).getStringList(_skipKey) ?? const []).toSet();
 
   static Future<void> skipPlace(Object id) async => (await SharedPreferences.getInstance())
-      .setStringList(_skipKey, [...{...await _skipped(), '$id'}]);
+      .setStringList(_skipKey, [...{...await skippedPlaces(), '$id'}]);
 }
 
 /// ژمارەی تەلەفۆن: ژمارەی کوردی/فارسی → ئینگلیزی، بێ بۆشایی و هێڵ.

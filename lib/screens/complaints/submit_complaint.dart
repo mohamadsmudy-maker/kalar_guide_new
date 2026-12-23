@@ -12,6 +12,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart' as gmaps;
 import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:uuid/uuid.dart';
 
 import '../../config/app_colors.dart';
 import '../../services/app_control.dart';
@@ -131,6 +132,7 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
 
   bool _isSubmitting = false;
   bool _submitted = false;
+  final String _clientRef = const Uuid().v4();
   bool _isDraft = false;
   String _submitStage = '';
   double _uploadProgress = 0;
@@ -230,7 +232,7 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
 
     try {
       if (!await Geolocator.isLocationServiceEnabled()) {
-        _setLoc(_LocIssue.serviceOff, 'لۆکەیشن (GPS) کوژاوەتەوە ⚠');
+        _setLoc(_LocIssue.serviceOff, 'لۆکەیشن (GPS) کوژاوەتەوە');
         return;
       }
 
@@ -239,7 +241,7 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
         permission = await Geolocator.requestPermission();
       }
       if (permission == LocationPermission.denied) {
-        _setLoc(_LocIssue.denied, 'مۆڵەتی لۆکەیشن ڕەتکرایەوە ❌');
+        _setLoc(_LocIssue.denied, 'مۆڵەتی لۆکەیشن ڕەتکرایەوە');
         return;
       }
       if (permission == LocationPermission.deniedForever) {
@@ -271,7 +273,7 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
           _accuracy = null;
         });
         _setLoc(_LocIssue.mocked,
-            'لۆکەیشنی ساختە دۆزرایەوە — تکایە GPSی ڕاستەقینە بەکاربهێنە 🚫');
+            'لۆکەیشنی ساختە دۆزرایەوە — تکایە GPSی ڕاستەقینە بەکاربهێنە');
         return;
       }
 
@@ -281,7 +283,7 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
         _accuracy = position.accuracy;
         _locIssue = _LocIssue.none;
         _locationBusy = false;
-        _locationStatusText = 'لۆکەیشنی GPS وەرگیرا ✓';
+        _locationStatusText = 'لۆکەیشنی GPS وەرگیرا';
       });
 
       _mapController?.animateCamera(
@@ -521,7 +523,7 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
   // ═══════════════════════════════════════════════════════════
   Future<void> _handleImagePicking() async {
     if (_images.length >= _maxImages) {
-      _showSnackBar(trf('تەنها دەتوانیت تا {0} وێنە زیاد بکەیت ⚠', [_ku(_maxImages)]),
+      _showSnackBar(trf('تەنها دەتوانیت تا {0} وێنە زیاد بکەیت', [_ku(_maxImages)]),
           const Color(0xFFAD5F1C));
       return;
     }
@@ -673,18 +675,18 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
     FocusScope.of(context).unfocus();
 
     if (_type == null) {
-      _fail('تکایە جۆری کێشە دیاری بکە ⚠');
+      _fail('تکایە جۆری کێشە دیاری بکە');
       return;
     }
     if (_images.isEmpty) {
-      _fail('تکایە لانیکەم یەک وێنە هەڵبژێرە ⚠', scrollTo: _imageKey);
+      _fail('تکایە لانیکەم یەک وێنە هەڵبژێرە', scrollTo: _imageKey);
       return;
     }
     if (!_hasLocation) {
       _fail(
         _locIssue == _LocIssue.mocked
-            ? 'لۆکەیشنی ساختە قبوڵ ناکرێت 🚫'
-            : 'تکایە چاوەڕێ بکە تا لۆکەیشن دەدۆزرێتەوە 📍',
+            ? 'لۆکەیشنی ساختە قبوڵ ناکرێت'
+            : 'تکایە چاوەڕێ بکە تا لۆکەیشن دەدۆزرێتەوە',
         scrollTo: _mapKey,
       );
       return;
@@ -694,7 +696,7 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
     if (_type!.needsDescription &&
         desc.length < _minDescForOther &&
         _voicePath == null) {
-      _fail('بۆ «کێشەی تر» تکایە وەسفێکی کورت بنووسە یان دەنگ تۆمار بکە ✍',
+      _fail('بۆ «کێشەی تر» تکایە وەسفێکی کورت بنووسە یان دەنگ تۆمار بکە',
           scrollTo: _descKey);
       return;
     }
@@ -722,6 +724,8 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
     // ستوونە سەرەکییەکان (بێ وێنە و دەنگ) — بۆ ناردن یان هەڵگرتن بێ ئینتەرنێت
     final base = <String, dynamic>{
       if (userId != null && userId.isNotEmpty) 'user_id': userId,
+      // هەمان ناسنامە بۆ دووبارە ناردنەوە: سێرڤەر تەنها یەکجار پاشەکەوتی دەکات
+      'client_ref': _clientRef,
       'title': _type!.name,
       'description': desc,
       'category': _type!.name,
@@ -801,36 +805,43 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
         if (voiceUrl != null && voiceUrl.isNotEmpty) 'voice_url': voiceUrl,
       };
 
-      await Supabase.instance.client
-          .from('complaints')
-          .insert(data)
-          .timeout(const Duration(seconds: 30));
+      try {
+        await Supabase.instance.client
+            .from('complaints')
+            .insert(data)
+            .timeout(const Duration(seconds: 30));
+      } on PostgrestException catch (e) {
+        if (!ComplaintQueue.isAlreadySaved(e)) rethrow;
+      }
 
       _submitted = true;
       _draftDebounce?.cancel();
       await _clearDraft();
-      _setStage('تەواو ✓', 1);
+      _setStage('تەواو', 1);
 
       if (!mounted) return;
       HapticFeedback.heavyImpact();
       if (voiceFailed) {
         _showSnackBar(
-            tr('سکاڵا نێردرا، بەڵام دەنگەکە نەنێردرا ⚠'), const Color(0xFFAD5F1C));
+            tr('سکاڵا نێردرا، بەڵام دەنگەکە نەنێردرا'), const Color(0xFFAD5F1C));
       }
       _showSuccessDialog();
     } on PostgrestException catch (e) {
       debugPrint('❌ Postgrest error: ${e.message}');
       if (!mounted) return;
       final m = e.message;
-      if (m.contains('voice_url')) {
-        _showSnackBar(tr('⚠️ ستوونی voice_url لە داتابەیسدا نییە. ئەدمین ئاگادار بکە.'),
+      if (m.contains('too_many_complaints')) {
+        _showSnackBar(tr('ئەمڕۆ ٢٠ سکاڵات ناردووە. تکایە سبەی هەوڵ بدەرەوە'),
+            const Color(0xFFAD5F1C));
+      } else if (m.contains('voice_url')) {
+        _showSnackBar(tr('ستوونی voice_url لە داتابەیسدا نییە. ئەدمین ئاگادار بکە.'),
             const Color(0xFFDC3545));
       } else if (m.contains('neighborhood_id')) {
         _showSnackBar(
-            tr('⚠️ ستوونی neighborhood_id لە داتابەیسدا نییە.'), const Color(0xFFDC3545));
+            tr('ستوونی neighborhood_id لە داتابەیسدا نییە.'), const Color(0xFFDC3545));
       } else if (m.contains('row-level security')) {
         _showSnackBar(
-            tr('⚠️ کێشەی ئاسایش — تکایە دووبارە بچۆ ژوورەوە.'), const Color(0xFFDC3545));
+            tr('کێشەی ئاسایش — تکایە دووبارە بچۆ ژوورەوە.'), const Color(0xFFDC3545));
       } else {
         _showSnackBar(tr('هەڵەی داتابەیس، تکایە دووبارە هەوڵبدەرەوە'), const Color(0xFFDC3545));
       }
@@ -870,7 +881,7 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
       );
     } catch (e) {
       debugPrint('❌ queue complaint: $e');
-      _showSnackBar(tr('ئینتەرنێت نییە — پەیوەندییەکەت بپشکنە 📡'), const Color(0xFFDC3545));
+      _showSnackBar(tr('ئینتەرنێت نییە — پەیوەندییەکەت بپشکنە'), const Color(0xFFDC3545));
       return;
     }
     _submitted = true;
@@ -1086,7 +1097,7 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
                           ),
                           const SizedBox(height: 20),
                           _buildStepHeader(
-                              '٤', 'تۆمارکردنی دەنگ (ئارەزوومەندانە) 🎤'),
+                              '٤', 'تۆمارکردنی دەنگ (ئارەزوومەندانە)'),
                           const SizedBox(height: 10),
                           VoiceRecorderWidget(
                             onRecorded: (path) {

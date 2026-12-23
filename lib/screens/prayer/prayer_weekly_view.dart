@@ -327,7 +327,7 @@ class _PrayerWeeklyViewState extends State<PrayerWeeklyView>
             children: [
               IconButton(
                 icon: const Icon(
-                  Icons.chevron_right_rounded,
+                  Icons.chevron_left_rounded,
                   color: Color(0xFFFFD700),
                 ),
                 onPressed: () {
@@ -369,7 +369,7 @@ class _PrayerWeeklyViewState extends State<PrayerWeeklyView>
               ),
               IconButton(
                 icon: const Icon(
-                  Icons.chevron_left_rounded,
+                  Icons.chevron_right_rounded,
                   color: Color(0xFFFFD700),
                 ),
                 onPressed: () {
@@ -496,7 +496,7 @@ class _PrayerWeeklyViewState extends State<PrayerWeeklyView>
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Text(
-                    tr('🔥 ئەمڕۆ'),
+                    tr('ئەمڕۆ'),
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 11,

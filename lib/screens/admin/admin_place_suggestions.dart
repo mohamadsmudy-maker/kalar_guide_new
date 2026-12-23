@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../config/app_colors.dart';
 import '../../l10n/tr.dart';
 import '../../services/app_settings_service.dart';
+import '../../services/place_correction_service.dart';
 import '../stores/add_store_screen.dart';
 import '../../widgets/feedback/app_snack_bar.dart';
 
@@ -30,6 +31,9 @@ class _AdminPlaceSuggestionsScreenState
   List<Map<String, dynamic>> _rows = [];
   List<String> _categories = [];
   final Set<int> _busy = {};
+
+  /// شوێنە ڕاستەقینەکانی ئەو پێشنیارانەی کە ڕاستکردنەوەن
+  Map<String, Map<String, dynamic>> _places = {};
 
   @override
   void initState() {
@@ -57,9 +61,20 @@ class _AdminPlaceSuggestionsScreenState
           .eq('status', _status)
           .order('created_at', ascending: false)
           .limit(200);
+      final ids = {
+        for (final r in res)
+          if (r['status'] == 'pending' && r['dukan_id'] != null) r['dukan_id'],
+      };
+      final places = ids.isEmpty
+          ? const <Map<String, dynamic>>[]
+          : await _db
+              .from('dukan')
+              .select('id, name, phone, address')
+              .inFilter('id', ids.toList());
       if (!mounted) return;
       setState(() {
         _rows = List<Map<String, dynamic>>.from(res as List);
+        _places = {for (final p in places) '${p['id']}': p};
         _loading = false;
       });
     } catch (_) {
@@ -89,6 +104,28 @@ class _AdminPlaceSuggestionsScreenState
           : tr('پاشەکەوتکردن سەرکەوتوو نەبوو، دووبارە هەوڵ بدەرەوە'),
       ok ? AppColors.toneTeal : AppColors.toneRed,
     );
+  }
+
+  /// ڕاستکردنەوەی شوێنێکی هەبوو: تەنها خانە گۆڕاوەکان دەنووسرێن
+  Future<void> _applyCorrection(Map<String, dynamic> s) async {
+    final id = (s['id'] as num).toInt();
+    final place = _places['${s['dukan_id']}'];
+    if (place == null) return;
+    setState(() => _busy.add(id));
+    try {
+      await PlaceCorrectionService.apply(
+          place['id'] as Object, PlaceCorrectionService.changes(place, s));
+      expectChanged(await _db.from('place_suggestions').update({
+        'status': 'approved',
+        'reviewed_at': DateTime.now().toUtc().toIso8601String(),
+      }).eq('id', id).select('id'));
+      _snack(tr('زانیاریی شوێنەکە نوێکرایەوە'), AppColors.toneTeal);
+      _load();
+    } catch (_) {
+      _snack(tr('هەڵەیەک ڕوویدا'), AppColors.toneRed);
+    } finally {
+      if (mounted) setState(() => _busy.remove(id));
+    }
   }
 
   /// شاشەی «زیادکردنی شوێن» بە زانیارییەکانی پێشنیارەکە پڕ دەکرێتەوە؛ ئەدمین
@@ -148,7 +185,7 @@ class _AdminPlaceSuggestionsScreenState
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final card = isDark ? const Color(0xFF1E293B) : Colors.white;
+    final card = isDark ? const Color(0xFF1E1E28) : Colors.white;
     final hairline =
         isDark ? Colors.white.withValues(alpha: 0.06) : const Color(0xFFE8EDF3);
 
@@ -156,11 +193,9 @@ class _AdminPlaceSuggestionsScreenState
       textDirection: AppLang.direction,
       child: Scaffold(
         backgroundColor:
-            isDark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC),
+            isDark ? const Color(0xFF0F0F14) : const Color(0xFFF5F6FA),
         appBar: AppBar(
           title: Text(tr('پێشنیاری شوێنەکان')),
-          backgroundColor: AppColors.primary,
-          foregroundColor: Colors.white,
           actions: [
             IconButton(
                 onPressed: _load, icon: const Icon(Icons.refresh_rounded))
@@ -248,6 +283,13 @@ class _AdminPlaceSuggestionsScreenState
       return v.isEmpty ? null : v;
     }
 
+    // چاوەڕوان + dukan_id = ڕاستکردنەوەی شوێنێکی هەبوو
+    final correction = s['status'] == 'pending' && s['dukan_id'] != null;
+    final place = _places['${s['dukan_id']}'];
+    final changes = place == null
+        ? const <String, String>{}
+        : PlaceCorrectionService.changes(place, s);
+
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
@@ -258,14 +300,36 @@ class _AdminPlaceSuggestionsScreenState
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('${s['name']}',
+          if (correction)
+            Text(tr('ڕاستکردنەوەی شوێن'),
+                style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.primaryOf(context))),
+          Text('${place?['name'] ?? s['name']}',
               style:
                   const TextStyle(fontWeight: FontWeight.w900, fontSize: 15)),
           const SizedBox(height: 4),
-          if (txt('category') != null) Text('🏷️ ${tr(txt('category')!)}'),
-          if (txt('address') != null) Text('📍 ${txt('address')}'),
-          if (txt('phone') != null)
-            Text('📞 ${txt('phone')}', textDirection: TextDirection.ltr),
+          if (correction) ...[
+            if (place == null) Text(tr('ئەم شوێنە سڕاوەتەوە')),
+            for (final MapEntry(:key, :value) in changes.entries)
+              _change(
+                switch (key) {
+                  'phone' => tr('ژمارەی تەلەفۆن'),
+                  'address' => tr('ناونیشان'),
+                  _ => tr('ناوی شوێن'),
+                },
+                '${place?[key] ?? ''}'.trim(),
+                value,
+              ),
+          ] else ...[
+            if (txt('category') != null)
+              _info(Icons.category_rounded, tr(txt('category')!)),
+            if (txt('address') != null)
+              _info(Icons.place_rounded, txt('address')!),
+            if (txt('phone') != null)
+              _info(Icons.phone_rounded, '\u200E${txt('phone')}'),
+          ],
           if (txt('note') != null)
             Padding(
               padding: const EdgeInsets.only(top: 4),
@@ -295,14 +359,16 @@ class _AdminPlaceSuggestionsScreenState
                 ),
                 const SizedBox(width: 6),
                 FilledButton(
-                  onPressed: busy ? null : () => _approve(s),
+                  onPressed: busy || (correction && place == null)
+                      ? null
+                      : () => correction ? _applyCorrection(s) : _approve(s),
                   child: busy
                       ? const SizedBox(
                           width: 16,
                           height: 16,
                           child: CircularProgressIndicator(
                               strokeWidth: 2, color: Colors.white))
-                      : Text(tr('پەسەندکردن')),
+                      : Text(tr(correction ? 'نوێکردنەوەی شوێن' : 'پەسەندکردن')),
                 ),
               ],
             ],
@@ -311,4 +377,32 @@ class _AdminPlaceSuggestionsScreenState
       ),
     );
   }
+
+  Widget _info(IconData icon, String text) => Padding(
+        padding: const EdgeInsets.only(top: 3),
+        child: Row(children: [
+          Icon(icon, size: 16, color: AppColors.textSecondaryOf(context)),
+          const SizedBox(width: 6),
+          Expanded(child: Text(text)),
+        ]),
+      );
+
+  /// «ژمارە: کۆن ← نوێ»
+  Widget _change(String label, String before, String after) => Padding(
+        padding: const EdgeInsets.only(top: 4),
+        child: Text.rich(TextSpan(children: [
+          TextSpan(text: '$label: '),
+          if (before.isNotEmpty)
+            TextSpan(
+              text: '\u2068$before\u2069  ',
+              style: TextStyle(
+                  decoration: TextDecoration.lineThrough,
+                  color: AppColors.textSecondaryOf(context)),
+            ),
+          TextSpan(
+            text: '\u2068$after\u2069',
+            style: const TextStyle(fontWeight: FontWeight.w900),
+          ),
+        ])),
+      );
 }

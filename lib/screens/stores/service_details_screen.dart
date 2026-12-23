@@ -118,7 +118,7 @@ class ServiceDetailsScreen extends StatelessWidget {
                     if (service.description != null &&
                         service.description!.isNotEmpty) ...[
                       ServiceDetailWidgets.buildSectionTitle(
-                        title: tr('📄 وەسف'),
+                        title: tr('وەسف'),
                         isDark: isDark,
                         color: color,
                       ),
@@ -142,7 +142,7 @@ class ServiceDetailsScreen extends StatelessWidget {
                     // ═══ 📄 پێداویستییەکان ═══
                     if (service.requirements.isNotEmpty) ...[
                       ServiceDetailWidgets.buildSectionTitle(
-                        title: tr('📄 پێداویستییەکان'),
+                        title: tr('پێداویستییەکان'),
                         isDark: isDark,
                         color: const Color(0xFF4F5BD5),
                         badge: '${service.requirements.length}',
@@ -182,7 +182,7 @@ class ServiceDetailsScreen extends StatelessWidget {
                     // ═══ 💰 تێچووەکان ═══
                     if (service.fees.isNotEmpty) ...[
                       ServiceDetailWidgets.buildSectionTitle(
-                        title: tr('💰 تێچووەکان'),
+                        title: tr('تێچووەکان'),
                         isDark: isDark,
                         color: const Color(0xFF0C8466),
                         badge: '${service.fees.length}',

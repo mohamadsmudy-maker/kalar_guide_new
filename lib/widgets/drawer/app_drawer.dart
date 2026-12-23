@@ -83,7 +83,7 @@ class _AppDrawerState extends State<AppDrawer> with TickerProviderStateMixin {
               final isLogged = userProfile != null;
 
               return Container(
-                color: isDark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC),
+                color: isDark ? const Color(0xFF0F0F14) : const Color(0xFFF5F6FA),
                 child: Column(
                   children: [
                     _buildHeader(isDark: isDark, userProfile: userProfile, isLogged: isLogged),
@@ -92,7 +92,7 @@ class _AppDrawerState extends State<AppDrawer> with TickerProviderStateMixin {
                         padding: const EdgeInsets.symmetric(vertical: 10),
                         children: [
                           // 🚨 خزمەتگوزارییەکان (تەنها ئەوانەی لە پرۆفایل نین)
-                          _buildSection(tr('🚨 فریاکەوتن و ڕووداوەکان'), isDark, 0),
+                          _buildSection(tr('فریاکەوتن و ڕووداوەکان'), isDark, 0),
                           if (AppControl.state.value.feature('emergency'))
                           _buildItem(
                             context,
@@ -119,7 +119,7 @@ class _AppDrawerState extends State<AppDrawer> with TickerProviderStateMixin {
                           const SizedBox(height: 8),
 
                           // 🗺️ ڕێبەر (تەنها نەخشە)
-                          _buildSection(tr('🗺️ ڕێبەر'), isDark, 3),
+                          _buildSection(tr('ڕێبەر'), isDark, 3),
                           _buildItem(
                             context,
                             icon: Icons.map_rounded,
@@ -134,7 +134,7 @@ class _AppDrawerState extends State<AppDrawer> with TickerProviderStateMixin {
                           const SizedBox(height: 8),
 
                           // ⚙️ ڕێکخستنەکان (تەنها ڕووکاز و زمان)
-                          _buildSection(tr('⚙️ ڕێکخستن'), isDark, 5),
+                          _buildSection(tr('ڕێکخستن'), isDark, 5),
                           _buildThemeSwitch(context, themeProvider, isDark, itemIndex: 6),
                           _buildLanguageSwitcher(context, settings, isDark, itemIndex: 7),
 
@@ -322,7 +322,7 @@ class _AppDrawerState extends State<AppDrawer> with TickerProviderStateMixin {
             child: Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: isDark ? const Color(0xFF1E293B) : Colors.white,
+                color: isDark ? const Color(0xFF1E1E28) : Colors.white,
                 borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
@@ -402,7 +402,7 @@ class _AppDrawerState extends State<AppDrawer> with TickerProviderStateMixin {
         child: Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: isDark ? const Color(0xFF1E293B) : Colors.white,
+            color: isDark ? const Color(0xFF1E1E28) : Colors.white,
             borderRadius: BorderRadius.circular(16),
             boxShadow: [
               BoxShadow(
@@ -490,7 +490,7 @@ class _AppDrawerState extends State<AppDrawer> with TickerProviderStateMixin {
         child: Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: isDark ? const Color(0xFF1E293B) : Colors.white,
+            color: isDark ? const Color(0xFF1E1E28) : Colors.white,
             borderRadius: BorderRadius.circular(16),
             boxShadow: [
               BoxShadow(
@@ -747,7 +747,7 @@ class _AppDrawerState extends State<AppDrawer> with TickerProviderStateMixin {
     Navigator.pop(context);
     ScaffoldMessenger.of(context).showSnackBar(
       AppSnackBar(
-        content: Text(tr('✅ بە سەرکەوتوویی چوویتە دەرەوە'), style: const TextStyle(fontWeight: FontWeight.w900)),
+        content: Text(tr('بە سەرکەوتوویی چوویتە دەرەوە'), style: const TextStyle(fontWeight: FontWeight.w900)),
         backgroundColor: const Color(0xFF0C8466),
       ),
     );

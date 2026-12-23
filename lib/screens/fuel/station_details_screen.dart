@@ -1,4 +1,3 @@
-import '../../config/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
@@ -103,13 +102,9 @@ class _StationDetailsScreenState extends State<StationDetailsScreen> {
     return Directionality(
       textDirection: lang == 'en' ? TextDirection.ltr : TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: isDark ? const Color(0xFF0F172A) : const Color(0xFFF1F5F9),
+        backgroundColor: isDark ? const Color(0xFF0F0F14) : const Color(0xFFF1F5F9),
         appBar: AppBar(
-          title: Text(tr(_station?['name']?.toString() ?? ''), style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16)),
-          backgroundColor: AppColors.heroDark,
-          foregroundColor: Colors.white,
-          elevation: 0,
-          centerTitle: true,
+          title: Text(tr(_station?['name']?.toString() ?? '')),
           actions: [
             if (_canEdit && _station != null)
               IconButton(
@@ -310,7 +305,7 @@ class _StationDetailsScreenState extends State<StationDetailsScreen> {
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1E293B) : Colors.white,
+        color: isDark ? const Color(0xFF1E1E28) : Colors.white,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: color.withValues(alpha: 0.22), width: 1.4),
       ),
@@ -376,7 +371,7 @@ class _StationDetailsScreenState extends State<StationDetailsScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(color: isDark ? const Color(0xFF1E293B) : Colors.white, borderRadius: BorderRadius.circular(14)),
+      decoration: BoxDecoration(color: isDark ? const Color(0xFF1E1E28) : Colors.white, borderRadius: BorderRadius.circular(14)),
       child: Row(
         children: [
           Container(
@@ -426,7 +421,7 @@ class _StationDetailsScreenState extends State<StationDetailsScreen> {
   Widget _empty(bool isDark, IconData icon, String text) {
     return Container(
       padding: const EdgeInsets.all(26),
-      decoration: BoxDecoration(color: isDark ? const Color(0xFF1E293B) : Colors.white, borderRadius: BorderRadius.circular(16)),
+      decoration: BoxDecoration(color: isDark ? const Color(0xFF1E1E28) : Colors.white, borderRadius: BorderRadius.circular(16)),
       child: Column(
         children: [
           Icon(icon, size: 44, color: Colors.grey.shade400),

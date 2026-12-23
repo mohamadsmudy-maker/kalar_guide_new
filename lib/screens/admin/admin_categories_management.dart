@@ -856,14 +856,7 @@ class _AdminSubCategoriesScreenState extends State<AdminSubCategoriesScreen> {
       child: Scaffold(
         backgroundColor: isDark ? AppColors.darkBackground : const Color(0xFFF4F6F9),
         appBar: AppBar(
-          title: Text(
-            trf("ژێربەشەکانی: {0}", [widget.mainCategoryName]),
-            style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15),
-          ),
-          backgroundColor: const Color(0xFF1E1B2E),
-          foregroundColor: Colors.white,
-          centerTitle: true,
-          elevation: 0,
+          title: Text(trf("ژێربەشەکانی: {0}", [widget.mainCategoryName])),
         ),
         body: Column(
           children: [

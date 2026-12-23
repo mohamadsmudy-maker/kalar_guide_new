@@ -1,4 +1,3 @@
-import '../../config/app_colors.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -157,14 +156,9 @@ class _CurrencyStationsByTypeScreenState extends State<CurrencyStationsByTypeScr
     return Directionality(
       textDirection: lang == 'en' ? TextDirection.ltr : TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: isDark ? const Color(0xFF0F172A) : const Color(0xFFF1F5F9),
+        backgroundColor: isDark ? const Color(0xFF0F0F14) : const Color(0xFFF1F5F9),
         appBar: AppBar(
-          title: Text('${CurrencyService.getFlag(widget.currencyType)} ${t('offices_of')} $typeName',
-              style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16)),
-          backgroundColor: AppColors.heroDark,
-          foregroundColor: Colors.white,
-          elevation: 0,
-          centerTitle: true,
+          title: Text('${CurrencyService.getFlag(widget.currencyType)} ${t('offices_of')} $typeName'),
         ),
         body: Column(
           children: [
@@ -334,7 +328,7 @@ class _CurrencyStationsByTypeScreenState extends State<CurrencyStationsByTypeScr
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Material(
-        color: isDark ? const Color(0xFF1E293B) : Colors.white,
+        color: isDark ? const Color(0xFF1E1E28) : Colors.white,
         borderRadius: BorderRadius.circular(18),
         child: InkWell(
           borderRadius: BorderRadius.circular(18),

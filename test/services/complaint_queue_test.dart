@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kalar_guide_new/services/app_control.dart';
 import 'package:kalar_guide_new/services/complaint_queue.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 void main() {
   late Directory tmp;
@@ -62,6 +63,33 @@ void main() {
     await ComplaintQueue.enqueue(data: {'title': 'b'}, images: [await file('b.jpg')]);
     expect(await ComplaintQueue.flush(), 2);
     expect(inserted.map((e) => e['title']), ['a', 'b']);
+  });
+
+  test('سکاڵایەک کە پێشتر گەیشتووە دووبارە نابێتەوە', () async {
+    await ComplaintQueue.enqueue(data: {'title': 'a', 'client_ref': 'r1'}, images: []);
+    ComplaintQueue.insert = (row) async {
+      inserted.add(row);
+      throw const PostgrestException(
+        message: 'duplicate key value violates unique constraint "complaints_client_ref_key"',
+        code: '23505',
+      );
+    };
+    expect(await ComplaintQueue.flush(), 1);
+    expect(inserted.single['client_ref'], 'r1');
+    expect(await ComplaintQueue.load(), isEmpty);
+  });
+
+  test('سکاڵایەکی ڕەتکراوە ڕێ لەوانی تر ناگرێت و نافەوتێت', () async {
+    await ComplaintQueue.enqueue(data: {'title': 'bad'}, images: []);
+    await ComplaintQueue.enqueue(data: {'title': 'good'}, images: []);
+    ComplaintQueue.insert = (row) async {
+      if (row['title'] == 'bad') throw const PostgrestException(message: 'refused', code: '22P02');
+      inserted.add(row);
+    };
+    expect(await ComplaintQueue.flush(), 1);
+    expect(inserted.single['title'], 'good');
+    expect('${inserted.single['client_ref']}', startsWith('q'));
+    expect((await ComplaintQueue.load()).single.data['title'], 'bad');
   });
 
   test('complaint_mode: بە بنەڕەت هەموو کێشەکانی شار', () {

@@ -116,14 +116,14 @@ class _AdhanSettingsScreenState extends State<AdhanSettingsScreen> {
       );
       if (!mounted) return;
       setState(() => _saving.remove(prayer));
-      _toast(trf('✅ دەنگی {0} پاشەکەوت کرا', [prayer]));
+      _toast(trf('دەنگی {0} پاشەکەوت کرا', [prayer]));
     } catch (_) {
       if (!mounted) return;
       setState(() {
         _currentSounds[prayer] = previous; // گەڕاندنەوە
         _saving.remove(prayer);
       });
-      _toast(tr('❌ نەتوانرا پاشەکەوت بکرێت'), error: true);
+      _toast(tr('نەتوانرا پاشەکەوت بکرێت'), error: true);
     }
   }
 
@@ -139,12 +139,12 @@ class _AdhanSettingsScreenState extends State<AdhanSettingsScreen> {
       }
       if (!mounted) return;
       setState(() => _bulkBusy = false);
-      _toast(tr('✅ دەنگەکە بۆ هەموو نوێژەکان جێبەجێ کرا'));
+      _toast(tr('دەنگەکە بۆ هەموو نوێژەکان جێبەجێ کرا'));
     } catch (_) {
       await _loadSounds(); // دڵنیابوونەوە لە دۆخی ڕاستەقینە
       if (!mounted) return;
       setState(() => _bulkBusy = false);
-      _toast(tr('❌ هەندێک گۆڕانکاری پاشەکەوت نەکران'), error: true);
+      _toast(tr('هەندێک گۆڕانکاری پاشەکەوت نەکران'), error: true);
     }
   }
 
@@ -172,7 +172,7 @@ class _AdhanSettingsScreenState extends State<AdhanSettingsScreen> {
     try {
       await Future<void>.sync(() => AdhanService.testSound(sound));
     } catch (_) {
-      if (mounted) _toast(tr('❌ نەتوانرا دەنگەکە لێبدرێت'), error: true);
+      if (mounted) _toast(tr('نەتوانرا دەنگەکە لێبدرێت'), error: true);
       _clearPreview();
     }
   }
@@ -290,7 +290,7 @@ class _AdhanSettingsScreenState extends State<AdhanSettingsScreen> {
           backgroundColor: _C.appBar,
           foregroundColor: Colors.white,
           title: Text(
-            tr('🎵 دەنگی ئەدان'),
+            tr('دەنگی ئەدان'),
             style: const TextStyle(fontWeight: FontWeight.w900),
           ),
         ),

@@ -335,7 +335,7 @@ class _TickerBannerWidgetState extends State<TickerBannerWidget>
       onTap: () => showBreakingNewsDialog(context, _tickers),
       child: Container(
         height: _height,
-        margin: const EdgeInsets.fromLTRB(12, 10, 12, 2),
+        margin: const EdgeInsets.fromLTRB(16, 10, 16, 2),
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
           color: _red,

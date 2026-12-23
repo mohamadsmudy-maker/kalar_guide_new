@@ -1,4 +1,4 @@
-import '../../config/app_colors.dart';
+import '../../widgets/common/page_header.dart';
 import 'package:flutter/material.dart';
 import '../../services/fuel_service.dart';
 import '../../services/fuel_pdf_service.dart';
@@ -122,45 +122,17 @@ class _FuelHistoryScreenState extends State<FuelHistoryScreen> {
         backgroundColor:
         isDark ? const Color(0xFF0F1421) : const Color(0xFFF5F6FA),
         appBar: AppBar(
-          title: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                tr('مێژووی نرخەکان'),
-                style: const TextStyle(
-                  fontWeight: FontWeight.w900,
-                  fontSize: 16,
-                  color: Colors.white,
-                ),
-              ),
-              Text(
-                tr(widget.fuelType != null
-                    ? '${widget.stationName} • ${FuelService.getNameKu(widget.fuelType!)}'
-                    : widget.stationName),
-                style: const TextStyle(
-                  fontSize: 12,
-                  color: Colors.white70,
-                ),
-              ),
-            ],
+          title: PageTitle(
+            tr('مێژووی نرخەکان'),
+            subtitle: tr(widget.fuelType != null
+                ? '${widget.stationName} • ${FuelService.getNameKu(widget.fuelType!)}'
+                : widget.stationName),
           ),
-          backgroundColor: AppColors.heroDark,
-          foregroundColor: Colors.white,
-          elevation: 0,
-          centerTitle: false,
           actions: [
             // ✅ دوگمەی PDF
             IconButton(
               icon: _generatingPdf
-                  ? const SizedBox(
-                width: 18,
-                height: 18,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  color: Color(0xFFAD5F1C),
-                ),
-              )
+                  ? const BarSpinner()
                   : const Icon(Icons.picture_as_pdf_rounded),
               tooltip: tr('ڕاپۆرتی PDF'),
               onPressed:
@@ -199,13 +171,13 @@ class _FuelHistoryScreenState extends State<FuelHistoryScreen> {
               ],
 
               // ✅ ئاماری کورت
-              _buildSectionTitle(tr('📊 ئاماری کورت'), isDark),
+              _buildSectionTitle(tr('ئاماری کورت'), isDark),
               const SizedBox(height: 12),
               _buildStats(filtered, isDark),
               const SizedBox(height: 20),
 
               // ✅ لیستی گۆڕانکارییەکان
-              _buildSectionTitle(tr('📋 لیستی گۆڕانکارییەکان'), isDark),
+              _buildSectionTitle(tr('لیستی گۆڕانکارییەکان'), isDark),
               const SizedBox(height: 12),
 
               if (filtered.isEmpty)

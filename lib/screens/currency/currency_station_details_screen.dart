@@ -1,4 +1,4 @@
-import '../../config/app_colors.dart';
+import '../../widgets/common/page_header.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' show DateFormat;
@@ -96,19 +96,14 @@ class _CurrencyStationDetailsScreenState extends State<CurrencyStationDetailsScr
     return Directionality(
       textDirection: lang == 'en' ? TextDirection.ltr : TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: isDark ? const Color(0xFF0F172A) : const Color(0xFFF1F5F9),
+        backgroundColor: isDark ? const Color(0xFF0F0F14) : const Color(0xFFF1F5F9),
         appBar: AppBar(
-          title: Text(tr(_station?['name']?.toString() ?? ''),
-              style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16)),
-          backgroundColor: AppColors.heroDark,
-          foregroundColor: Colors.white,
-          elevation: 0,
-          centerTitle: true,
+          title: Text(tr(_station?['name']?.toString() ?? '')),
           actions: [
             if (_saving)
               const Padding(
                 padding: EdgeInsets.all(16),
-                child: SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white)),
+                child: BarSpinner(),
               ),
           ],
         ),
@@ -309,7 +304,7 @@ class _CurrencyStationDetailsScreenState extends State<CurrencyStationDetailsScr
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1E293B) : Colors.white,
+        color: isDark ? const Color(0xFF1E1E28) : Colors.white,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: color.withValues(alpha: 0.22), width: 1.4),
       ),
@@ -411,7 +406,7 @@ class _CurrencyStationDetailsScreenState extends State<CurrencyStationDetailsScr
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1E293B) : Colors.white,
+        color: isDark ? const Color(0xFF1E1E28) : Colors.white,
         borderRadius: BorderRadius.circular(14),
       ),
       child: Row(
@@ -461,7 +456,7 @@ class _CurrencyStationDetailsScreenState extends State<CurrencyStationDetailsScr
     return Container(
       padding: const EdgeInsets.all(26),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1E293B) : Colors.white,
+        color: isDark ? const Color(0xFF1E1E28) : Colors.white,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
@@ -639,7 +634,7 @@ class _CurrencyStationDetailsScreenState extends State<CurrencyStationDetailsScr
 
     ScaffoldMessenger.of(context).showSnackBar(
       AppSnackBar(
-        content: Text(ok ? '✅ ${t('saved')}' : result.messageFor(admin: AuthSessionManager.isAdmin)),
+        content: Text(ok ? '${t('saved')}' : result.messageFor(admin: AuthSessionManager.isAdmin)),
         backgroundColor: ok ? const Color(0xFF0C8466) : const Color(0xFFDC3545),
       ),
     );

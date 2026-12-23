@@ -1,4 +1,6 @@
 // 📁 presentation/screens/emergency/emergency_main_screen.dart
+import '../../widgets/common/app_search_field.dart';
+import '../../widgets/common/page_header.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -15,6 +17,7 @@ import '../../services/location_service.dart';
 import '../../l10n/tr.dart';
 import '../../widgets/feedback/app_snack_bar.dart';
 import '../../widgets/feedback/app_sheet.dart';
+import '../../widgets/common/filter_pill.dart';
 
 part 'emergency_main_screen_ui.dart';
 
@@ -355,70 +358,15 @@ class _EmergencyScreenState extends ConsumerState<EmergencyScreen>
   Widget _buildSearchBar(bool isDark, EmergencyFilter filter) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-      child: Container(
-        height: 54,
-        decoration: BoxDecoration(
-          color: isDark ? const Color(0xFF1A1A22) : Colors.white,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(
-            color: filter.search.isNotEmpty
-                ? const Color(0xFFDC3545).withValues(alpha: 0.5)
-                : (isDark
-                ? Colors.white.withValues(alpha: 0.06)
-                : Colors.grey.shade200),
-            width: 2,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.05),
-              blurRadius: 16,
-              offset: const Offset(0, 6),
-              spreadRadius: -4,
-            ),
-          ],
-        ),
-        child: TextField(
-          controller: _searchCtrl,
-          onChanged: (val) {
-            // ✅ debounced — no double setState
-            _searchDebounce?.cancel();
-            _searchDebounce = Timer(const Duration(milliseconds: 180), () {
-              ref.read(emergencyFilterProvider.notifier).setSearch(val);
-            });
-          },
-          style: TextStyle(
-            color: isDark ? Colors.white : Colors.black87,
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
-          ),
-          decoration: InputDecoration(
-            hintText: tr('گەڕان بەدوای ژمارە...'),
-            hintStyle: TextStyle(
-              fontSize: 13,
-              color: isDark ? Colors.white60 : Colors.grey.shade600,
-            ),
-            prefixIcon: const Icon(
-              Icons.search_rounded,
-              color: Color(0xFFDC3545),
-              size: 22,
-            ),
-            suffixIcon: filter.search.isNotEmpty
-                ? IconButton(
-              icon: Icon(
-                Icons.close_rounded,
-                size: 18,
-                color: isDark ? Colors.white54 : Colors.grey,
-              ),
-              onPressed: () {
-                _searchCtrl.clear();
-                ref.read(emergencyFilterProvider.notifier).setSearch('');
-              },
-            )
-                : null,
-            border: InputBorder.none,
-            contentPadding: const EdgeInsets.symmetric(vertical: 14),
-          ),
-        ),
+      child: AppSearchField(
+        controller: _searchCtrl,
+        hint: tr('گەڕان بەدوای ژمارە...'),
+        onChanged: (val) {
+          _searchDebounce?.cancel();
+          _searchDebounce = Timer(const Duration(milliseconds: 180), () {
+            ref.read(emergencyFilterProvider.notifier).setSearch(val);
+          });
+        },
       ),
     );
   }
@@ -590,7 +538,7 @@ class _EmergencyCard extends ConsumerWidget {
                                     tr('گرنگ'),
                                     style: const TextStyle(
                                       color: Colors.white,
-                                      fontSize: 8,
+                                      fontSize: 11,
                                       fontWeight: FontWeight.w900,
                                     ),
                                   ),
@@ -780,7 +728,7 @@ class _EmergencyCard extends ConsumerWidget {
           Text(
             tr(text),
             style: TextStyle(
-              fontSize: 8,
+              fontSize: 11,
               color: color,
               fontWeight: FontWeight.w900,
             ),

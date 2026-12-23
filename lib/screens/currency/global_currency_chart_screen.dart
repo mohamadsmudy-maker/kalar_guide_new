@@ -1,4 +1,4 @@
-import '../../config/app_colors.dart';
+import '../../widgets/common/page_header.dart';
 import 'package:flutter/material.dart';
 import '../../services/currency_service.dart';
 import '../../services/currency_pdf_service.dart';
@@ -64,29 +64,11 @@ class _GlobalCurrencyChartScreenState
         backgroundColor:
         isDark ? const Color(0xFF0F1421) : const Color(0xFFF5F6FA),
         appBar: AppBar(
-          title: Text(
-            tr('Chart ی گشتی 📈'),
-            style: const TextStyle(
-              fontWeight: FontWeight.w900,
-              fontSize: 17,
-              color: Colors.white,
-            ),
-          ),
-          backgroundColor: AppColors.heroDark,
-          foregroundColor: Colors.white,
-          elevation: 0,
-          centerTitle: true,
+          title: Text(tr('چارتی گشتیی نرخی دراو')),
           actions: [
             IconButton(
               icon: _generatingPdf
-                  ? const SizedBox(
-                width: 18,
-                height: 18,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  color: Color(0xFFFFD700),
-                ),
-              )
+                  ? const BarSpinner()
                   : const Icon(Icons.picture_as_pdf_rounded),
               onPressed: _generatingPdf || _allHistory.isEmpty
                   ? null

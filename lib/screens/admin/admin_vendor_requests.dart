@@ -41,6 +41,9 @@ class _AdminVendorRequestsScreenState extends State<AdminVendorRequestsScreen>
   // ═══════════════════════════════════════════════════════════
   // 📡 هێنانی داتا لە Supabase
   // ═══════════════════════════════════════════════════════════
+  /// 🔐 بە ناو، نەک `*`: هاشی پاسۆرد هەرگیز نایەتە مۆبایل
+  static const String _columns = 'id, name, phone, role, is_approved, store_id, created_at';
+
   Future<void> _fetchData() async {
     // نوێکردنەوەی بێدەنگ: لیستەکە لە شوێنی خۆی دەمێنێت (نایەتەوە سەرەتا).
     // شاشەی چاوەڕوانی تەنها یەکەم جار (_isLoading بە true دەست پێدەکات).
@@ -49,7 +52,7 @@ class _AdminVendorRequestsScreenState extends State<AdminVendorRequestsScreen>
       // ⭐ گۆڕدرا بۆ is_approved و role = 'vendor'
       final pendingRes = await Supabase.instance.client
           .from('app_users')
-          .select('*')
+          .select(_columns)
           .eq('is_approved', false)
           .inFilter('role', ['vendor', 'vendor_pending'])
           .order('created_at', ascending: false);
@@ -58,7 +61,7 @@ class _AdminVendorRequestsScreenState extends State<AdminVendorRequestsScreen>
       // پەسەندکراوەکان + ئەوانەی ڕاگیراون (role = vendor_suspended)
       final approvedRes = (await Supabase.instance.client
               .from('app_users')
-              .select('*')
+              .select(_columns)
               .inFilter('role', ['vendor', vendorSuspended])
               .order('created_at', ascending: false) as List)
           .where((u) => u['is_approved'] == true || u['role'] == vendorSuspended)
@@ -185,14 +188,7 @@ class _AdminVendorRequestsScreenState extends State<AdminVendorRequestsScreen>
       child: Scaffold(
         backgroundColor: isDark ? const Color(0xFF0F0F14) : const Color(0xFFF4F6F9),
         appBar: AppBar(
-          title: Text(
-            tr('داواکاری ئەدمینەکان'),
-            style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16),
-          ),
-          backgroundColor: const Color(0xFF1A1A2E),
-          foregroundColor: Colors.white,
-          elevation: 0,
-          centerTitle: true,
+          title: Text(tr('داواکاری ئەدمینەکان')),
         ),
         body: Column(
           children: [
