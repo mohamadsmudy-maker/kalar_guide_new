@@ -22,8 +22,12 @@ class AdminControlCenterScreen extends StatefulWidget implements WidePage {
   final Future<bool> Function(String key, Object value)? saver;
   final Future<Map<String, bool>> Function()? healthLoader;
 
+  /// 0 ئامار · 1 کۆنترۆڵ · 2 سیستەم
+  final int initialTab;
+
   const AdminControlCenterScreen({
     super.key,
+    this.initialTab = 0,
     this.statsLoader,
     this.saver,
     this.healthLoader,
@@ -35,7 +39,7 @@ class AdminControlCenterScreen extends StatefulWidget implements WidePage {
 
 class _AdminControlCenterScreenState extends State<AdminControlCenterScreen>
     with SingleTickerProviderStateMixin {
-  late final TabController _tabs = TabController(length: 3, vsync: this);
+  late final TabController _tabs = TabController(length: 3, vsync: this, initialIndex: widget.initialTab);
   AdminStats? _shareable;
 
   @override

@@ -1,6 +1,5 @@
 import '../../widgets/common/wide_screen_frame.dart';
 import '../../widgets/common/wide_tile_grid.dart';
-import '../../widgets/stale_prices_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -20,6 +19,7 @@ import 'admin_neighborhoods_screen.dart';
 import 'admin_events_screen.dart';
 import 'admin_emergency_services_screen.dart';
 import 'admin_control_center.dart';
+import 'admin_today_card.dart';
 import 'admin_fuel_stations.dart';
 import 'admin_price_types.dart';
 import '../../services/price_types.dart';
@@ -176,6 +176,10 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen>
   bool _inForeground = true;
   String? _loadError;
   DateTime? _lastUpdated;
+
+  /// «کاری ئەمڕۆ» دوای گەڕانەوە لە شاشەیەک و بە ڕاکێشان نوێ دەبێتەوە،
+  /// نەک هەموو ٩٠ چرکەیەک (هەموو شوێنەکان دەخوێنێتەوە)
+  int _todayRefresh = 0;
 
   int _onlineUsers = 0;
   String _searchQuery = '';
@@ -428,7 +432,9 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen>
     } finally {
       _navigating = false;
     }
-    if (mounted) _loadData(silent: true);
+    if (!mounted) return;
+    setState(() => _todayRefresh++);
+    _loadData(silent: true);
   }
 
   Future<void> _open(_DashItem item) async {
@@ -791,6 +797,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen>
           onRefresh: () async {
             HapticFeedback.mediumImpact();
             if (!_reduceMotion) _entryController.forward(from: 0);
+            setState(() => _todayRefresh++);
             await _loadData(silent: true);
           },
           child: CustomScrollView(
@@ -827,7 +834,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen>
                       _buildAttentionBanner(p, isAdmin),
                       if (isAdmin) ...[
                         const SizedBox(height: 12),
-                        const StalePricesBanner(),
+                        AdminTodayCard(onOpen: _push, refreshToken: _todayRefresh),
                       ],
                       const SizedBox(height: 20),
                       _buildStatsStrip(p, isAdmin),
