@@ -221,6 +221,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                 ),
               ),
 
+            // 📺 توڵی هەواڵی بەپەلە — ڕاستەوخۆ لەژێر هەواڵەکان، بۆ ئەوەی بێ داگەڕان ببینرێت
+            SliverToBoxAdapter(
+              child: ValueListenableBuilder<AppControlState>(
+                valueListenable: AppControl.state,
+                builder: (context, control, _) =>
+                    control.feature('breaking_news')
+                        ? const TickerBannerWidget()
+                        : const SizedBox.shrink(),
+              ),
+            ),
+
             // 🗓️ ئەمڕۆ + ڕێگا خێراکان
             const SliverPadding(
               padding: EdgeInsets.fromLTRB(16, 14, 16, 0),
@@ -247,17 +258,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                         ),
                       )
                     : const SizedBox(height: 8),
-              ),
-            ),
-
-            // 📺 توڵی هەواڵی بەپەلە — لەژێر دوگمەی سکاڵا
-            SliverToBoxAdapter(
-              child: ValueListenableBuilder<AppControlState>(
-                valueListenable: AppControl.state,
-                builder: (context, control, _) =>
-                    control.feature('breaking_news')
-                        ? const TickerBannerWidget()
-                        : const SizedBox.shrink(),
               ),
             ),
 

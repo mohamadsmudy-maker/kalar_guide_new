@@ -59,8 +59,10 @@ void _open(BuildContext context, Widget screen) {
   Navigator.push(context, MaterialPageRoute<void>(builder: (_) => screen));
 }
 
-/// 🗓️ کارتی «ئەمڕۆ» لە پەڕەی سەرەکی: بەروار، کەشوهەوا، نوێژی داهاتوو و نرخەکان.
+/// 🗓️ کارتی «ئەمڕۆ» لە پەڕەی سەرەکی: بەروار و کەشوهەوا لە یەک دێڕدا، پاشان
+/// نوێژی داهاتوو، دۆلار و بەنزین لە یەک ڕیزدا.
 ///
+/// بە ئەنقەست نزم و کاڵە: هەواڵەکان و هەواڵی بەپەلە لە سەرەوەی گرنگترن.
 /// هەر بەشێک داتای نەبێت یان لە ناوەندی کۆنترۆڵ کوژابێتەوە، پیشان نادرێت.
 class TodayCard extends StatefulWidget {
   const TodayCard({super.key, this.clock});
@@ -108,40 +110,41 @@ class _TodayCardState extends State<TodayCard> {
       ]),
       builder: (context, _) {
         final on = AppControl.state.value.feature;
-        final prayer = on('prayer') ? NextPrayer.of(_now) : null;
-        final tiles = _tiles(on);
-        return DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: AppColors.heroGradient,
-            borderRadius: BorderRadius.circular(22),
+        final cells = _cells(on);
+        final waste = on('waste_schedule') ? TodayService.info.value.waste : null;
+        final wasteDay = wasteDayLabel(waste, _now);
+        final line = AppColors.borderOf(context);
+        return Material(
+          color: AppColors.surfaceOf(context),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(18),
+            side: BorderSide(color: line),
           ),
-          child: Material(
-            type: MaterialType.transparency,
-            child: Padding(
-              padding: const EdgeInsets.all(6),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _header(on('weather')),
-                  if (prayer != null) _PrayerRow(prayer: prayer),
-                  if (tiles.isNotEmpty)
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(6, 6, 6, 6),
-                      child: IntrinsicHeight(
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            for (final (i, tile) in tiles.indexed) ...[
-                              if (i > 0) const SizedBox(width: 8),
-                              Expanded(child: tile),
-                            ],
-                          ],
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-            ),
+          clipBehavior: Clip.antiAlias,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _header(on('weather')),
+              if (cells.isNotEmpty) ...[
+                Divider(height: 1, thickness: 1, color: line),
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (final (i, cell) in cells.indexed) ...[
+                        if (i > 0) VerticalDivider(width: 1, thickness: 1, color: line),
+                        Expanded(child: cell),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
+              if (waste != null && wasteDay != null) ...[
+                Divider(height: 1, thickness: 1, color: line),
+                _WasteRow(day: wasteDay, time: AppLang.localDigits(waste.timeText)),
+              ],
+            ],
           ),
         );
       },
@@ -150,35 +153,33 @@ class _TodayCardState extends State<TodayCard> {
 
   Widget _header(bool weatherOn) {
     final snapshot = weatherOn ? WeatherService.instance.snapshot.value : null;
-    return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 6, 6),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  tr(WasteSchedule.dayName(_now.weekday)),
-                  style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 20,
-                      height: 1.3,
-                      fontWeight: FontWeight.w900),
-                ),
-                Text(
-                  todayDateLabel(_now),
-                  style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 13,
-                      height: 1.3,
-                      fontWeight: FontWeight.w600),
-                ),
-              ],
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 48),
+      child: Padding(
+        padding: const EdgeInsetsDirectional.only(start: 14, end: 4),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text.rich(
+                TextSpan(children: [
+                  TextSpan(
+                    text: tr(WasteSchedule.dayName(_now.weekday)),
+                    style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w900),
+                  ),
+                  TextSpan(
+                    text: '  ${todayDateLabel(_now)}',
+                    style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.textSecondaryOf(context)),
+                  ),
+                ]),
+                style: TextStyle(height: 1.4, color: AppColors.textPrimaryOf(context)),
+              ),
             ),
-          ),
-          if (snapshot != null) _weather(snapshot),
-        ],
+            if (snapshot != null) _weather(snapshot),
+          ],
+        ),
       ),
     );
   }
@@ -186,6 +187,8 @@ class _TodayCardState extends State<TodayCard> {
   Widget _weather(WeatherSnapshot snapshot) {
     final current = snapshot.current;
     final today = snapshot.today;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final icon = weatherIcon(current.code, isDay: current.isDay);
     String degrees(int v) => '\u200E${AppLang.localDigits('$v')}°';
     return Semantics(
       button: true,
@@ -194,113 +197,143 @@ class _TodayCardState extends State<TodayCard> {
       child: InkWell(
         borderRadius: BorderRadius.circular(14),
         onTap: () => _open(context, const WeatherScreen()),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-          child: Row(
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: Row(
+              children: [
+                if (today != null) ...[
                   Text(
-                    degrees(current.temp),
-                    style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 24,
-                        height: 1.2,
-                        fontWeight: FontWeight.w900),
+                    '${degrees(today.max)} / ${degrees(today.min)}',
+                    style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.textSecondaryOf(context)),
                   ),
-                  if (today != null)
-                    Text(
-                      '${degrees(today.max)}  ${degrees(today.min)}',
-                      style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600),
-                    ),
+                  const SizedBox(width: 8),
                 ],
-              ),
-              const SizedBox(width: 10),
-              Icon(weatherIcon(current.code, isDay: current.isDay),
-                  color: const Color(0xFFFFD54F), size: 34),
-            ],
+                Text(
+                  degrees(current.temp),
+                  style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w900,
+                      color: AppColors.textPrimaryOf(context)),
+                ),
+                const SizedBox(width: 6),
+                Icon(icon,
+                    size: 24,
+                    color: icon == Icons.wb_sunny_rounded
+                        ? const Color(0xFFF5A300)
+                        : _accent(AppColors.toneBlue, isDark)),
+              ],
+            ),
           ),
         ),
       ),
     );
   }
 
-  List<Widget> _tiles(bool Function(String) on) {
+  List<Widget> _cells(bool Function(String) on) {
     final info = TodayService.info.value;
-    final waste = info.waste;
-    final wasteDay = wasteDayLabel(waste, _now);
+    final prayer = on('prayer') ? NextPrayer.of(_now) : null;
     return [
+      if (prayer != null)
+        _Cell(
+          icon: Icons.mosque_rounded,
+          color: AppColors.toneTeal,
+          label: prayer.name,
+          value: prayer.time,
+          note: prayer.shortLeft,
+          onTap: () => _open(context, const PrayerTimesScreen()),
+        ),
       if (on('currency_prices') && info.dollar != null)
-        _StatTile(
+        _Cell(
+          icon: Icons.attach_money_rounded,
+          color: AppColors.toneBlue,
           label: tr('١٠٠ دۆلار'),
           value: info.dollar!.label,
-          note: info.dollar!.isStale ? info.dollar!.age : null,
+          note: info.dollar!.isStale ? info.dollar!.age : tr('ئەمڕۆ'),
+          stale: info.dollar!.isStale,
           onTap: () => _open(context, const CurrencyRatesScreen()),
         ),
       if (on('fuel_prices') && info.fuel != null)
-        _StatTile(
+        _Cell(
+          icon: Icons.local_gas_station_rounded,
+          color: AppColors.toneAmber,
           label: tr('لیترێک بەنزین'),
           value: info.fuel!.label,
-          note: info.fuel!.isStale ? info.fuel!.age : null,
+          note: info.fuel!.isStale ? info.fuel!.age : tr('ئەمڕۆ'),
+          stale: info.fuel!.isStale,
           onTap: () => _open(context, const FuelTypesScreen()),
-        ),
-      if (on('waste_schedule') && waste != null && wasteDay != null)
-        _StatTile(
-          label: tr('ئۆتۆمبێلی خۆڵ'),
-          value: wasteDay,
-          note: waste.timeText.isEmpty ? null : waste.timeText,
-          onTap: () => _open(context, const NeighborhoodsScreen()),
         ),
     ];
   }
 }
 
-class _PrayerRow extends StatelessWidget {
-  const _PrayerRow({required this.prayer});
+Color _accent(Color tone, bool isDark) =>
+    isDark ? Color.lerp(tone, Colors.white, 0.4)! : tone;
 
-  final NextPrayer prayer;
+/// یەک خانەی ڕیزەکە: ناو، ژمارە، و تێبینییەکی بچووک
+class _Cell extends StatelessWidget {
+  const _Cell({
+    required this.icon,
+    required this.color,
+    required this.label,
+    required this.value,
+    required this.note,
+    required this.onTap,
+    this.stale = false,
+  });
+
+  final IconData icon;
+  final Color color;
+  final String label;
+  final String value;
+
+  /// «١ کاتژمێر» بۆ نوێژ، «٣٣ ڕۆژ لەمەوبەر» بۆ نرخی کۆن
+  final String note;
+
+  /// نرخی کۆن بە ڕەنگی ئاگاداری: هەرگیز وەک نرخی ئەمڕۆ پیشان نادرێت
+  final bool stale;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final secondary = AppColors.textSecondaryOf(context);
+    // دەقی درێژ (ئینگلیزی، فۆنتی گەورە) بچووک دەبێتەوە لە جیاتی بڕین
+    Widget fit(Widget child) => FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: AlignmentDirectional.centerStart,
+        child: child);
     return InkWell(
-      borderRadius: BorderRadius.circular(14),
-      onTap: () => _open(context, const PrayerTimesScreen()),
+      onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
-        child: Row(
+        padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 8, 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.mosque_rounded, color: Colors.white, size: 20),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(
-                '${prayer.name} ${prayer.time}',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w900),
-              ),
-            ),
-            Expanded(
-              child: Text(
-                prayer.leftLabel,
-                maxLines: 1,
-                textAlign: TextAlign.end,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600),
-              ),
-            ),
-            const SizedBox(width: 4),
-            const Icon(Icons.chevron_right_rounded,
-                color: Colors.white, size: 20),
+            fit(Row(children: [
+              Icon(icon, size: 15, color: _accent(color, isDark)),
+              const SizedBox(width: 4),
+              Text(label,
+                  style: TextStyle(
+                      fontSize: 12, height: 1.4, fontWeight: FontWeight.w700, color: secondary)),
+            ])),
+            fit(Text(value,
+                style: TextStyle(
+                    fontSize: 17,
+                    height: 1.35,
+                    fontWeight: FontWeight.w900,
+                    color: AppColors.textPrimaryOf(context)))),
+            fit(Text(note,
+                style: TextStyle(
+                    fontSize: 12,
+                    height: 1.35,
+                    fontWeight: FontWeight.w600,
+                    color: stale ? _accent(AppColors.toneAmber, isDark) : secondary))),
           ],
         ),
       ),
@@ -308,66 +341,38 @@ class _PrayerRow extends StatelessWidget {
   }
 }
 
-class _StatTile extends StatelessWidget {
-  const _StatTile({
-    required this.label,
-    required this.value,
-    required this.onTap,
-    this.note,
-  });
+/// تەنها بۆ ئەوانەی گەڕەکی خۆیان هەڵبژاردووە
+class _WasteRow extends StatelessWidget {
+  const _WasteRow({required this.day, required this.time});
 
-  final String label;
-  final String value;
-
-  /// بۆ نموونە «٣٣ ڕۆژ لەمەوبەر» کاتێک نرخەکە کۆنە
-  final String? note;
-  final VoidCallback onTap;
+  final String day;
+  final String time;
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.white.withValues(alpha: 0.13),
-      borderRadius: BorderRadius.circular(14),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(14),
-        onTap: onTap,
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return InkWell(
+      onTap: () => _open(context, const NeighborhoodsScreen()),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 44),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                value,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 17,
-                    height: 1.3,
-                    fontWeight: FontWeight.w900),
-              ),
-              if (note != null)
-                Text(
-                  note!,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                      color: Color(0xFFFFE082),
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600),
-                ),
-            ],
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+          child: Row(children: [
+            Icon(Icons.local_shipping_rounded, size: 18, color: _accent(AppColors.toneTeal, isDark)),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(tr('ئۆتۆمبێلی خۆڵ'),
+                  style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.textSecondaryOf(context))),
+            ),
+            Text(time.isEmpty ? day : '$day  $time',
+                style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w900,
+                    color: AppColors.textPrimaryOf(context))),
+          ]),
         ),
       ),
     );
