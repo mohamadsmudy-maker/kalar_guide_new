@@ -1,0 +1,75 @@
+# 🍎 Codemagic: وەشانی iOS بۆ App Store / TestFlight، بەبێ Mac.
+# ڕێنمایی تەواو: docs/IOS.md
+#
+# ئەمە تەنها لە codemagic.io کار دەکات؛ هیچ کاریگەرییەکی لەسەر Android،
+# وێب، Windows یان CI ی GitHub نییە.
+#
+# لە Codemagic پێویستە:
+#   • Team settings → Integrations → «App Store Connect» بە ناوی: kalar_asc
+#   • Environment variables → گرووپێک بە ناوی: kalar_ios
+#       SUPABASE_URL, SUPABASE_ANON_KEY, GOOGLE_WEB_CLIENT_ID      (هەمان هی Android)
+#       GOOGLE_IOS_CLIENT_ID, GOOGLE_REVERSED_CLIENT_ID             (بۆ چوونەژوورەوەی Google، دڵخواز)
+#       GOOGLE_MAPS_IOS_KEY                                         (دڵخواز؛ بەتاڵ = OpenStreetMap)
+#       FIREBASE_IOS_API_KEY, FIREBASE_IOS_APP_ID,
+#       FIREBASE_SENDER_ID, FIREBASE_PROJECT_ID, FIREBASE_STORAGE_BUCKET   (بۆ ئاگادارکردنەوە، دڵخواز)
+#       APP_STORE_APPLE_ID                                          (ژمارەی ئەپ لە App Store Connect)
+
+workflows:
+  ios-release:
+    name: iOS → TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: kalar_asc
+    environment:
+      groups:
+        - kalar_ios
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.muhammad.kalar.kalarGuide
+    triggering:
+      events: []        # تەنها کاتێک خۆت دەستی پێدەکەیت
+    scripts:
+      - name: Private iOS keys (not in git)
+        script: |
+          {
+            [ -n "$GOOGLE_MAPS_IOS_KEY" ] && echo "GOOGLE_MAPS_IOS_KEY = $GOOGLE_MAPS_IOS_KEY"
+            [ -n "$GOOGLE_REVERSED_CLIENT_ID" ] && echo "GOOGLE_REVERSED_CLIENT_ID = $GOOGLE_REVERSED_CLIENT_ID"
+            echo "APS_ENVIRONMENT = production"
+          } > ios/Flutter/Secrets.xcconfig
+      - name: Packages
+        script: |
+          flutter pub get
+          cd ios && pod install --repo-update
+      - name: Signing
+        script: xcode-project use-profiles
+      - name: Build IPA
+        script: |
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
+          MAPS=false; [ -n "$GOOGLE_MAPS_IOS_KEY" ] && MAPS=true
+          flutter build ipa --release \
+            --build-number=$((LATEST + 1)) \
+            --obfuscate --split-debug-info=build/symbols \
+            --export-options-plist=/Users/builder/export_options.plist \
+            --dart-define=SUPABASE_URL="$SUPABASE_URL" \
+            --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY" \
+            --dart-define=GOOGLE_WEB_CLIENT_ID="$GOOGLE_WEB_CLIENT_ID" \
+            --dart-define=GOOGLE_IOS_CLIENT_ID="$GOOGLE_IOS_CLIENT_ID" \
+            --dart-define=GOOGLE_MAPS_IOS=$MAPS \
+            --dart-define=FIREBASE_IOS_API_KEY="$FIREBASE_IOS_API_KEY" \
+            --dart-define=FIREBASE_IOS_APP_ID="$FIREBASE_IOS_APP_ID" \
+            --dart-define=FIREBASE_SENDER_ID="$FIREBASE_SENDER_ID" \
+            --dart-define=FIREBASE_PROJECT_ID="$FIREBASE_PROJECT_ID" \
+            --dart-define=FIREBASE_STORAGE_BUCKET="$FIREBASE_STORAGE_BUCKET"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - build/symbols/**
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        submit_to_app_store: false

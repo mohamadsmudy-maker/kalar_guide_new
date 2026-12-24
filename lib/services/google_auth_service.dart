@@ -49,7 +49,11 @@ class GoogleAuthService {
   static Future<void>? _init;
 
   static Future<void> _ensureInit() => _init ??= GoogleSignIn.instance
-      .initialize(serverClientId: AppEnv.googleWebClientId)
+      .initialize(
+        serverClientId: AppEnv.googleWebClientId,
+        // iOS client ID ی خۆی دەوێت؛ Android ئەمە بەکارناهێنێت
+        clientId: defaultTargetPlatform == TargetPlatform.iOS ? AppEnv.googleIosClientId : null,
+      )
       .catchError((Object e) {
         _init = null; // هەوڵی دواتر
         throw e;

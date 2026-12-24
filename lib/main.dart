@@ -21,6 +21,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'config/app_colors.dart';
 import 'config/constants.dart';
 import 'config/env.dart';
+import 'config/firebase_setup.dart';
 import 'config/settings_provider.dart';
 import 'config/theme.dart';
 import 'config/theme_provider.dart';
@@ -127,7 +128,7 @@ String _bootReason = '';
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   try {
-    await Firebase.initializeApp();
+    await FirebaseSetup.initialize();
     AppLogger.i('📩 FCM Background: ${message.messageId}');
   } catch (e, stack) {
     AppLogger.e('❌ Background handler error', e);
@@ -374,10 +375,10 @@ Future<void> _initSupabase() async {
 }
 
 Future<void> _initFirebase() async {
-  // 🌐 وێب: Firebase (push/Crashlytics) تەنها بۆ مۆبایلە
-  if (kIsWeb) return;
+  // 🌐 وێب: Firebase (push/Crashlytics) تەنها بۆ مۆبایلە؛ iOS تەنها ئەگەر ڕێکخرابێت
+  if (!FirebaseSetup.supported) return;
   try {
-    await Firebase.initializeApp().timeout(_kInitTimeout);
+    await FirebaseSetup.initialize().timeout(_kInitTimeout);
     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
     await ErrorReporter.initialize();
     AppLogger.i('✅ Firebase initialized');

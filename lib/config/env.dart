@@ -27,9 +27,39 @@ class AppEnv {
     defaultValue: '',
   );
 
+  /// 🍎 «iOS client ID» ی Google. iOS بەبێ ئەمە چوونەژوورەوەی Google ی نییە.
+  static const String googleIosClientId = String.fromEnvironment(
+    'GOOGLE_IOS_CLIENT_ID',
+    defaultValue: '',
+  );
+
+  static bool get _isIos => !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
+
   /// 🌐 وێب: google_sign_in ڕێگەیەکی تری دەوێت (renderButton)، بۆیە لە وێبدا
   /// تەنها چوونەژوورەوە بە مۆبایل و پاسۆرد هەیە
-  static bool get isGoogleConfigured => !kIsWeb && googleWebClientId.isNotEmpty;
+  static bool get isGoogleConfigured =>
+      !kIsWeb && googleWebClientId.isNotEmpty && (!_isIos || googleIosClientId.isNotEmpty);
+
+  // ═══════════════════════════════════════════════════════════
+  // 🍎 iOS: هەموویان نهێنی نین، بەڵام لە git ـدا نین (Codemagic دەیاننێرێت).
+  // بەتاڵ = ئەو بەشە لەسەر iOS ناچالاکە، ئەپەکە هەر کار دەکات.
+  // ═══════════════════════════════════════════════════════════
+
+  /// نەخشەی Google لەسەر iOS؛ ئەگەر نا، OpenStreetMap
+  static const bool googleMapsIos = bool.fromEnvironment('GOOGLE_MAPS_IOS');
+
+  /// Firebase ی iOS (لە GoogleService-Info.plist)
+  static const String firebaseIosApiKey = String.fromEnvironment('FIREBASE_IOS_API_KEY');
+  static const String firebaseIosAppId = String.fromEnvironment('FIREBASE_IOS_APP_ID');
+  static const String firebaseSenderId = String.fromEnvironment('FIREBASE_SENDER_ID');
+  static const String firebaseProjectId = String.fromEnvironment('FIREBASE_PROJECT_ID');
+  static const String firebaseStorageBucket = String.fromEnvironment('FIREBASE_STORAGE_BUCKET');
+
+  static bool get isFirebaseIosConfigured =>
+      firebaseIosApiKey.isNotEmpty &&
+      firebaseIosAppId.isNotEmpty &&
+      firebaseSenderId.isNotEmpty &&
+      firebaseProjectId.isNotEmpty;
 
   // ═══════════════════════════════════════════════════════════
   // 🛠️ Debug Flags

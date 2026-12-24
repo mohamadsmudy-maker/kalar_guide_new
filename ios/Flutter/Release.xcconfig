@@ -1,1 +1,5 @@
+#include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"
 #include "Generated.xcconfig"
+#include "Keys.xcconfig"
+// کلیلە تایبەتەکان (git ـدا نین). Codemagic دروستی دەکات؛ بۆ Mac ـی خۆت بڕوانە docs/IOS.md
+#include? "Secrets.xcconfig"
