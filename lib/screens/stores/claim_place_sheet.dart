@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import '../../l10n/tr.dart';
 import '../../services/auth_service.dart';
 import '../../services/place_claim_service.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_sheet.dart';
 
 /// 🏪 «ئەم شوێنە هی منە؟» — داوا بۆ ئەدمین دەنێردرێت
 class ClaimPlaceSheet extends StatefulWidget {
@@ -19,7 +21,6 @@ class ClaimPlaceSheet extends StatefulWidget {
     return showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      showDragHandle: true,
       builder: (_) => ClaimPlaceSheet(storeId: storeId, storeName: storeName),
     );
   }
@@ -59,7 +60,7 @@ class _ClaimPlaceSheetState extends State<ClaimPlaceSheet> {
       _ => 'هەڵەیەک ڕوویدا',
     };
     Navigator.of(context).pop();
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr(msg))));
+    ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(content: Text(tr(msg))));
   }
 
   @override
@@ -73,7 +74,11 @@ class _ClaimPlaceSheetState extends State<ClaimPlaceSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(tr('ئەم شوێنە هی تۆیە؟'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
+            SheetHeader(
+              title: tr('ئەم شوێنە هی تۆیە؟'),
+              icon: Icons.storefront_rounded,
+              inset: 0,
+            ),
             const SizedBox(height: 6),
             Text(
               trf('ئەگەر خاوەن یان بەڕێوەبەری «{0}» ـیت، داوا بکە. دوای پەسەندکردنی ئەدمین دەتوانیت خۆت وێنە، کاتی کارکردن، ژمارە و نرخەکان نوێ بکەیتەوە.', [tr(widget.storeName)]),

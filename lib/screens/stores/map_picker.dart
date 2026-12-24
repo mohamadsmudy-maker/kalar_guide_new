@@ -9,6 +9,8 @@ import '../../services/location_service.dart';
 import '../../services/places_service.dart';
 import '../../l10n/tr.dart';
 import '../../widgets/maps/adaptive_google_map.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_sheet.dart';
 
 /// 🗺️ شاشەی هەڵبژاردنی شوێن لەسەر نەخشە (Secure Edition)
 ///
@@ -273,14 +275,10 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
   void _showError(String message) {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
+      AppSnackBar(
         content: Text(tr(message), style: const TextStyle(fontSize: 12)),
         backgroundColor: const Color(0xFFDC3545),
-        behavior: SnackBarBehavior.floating,
         duration: const Duration(seconds: 2),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10),
-        ),
       ),
     );
   }
@@ -675,17 +673,7 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Center(
-              child: Container(
-                width: 40,
-                height: 4,
-                margin: const EdgeInsets.only(bottom: 12),
-                decoration: BoxDecoration(
-                  color: Colors.grey.shade300,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-            ),
+            const SheetHandle(),
             Row(
               children: [
                 _buildPOIImage(),

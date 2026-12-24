@@ -9,6 +9,9 @@ import '../../l10n/tr.dart';
 import '../../services/ticker_service.dart';
 import '../../services/translation_service.dart';
 import 'translate_languages_dialog.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
+import '../../widgets/feedback/app_sheet.dart';
 
 class AdminTickersScreen extends StatefulWidget {
   const AdminTickersScreen({super.key});
@@ -66,7 +69,8 @@ class _AdminTickersScreenState extends State<AdminTickersScreen> {
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
+        child: AppAlertDialog(
+          tone: DialogTone.danger,
           title: Text(tr('توڵی هەواڵ سڕینەوە')),
           content: Text(t.textKu.isNotEmpty ? t.textKu : tr('ئەم تووڵە بسڕرێتەوە؟')),
           actions: [
@@ -83,7 +87,7 @@ class _AdminTickersScreenState extends State<AdminTickersScreen> {
     if (ok != true || !mounted) return;
     await TickerService.delete(t.id);
     if (mounted) {
-      _showSnack(tr('تووڵەکە سڕایەوە'));
+      _showSnack('✅ ${tr('تووڵەکە سڕایەوە')}');
       _load();
     }
   }
@@ -101,7 +105,7 @@ class _AdminTickersScreenState extends State<AdminTickersScreen> {
   void _showSnack(String msg) {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(msg), behavior: SnackBarBehavior.floating),
+      AppSnackBar(content: Text(msg)),
     );
   }
 
@@ -372,8 +376,7 @@ class _TickerEditSheetState extends State<_TickerEditSheet> {
     }
     setState(() => _translating = false);
     if (failed) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        behavior: SnackBarBehavior.floating,
+      ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(kind: AppMessageKind.warning, 
         content: Text(tr('هەندێک زمان وەرنەگێڕدرا. دووبارە هەوڵ بدەرەوە یان بە دەست بینووسە.')),
       ));
     }
@@ -440,42 +443,20 @@ class _TickerEditSheetState extends State<_TickerEditSheet> {
       textDirection: AppLang.direction,
       child: Container(
         padding: EdgeInsets.only(bottom: bottom),
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.surface,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
         ),
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Center(
-                child: Container(
-                  width: 40,
-                  height: 4,
-                  margin: const EdgeInsets.only(bottom: 20),
-                  decoration: BoxDecoration(
-                    color: Colors.grey.shade300,
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-              ),
-              Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: const BoxDecoration(
-                      color: Color(0xFFB71C1C),
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(Icons.tv_rounded, color: Colors.white, size: 20),
-                  ),
-                  const SizedBox(width: 12),
-                  Text(
-                    tr(_isEdit ? 'توڵی هەواڵ گۆڕین' : 'توڵی هەواڵ زیادبکە'),
-                    style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900),
-                  ),
-                ],
+              SheetHeader(
+                title: tr(_isEdit ? 'توڵی هەواڵ گۆڕین' : 'توڵی هەواڵ زیادبکە'),
+                icon: Icons.bolt_rounded,
+                color: const Color(0xFFB71C1C),
+                inset: 0,
               ),
               const SizedBox(height: 24),
               _field(_kuCtrl, tr('دەقی تووڵ (کوردی)'), required: true, rtl: true),
@@ -601,7 +582,9 @@ class _TickerEditSheetState extends State<_TickerEditSheet> {
               : Colors.grey.shade600,
         ),
         filled: true,
-        fillColor: const Color(0xFFF8F9FA),
+        fillColor: Theme.of(context).brightness == Brightness.dark
+            ? const Color(0xFF0F0F14)
+            : const Color(0xFFF8F9FA),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
           borderSide: BorderSide(color: Colors.grey.shade300),

@@ -4,8 +4,11 @@ import 'package:kalar_guide_new/screens/admin/admin_incomplete_places.dart';
 import 'package:kalar_guide_new/screens/stores/correct_place_sheet.dart';
 import 'package:kalar_guide_new/services/place_correction_service.dart';
 import 'package:kalar_guide_new/widgets/common/filter_pill.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
   const place = {
     'id': 7,
     'name': 'دەرمانخانەی ژیان',

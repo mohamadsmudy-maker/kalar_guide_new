@@ -9,6 +9,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../services/prayer/kalar_prayer_times.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
 
 /// 📤 خشتەی مانگانەی کاتەکانی نوێژ وەک وێنە — بۆ واتسئاپ و مزگەوتەکان
 class PrayerMonthSharePage extends StatefulWidget {
@@ -66,7 +67,7 @@ class _PrayerMonthSharePageState extends State<PrayerMonthSharePage> {
       debugPrint('❌ share month: $e');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(tr('هاوبەشکردن سەرکەوتوو نەبوو'))),
+          AppSnackBar(kind: AppMessageKind.error, content: Text(tr('هاوبەشکردن سەرکەوتوو نەبوو'))),
         );
       }
     } finally {

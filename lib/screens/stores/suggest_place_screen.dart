@@ -8,6 +8,8 @@ import '../../l10n/tr.dart';
 import '../../services/auth_service.dart';
 import '../../services/location_service.dart';
 import 'map_picker.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
 
 /// ➕ پێشنیاری شوێنێکی نوێ لەلایەن هاوڵاتیانەوە — ئەدمین پەسەندی دەکات
 class SuggestPlaceScreen extends StatefulWidget {
@@ -89,10 +91,9 @@ class _SuggestPlaceScreenState extends State<SuggestPlaceScreen> {
   }
 
   void _snack(String msg, Color color) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+    ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(
       content: Text(msg),
       backgroundColor: color,
-      behavior: SnackBarBehavior.floating,
     ));
   }
 
@@ -123,8 +124,8 @@ class _SuggestPlaceScreenState extends State<SuggestPlaceScreen> {
         context: context,
         builder: (ctx) => Directionality(
           textDirection: AppLang.direction,
-          child: AlertDialog(
-            icon: const Icon(Icons.check_circle_rounded, color: AppColors.toneTeal, size: 44),
+          child: AppAlertDialog(
+            tone: DialogTone.success,
             title: Text(tr('سوپاس!')),
             content: Text(tr('پێشنیارەکەت نێردرا. دوای پشکنینی ئەدمین لە ئەپەکەدا دەردەکەوێت.')),
             actions: [

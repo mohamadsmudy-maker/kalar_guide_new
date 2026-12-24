@@ -10,6 +10,7 @@ import 'package:provider/provider.dart';
 import '../config/settings_provider.dart';
 import '../services/weather_service.dart';
 import '../l10n/tr.dart';
+import 'feedback/app_sheet.dart';
 
 part 'weather_widget_ui.dart';
 
@@ -529,21 +530,12 @@ class _WeatherWidgetState extends State<WeatherWidget>
             borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
           ),
           padding: EdgeInsets.fromLTRB(
-              16, 10, 16, 20 + MediaQuery.of(ctx).padding.bottom),
+              16, 0, 16, 20 + MediaQuery.of(ctx).padding.bottom),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Center(
-                child: Container(
-                  width: 40,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: _sub(isDark).withValues(alpha: 0.3),
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-              ),
+              const SheetHandle(),
               const SizedBox(height: 16),
               Row(
                 children: [

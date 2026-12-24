@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/tr.dart';
 import '../../services/review_report_service.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
 
 const _red = Color(0xFFDC2626);
 
@@ -51,7 +53,8 @@ class _AdminReviewReportsScreenState extends State<AdminReviewReportsScreen> {
         context: context,
         builder: (ctx) => Directionality(
           textDirection: AppLang.direction,
-          child: AlertDialog(
+          child: AppAlertDialog(
+            tone: DialogTone.danger,
             title: Text(tr('سڕینەوەی کۆمێنت')),
             content: Text(tr('ئایا دڵنیایت لە سڕینەوەی ئەم کۆمێنتە؟')),
             actions: [
@@ -75,14 +78,13 @@ class _AdminReviewReportsScreenState extends State<AdminReviewReportsScreen> {
       await fn(r.reviewId);
       if (!mounted) return;
       setState(() => _items = _items?.where((x) => x.reviewId != r.reviewId).toList());
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        behavior: SnackBarBehavior.floating,
+      ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(
         backgroundColor: const Color(0xFF0C8466),
         content: Text(tr(remove ? '✅ کۆمێنت سڕایەوە' : 'کۆمێنتەکە هێڵرایەوە')),
       ));
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('هەڵەیەک ڕوویدا'))));
+        ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(kind: AppMessageKind.error, content: Text(tr('هەڵەیەک ڕوویدا'))));
       }
     } finally {
       if (mounted) setState(() => _busy.remove(r.reviewId));

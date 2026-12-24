@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../l10n/tr.dart';
 import 'admin_department_service_editor.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
 
 /// 🏛️ شاشەی مامەڵەکانی فەرمانگە
 class AdminDepartmentServicesScreen extends StatefulWidget {
@@ -70,7 +72,7 @@ class _AdminDepartmentServicesScreenState extends State<AdminDepartmentServicesS
     await _fetchServices();
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
+        AppSnackBar(
           content: Text(tr('✅ پاشەکەوتکرا')),
           backgroundColor: const Color(0xFF0C8466),
         ),
@@ -86,10 +88,8 @@ class _AdminDepartmentServicesScreenState extends State<AdminDepartmentServicesS
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-          ),
+        child: AppAlertDialog(
+          tone: DialogTone.danger,
           title: Text(tr('سڕینەوەی مامەڵە')),
           content: Text(
             'ئایا دڵنیایت لە سڕینەوەی "${service['title_ku']}"؟',
@@ -124,7 +124,7 @@ class _AdminDepartmentServicesScreenState extends State<AdminDepartmentServicesS
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          AppSnackBar(
             content: Text(tr('✅ مامەڵە سڕایەوە')),
             backgroundColor: const Color(0xFF0C8466),
           ),
@@ -133,7 +133,7 @@ class _AdminDepartmentServicesScreenState extends State<AdminDepartmentServicesS
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(friendlyDbError(e)), backgroundColor: const Color(0xFFDC3545)),
+          AppSnackBar(content: Text(friendlyDbError(e)), backgroundColor: const Color(0xFFDC3545)),
         );
       }
     }

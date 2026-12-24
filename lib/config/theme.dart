@@ -12,6 +12,8 @@ class AppTheme {
   static const Color textColor = AppColors.textPrimary;
 
   static const String defaultFontFamily = 'Rabar';
+  /// تاریککردنی پشتی پەنجەرەکان (سورمەیی، نەک ڕەشی تەواو)
+  static const Color _barrier = Color(0x990B1220);
   static const double radiusSmall = 12.0;
   static const double radiusMedium = 16.0;
   static const double radiusLarge = 20.0;
@@ -303,10 +305,42 @@ class AppTheme {
       ),
       dialogTheme: DialogThemeData(
         backgroundColor: dialogBg,
+        surfaceTintColor: Colors.transparent,
+        barrierColor: _barrier,
         // 🖥️ کۆمپیوتەر: دیالۆگ بە هەموو شاشەکەدا ناکشێت
-        constraints: const BoxConstraints(minWidth: 280, maxWidth: 560),
+        constraints: const BoxConstraints(minWidth: 280, maxWidth: 460),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(radiusLarge),
+          borderRadius: BorderRadius.circular(radiusXLarge),
+        ),
+      ),
+      datePickerTheme: DatePickerThemeData(
+        backgroundColor: dialogBg,
+        surfaceTintColor: Colors.transparent,
+        headerBackgroundColor: primaryColor,
+        headerForegroundColor: Colors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(radiusXLarge),
+        ),
+      ),
+      timePickerTheme: TimePickerThemeData(
+        backgroundColor: dialogBg,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(radiusXLarge),
+        ),
+      ),
+      popupMenuTheme: PopupMenuThemeData(
+        color: dialogBg,
+        surfaceTintColor: Colors.transparent,
+        elevation: 10,
+        shadowColor: const Color(0x55101828),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(radiusMedium),
+        ),
+        textStyle: TextStyle(
+          fontFamily: defaultFontFamily,
+          fontSize: 14,
+          fontWeight: FontWeight.w700,
+          color: onSurface,
         ),
       ),
       snackBarTheme: SnackBarThemeData(
@@ -322,6 +356,9 @@ class AppTheme {
       ),
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: sheetBg,
+        surfaceTintColor: Colors.transparent,
+        modalBarrierColor: _barrier,
+        clipBehavior: Clip.antiAlias,
         // 🖥️ کۆمپیوتەر: پەنجەرەی خوارەوە بە هەموو شاشەکەدا ناکشێت
         constraints: const BoxConstraints(maxWidth: 640),
         shape: const RoundedRectangleBorder(

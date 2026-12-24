@@ -13,6 +13,7 @@ import '../models/gallery/gallery_category_registry.dart';
 import '../models/gallery/gallery_image.dart';
 import '../services/gallery/image_export.dart';
 import '../utils/gallery_helpers.dart';
+import 'feedback/app_snack_bar.dart';
 
 /// 🖼️ بینەری وێنەی تەواو — بۆ گەلەری و هەموو شوێنەکان
 class FullScreenImageViewer extends StatefulWidget {
@@ -112,15 +113,15 @@ class _FullScreenImageViewerState extends State<FullScreenImageViewer> {
     final m = ScaffoldMessenger.of(context);
     try {
       final ok = await ImageExport.save(_url);
-      m.showSnackBar(SnackBar(
+      m.showSnackBar(AppSnackBar(
         content:
             Text(tr(ok ? 'وێنەکە پاشەکەوت کرا' : 'ڕێگەی پاشەکەوتکردن نەدرا')),
-        behavior: SnackBarBehavior.floating,
+        kind: ok ? AppMessageKind.success : AppMessageKind.warning,
       ));
     } catch (_) {
-      m.showSnackBar(SnackBar(
-          content: Text(tr('نەتوانرا وێنەکە دابگیرێت')),
-          behavior: SnackBarBehavior.floating));
+      m.showSnackBar(AppSnackBar(
+          kind: AppMessageKind.error,
+          content: Text(tr('نەتوانرا وێنەکە دابگیرێت')),));
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -134,9 +135,9 @@ class _FullScreenImageViewerState extends State<FullScreenImageViewer> {
       await ImageExport.share(_url, _title);
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: Text(tr('نەتوانرا وێنەکە هاوبەش بکرێت')),
-            behavior: SnackBarBehavior.floating));
+        ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(
+            kind: AppMessageKind.error,
+            content: Text(tr('نەتوانرا وێنەکە هاوبەش بکرێت')),));
       }
     } finally {
       if (mounted) setState(() => _sharing = false);

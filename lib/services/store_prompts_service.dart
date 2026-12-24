@@ -8,6 +8,7 @@ import 'package:in_app_update/in_app_update.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../l10n/tr.dart';
+import '../widgets/feedback/app_snack_bar.dart';
 
 /// 🏪 دوو پەیوەندی لەگەڵ Play Store — تەنها ئەندرۆید:
 ///  ① نوێکردنەوە لە ناو ئەپ: ئەگەر وەشانی نوێ هەبێت لە پشتەوە دادەبەزێت و
@@ -47,7 +48,7 @@ class StorePromptsService {
       if (!info.flexibleUpdateAllowed) return false;
       final r = await InAppUpdate.startFlexibleUpdate();
       if (r != AppUpdateResult.success) return false;
-      messenger.currentState?.showSnackBar(SnackBar(
+      messenger.currentState?.showSnackBar(AppSnackBar(
         duration: const Duration(days: 1),
         content: Text(tr('وەشانی نوێی ئەپەکە ئامادەیە')),
         action: SnackBarAction(label: tr('دەستپێکردنەوە'), onPressed: InAppUpdate.completeFlexibleUpdate),

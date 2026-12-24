@@ -5,6 +5,8 @@ import 'package:image_picker/image_picker.dart';
 import '../../l10n/tr.dart';
 import '../../services/image_service.dart';
 import '../../services/lost_found_service.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
 
 /// ✏️ زیادکردن/دەستکاریکردنی بابەتێکی ونبوو (تەنها بەڕێوەبەری بەشەکە)
 class LostItemEditor extends StatefulWidget {
@@ -42,7 +44,7 @@ class _LostItemEditorState extends State<LostItemEditor> {
     super.dispose();
   }
 
-  void _snack(String m) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr(m))));
+  void _snack(String m) => ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(kind: AppMessageKind.error, content: Text(tr(m))));
 
   Future<void> _pickImage() async {
     final file = await ImagePicker().pickImage(source: ImageSource.gallery, imageQuality: 85);
@@ -93,7 +95,8 @@ class _LostItemEditorState extends State<LostItemEditor> {
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
+        child: AppAlertDialog(
+          tone: DialogTone.danger,
           title: Text(tr('سڕینەوە')),
           content: Text(tr('ئایا دڵنیایت؟')),
           actions: [

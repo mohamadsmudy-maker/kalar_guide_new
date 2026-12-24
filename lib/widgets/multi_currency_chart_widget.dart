@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
 import '../services/currency_service.dart';
 import '../l10n/tr.dart';
+import 'feedback/app_snack_bar.dart';
 
 /// 📈 Chart ی گۆڕانکاری هەموو دراوەکان — FULL PRO
 class MultiCurrencyChartWidget extends StatefulWidget {
@@ -287,7 +288,7 @@ class _MultiCurrencyChartWidgetState extends State<MultiCurrencyChartWidget> {
           _resetZoom();
         } else {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
+            AppSnackBar(
               content: Text(tr('تەنها ٥ دراو دەتوانرێت هەڵبژێردرێن')),
               backgroundColor: Colors.orange,
               duration: const Duration(seconds: 2),

@@ -4,15 +4,6 @@
 part of 'submit_complaint.dart';
 
 extension _SubmitComplaintScreenStateUi on _SubmitComplaintScreenState {
-  Widget _sheetHandle() => Container(
-    width: 40,
-    height: 4,
-    decoration: BoxDecoration(
-      color: Colors.grey.shade300,
-      borderRadius: BorderRadius.circular(2),
-    ),
-  );
-
   Widget _buildSourceCard({
     required IconData icon,
     required String label,
@@ -41,23 +32,6 @@ extension _SubmitComplaintScreenStateUi on _SubmitComplaintScreenState {
       ),
     );
   }
-
-  Widget _gradientIcon(IconData icon, List<Color> colors) => Container(
-    width: 90,
-    height: 90,
-    decoration: BoxDecoration(
-      shape: BoxShape.circle,
-      gradient: LinearGradient(colors: colors),
-      boxShadow: [
-        BoxShadow(
-          color: colors.last.withValues(alpha: 0.35),
-          blurRadius: 24,
-          spreadRadius: 3,
-        ),
-      ],
-    ),
-    child: Icon(icon, color: Colors.white, size: 50),
-  );
 
   PreferredSizeWidget _buildAppBar() {
     return AppBar(

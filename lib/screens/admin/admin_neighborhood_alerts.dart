@@ -7,6 +7,9 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/tr.dart';
 import '../../services/neighborhood_alert_service.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
+import '../../widgets/feedback/app_sheet.dart';
 
 const _blue = Color(0xFF1976D2);
 
@@ -43,7 +46,8 @@ class _AdminNeighborhoodAlertsScreenState extends State<AdminNeighborhoodAlertsS
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
+        child: AppAlertDialog(
+          tone: DialogTone.danger,
           title: Text(tr('سڕینەوە')),
           content: Text(a.title),
           actions: [
@@ -63,7 +67,7 @@ class _AdminNeighborhoodAlertsScreenState extends State<AdminNeighborhoodAlertsS
       _load();
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('هەڵەیەک ڕوویدا'))));
+        ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(kind: AppMessageKind.error, content: Text(tr('هەڵەیەک ڕوویدا'))));
       }
     }
   }
@@ -76,8 +80,7 @@ class _AdminNeighborhoodAlertsScreenState extends State<AdminNeighborhoodAlertsS
       builder: (_) => const _AddAlertSheet(),
     );
     if (sent == true && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        behavior: SnackBarBehavior.floating,
+      ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(
         backgroundColor: const Color(0xFF0C8466),
         content: Text(tr('ئاگادارییەکە نێردرا')),
       ));
@@ -224,7 +227,7 @@ class _AddAlertSheetState extends State<_AddAlertSheet> {
       debugPrint('⚠️ add alert: $e');
       if (mounted) {
         setState(() => _saving = false);
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('هەڵەیەک ڕوویدا'))));
+        ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(kind: AppMessageKind.error, content: Text(tr('هەڵەیەک ڕوویدا'))));
       }
     }
   }
@@ -232,7 +235,9 @@ class _AddAlertSheetState extends State<_AddAlertSheet> {
   InputDecoration _dec(String label) => InputDecoration(
         labelText: label,
         filled: true,
-        fillColor: const Color(0xFFF8F9FA),
+        fillColor: Theme.of(context).brightness == Brightness.dark
+            ? const Color(0xFF0F0F14)
+            : const Color(0xFFF8F9FA),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
       );
 
@@ -244,17 +249,19 @@ class _AddAlertSheetState extends State<_AddAlertSheet> {
         padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
         decoration: BoxDecoration(
           color: Theme.of(context).colorScheme.surface,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
         ),
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(tr('ئاگاداریی نوێ'), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900)),
-              const SizedBox(height: 6),
-              Text(tr('تەنها ئەوانە وەری دەگرن کە ئەم گەڕەکەیان لە ئەپدا هەڵبژاردووە.'),
-                  style: TextStyle(fontSize: 12.5, color: Colors.grey.shade600)),
+              SheetHeader(
+                title: tr('ئاگاداریی نوێ'),
+                subtitle: tr('تەنها ئەوانە وەری دەگرن کە ئەم گەڕەکەیان لە ئەپدا هەڵبژاردووە.'),
+                icon: Icons.campaign_rounded,
+                inset: 0,
+              ),
               const SizedBox(height: 16),
               if (_loading)
                 const Center(child: CircularProgressIndicator(color: _blue))

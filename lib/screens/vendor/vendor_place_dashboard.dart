@@ -9,6 +9,9 @@ import '../../providers/news_providers.dart' show refreshNewsFeed;
 import '../../utils/place_display.dart';
 import '../admin/admin_news.dart';
 import '../stores/store_news_screen.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
+import '../../widgets/feedback/app_sheet.dart';
 
 /// کردارێکی نرخ (بۆ بەنزینخانە و نوسینگەی دراو)
 class VendorPriceActions {
@@ -86,10 +89,9 @@ class _VendorPlaceDashboardState extends State<VendorPlaceDashboard> {
   int _sum(String key) => _news.fold<int>(0, (s, n) => s + ((n[key] as num?)?.toInt() ?? 0));
 
   void _toast(String msg, {bool error = false}) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+    ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(
       content: Text(msg),
       backgroundColor: error ? AppColors.toneRed : AppColors.toneTeal,
-      behavior: SnackBarBehavior.floating,
     ));
   }
 
@@ -107,7 +109,8 @@ class _VendorPlaceDashboardState extends State<VendorPlaceDashboard> {
   Future<void> _deleteNews(Map<String, dynamic> news) async {
     final ok = await showDialog<bool>(
       context: context,
-      builder: (c) => AlertDialog(
+      builder: (c) => AppAlertDialog(
+        tone: DialogTone.danger,
         title: Text(tr('سڕینەوەی هەواڵ')),
         content: Text(trf('دڵنیایت لە سڕینەوەی «{0}»؟', ['${news['title'] ?? ''}'])),
         actions: [
@@ -143,7 +146,6 @@ class _VendorPlaceDashboardState extends State<VendorPlaceDashboard> {
     final saved = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
-      showDragHandle: true,
       builder: (c) => Directionality(
         textDirection: AppLang.direction,
         child: Padding(
@@ -152,7 +154,11 @@ class _VendorPlaceDashboardState extends State<VendorPlaceDashboard> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(tr('دەستکاری زانیاری شوێن'), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900)),
+              SheetHeader(
+                title: tr('دەستکاری زانیاری شوێن'),
+                icon: Icons.edit_location_alt_rounded,
+                inset: 0,
+              ),
               const SizedBox(height: 14),
               TextField(
                 controller: addr,

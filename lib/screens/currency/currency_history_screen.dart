@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import '../../config/settings_provider.dart';
 import '../../utils/date_picker_helper.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
 /// 📜 شاشەی مێژووی نرخی دراو
 class CurrencyHistoryScreen extends StatefulWidget {
   final int stationId;
@@ -88,7 +89,7 @@ class _CurrencyHistoryScreenState extends State<CurrencyHistoryScreen> {
       if (filtered.isEmpty) {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          AppSnackBar(
             content: Text(tr('هیچ داتایەک نییە بۆ ڕاپۆرت')),
             backgroundColor: const Color(0xFFAD5F1C),
           ),
@@ -109,7 +110,7 @@ class _CurrencyHistoryScreenState extends State<CurrencyHistoryScreen> {
       debugPrint('❌ PDF error: $e');
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
+        AppSnackBar(
           content: Text(trf('هەڵە: {0}', [e])),
           backgroundColor: const Color(0xFFDC3545),
         ),

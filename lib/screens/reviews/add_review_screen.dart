@@ -9,6 +9,8 @@ import '../../services/auth_service.dart';
 import '../../services/review_service.dart';
 import '../../widgets/reviews/rating_stars.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
 
 /// ✍️ شاشەی نووسین / دەستکاریکردنی کۆمێنت
 class AddReviewScreen extends StatefulWidget {
@@ -95,7 +97,7 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
         HapticFeedback.heavyImpact();
         Navigator.pop(context, true);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          AppSnackBar(
             content: Row(
               children: [
                 const Icon(Icons.check_circle_rounded,
@@ -113,10 +115,6 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
               ],
             ),
             backgroundColor: const Color(0xFF0C8466),
-            behavior: SnackBarBehavior.floating,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-            ),
           ),
         );
       } else {
@@ -135,7 +133,7 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
   void _showSnack(String msg, Color color) {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
+      AppSnackBar(
         content: Text(
           tr(msg),
           style: const TextStyle(
@@ -144,10 +142,6 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
           ),
         ),
         backgroundColor: color,
-        behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
       ),
     );
   }
@@ -569,10 +563,8 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(18),
-          ),
+        child: AppAlertDialog(
+          tone: DialogTone.danger,
           title: Row(
             children: [
               const Icon(Icons.warning_amber_rounded, color: Color(0xFFDC3545)),
@@ -624,10 +616,9 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
         HapticFeedback.heavyImpact();
         Navigator.pop(context, true);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          AppSnackBar(
             content: Text(tr('کۆمێنت سڕایەوە')),
             backgroundColor: const Color(0xFF0C8466),
-            behavior: SnackBarBehavior.floating,
           ),
         );
       }

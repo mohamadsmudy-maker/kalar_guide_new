@@ -4,6 +4,7 @@ import '../../services/currency_service.dart';
 import 'admin_currency_prices.dart';
 import 'admin_general_prices.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
 
 /// 🏢 لیستی نوسینگەکانی دراو (لە `dukan`)
 class AdminCurrencyStationsScreen extends StatefulWidget {
@@ -75,8 +76,8 @@ class _AdminCurrencyStationsScreenState
       if (ok) station['prices_active'] = active;
     });
     if (!ok) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        behavior: SnackBarBehavior.floating,
+      ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(
+        kind: AppMessageKind.warning,
         content: Text(tr('نەگۆڕدرا. مایگرەیشنی prices_active لە Supabase جێبەجێ بکە.')),
       ));
     }

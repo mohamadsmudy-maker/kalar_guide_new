@@ -8,6 +8,9 @@ import '../../config/app_colors.dart';
 import '../../services/image_service.dart';
 import '../../widgets/common/optimized_network_image.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
+import '../../widgets/feedback/app_sheet.dart';
 
 /// 🗂️ شاشەی بەڕێوەبردنی بەشە سەرەکییەکان (Ultra Pro Max)
 class AdminCategoriesManagementScreen extends StatefulWidget {
@@ -72,10 +75,9 @@ class _AdminCategoriesManagementScreenState
   void _showSnackBar(String msg, {bool isError = false}) {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
+      AppSnackBar(
         content: Text(tr(msg), style: const TextStyle(fontWeight: FontWeight.bold)),
         backgroundColor: isError ? const Color(0xFFDC3545) : const Color(0xFF0C8466),
-        behavior: SnackBarBehavior.floating,
       ),
     );
   }
@@ -85,8 +87,8 @@ class _AdminCategoriesManagementScreenState
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        child: AppAlertDialog(
+          tone: DialogTone.danger,
           title: Row(
             children: [
               Container(
@@ -582,32 +584,11 @@ class _AddOrEditMainCategoryDialogState extends State<AddOrEditMainCategoryDialo
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                        color: AppColors.primary.withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: const Icon(Icons.category_rounded, color: AppColors.primary, size: 22),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        tr(isEditing ? "دەستکاریکردنی بەش" : "زیادکردنی بەشی نوێ"),
-                        style: TextStyle(
-                          fontWeight: FontWeight.w900,
-                          fontSize: 16,
-                          color: isDark ? Colors.white : const Color(0xFF1A1A2E),
-                        ),
-                      ),
-                    ),
-                    IconButton(
-                      icon: Icon(Icons.close_rounded, color: isDark ? Colors.white70 : Colors.grey),
-                      onPressed: () => Navigator.pop(context),
-                    ),
-                  ],
+                SheetHeader(
+                  title: tr(isEditing ? "دەستکاریکردنی بەش" : "زیادکردنی بەشی نوێ"),
+                  icon: Icons.category_rounded,
+                  handle: false,
+                  inset: 0,
                 ),
                 const SizedBox(height: 20),
                 TextField(
@@ -687,7 +668,7 @@ class _AddOrEditMainCategoryDialogState extends State<AddOrEditMainCategoryDialo
                     onPressed: () async {
                       if (_titleCtrl.text.trim().isEmpty) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text(tr("تکایە ناوی بەش بنووسە ⚠")), backgroundColor: const Color(0xFFAD5F1C)),
+                          AppSnackBar(content: Text(tr("تکایە ناوی بەش بنووسە ⚠")), backgroundColor: const Color(0xFFAD5F1C)),
                         );
                         return;
                       }
@@ -716,14 +697,14 @@ class _AddOrEditMainCategoryDialogState extends State<AddOrEditMainCategoryDialo
                         if (context.mounted) {
                           Navigator.pop(context);
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text(tr("بە سەرکەوتوویی پاشەکەوت کرا ✅")), backgroundColor: const Color(0xFF0C8466)),
+                            AppSnackBar(content: Text(tr("بە سەرکەوتوویی پاشەکەوت کرا ✅")), backgroundColor: const Color(0xFF0C8466)),
                           );
                         }
                       } catch (e) {
                         if (fresh != null) unawaited(ImageCompressionService.discard([fresh]));
                         if (context.mounted) {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text(friendlyDbError(e)), backgroundColor: const Color(0xFFDC3545)),
+                            AppSnackBar(content: Text(friendlyDbError(e)), backgroundColor: const Color(0xFFDC3545)),
                           );
                         }
                       } finally {
@@ -825,8 +806,8 @@ class _AdminSubCategoriesScreenState extends State<AdminSubCategoriesScreen> {
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        child: AppAlertDialog(
+          tone: DialogTone.danger,
           title: Text(tr("سڕینەوەی ژێربەش")),
           content: Text(trf("ئایا دڵنیایت لە سڕینەوەی '{0}'؟", [subName])),
           actions: [
@@ -859,10 +840,9 @@ class _AdminSubCategoriesScreenState extends State<AdminSubCategoriesScreen> {
   void _showSnackBar(String msg, {bool isError = false}) {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
+      AppSnackBar(
         content: Text(tr(msg), style: const TextStyle(fontWeight: FontWeight.bold)),
         backgroundColor: isError ? const Color(0xFFDC3545) : const Color(0xFF0C8466),
-        behavior: SnackBarBehavior.floating,
       ),
     );
   }

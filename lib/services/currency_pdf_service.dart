@@ -3,6 +3,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 import 'currency_service.dart';
+import '../widgets/feedback/app_snack_bar.dart';
 
 /// 📄 ڕاپۆرتی PDF بۆ دراو
 class CurrencyPdfService {
@@ -374,6 +375,9 @@ class CurrencyPdfService {
   }
 
   static void _showMessage(BuildContext context, String msg) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+    ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(
+      kind: msg.startsWith('هەڵە') ? AppMessageKind.error : AppMessageKind.warning,
+      content: Text(msg),
+    ));
   }
 }

@@ -15,6 +15,7 @@ import 'currency_stations_by_type_screen.dart';
 import 'currency_strings.dart';
 import 'global_currency_chart_screen.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
 
 /// 💱 شاشەی سەرەکی دراو — ULTRA PRO MAX
 ///   • نرخی ڕاستەوخۆ (Realtime) • باشترین کڕین و فرۆشتن • گۆڕینەوەی خێرا
@@ -106,7 +107,7 @@ class _CurrencyRatesScreenState extends State<CurrencyRatesScreen> {
     final history = _snapshot?.history ?? const [];
     if (history.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(tr(CurrencyStrings.of(lang, 'no_history'))), backgroundColor: const Color(0xFFAD5F1C)),
+        AppSnackBar(content: Text(tr(CurrencyStrings.of(lang, 'no_history'))), backgroundColor: const Color(0xFFAD5F1C)),
       );
       return;
     }
@@ -116,7 +117,7 @@ class _CurrencyRatesScreenState extends State<CurrencyRatesScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(CurrencyStrings.of(lang, 'error')), backgroundColor: const Color(0xFFDC3545)),
+          AppSnackBar(content: Text(CurrencyStrings.of(lang, 'error')), backgroundColor: const Color(0xFFDC3545)),
         );
       }
     } finally {

@@ -67,6 +67,14 @@ class NextPrayer {
             [AppLang.localDigits('$hours'), AppLang.localDigits('$minutes')]);
   }
 
+  /// بۆ شوێنی تەسک: «٦٤ خولەکی ماوە» → «١:٠٤ ماوە»
+  String get shortLeft {
+    final hours = left.inHours, minutes = left.inMinutes % 60;
+    return hours == 0
+        ? leftLabel
+        : trf('{0} ماوە', [AppLang.localDigits('$hours:${'$minutes'.padLeft(2, '0')}')]);
+  }
+
   static NextPrayer? of(DateTime now) {
     for (var i = 0; i < 2; i++) {
       final day = DateTime(now.year, now.month, now.day + i);

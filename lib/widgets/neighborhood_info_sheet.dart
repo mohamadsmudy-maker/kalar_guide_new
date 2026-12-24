@@ -7,6 +7,7 @@ import '../config/settings_provider.dart';
 import '../models/neighborhood.dart';
 import '../screens/neighborhoods/neighborhood_details_screen.dart';
 import '../l10n/tr.dart';
+import 'feedback/app_sheet.dart';
 
 /// 🏘️ کارتی زانیاری گەڕەک لەسەر نەخشە — v2
 ///
@@ -113,7 +114,7 @@ class NeighborhoodInfoSheet extends StatelessWidget {
             }
           },
           child: Container(
-            padding: EdgeInsets.fromLTRB(20, 12, 20, 16 + bottomInset),
+            padding: EdgeInsets.fromLTRB(20, 0, 20, 16 + bottomInset),
             decoration: BoxDecoration(
               color: isDark ? const Color(0xFF1A1A22) : Colors.white,
               borderRadius: const BorderRadius.vertical(
@@ -132,16 +133,7 @@ class NeighborhoodInfoSheet extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // ─── Drag handle ───
-                Center(
-                  child: Container(
-                    width: 40,
-                    height: 4,
-                    decoration: BoxDecoration(
-                      color: isDark ? Colors.white24 : Colors.grey[300],
-                      borderRadius: BorderRadius.circular(2),
-                    ),
-                  ),
-                ),
+                const SheetHandle(),
                 const SizedBox(height: 14),
 
                 // ─── Header ───

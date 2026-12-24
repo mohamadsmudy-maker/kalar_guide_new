@@ -27,6 +27,9 @@ import '../../widgets/voice_recorder_widget.dart';
 import '../../l10n/tr.dart';
 
 import '../../widgets/maps/adaptive_google_map.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
+import '../../widgets/feedback/app_sheet.dart';
 part 'submit_complaint_ui.dart';
 
 // ═══════════════════════════════════════════════════════════
@@ -428,22 +431,15 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
         child: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                _sheetHandle(),
-                const SizedBox(height: 14),
-                Text(tr('جۆری کێشە هەڵبژێرە'),
-                    style:
-                    const TextStyle(fontWeight: FontWeight.w900, fontSize: 16)),
+                SheetHeader(title: tr('جۆری کێشە هەڵبژێرە'), icon: Icons.category_rounded, inset: 0),
                 const SizedBox(height: 12),
                 Flexible(
                   child: ListView.separated(
@@ -466,12 +462,14 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
                           decoration: BoxDecoration(
                             color: selected
                                 ? t.color.withValues(alpha: 0.12)
-                                : Colors.grey.shade50,
+                                : Theme.of(ctx).brightness == Brightness.dark
+                                    ? Colors.white.withValues(alpha: 0.05)
+                                    : const Color(0xFFF7F8FA),
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(
                               color: selected
                                   ? t.color
-                                  : Colors.grey.shade200,
+                                  : Theme.of(ctx).dividerColor,
                               width: selected ? 2 : 1,
                             ),
                           ),
@@ -540,22 +538,15 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
     HapticFeedback.lightImpact();
     showModalBottomSheet<void>(
       context: context,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
         child: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                _sheetHandle(),
-                const SizedBox(height: 16),
-                Text(tr('وێنەی کێشە هەڵبژێرە'),
-                    style:
-                    const TextStyle(fontWeight: FontWeight.w900, fontSize: 16)),
+                SheetHeader(title: tr('وێنەی کێشە هەڵبژێرە'), icon: Icons.add_a_photo_rounded, inset: 0),
                 const SizedBox(height: 20),
                 Row(
                   children: [
@@ -902,9 +893,9 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
+        child: AppAlertDialog(
+          tone: DialogTone.warning, icon: Icons.cloud_off_rounded,
           key: const ValueKey('complaint-queued'),
-          icon: const Icon(Icons.cloud_upload_rounded, color: Color(0xFF0C8466), size: 40),
           title: Text(tr('سکاڵاکەت هەڵگیرا')),
           content: Text(tr('ئێستا ئینتەرنێت نییە. سکاڵاکەت لەسەر مۆبایلەکەت هەڵگیرا و کاتێک ئینتەرنێت گەڕایەوە خۆکار دەنێردرێت.')),
           actions: [
@@ -928,14 +919,12 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
-          shape:
-          RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        child: AppAlertDialog(
+          icon: Icons.edit_note_rounded,
           title: Text(tr('دەتەوێت بڕۆیت؟'),
               style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 17)),
           content: Text(tr('زانیارییەکانت وەک ڕەشنووس پاشەکەوت دەکرێن، یان دەتوانیت بیانسڕیتەوە.'),
               style: const TextStyle(fontSize: 13, height: 1.5)),
-          actionsAlignment: MainAxisAlignment.spaceBetween,
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, 'stay'),
@@ -970,70 +959,24 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: Dialog(
-          shape:
-          RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                _gradientIcon(Icons.location_off_rounded,
-                    [Colors.red.shade400, Colors.red.shade700]),
-                const SizedBox(height: 20),
-                Text(tr('سنووری جوگرافی نەگونجاو'),
-                    style:
-                    const TextStyle(fontWeight: FontWeight.w900, fontSize: 20)),
-                const SizedBox(height: 12),
-                Container(
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: Colors.red.shade50,
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Text(
-                    tr('تکایە! ناردنی سکاڵا تەنها لە سنووری شاری کەلاردا بەردەستە.'),
-                    style: const TextStyle(fontSize: 13, height: 1.5),
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-                const SizedBox(height: 20),
-                Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton(
-                        style: OutlinedButton.styleFrom(
-                          minimumSize: const Size.fromHeight(50),
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(16)),
-                        ),
-                        onPressed: () {
-                          Navigator.pop(ctx);
-                          _getAutomaticLocation();
-                        },
-                        child: Text(tr('نوێکردنەوەی شوێن')),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          minimumSize: const Size.fromHeight(50),
-                          backgroundColor: Colors.red.shade600,
-                          foregroundColor: Colors.white,
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(16)),
-                        ),
-                        onPressed: () => Navigator.pop(ctx),
-                        child: Text(tr('تێدەگەم'),
-                            style: const TextStyle(fontWeight: FontWeight.w900)),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
+        child: AppAlertDialog(
+          tone: DialogTone.warning,
+          icon: Icons.location_off_rounded,
+          title: Text(tr('سنووری جوگرافی نەگونجاو')),
+          content: Text(tr('تکایە! ناردنی سکاڵا تەنها لە سنووری شاری کەلاردا بەردەستە.')),
+          actions: [
+            OutlinedButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text(tr('تێدەگەم')),
             ),
-          ),
+            FilledButton(
+              onPressed: () {
+                Navigator.pop(ctx);
+                _getAutomaticLocation();
+              },
+              child: Text(tr('نوێکردنەوەی شوێن')),
+            ),
+          ],
         ),
       ),
     );
@@ -1047,58 +990,23 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
         canPop: false,
         child: Directionality(
           textDirection: AppLang.direction,
-          child: Dialog(
-            shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(28)),
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  AnimatedBuilder(
-                    animation: _pulseAnimation,
-                    builder: (_, __) => Transform.scale(
-                      scale: _pulseAnimation.value,
-                      child: _gradientIcon(Icons.check_rounded,
-                          [Colors.green.shade400, Colors.green.shade700]),
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  Text(tr('سکاڵاکەت نێردرا!'),
-                      style:
-                      const TextStyle(fontWeight: FontWeight.w900, fontSize: 20)),
-                  const SizedBox(height: 12),
-                  Text(
-                    tr(_neighborhoodName != null
-                        ? trf('سکاڵاکەت نێردرا بۆ {0}\nگەڕەک: {1}', [_type?.authority, _neighborhoodName])
-                        : trf('سکاڵاکەت نێردرا بۆ {0}', [_type?.authority])),
-                    style: const TextStyle(
-                        fontSize: 13, color: Color(0xFF757575), height: 1.6),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 24),
-                  SizedBox(
-                    width: double.infinity,
-                    height: 52,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.green.shade600,
-                        foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16)),
-                      ),
-                      onPressed: () {
-                        Navigator.pop(ctx);
-                        Navigator.pop(context, true); // ⭐ caller can refresh
-                      },
-                      child: Text(tr('باشە'),
-                          style: const TextStyle(
-                              fontWeight: FontWeight.w900, fontSize: 15)),
-                    ),
-                  ),
-                ],
-              ),
+          child: AppAlertDialog(
+            tone: DialogTone.success,
+            title: Text(tr('سکاڵاکەت نێردرا!')),
+            content: Text(
+              tr(_neighborhoodName != null
+                  ? trf('سکاڵاکەت نێردرا بۆ {0}\nگەڕەک: {1}', [_type?.authority, _neighborhoodName])
+                  : trf('سکاڵاکەت نێردرا بۆ {0}', [_type?.authority])),
             ),
+            actions: [
+              FilledButton(
+                onPressed: () {
+                  Navigator.pop(ctx);
+                  Navigator.pop(context, true); // ⭐ caller can refresh
+                },
+                child: Text(tr('باشە')),
+              ),
+            ],
           ),
         ),
       ),
@@ -1110,14 +1018,11 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen>
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
+        AppSnackBar(
           content: Text(tr(message),
               style:
               const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
           backgroundColor: color,
-          behavior: SnackBarBehavior.floating,
-          shape:
-          RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           duration: const Duration(seconds: 3),
         ),
       );

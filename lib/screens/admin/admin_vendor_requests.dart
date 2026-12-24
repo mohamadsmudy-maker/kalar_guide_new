@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
 
 /// 👑 شاشەی داواکارییەکانی ئەدمین (Vendor Requests) — ULTRA PRO MAX
 class AdminVendorRequestsScreen extends StatefulWidget {
@@ -464,7 +466,7 @@ class _AdminVendorRequestsScreenState extends State<AdminVendorRequestsScreen>
   Future<bool> _showConfirmDialog(String title, String content) async {
     return await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => AppAlertDialog(
         title: Text(tr(title)),
         content: Text(tr(content)),
         actions: [
@@ -483,11 +485,9 @@ class _AdminVendorRequestsScreenState extends State<AdminVendorRequestsScreen>
   void _showSnackBar(String message, Color color) {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
+      AppSnackBar(
         content: Text(tr(message), style: const TextStyle(fontWeight: FontWeight.bold)),
         backgroundColor: color,
-        behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       ),
     );
   }

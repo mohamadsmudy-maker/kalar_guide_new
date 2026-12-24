@@ -17,6 +17,7 @@ import '../admin/admin_dashboard.dart';
 import '../currency/currency_station_details_screen.dart';
 import '../fuel/station_details_screen.dart';
 import 'vendor_place_dashboard.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
 
 /// 🏪 «پانێڵەکەم» — ڤێندەری بەنزینخانە یان نوسینگەی دراو
 ///
@@ -147,7 +148,7 @@ class _VendorPanelScreenState extends State<VendorPanelScreen> {
       if (!mounted) return;
       if (history.isEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(tr('هێشتا هیچ مێژوویەکی نرخ نییە'))),
+          AppSnackBar(content: Text(tr('هێشتا هیچ مێژوویەکی نرخ نییە'))),
         );
         return;
       }

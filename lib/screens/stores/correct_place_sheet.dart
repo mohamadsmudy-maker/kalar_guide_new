@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../../config/app_colors.dart';
 import '../../l10n/tr.dart';
 import '../../services/auth_service.dart';
 import '../../services/place_correction_service.dart';
 import '../../services/prayer/kalar_prayer_times.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_sheet.dart';
 
 /// ✏️ «زانیارییەک هەڵەیە؟» — ژمارە، ناونیشان یان ناوی دروست بۆ ئەدمین دەنێردرێت
 class CorrectPlaceSheet extends StatefulWidget {
@@ -20,7 +21,6 @@ class CorrectPlaceSheet extends StatefulWidget {
     return showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      showDragHandle: true,
       useSafeArea: true,
       builder: (_) => CorrectPlaceSheet(place: place),
     );
@@ -92,10 +92,9 @@ class _CorrectPlaceSheetState extends State<CorrectPlaceSheet> {
     }
     final messenger = ScaffoldMessenger.of(context);
     Navigator.of(context).pop();
-    messenger.showSnackBar(SnackBar(
+    messenger.showSnackBar(AppSnackBar(
+      kind: AppMessageKind.success,
       content: Text(tr('سوپاس! دوای پشکنینی ئەدمین زانیارییەکە نوێ دەبێتەوە.')),
-      backgroundColor: AppColors.toneTeal,
-      behavior: SnackBarBehavior.floating,
     ));
   }
 
@@ -111,18 +110,12 @@ class _CorrectPlaceSheetState extends State<CorrectPlaceSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(tr('ڕاستکردنەوەی زانیاری'),
-                style:
-                    const TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
-            const SizedBox(height: 4),
-            Text(
-              tr('ئەوەی هەڵەیە یان کەمە لێرە ڕاستی بکەرەوە.'),
-              style: TextStyle(
-                  fontSize: 13,
-                  height: 1.6,
-                  color: AppColors.textSecondaryOf(context)),
+            SheetHeader(
+              title: tr('ڕاستکردنەوەی زانیاری'),
+              subtitle: tr('ئەوەی هەڵەیە یان کەمە لێرە ڕاستی بکەرەوە.'),
+              icon: Icons.edit_location_alt_rounded,
+              inset: 0,
             ),
-            const SizedBox(height: 14),
             if (!loggedIn) ...[
               Text(tr('بۆ ناردنی ڕاستکردنەوە سەرەتا بچۆ ژوورەوە'),
                   style: const TextStyle(fontWeight: FontWeight.w700)),

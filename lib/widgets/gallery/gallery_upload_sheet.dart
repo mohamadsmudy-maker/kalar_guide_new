@@ -5,6 +5,7 @@ import '../../models/gallery/gallery_category.dart';
 import '../../models/gallery/gallery_category_registry.dart';
 import '../../l10n/tr.dart';
 import '../../utils/gallery_helpers.dart';
+import '../feedback/app_sheet.dart';
 
 class GalleryUploadResult {
   final String title;
@@ -92,7 +93,7 @@ class _GalleryUploadSheetState extends State<GalleryUploadSheet> {
       textDirection: AppLang.direction,
       child: Padding(
         padding: EdgeInsets.fromLTRB(
-          16, 16, 16,
+          20, 0, 20,
           MediaQuery.of(context).viewInsets.bottom + 16,
         ),
         child: SafeArea(
@@ -100,12 +101,13 @@ class _GalleryUploadSheetState extends State<GalleryUploadSheet> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                  widget.count > 1
-                      ? trf('{0} وێنە هەڵبژێردران', [toLocalDigits('${widget.count}')])
-                      : tr('زانیارییەکانی وێنە'),
-                  style: const TextStyle(
-                      fontSize: 16, fontWeight: FontWeight.w900)),
+              SheetHeader(
+                title: widget.count > 1
+                    ? trf('{0} وێنە هەڵبژێردران', [toLocalDigits('${widget.count}')])
+                    : tr('زانیارییەکانی وێنە'),
+                icon: Icons.add_photo_alternate_rounded,
+                inset: 0,
+              ),
               const SizedBox(height: 16),
               if (widget.albums.isNotEmpty) ...[
                 Text(tr('ئەلبوم'), style: const TextStyle(fontWeight: FontWeight.w800)),

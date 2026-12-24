@@ -13,6 +13,8 @@ import '../stores/add_store_screen.dart';
 import 'admin_store_services_screen.dart';
 import '../../l10n/tr.dart';
 import '../../utils/store_category_counts.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
 
 /// 🏪 شاشەی بەڕێوەبردنی شوێنەکان — PRO EDITION
 class AdminStoresScreen extends StatefulWidget {
@@ -141,10 +143,8 @@ class _AdminStoresScreenState extends State<AdminStoresScreen> {
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-          ),
+        child: AppAlertDialog(
+          tone: DialogTone.danger,
           title: Text(tr("سڕینەوەی شوێن 🗑")),
           content: Text(tr("ئایا دڵنیایت لە سڕینەوەی ئەم شوێنە؟")),
           actions: [
@@ -176,7 +176,7 @@ class _AdminStoresScreenState extends State<AdminStoresScreen> {
       _fetchStores();
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          AppSnackBar(
             content: Text(tr("شوێنەکە سڕایەوە 🗑")),
             backgroundColor: const Color(0xFF0C8466),
           ),
@@ -185,7 +185,7 @@ class _AdminStoresScreenState extends State<AdminStoresScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(friendlyDbError(e)), backgroundColor: const Color(0xFFDC3545)),
+          AppSnackBar(content: Text(friendlyDbError(e)), backgroundColor: const Color(0xFFDC3545)),
         );
       }
     }

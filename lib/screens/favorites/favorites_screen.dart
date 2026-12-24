@@ -16,6 +16,8 @@ import '../../utils/place_display.dart';
 
 import '../../services/local_favorites.dart';
 import 'local_favorites_tab.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
 
 part 'favorites_screen_ui.dart';
 
@@ -326,12 +328,9 @@ class _FavoritesScreenState extends State<FavoritesScreen>
     messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
+        AppSnackBar(
           content: Text(tr('لە دڵخوازەکان لابرا'),
               style: const TextStyle(fontWeight: FontWeight.bold)),
-          behavior: SnackBarBehavior.floating,
-          shape:
-          RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           duration: const Duration(seconds: 4),
           action: SnackBarAction(
             label: tr('گەڕاندنەوە'),
@@ -363,9 +362,8 @@ class _FavoritesScreenState extends State<FavoritesScreen>
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
-          shape:
-          RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        child: AppAlertDialog(
+          tone: DialogTone.danger,
           title: Text(tr('سڕینەوە'),
               style: const TextStyle(fontWeight: FontWeight.w900)),
           content: Text(trf('دڵنیایت لە سڕینەوەی {0} دڵخواز؟', [_ku(count)])),
@@ -463,13 +461,10 @@ class _FavoritesScreenState extends State<FavoritesScreen>
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
+        AppSnackBar(
           content:
           Text(tr(msg), style: const TextStyle(fontWeight: FontWeight.bold)),
           backgroundColor: color,
-          behavior: SnackBarBehavior.floating,
-          shape:
-          RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           duration: const Duration(seconds: 2),
         ),
       );

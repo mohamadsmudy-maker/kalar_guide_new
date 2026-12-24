@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'package:kalar_guide_new/config/app_colors.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
 
 /// 📋 شاشەی ڕێنمایی مامەڵە فەرمانگەکان — ULTRA PRO MAX V5
 ///   • گەڕان • کارتی کردنەوە/داخستن • لیستی پێداویستی بە ✓
@@ -145,9 +146,8 @@ class _InstructionsScreenState extends State<InstructionsScreen> {
   void _snack(String msg) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(
+      ..showSnackBar(AppSnackBar(
         content: Text(tr(msg), style: const TextStyle(fontWeight: FontWeight.w700)),
-        behavior: SnackBarBehavior.floating,
         duration: const Duration(seconds: 1),
       ));
   }

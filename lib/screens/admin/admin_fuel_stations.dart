@@ -9,6 +9,7 @@ import '../../widgets/multi_fuel_chart_widget.dart';
 import 'admin_fuel_prices.dart';
 import 'admin_general_prices.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
 
 /// 🏢 شاشەی بەڕێوەبردنی بەنزینخانەکان — FULL PRO (Admin)
 class AdminFuelStationsScreen extends StatefulWidget {
@@ -108,8 +109,8 @@ class _AdminFuelStationsScreenState extends State<AdminFuelStationsScreen> {
       if (ok) station['prices_active'] = active;
     });
     if (!ok) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        behavior: SnackBarBehavior.floating,
+      ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(
+        kind: AppMessageKind.warning,
         content: Text(tr('نەگۆڕدرا. مایگرەیشنی prices_active لە Supabase جێبەجێ بکە.')),
       ));
     }

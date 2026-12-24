@@ -12,6 +12,7 @@ import '../../widgets/common/optimized_network_image.dart';
 import '../stores/store_details_dialog.dart';
 import '../../l10n/tr.dart';
 import '../../utils/place_display.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
 
 /// 📰 وردەکاری هەواڵ — ULTRA PRO MAX V2
 class NewsDetailsScreen extends StatefulWidget {
@@ -298,16 +299,12 @@ class _NewsDetailsScreenState extends State<NewsDetailsScreen> {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
+        AppSnackBar(
           content: Text(
             tr('تکایە سەرەتا بچۆ ژوورەوە'),
             style: const TextStyle(fontWeight: FontWeight.w700),
           ),
           backgroundColor: AppColors.orange,
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
         ),
       );
   }
@@ -317,16 +314,12 @@ class _NewsDetailsScreenState extends State<NewsDetailsScreen> {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
+        AppSnackBar(
           content: Text(
             tr(message),
             style: const TextStyle(fontWeight: FontWeight.w700),
           ),
           backgroundColor: AppColors.red,
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
         ),
       );
   }

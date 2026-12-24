@@ -13,6 +13,7 @@ import '../../services/admin_stats.dart';
 import '../../services/app_control.dart';
 import '../../utils/place_display.dart';
 import 'admin_live_users.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
 
 /// 🎛️ ناوەندی کۆنترۆڵی ئەپ — ئامار، کۆنترۆڵ، و دۆخی سیستەم.
 class AdminControlCenterScreen extends StatefulWidget implements WidePage {
@@ -21,8 +22,12 @@ class AdminControlCenterScreen extends StatefulWidget implements WidePage {
   final Future<bool> Function(String key, Object value)? saver;
   final Future<Map<String, bool>> Function()? healthLoader;
 
+  /// 0 ئامار · 1 کۆنترۆڵ · 2 سیستەم
+  final int initialTab;
+
   const AdminControlCenterScreen({
     super.key,
+    this.initialTab = 0,
     this.statsLoader,
     this.saver,
     this.healthLoader,
@@ -34,7 +39,7 @@ class AdminControlCenterScreen extends StatefulWidget implements WidePage {
 
 class _AdminControlCenterScreenState extends State<AdminControlCenterScreen>
     with SingleTickerProviderStateMixin {
-  late final TabController _tabs = TabController(length: 3, vsync: this);
+  late final TabController _tabs = TabController(length: 3, vsync: this, initialIndex: widget.initialTab);
   AdminStats? _shareable;
 
   @override
@@ -938,7 +943,7 @@ class _ControlsTabState extends State<_ControlsTab> {
     final ok = await widget.saver(key, value);
     if (!mounted) return;
     setState(() => _busy = null);
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+    ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(
       content: Text(ok ? tr('✅ پاشەکەوتکرا') : tr('پاشەکەوت نەکرا — تەنها ئەدمین دەتوانێت')),
       backgroundColor: ok ? AppColors.green : AppColors.red,
     ));
@@ -1166,7 +1171,7 @@ class _ControlsTabState extends State<_ControlsTab> {
                     : await widget.saver('features', Map.of(_features));
                 if (!mounted) return;
                 setState(() => _busy = null);
-                messenger.showSnackBar(SnackBar(
+                messenger.showSnackBar(AppSnackBar(
                   content: Text(ok ? tr('✅ پاشەکەوتکرا') : tr('پاشەکەوت نەکرا — تەنها ئەدمین دەتوانێت')),
                   backgroundColor: ok ? AppColors.green : AppColors.red,
                 ));

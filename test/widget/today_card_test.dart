@@ -35,6 +35,32 @@ void main() {
     });
   });
 
+  test('کاتی ماوە بە کورتی', () {
+    NextPrayer p(int minutes) => NextPrayer('asr', DateTime(2026), Duration(minutes: minutes));
+    expect(p(64).shortLeft, '١:٠٤ ماوە');
+    expect(p(9).shortLeft, '٩ خولەکی ماوە');
+  });
+
+  testWidgets('کارتەکە نزم دەمێنێتەوە بۆ ئەوەی هەواڵەکان لە سەرەوە بن', (t) async {
+    t.view.physicalSize = const Size(411, 900);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final old = DateTime.now().subtract(const Duration(days: 28));
+    TodayService.info.value =
+        TodayInfo(dollar: TodayPrice(154000, old), fuel: TodayPrice(1000, old));
+    await t.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: Align(
+          alignment: Alignment.topCenter,
+          child: TodayCard(clock: () => DateTime(2026, 12, 22, 9)),
+        ),
+      ),
+    ));
+    await t.pump();
+    expect(t.getSize(find.byType(TodayCard)).height, lessThan(150));
+    await t.pumpWidget(const SizedBox());
+  });
+
   test('ڕۆژی خۆڵ: ئەمڕۆ، سبەی، ناوی ڕۆژ', () {
     const schedule = WasteSchedule(
         neighborhoodId: 1,
@@ -75,8 +101,8 @@ void main() {
       ),
     ));
     await t.pump();
-    expect(find.text('سێشەممە'), findsOneWidget);
-    expect(find.text('٢٢ی کانوونی یەکەم'), findsOneWidget);
+    expect(find.textContaining('سێشەممە'), findsOneWidget);
+    expect(find.textContaining('٢٢ی کانوونی یەکەم'), findsOneWidget);
     expect(find.textContaining('نیوەڕۆ'), findsOneWidget);
     expect(find.text('١٥٤,٠٠٠'), findsOneWidget);
     // تەنها دۆلارەکە کۆنە

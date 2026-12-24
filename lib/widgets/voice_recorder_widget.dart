@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
 import '../services/audio_service.dart';
 import '../l10n/tr.dart';
+import 'feedback/app_snack_bar.dart';
 
 /// 🎤 Widget ی تۆمارکردنی دەنگ
 class VoiceRecorderWidget extends StatefulWidget {
@@ -143,7 +144,7 @@ class _VoiceRecorderWidgetState extends State<VoiceRecorderWidget> {
   void _showError(String msg) {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(tr(msg)), backgroundColor: const Color(0xFFDC3545)),
+      AppSnackBar(content: Text(tr(msg)), backgroundColor: const Color(0xFFDC3545)),
     );
   }
 

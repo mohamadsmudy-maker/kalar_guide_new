@@ -111,7 +111,7 @@ void main() {
       // سڕینەوە
       await t.tap(find.byIcon(Icons.delete_outline_rounded).first);
       await t.pumpAndSettle();
-      await t.tap(find.widgetWithText(ElevatedButton, 'سڕینەوە'));
+      await t.tap(find.widgetWithText(FilledButton, 'سڕینەوە'));
       await t.pumpAndSettle();
       expect(store.rows.length, 2);
     });

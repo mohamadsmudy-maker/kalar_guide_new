@@ -15,6 +15,8 @@ import '../../services/storage_service.dart';
 import '../../widgets/common/optimized_network_image.dart';
 import '../../l10n/tr.dart';
 import '../../utils/place_display.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
 
 class AdminNewsScreen extends StatefulWidget {
   const AdminNewsScreen({super.key});
@@ -88,8 +90,8 @@ class _AdminNewsScreenState extends State<AdminNewsScreen> {
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        child: AppAlertDialog(
+          tone: DialogTone.danger,
           title: Text(tr("سڕینەوەی هەواڵ")),
           content: Text(tr("ئایا دڵنیایت لە سڕینەوەی ئەم هەواڵە؟")),
           actions: [
@@ -118,13 +120,13 @@ class _AdminNewsScreenState extends State<AdminNewsScreen> {
       if (mounted) refreshNewsFeed(context);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(tr("✅ هەواڵەکە سڕایەوە")), backgroundColor: const Color(0xFF0C8466)),
+          AppSnackBar(content: Text(tr("✅ هەواڵەکە سڕایەوە")), backgroundColor: const Color(0xFF0C8466)),
         );
       }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(friendlyDbError(e)), backgroundColor: const Color(0xFFDC3545)),
+          AppSnackBar(content: Text(friendlyDbError(e)), backgroundColor: const Color(0xFFDC3545)),
         );
       }
     } finally {
@@ -431,13 +433,15 @@ class _AddNewsScreenState extends State<AddNewsScreen> {
     });
     if (RegExp(r'(\.\.\.|…)$').hasMatch(desc.trim())) {
       // فەیسبووک تەنها بەشێکی دەقەکەی دا
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(
+        kind: AppMessageKind.warning,
         duration: const Duration(seconds: 6),
         content: Text(tr('فەیسبووک تەنها بەشێکی دەقەکەی دا. بۆ دەقی تەواو: لە فەیسبووک دەقەکە کۆپی بکە و لێرە دایبنێ')),
       ));
     }
     if (desc.isEmpty && ogTitle.isEmpty && deviceImages.isEmpty && serverImages.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(
+        kind: AppMessageKind.error,
         content: Text(tr('نەتوانرا زانیاری پۆستەکە وەربگیرێت، تکایە خۆت پڕی بکەرەوە')),
       ));
     }
@@ -519,7 +523,7 @@ class _AddNewsScreenState extends State<AddNewsScreen> {
         _selectedStoreId == null ||
         _selectedNewsType == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(tr("تکایە هەموو خانەکان پڕ بکەرەوە ⚠")), backgroundColor: const Color(0xFFAD5F1C)),
+        AppSnackBar(content: Text(tr("تکایە هەموو خانەکان پڕ بکەرەوە ⚠")), backgroundColor: const Color(0xFFAD5F1C)),
       );
       return;
     }
@@ -563,16 +567,16 @@ class _AddNewsScreenState extends State<AddNewsScreen> {
         refreshNewsFeed(context);
         Navigator.pop(context);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          AppSnackBar(
               content: Text(tr(isEditing ? "✅ دەستکاری کرا" : "✅ بڵاوکرایەوە")),
-              backgroundColor: const Color(0xFF0C8466)),
+              backgroundColor: const Color(0xFF0C8466),),
         );
       }
     } catch (e) {
       unawaited(ImageCompressionService.discard(fresh));
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(friendlyDbError(e)), backgroundColor: const Color(0xFFDC3545)),
+          AppSnackBar(content: Text(friendlyDbError(e)), backgroundColor: const Color(0xFFDC3545)),
         );
       }
     } finally {

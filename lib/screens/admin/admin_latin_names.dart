@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/tr.dart';
 import '../../services/place_names_service.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
 
 const _purple = Color(0xFF7C3AED);
 
@@ -83,7 +84,8 @@ class _AdminLatinNamesScreenState extends State<AdminLatinNamesScreen> {
       });
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(
+          kind: AppMessageKind.error,
           content: Text('${tr('پێشنیار سەرکەوتوو نەبوو. دواتر هەوڵبدەرەوە (سنووری Gemini).')}\n$e'),
         ));
       }
@@ -118,7 +120,7 @@ class _AdminLatinNamesScreenState extends State<AdminLatinNamesScreen> {
     for (final r in done) {
       r.ctrl.dispose();
     }
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+    ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(
       backgroundColor: const Color(0xFF0C8466),
       content: Text(trf('✅ {0} ناو گۆڕدرا', [AppLang.localDigits('${done.length}')])),
     ));

@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../config/app_colors.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/feedback/app_sheet.dart';
 
 /// 🔑 گۆڕینی پاسۆرد (RPC: app_change_password).
 ///
@@ -13,7 +14,6 @@ Future<bool> showChangePasswordSheet(BuildContext context) async {
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
-    showDragHandle: true,
     builder: (_) => Directionality(
       textDirection: AppLang.direction,
       child: const ChangePasswordSheet(),
@@ -129,25 +129,17 @@ class _ChangePasswordSheetState extends State<ChangePasswordSheet> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(tr('گۆڕینی پاسۆرد'),
-                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
-                  ),
-                  IconButton(
-                    onPressed: () => setState(() => _hidden = !_hidden),
-                    tooltip: _hidden ? tr('پیشاندانی پاسۆرد') : tr('شاردنەوەی پاسۆرد'),
-                    icon: Icon(_hidden ? Icons.visibility_rounded : Icons.visibility_off_rounded),
-                  ),
-                ],
+              SheetHeader(
+                title: tr('گۆڕینی پاسۆرد'),
+                subtitle: tr('دوای گۆڕین، هەژمارەکەت لە مۆبایلەکانی تر دەچێتە دەرەوە.'),
+                icon: Icons.lock_reset_rounded,
+                inset: 0,
+                trailing: IconButton(
+                  onPressed: () => setState(() => _hidden = !_hidden),
+                  tooltip: _hidden ? tr('پیشاندانی پاسۆرد') : tr('شاردنەوەی پاسۆرد'),
+                  icon: Icon(_hidden ? Icons.visibility_rounded : Icons.visibility_off_rounded),
+                ),
               ),
-              const SizedBox(height: 4),
-              Text(
-                tr('دوای گۆڕین، هەژمارەکەت لە مۆبایلەکانی تر دەچێتە دەرەوە.'),
-                style: TextStyle(fontSize: 13, height: 1.5, color: scheme.onSurfaceVariant),
-              ),
-              const SizedBox(height: 18),
               _field(
                 _old,
                 tr('پاسۆردی ئێستا'),

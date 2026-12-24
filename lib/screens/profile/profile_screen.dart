@@ -21,6 +21,8 @@ import '../admin/admin_gallery.dart';
 import '../../l10n/tr.dart';
 import '../../services/google_auth_service.dart';
 import '../legal/privacy_policy_screen.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
 
 /// ڕیزێکی گرووپی پرۆفایل. [themeSwitch] ڕیزی سویچی ڕووناک/تاریکە.
 class _GroupRow {
@@ -232,13 +234,10 @@ class _ProfileScreenState extends State<ProfileScreen>
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
+        AppSnackBar(
           content: Text(tr(msg),
               style: const TextStyle(fontWeight: FontWeight.w900)),
           backgroundColor: color,
-          behavior: SnackBarBehavior.floating,
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         ),
       );
   }
@@ -1076,9 +1075,8 @@ class _ProfileScreenState extends State<ProfileScreen>
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        child: AppAlertDialog(
+          tone: DialogTone.danger,
           title: Row(
             children: [
               const Icon(Icons.logout_rounded, color: Color(0xFFDC3545)),
@@ -1139,9 +1137,8 @@ class _ProfileScreenState extends State<ProfileScreen>
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        child: AppAlertDialog(
+          tone: DialogTone.danger,
           title: Text(tr('سڕینەوەی ئەکاونت'),
               style: const TextStyle(fontWeight: FontWeight.w900)),
           content: Text(

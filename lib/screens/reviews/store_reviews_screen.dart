@@ -9,6 +9,8 @@ import '../../widgets/reviews/rating_stars.dart';
 import 'add_review_screen.dart';
 import '../../l10n/tr.dart';
 import 'report_review_sheet.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
 
 /// ⭐ شاشەی کۆمێنت و هەڵسەنگاندنەکان
 class StoreReviewsScreen extends StatefulWidget {
@@ -66,7 +68,7 @@ class _StoreReviewsScreenState extends State<StoreReviewsScreen> {
     final user = AuthSessionManager.currentUser;
     if (user == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
+        AppSnackBar(
           content: Text(tr('تکایە سەرەتا بچۆ ژوورەوە')),
           backgroundColor: const Color(0xFFAD5F1C),
         ),
@@ -540,10 +542,8 @@ class _StoreReviewsScreenState extends State<StoreReviewsScreen> {
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(18),
-          ),
+        child: AppAlertDialog(
+          tone: DialogTone.danger,
           title: Text(tr('سڕینەوەی کۆمێنت')),
           content: Text(tr('ئایا دڵنیایت لە سڕینەوەی ئەم کۆمێنتە؟')),
           actions: [
@@ -569,7 +569,7 @@ class _StoreReviewsScreenState extends State<StoreReviewsScreen> {
     final success = await ReviewService.deleteReview(review.id!);
     if (mounted && success) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
+        AppSnackBar(
           content: Text(tr('کۆمێنت سڕایەوە')),
           backgroundColor: const Color(0xFF0C8466),
         ),

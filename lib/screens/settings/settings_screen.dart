@@ -11,6 +11,8 @@ import '../../config/app_colors.dart';
 import '../../config/settings_provider.dart';
 import '../../config/theme_provider.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
 
 /// ⚙️ شاشەی ڕێکخستن — ULTRA PRO MAX V2
 class SettingsScreen extends StatefulWidget {
@@ -672,10 +674,8 @@ onChanged: (v) => setState(() => _searchQuery = v.trim()),
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-          ),
+        child: AppAlertDialog(
+          tone: DialogTone.danger,
           title: Row(
             children: [
               const Icon(Icons.warning_amber_rounded, color: Color(0xFFDC3545)),
@@ -718,25 +718,23 @@ onChanged: (v) => setState(() => _searchQuery = v.trim()),
       setState(() => _savedVisible = false);
       HapticFeedback.heavyImpact();
       messenger.showSnackBar(
-        SnackBar(
+        AppSnackBar(
           content: Text(
             tr('ڕێکخستنەکان گەڕێنرانەوە'),
             style: const TextStyle(fontWeight: FontWeight.w900),
           ),
           backgroundColor: _Pal.success,
-          behavior: SnackBarBehavior.floating,
         ),
       );
     } catch (_) {
       if (!mounted) return;
       messenger.showSnackBar(
-        SnackBar(
+        AppSnackBar(
           content: Text(
             tr('نەتوانرا ڕێکخستنەکان بگەڕێنرێنەوە'),
             style: const TextStyle(fontWeight: FontWeight.w900),
           ),
           backgroundColor: const Color(0xFFDC3545),
-          behavior: SnackBarBehavior.floating,
         ),
       );
     }

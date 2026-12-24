@@ -7,6 +7,9 @@ import '../../l10n/tr.dart';
 import '../../services/currency_service.dart';
 import '../../services/fuel_service.dart';
 import '../../services/price_types.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
+import '../../widgets/feedback/app_sheet.dart';
 
 /// پاشەکەوتکردنی جۆرەکان — لە تێستدا دەگۆڕدرێت
 abstract class PriceTypesStore {
@@ -99,7 +102,7 @@ class _AdminPriceTypesScreenState extends State<AdminPriceTypesScreen> {
 
   void _snack(String msg, {bool error = false}) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
+      AppSnackBar(
         content: Text(msg),
         backgroundColor:
             error ? const Color(0xFFDC3545) : const Color(0xFF0C8466),
@@ -165,8 +168,8 @@ class _AdminPriceTypesScreenState extends State<AdminPriceTypesScreen> {
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        child: AppAlertDialog(
+          tone: DialogTone.danger,
           title: Text(tr('سڕینەوەی جۆر')),
           content: Text(trf(
             'ئایا دڵنیایت لە سڕینەوەی "{0}"؟\n\nنرخە پاشەکەوتکراوەکانی بەنزینخانەکان و نوسینگەکان دەمێننەوە، بەڵام ئەم جۆرە چیتر پیشان نادرێت.',
@@ -525,7 +528,7 @@ class _PriceTypeEditorState extends State<_PriceTypeEditor> {
 
   void _warn(String m) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(m), backgroundColor: const Color(0xFFAD5F1C)),
+      AppSnackBar(content: Text(m), backgroundColor: const Color(0xFFAD5F1C)),
     );
   }
 
@@ -582,35 +585,9 @@ class _PriceTypeEditorState extends State<_PriceTypeEditor> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const SizedBox(height: 10),
-                Container(
-                  width: 45,
-                  height: 5,
-                  decoration: BoxDecoration(
-                    color: Colors.grey.shade300,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 12, 8, 0),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          tr(_editing ? 'دەستکاریکردنی جۆر' : 'جۆری نوێ'),
-                          style: TextStyle(
-                            fontSize: 17,
-                            fontWeight: FontWeight.w900,
-                            color: fg,
-                          ),
-                        ),
-                      ),
-                      IconButton(
-                        icon: const Icon(Icons.close_rounded),
-                        onPressed: () => Navigator.pop(context),
-                      ),
-                    ],
-                  ),
+                SheetHeader(
+                  title: tr(_editing ? 'دەستکاریکردنی جۆر' : 'جۆری نوێ'),
+                  icon: Icons.sell_rounded,
                 ),
                 Flexible(
                   child: SingleChildScrollView(

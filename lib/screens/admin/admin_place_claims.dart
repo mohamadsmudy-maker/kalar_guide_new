@@ -7,6 +7,8 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/tr.dart';
 import '../../services/place_claim_service.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
 
 const _blue = Color(0xFF1976D2);
 
@@ -48,7 +50,8 @@ class _AdminPlaceClaimsScreenState extends State<AdminPlaceClaimsScreen> {
         context: context,
         builder: (ctx) => Directionality(
           textDirection: AppLang.direction,
-          child: AlertDialog(
+          child: AppAlertDialog(
+            tone: DialogTone.success, icon: Icons.verified_rounded,
             title: Text(tr('پەسەندکردن')),
             content: Text(trf('«{0}» دەبێتە بەڕێوەبەری «{1}» و دەتوانێت زانیارییەکانی بگۆڕێت. دڵنیایت؟',
                 [c.userName, c.storeName])),
@@ -75,7 +78,7 @@ class _AdminPlaceClaimsScreenState extends State<AdminPlaceClaimsScreen> {
       _busy.remove(c.id);
       if (ok) _items = _items?.where((x) => x.id != c.id && !(approve && x.storeId == c.storeId)).toList();
     });
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+    ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(
       content: Text(tr(!ok ? 'هەڵەیەک ڕوویدا' : approve ? '✅ پەسەند کرا' : 'ڕەتکرایەوە')),
     ));
   }

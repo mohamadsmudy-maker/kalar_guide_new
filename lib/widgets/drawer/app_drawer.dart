@@ -17,6 +17,8 @@ import '../../screens/events/events_screen.dart';
 import '../../screens/neighborhoods/neighborhoods_map_screen.dart';
 import '../../screens/auth/auth_screen.dart';
 import '../../l10n/tr.dart';
+import '../feedback/app_snack_bar.dart';
+import '../feedback/app_alert_dialog.dart';
 
 class AppDrawer extends StatefulWidget {
   const AppDrawer({super.key});
@@ -711,8 +713,8 @@ class _AppDrawerState extends State<AppDrawer> with TickerProviderStateMixin {
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        child: AppAlertDialog(
+          tone: DialogTone.danger,
           title: Row(
             children: [
               const Icon(Icons.logout_rounded, color: Color(0xFFDC3545)),
@@ -744,10 +746,9 @@ class _AppDrawerState extends State<AppDrawer> with TickerProviderStateMixin {
 
     Navigator.pop(context);
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
+      AppSnackBar(
         content: Text(tr('بە سەرکەوتوویی چوویتە دەرەوە'), style: const TextStyle(fontWeight: FontWeight.w900)),
         backgroundColor: const Color(0xFF0C8466),
-        behavior: SnackBarBehavior.floating,
       ),
     );
   }

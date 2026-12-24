@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import '../../services/prayer/kalar_prayer_times.dart';
 import '../../services/prayer/prayer_times_repository.dart';
 import '../../l10n/tr.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
 
 /// 🕌 ئەدمین: دەستکاریکردنی کاتە فەرمییەکانی نوێژ
 ///
@@ -50,7 +52,7 @@ class _AdminPrayerTimesScreenState extends State<AdminPrayerTimesScreen> {
 
   void _snack(String text, {bool error = false}) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+    ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(
       content: Text(tr(text)),
       backgroundColor: error ? Colors.red.shade700 : Colors.green.shade700,
     ));
@@ -98,7 +100,8 @@ class _AdminPrayerTimesScreenState extends State<AdminPrayerTimesScreen> {
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setLocal) => Directionality(
           textDirection: AppLang.direction,
-          child: AlertDialog(
+          child: AppAlertDialog(
+            icon: Icons.schedule_rounded,
             backgroundColor: const Color(0xFF1A2030),
             title: Text('${date.day} ${tr(_months[date.month - 1])}',
                 style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
@@ -177,7 +180,8 @@ class _AdminPrayerTimesScreenState extends State<AdminPrayerTimesScreen> {
         return StatefulBuilder(
           builder: (ctx, setLocal) => Directionality(
             textDirection: AppLang.direction,
-            child: AlertDialog(
+            child: AppAlertDialog(
+              icon: Icons.schedule_rounded,
               backgroundColor: const Color(0xFF1A2030),
               title: Text(trf('پەیستکردنی {0}', [tr(_months[_month - 1])]),
                   style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),

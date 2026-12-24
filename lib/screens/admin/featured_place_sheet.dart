@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import '../../l10n/tr.dart';
 import '../../services/featured_places.dart';
 import '../../widgets/featured_badge.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_sheet.dart';
 
 /// ⭐ ئەدمین: شوێنێک بۆ ماوەیەک پێشنیارکراو بکە، یان لای ببە.
 /// دەگەڕێتەوە: true = گۆڕا. [save] بۆ تاقیکردنەوە.
@@ -15,8 +17,6 @@ Future<bool> showFeaturedPlaceSheet(
   final changed = await showModalBottomSheet<bool>(
     context: context,
     useSafeArea: true,
-    shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
     builder: (_) => FeaturedPlaceSheet(place: place, save: save ?? FeaturedPlaces.setFeatured),
   );
   return changed == true;
@@ -45,7 +45,7 @@ class _FeaturedPlaceSheetState extends State<FeaturedPlaceSheet> {
       if (!mounted) return;
       setState(() => _saving = false);
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(tr('هەڵەیەک ڕوویدا'))));
+          .showSnackBar(AppSnackBar(kind: AppMessageKind.error, content: Text(tr('هەڵەیەک ڕوویدا'))));
     }
   }
 
@@ -57,21 +57,17 @@ class _FeaturedPlaceSheetState extends State<FeaturedPlaceSheet> {
     return Directionality(
       textDirection: AppLang.direction,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(children: [
-              const FeaturedBadge(),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(tr(name),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900)),
-              ),
-            ]),
+            SheetHeader(
+              title: tr(name),
+              icon: Icons.star_rounded,
+              color: const Color(0xFF9A6A00),
+              inset: 0,
+            ),
             const SizedBox(height: 10),
             Text(
               featured && until != null

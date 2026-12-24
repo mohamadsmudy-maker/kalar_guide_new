@@ -4,6 +4,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../l10n/tr.dart';
 import '../../utils/fee_total.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_sheet.dart';
 
 /// لیستی دەق لە خانەی داتابەیس (List یان دەقی `{a,b}` یان چەند دێڕ)
 List<String> serviceListOf(dynamic raw) {
@@ -141,7 +143,7 @@ class _ServiceEditorSheetState extends State<ServiceEditorSheet> {
   Future<void> _save() async {
     if (_titleKu.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
+        AppSnackBar(
           content: Text(tr('ناوی مامەڵە پێویستە')),
           backgroundColor: const Color(0xFFAD5F1C),
         ),
@@ -178,7 +180,7 @@ class _ServiceEditorSheetState extends State<ServiceEditorSheet> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          AppSnackBar(
             content: Text(friendlyDbError(e)),
             backgroundColor: const Color(0xFFDC3545),
           ),
@@ -214,39 +216,10 @@ class _ServiceEditorSheetState extends State<ServiceEditorSheet> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const SizedBox(height: 10),
-              Container(
-                width: 45,
-                height: 5,
-                decoration: BoxDecoration(
-                  color: Colors.grey.shade300,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 12, 8, 0),
-                child: Row(
-                  children: [
-                    Icon(Icons.description_rounded, color: color),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        tr(isEditing
-                            ? 'دەستکاریکردنی مامەڵە'
-                            : 'زیادکردنی مامەڵە'),
-                        style: TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.w900,
-                          color: fg,
-                        ),
-                      ),
-                    ),
-                    IconButton(
-                      icon: const Icon(Icons.close_rounded),
-                      onPressed: () => Navigator.pop(context),
-                    ),
-                  ],
-                ),
+              SheetHeader(
+                title: tr(isEditing ? 'دەستکاریکردنی مامەڵە' : 'زیادکردنی مامەڵە'),
+                icon: Icons.description_rounded,
+                color: color,
               ),
               Flexible(
                 child: SingleChildScrollView(

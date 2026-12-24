@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/tr.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
 
 const translateTargets = ['ar', 'en', 'fa'];
 
@@ -36,7 +37,8 @@ class _TranslateLanguagesDialogState extends State<TranslateLanguagesDialog> {
     final replacing = _selected.intersection(widget.filled).isNotEmpty;
     return Directionality(
       textDirection: AppLang.direction,
-      child: AlertDialog(
+      child: AppAlertDialog(
+        icon: Icons.translate_rounded,
         title: Text(tr('وەرگێڕان بۆ کام زمان؟')),
         content: Column(
           mainAxisSize: MainAxisSize.min,

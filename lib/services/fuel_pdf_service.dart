@@ -4,6 +4,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 import 'fuel_service.dart';
+import '../widgets/feedback/app_snack_bar.dart';
 
 /// 📄 ڕاپۆرتی PDF ی پرۆفیشناڵ بۆ سووتەمەنی — Ultra Pro Max
 class FuelPdfService {
@@ -469,6 +470,9 @@ class FuelPdfService {
   }
 
   static void _showMessage(BuildContext context, String msg) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+    ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(
+      kind: msg.startsWith('هەڵە') ? AppMessageKind.error : AppMessageKind.warning,
+      content: Text(msg),
+    ));
   }
 }

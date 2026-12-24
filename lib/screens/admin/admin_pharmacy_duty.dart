@@ -8,6 +8,9 @@ import '../../l10n/tr.dart';
 import '../../services/pharmacy_duty_service.dart';
 import '../pharmacy/on_duty_pharmacy_screen.dart' show dutyDateLabel;
 import 'place_picker_sheet.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_alert_dialog.dart';
+import '../../widgets/feedback/app_sheet.dart';
 
 const _green = Color(0xFF059669);
 const _days = 30;
@@ -43,8 +46,7 @@ class _AdminPharmacyDutyScreenState extends State<AdminPharmacyDutyScreen> {
 
   void _snack(String msg, {bool ok = true}) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      behavior: SnackBarBehavior.floating,
+    ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(
       backgroundColor: ok ? _green : const Color(0xFFDC3545),
       content: Text(msg),
     ));
@@ -55,7 +57,8 @@ class _AdminPharmacyDutyScreenState extends State<AdminPharmacyDutyScreen> {
       context: context,
       builder: (ctx) => Directionality(
         textDirection: AppLang.direction,
-        child: AlertDialog(
+        child: AppAlertDialog(
+          tone: DialogTone.danger,
           title: Text(tr('سڕینەوە')),
           content: Text('${p.name}\n${dutyDateLabel(p.dutyDate)}'),
           actions: [
@@ -255,7 +258,7 @@ class _AddDutySheetState extends State<_AddDutySheet> {
       debugPrint('⚠️ add duty: $e');
       if (mounted) {
         setState(() => _saving = false);
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('هەڵەیەک ڕوویدا'))));
+        ScaffoldMessenger.of(context).showSnackBar(AppSnackBar(kind: AppMessageKind.error, content: Text(tr('هەڵەیەک ڕوویدا'))));
       }
     }
   }
@@ -263,7 +266,9 @@ class _AddDutySheetState extends State<_AddDutySheet> {
   InputDecoration _dec(String label) => InputDecoration(
         labelText: label,
         filled: true,
-        fillColor: const Color(0xFFF8F9FA),
+        fillColor: Theme.of(context).brightness == Brightness.dark
+            ? const Color(0xFF0F0F14)
+            : const Color(0xFFF8F9FA),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
       );
 
@@ -275,15 +280,19 @@ class _AddDutySheetState extends State<_AddDutySheet> {
         padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
         decoration: BoxDecoration(
           color: Theme.of(context).colorScheme.surface,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
         ),
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(tr('دەرمانخانەی ئێشکگر زیاد بکە'),
-                  style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900)),
+              SheetHeader(
+                title: tr('دەرمانخانەی ئێشکگر زیاد بکە'),
+                icon: Icons.local_pharmacy_rounded,
+                color: const Color(0xFF0C8466),
+                inset: 0,
+              ),
               const SizedBox(height: 16),
               OutlinedButton.icon(
                 onPressed: _pickDate,

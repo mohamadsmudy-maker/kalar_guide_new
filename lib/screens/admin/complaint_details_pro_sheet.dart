@@ -12,6 +12,8 @@ import '../../widgets/common/optimized_network_image.dart';
 import '../../services/whatsapp_complaint_service.dart';
 import '../../l10n/tr.dart';
 import '../../widgets/maps/adaptive_google_map.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../widgets/feedback/app_sheet.dart';
 
 /// 🎯 Bottom Sheet ی وردەکاری سکاڵا — ULTRA PRO + WhatsApp
 class ComplaintDetailsProSheet extends StatefulWidget {
@@ -146,7 +148,7 @@ class _ComplaintDetailsProSheetState extends State<ComplaintDetailsProSheet> {
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          AppSnackBar(
             content: Text(tr('✅ تێبینی پاشەکەوتکرا')),
             backgroundColor: const Color(0xFF0C8466),
             duration: const Duration(seconds: 2),
@@ -156,7 +158,7 @@ class _ComplaintDetailsProSheetState extends State<ComplaintDetailsProSheet> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          AppSnackBar(
             content: Text(friendlyDbError(e)),
             backgroundColor: const Color(0xFFDC3545),
           ),
@@ -211,13 +213,9 @@ class _ComplaintDetailsProSheetState extends State<ComplaintDetailsProSheet> {
 
       // ⭐ messenger بەکاربهێنە نەک context
       messenger.showSnackBar(
-        SnackBar(
+        AppSnackBar(
           content: Text(trf('✅ گۆڕدرا بۆ: {0}', [_statusText(newStatus)])),
           backgroundColor: _color(newStatus),
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
         ),
       );
 
@@ -235,7 +233,7 @@ class _ComplaintDetailsProSheetState extends State<ComplaintDetailsProSheet> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          AppSnackBar(
             content: Text(friendlyDbError(e)),
             backgroundColor: const Color(0xFFDC3545),
           ),
@@ -289,15 +287,7 @@ class _ComplaintDetailsProSheetState extends State<ComplaintDetailsProSheet> {
           mainAxisSize: MainAxisSize.min,
           children: [
             // ═══ Drag Handle ═══
-            const SizedBox(height: 10),
-            Container(
-              width: 45,
-              height: 5,
-              decoration: BoxDecoration(
-                color: Colors.grey.shade300,
-                borderRadius: BorderRadius.circular(10),
-              ),
-            ),
+            const SheetHandle(),
             const SizedBox(height: 8),
 
             // ═══ Header ═══
