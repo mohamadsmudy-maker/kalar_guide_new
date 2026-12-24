@@ -5,6 +5,8 @@ import 'package:flutter_map/flutter_map.dart' as fm;
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:latlong2/latlong.dart' as ll;
 
+import '../../config/env.dart';
+
 /// 🗺️ نەخشەی Google لە ئەندرۆید/iOS/وێب، و نەخشەی OpenStreetMap لە Windows/Linux.
 ///
 /// `google_maps_flutter` لە Windows هیچ ناکێشێت (شوێنەکەی بەتاڵ دەمێنێتەوە)،
@@ -66,11 +68,13 @@ class AdaptiveGoogleMap extends StatelessWidget {
   final bool scrollGesturesEnabled;
   final bool zoomGesturesEnabled;
 
-  /// Windows و Linux ـی دێسکتۆپ نەخشەی Google یان نییە.
+  /// Windows و Linux ـی دێسکتۆپ نەخشەی Google یان نییە. iOS کلیلی جیای
+  /// دەوێت؛ تا دانەنرێت (GOOGLE_MAPS_IOS) OpenStreetMap بەکاردێت.
   static bool get useOpenStreetMap =>
       !kIsWeb &&
       (defaultTargetPlatform == TargetPlatform.windows ||
-          defaultTargetPlatform == TargetPlatform.linux);
+          defaultTargetPlatform == TargetPlatform.linux ||
+          (defaultTargetPlatform == TargetPlatform.iOS && !AppEnv.googleMapsIos));
 
   @override
   Widget build(BuildContext context) {

@@ -32,8 +32,40 @@
 		<string>بۆ تۆمارکردنی دەنگ بۆ سکاڵا</string>
 		<key>NSPhotoLibraryAddUsageDescription</key>
 		<string>بۆ پاشەکەوتکردنی وێنەکانی گەلەری لە وێنەکانی مۆبایلەکەت</string>
+		<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+		<string>بۆ دۆزینەوەی شوێنی سکاڵاکەت، شوێنە نزیکەکان و کاتی نوێژ</string>
 		<key>NSPhotoLibraryUsageDescription</key>
 		<string>بۆ هەڵبژاردنی وێنە بۆ سکاڵا و گەلەری</string>
+		<key>CFBundleURLTypes</key>
+		<array>
+			<!-- 🔵 گەڕانەوە لە پەڕەی چوونەژوورەوەی Google -->
+			<dict>
+				<key>CFBundleTypeRole</key>
+				<string>Editor</string>
+				<key>CFBundleURLSchemes</key>
+				<array>
+					<string>$(GOOGLE_REVERSED_CLIENT_ID)</string>
+				</array>
+			</dict>
+		</array>
+		<key>GMSApiKey</key>
+		<string>$(GOOGLE_MAPS_IOS_KEY)</string>
+		<key>ITSAppUsesNonExemptEncryption</key>
+		<false/>
+		<!-- ئەو ئەپانەی ئەپەکە دەیانکاتەوە (پەیوەندی، واتسئاپ، نەخشە) -->
+		<key>LSApplicationQueriesSchemes</key>
+		<array>
+			<string>tel</string>
+			<string>sms</string>
+			<string>mailto</string>
+			<string>https</string>
+			<string>http</string>
+			<string>whatsapp</string>
+			<string>comgooglemaps</string>
+			<string>maps</string>
+			<string>youtube</string>
+			<string>fb</string>
+		</array>
 		<key>LSRequiresIPhoneOS</key>
 		<true/>
 		<key>UIApplicationSceneManifest</key>
@@ -57,6 +89,10 @@
 				</array>
 			</dict>
 		</dict>
+		<key>UIBackgroundModes</key>
+		<array>
+			<string>remote-notification</string>
+		</array>
 		<key>UIApplicationSupportsIndirectInputEvents</key>
 		<true/>
 		<key>UILaunchStoryboardName</key>
@@ -77,7 +113,7 @@
 			<string>UIInterfaceOrientationLandscapeRight</string>
 		</array>
 		<key>UIStatusBarHidden</key>
-		<true/>
+		<false/>
 		<key>UIViewControllerBasedStatusBarAppearance</key>
 		<false/>
 	</dict>

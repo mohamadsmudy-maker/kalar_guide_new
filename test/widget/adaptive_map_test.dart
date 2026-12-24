@@ -61,4 +61,10 @@ void main() {
     expect(AdaptiveGoogleMap.useOpenStreetMap, isFalse);
     debugDefaultTargetPlatformOverride = null;
   });
+
+  test('iOS: OpenStreetMap تا کلیلی Google Maps ی iOS دانەنرێت', () {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    expect(AdaptiveGoogleMap.useOpenStreetMap, isTrue);
+    debugDefaultTargetPlatformOverride = null;
+  });
 }

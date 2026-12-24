@@ -1,0 +1,8 @@
+// 🔑 بنەڕەتی کلیلەکانی iOS — بەتاڵن، بۆ ئەوەی ئەپەکە بەبێ ئەوانیش دروست ببێت.
+// ڕاستەقینەکان لە Secrets.xcconfig دان (git ـدا نییە)، کە ئەمانە دەگۆڕێت.
+// Google Maps ـی iOS. بەتاڵ = نەخشەی OpenStreetMap
+GOOGLE_MAPS_IOS_KEY =
+// «iOS client ID» ی Google بە پێچەوانەوە، بۆ نموونە com.googleusercontent.apps.123-abc
+GOOGLE_REVERSED_CLIENT_ID = com.muhammad.kalar.kalarGuide.google-unset
+// development بۆ تاقیکردنەوە لە Xcode، production بۆ App Store
+APS_ENVIRONMENT = production
